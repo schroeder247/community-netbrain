@@ -51,6 +51,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Known limitations
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
-- Tenant and domain creation, sites, paths, change management and the R12+ areas (AAM, ADT, TAF Lite) are reachable
-  through `SendAsync`/`Invoke-NBApi` but not typed yet.
+- Tenant and domain creation, change management, change analysis, TAF and the R12+ areas (AAM, ADT, TAF Lite) are
+  reachable through `SendAsync`/`Invoke-NBApi` but not typed yet.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

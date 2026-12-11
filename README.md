@@ -8,8 +8,11 @@ R12, R13) built on a shared core.
 Use it to:
 
 - list and filter devices with LINQ that NetBrain itself evaluates, a page at a time;
-- read and set device attributes and configurations, and manage device groups;
-- run discovery and wait for the run you started, not the previous one;
+- read and set device, interface and module attributes and configurations, and manage device groups;
+- change sites inside a site transaction that is always committed or discarded;
+- run discovery, topology builds, benchmarks and path calculations, and wait for the run you started, not the previous one;
+- export and delete maps, and trigger diagnoses with a typed map per mode;
+- manage users, roles, device access policies and (R12+) external authentication;
 - read tenants, domains and topology (neighbors and the One-IP table on R12 and later);
 - call **every documented endpoint** of your server's release, typed or not, with a version check before it is sent.
 
@@ -45,10 +48,10 @@ The SDK has a service per family, each derived from the one before:
 
 | Service | NetBrain releases | Adds |
 |---|---|---|
-| `NetBrainService` (core) | all | devices, device groups, discovery, tenants and domains, topology |
-| `NetBrainV8Service` | 7.1 – R10.0a | the 8.x form of calls R10.1 changed |
-| `NetBrainR11Service` | R10.1 – R11.1b | base of the modern line |
-| `NetBrainR12Service` | R12 – R12.3a | OAuth and Token User sign-in, neighbors, One-IP table |
+| `NetBrainService` (core) | all | devices, interfaces, modules, device groups, sites, discovery, topology builds, benchmarks, paths, maps, triggers, users, roles, device access, tenants and domains |
+| `NetBrainV8Service` | 7.1 – R10.0a | the 8.x form of what R10.1 changed: group devices, Calculate Path's flat body, benchmark and attribute shapes |
+| `NetBrainR11Service` | R10.1 – R11.1b | base of the modern line: site properties and dynamic search, path state and Path Browser, benchmark results, AD/LDAP user sync |
+| `NetBrainR12Service` | R12 – R12.3a | OAuth and Token User sign-in, neighbors, One-IP table, device data tables, external authentication |
 | `NetBrainR13Service` | R13 | (plugins, GES, NBDownload via `SendAsync`) |
 
 The client asks the server which release it runs, or you pin a family. [docs/api-versions.md](docs/api-versions.md) shows
@@ -94,6 +97,8 @@ var neighbors = await r12.Topology.GetNeighborsAsync(["core1"]);
 Connect-NBServer netbrain.example.com -Credential (Get-Credential) -Tenant 'Initial Tenant' -Domain Production
 Get-NBDevice -Filter @{ vendor = 'Cisco' } | Get-NBDeviceConnectedSwitchPort
 Get-NBDiscoveryTask 'Nightly*' | Start-NBDiscoveryTask -Wait
+Get-NBSite 'My Network/HQ' -Recurse | Get-NBSiteDevice
+Start-NBPathCalculation -Source 10.1.1.10 -Destination 10.2.2.20 -Wait
 Get-NBApiEndpoint -Area 'Site Management'
 Invoke-NBApi /V1/CMDB/Sites/ChildSites -Query @{ sitePath = 'My Network' }
 Disconnect-NBServer

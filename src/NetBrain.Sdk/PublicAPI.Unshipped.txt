@@ -357,6 +357,108 @@ Community.NetBrain.Services.NetBrainService
 Community.NetBrain.Services.NetBrainService.NetBrainService() -> void
 Community.NetBrain.Services.NetBrainV8Service
 Community.NetBrain.Services.NetBrainV8Service.NetBrainV8Service() -> void
+Community.NetBrain.Sites.NetBrainR11SitesClient
+Community.NetBrain.Sites.NetBrainR11SitesClient.NetBrainR11SitesClient() -> void
+Community.NetBrain.Sites.NetBrainSite
+Community.NetBrain.Sites.NetBrainSite.<Clone>$() -> Community.NetBrain.Sites.NetBrainSite!
+Community.NetBrain.Sites.NetBrainSite.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Sites.NetBrainSite.ChildIds.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Community.NetBrain.Sites.NetBrainSite.ChildIds.init -> void
+Community.NetBrain.Sites.NetBrainSite.Equals(Community.NetBrain.Sites.NetBrainSite? other) -> bool
+Community.NetBrain.Sites.NetBrainSite.Id.get -> string!
+Community.NetBrain.Sites.NetBrainSite.Id.init -> void
+Community.NetBrain.Sites.NetBrainSite.IsContainer.get -> bool
+Community.NetBrain.Sites.NetBrainSite.IsContainer.init -> void
+Community.NetBrain.Sites.NetBrainSite.Name.get -> string!
+Community.NetBrain.Sites.NetBrainSite.NetBrainSite() -> void
+Community.NetBrain.Sites.NetBrainSite.Path.get -> string!
+Community.NetBrain.Sites.NetBrainSite.Path.init -> void
+Community.NetBrain.Sites.NetBrainSite.Type.get -> Community.NetBrain.Sites.NetBrainSiteType?
+Community.NetBrain.Sites.NetBrainSite.Type.init -> void
+Community.NetBrain.Sites.NetBrainSiteDefinition
+Community.NetBrain.Sites.NetBrainSiteDefinition.<Clone>$() -> Community.NetBrain.Sites.NetBrainSiteDefinition!
+Community.NetBrain.Sites.NetBrainSiteDefinition.Deconstruct(out string! Path, out bool IsContainer) -> void
+Community.NetBrain.Sites.NetBrainSiteDefinition.Equals(Community.NetBrain.Sites.NetBrainSiteDefinition? other) -> bool
+Community.NetBrain.Sites.NetBrainSiteDefinition.IsContainer.get -> bool
+Community.NetBrain.Sites.NetBrainSiteDefinition.IsContainer.init -> void
+Community.NetBrain.Sites.NetBrainSiteDefinition.NetBrainSiteDefinition(string! Path, bool IsContainer) -> void
+Community.NetBrain.Sites.NetBrainSiteDefinition.Path.get -> string!
+Community.NetBrain.Sites.NetBrainSiteDefinition.Path.init -> void
+Community.NetBrain.Sites.NetBrainSiteDynamicSearch
+Community.NetBrain.Sites.NetBrainSiteDynamicSearch.<Clone>$() -> Community.NetBrain.Sites.NetBrainSiteDynamicSearch!
+Community.NetBrain.Sites.NetBrainSiteDynamicSearch.Conditions.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Sites.NetBrainSiteSearchCondition!>!
+Community.NetBrain.Sites.NetBrainSiteDynamicSearch.Conditions.init -> void
+Community.NetBrain.Sites.NetBrainSiteDynamicSearch.Deconstruct(out string! Expression, out System.Collections.Generic.IReadOnlyList<Community.NetBrain.Sites.NetBrainSiteSearchCondition!>! Conditions) -> void
+Community.NetBrain.Sites.NetBrainSiteDynamicSearch.Equals(Community.NetBrain.Sites.NetBrainSiteDynamicSearch? other) -> bool
+Community.NetBrain.Sites.NetBrainSiteDynamicSearch.Expression.get -> string!
+Community.NetBrain.Sites.NetBrainSiteDynamicSearch.Expression.init -> void
+Community.NetBrain.Sites.NetBrainSiteDynamicSearch.NetBrainSiteDynamicSearch(string! Expression, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Sites.NetBrainSiteSearchCondition!>! Conditions) -> void
+Community.NetBrain.Sites.NetBrainSiteProperties
+Community.NetBrain.Sites.NetBrainSiteProperties.<Clone>$() -> Community.NetBrain.Sites.NetBrainSiteProperties!
+Community.NetBrain.Sites.NetBrainSiteProperties.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Sites.NetBrainSiteProperties.ContactName.get -> string?
+Community.NetBrain.Sites.NetBrainSiteProperties.ContactName.init -> void
+Community.NetBrain.Sites.NetBrainSiteProperties.CustomizedInfo.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>?
+Community.NetBrain.Sites.NetBrainSiteProperties.CustomizedInfo.init -> void
+Community.NetBrain.Sites.NetBrainSiteProperties.Description.get -> string?
+Community.NetBrain.Sites.NetBrainSiteProperties.Description.init -> void
+Community.NetBrain.Sites.NetBrainSiteProperties.DeviceCount.get -> int?
+Community.NetBrain.Sites.NetBrainSiteProperties.DeviceCount.init -> void
+Community.NetBrain.Sites.NetBrainSiteProperties.Email.get -> string?
+Community.NetBrain.Sites.NetBrainSiteProperties.Email.init -> void
+Community.NetBrain.Sites.NetBrainSiteProperties.EmployeeCount.get -> int?
+Community.NetBrain.Sites.NetBrainSiteProperties.EmployeeCount.init -> void
+Community.NetBrain.Sites.NetBrainSiteProperties.Equals(Community.NetBrain.Sites.NetBrainSiteProperties? other) -> bool
+Community.NetBrain.Sites.NetBrainSiteProperties.Location.get -> string?
+Community.NetBrain.Sites.NetBrainSiteProperties.Location.init -> void
+Community.NetBrain.Sites.NetBrainSiteProperties.Name.get -> string?
+Community.NetBrain.Sites.NetBrainSiteProperties.Name.init -> void
+Community.NetBrain.Sites.NetBrainSiteProperties.NetBrainSiteProperties() -> void
+Community.NetBrain.Sites.NetBrainSiteProperties.Phone.get -> string?
+Community.NetBrain.Sites.NetBrainSiteProperties.Phone.init -> void
+Community.NetBrain.Sites.NetBrainSiteProperties.Region.get -> string?
+Community.NetBrain.Sites.NetBrainSiteProperties.Region.init -> void
+Community.NetBrain.Sites.NetBrainSiteProperties.SiteId.get -> string?
+Community.NetBrain.Sites.NetBrainSiteProperties.SiteId.init -> void
+Community.NetBrain.Sites.NetBrainSiteProperties.SitePath.get -> string?
+Community.NetBrain.Sites.NetBrainSiteProperties.SitePath.init -> void
+Community.NetBrain.Sites.NetBrainSiteProperties.SiteType.get -> string?
+Community.NetBrain.Sites.NetBrainSiteProperties.SiteType.init -> void
+Community.NetBrain.Sites.NetBrainSitesClient
+Community.NetBrain.Sites.NetBrainSitesClient.NetBrainSitesClient() -> void
+Community.NetBrain.Sites.NetBrainSiteSearchCondition
+Community.NetBrain.Sites.NetBrainSiteSearchCondition.<Clone>$() -> Community.NetBrain.Sites.NetBrainSiteSearchCondition!
+Community.NetBrain.Sites.NetBrainSiteSearchCondition.Equals(Community.NetBrain.Sites.NetBrainSiteSearchCondition? other) -> bool
+Community.NetBrain.Sites.NetBrainSiteSearchCondition.Expression.get -> string!
+Community.NetBrain.Sites.NetBrainSiteSearchCondition.Expression.init -> void
+Community.NetBrain.Sites.NetBrainSiteSearchCondition.FieldType.get -> Community.NetBrain.Sites.NetBrainSiteSearchFieldType?
+Community.NetBrain.Sites.NetBrainSiteSearchCondition.FieldType.init -> void
+Community.NetBrain.Sites.NetBrainSiteSearchCondition.NetBrainSiteSearchCondition() -> void
+Community.NetBrain.Sites.NetBrainSiteSearchCondition.Operator.get -> Community.NetBrain.Sites.NetBrainSiteSearchOperator
+Community.NetBrain.Sites.NetBrainSiteSearchCondition.Operator.init -> void
+Community.NetBrain.Sites.NetBrainSiteSearchCondition.Schema.get -> string!
+Community.NetBrain.Sites.NetBrainSiteSearchCondition.Schema.init -> void
+Community.NetBrain.Sites.NetBrainSiteSearchFieldType
+Community.NetBrain.Sites.NetBrainSiteSearchFieldType.Number = 1 -> Community.NetBrain.Sites.NetBrainSiteSearchFieldType
+Community.NetBrain.Sites.NetBrainSiteSearchFieldType.Text = 0 -> Community.NetBrain.Sites.NetBrainSiteSearchFieldType
+Community.NetBrain.Sites.NetBrainSiteSearchFieldType.TrueOrFalse = 2 -> Community.NetBrain.Sites.NetBrainSiteSearchFieldType
+Community.NetBrain.Sites.NetBrainSiteSearchOperator
+Community.NetBrain.Sites.NetBrainSiteSearchOperator.Contains = 4 -> Community.NetBrain.Sites.NetBrainSiteSearchOperator
+Community.NetBrain.Sites.NetBrainSiteSearchOperator.DoesNotMatch = 5 -> Community.NetBrain.Sites.NetBrainSiteSearchOperator
+Community.NetBrain.Sites.NetBrainSiteSearchOperator.DoesNotMatchAny = 1 -> Community.NetBrain.Sites.NetBrainSiteSearchOperator
+Community.NetBrain.Sites.NetBrainSiteSearchOperator.Matches = 0 -> Community.NetBrain.Sites.NetBrainSiteSearchOperator
+Community.NetBrain.Sites.NetBrainSiteSelector
+Community.NetBrain.Sites.NetBrainSiteSelector.<Clone>$() -> Community.NetBrain.Sites.NetBrainSiteSelector!
+Community.NetBrain.Sites.NetBrainSiteSelector.Equals(Community.NetBrain.Sites.NetBrainSiteSelector? other) -> bool
+Community.NetBrain.Sites.NetBrainSiteSelector.Id.get -> string?
+Community.NetBrain.Sites.NetBrainSiteSelector.Path.get -> string?
+Community.NetBrain.Sites.NetBrainSiteTransaction
+Community.NetBrain.Sites.NetBrainSiteTransaction.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Community.NetBrain.Sites.NetBrainSiteTransaction.NetBrainSiteTransaction() -> void
+Community.NetBrain.Sites.NetBrainSiteType
+Community.NetBrain.Sites.NetBrainSiteType.Container = 1 -> Community.NetBrain.Sites.NetBrainSiteType
+Community.NetBrain.Sites.NetBrainSiteType.Leaf = 2 -> Community.NetBrain.Sites.NetBrainSiteType
+Community.NetBrain.Sites.NetBrainSiteType.Root = 0 -> Community.NetBrain.Sites.NetBrainSiteType
 Community.NetBrain.Tenants.NetBrainDomain
 Community.NetBrain.Tenants.NetBrainDomain.<Clone>$() -> Community.NetBrain.Tenants.NetBrainDomain!
 Community.NetBrain.Tenants.NetBrainDomain.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -549,8 +651,27 @@ override Community.NetBrain.NetBrainProductVersion.Equals(object? obj) -> bool
 override Community.NetBrain.NetBrainProductVersion.GetHashCode() -> int
 override Community.NetBrain.NetBrainProductVersion.ToString() -> string!
 override Community.NetBrain.NetBrainTokenUserCredential.ToString() -> string!
+override Community.NetBrain.Services.NetBrainR11Service.Sites.get -> Community.NetBrain.Sites.NetBrainR11SitesClient!
 override Community.NetBrain.Services.NetBrainR12Service.Topology.get -> Community.NetBrain.Topology.NetBrainR12TopologyClient!
 override Community.NetBrain.Services.NetBrainV8Service.Devices.get -> Community.NetBrain.Devices.NetBrainV8DevicesClient!
+override Community.NetBrain.Sites.NetBrainSite.Equals(object? obj) -> bool
+override Community.NetBrain.Sites.NetBrainSite.GetHashCode() -> int
+override Community.NetBrain.Sites.NetBrainSite.ToString() -> string!
+override Community.NetBrain.Sites.NetBrainSiteDefinition.Equals(object? obj) -> bool
+override Community.NetBrain.Sites.NetBrainSiteDefinition.GetHashCode() -> int
+override Community.NetBrain.Sites.NetBrainSiteDefinition.ToString() -> string!
+override Community.NetBrain.Sites.NetBrainSiteDynamicSearch.Equals(object? obj) -> bool
+override Community.NetBrain.Sites.NetBrainSiteDynamicSearch.GetHashCode() -> int
+override Community.NetBrain.Sites.NetBrainSiteDynamicSearch.ToString() -> string!
+override Community.NetBrain.Sites.NetBrainSiteProperties.Equals(object? obj) -> bool
+override Community.NetBrain.Sites.NetBrainSiteProperties.GetHashCode() -> int
+override Community.NetBrain.Sites.NetBrainSiteProperties.ToString() -> string!
+override Community.NetBrain.Sites.NetBrainSiteSearchCondition.Equals(object? obj) -> bool
+override Community.NetBrain.Sites.NetBrainSiteSearchCondition.GetHashCode() -> int
+override Community.NetBrain.Sites.NetBrainSiteSearchCondition.ToString() -> string!
+override Community.NetBrain.Sites.NetBrainSiteSelector.Equals(object? obj) -> bool
+override Community.NetBrain.Sites.NetBrainSiteSelector.GetHashCode() -> int
+override Community.NetBrain.Sites.NetBrainSiteSelector.ToString() -> string!
 override Community.NetBrain.Tenants.NetBrainDomain.Equals(object? obj) -> bool
 override Community.NetBrain.Tenants.NetBrainDomain.GetHashCode() -> int
 override Community.NetBrain.Tenants.NetBrainDomain.ToString() -> string!
@@ -615,6 +736,20 @@ static Community.NetBrain.NetBrainProductVersion.operator !=(Community.NetBrain.
 static Community.NetBrain.NetBrainProductVersion.operator ==(Community.NetBrain.NetBrainProductVersion? left, Community.NetBrain.NetBrainProductVersion? right) -> bool
 static Community.NetBrain.NetBrainServiceCollectionExtensions.AddNetBrainClient(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! name, System.Action<Community.NetBrain.NetBrainClientBuilder!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
 static Community.NetBrain.NetBrainServiceCollectionExtensions.AddNetBrainClient(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Community.NetBrain.NetBrainClientBuilder!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Community.NetBrain.Sites.NetBrainSite.operator !=(Community.NetBrain.Sites.NetBrainSite? left, Community.NetBrain.Sites.NetBrainSite? right) -> bool
+static Community.NetBrain.Sites.NetBrainSite.operator ==(Community.NetBrain.Sites.NetBrainSite? left, Community.NetBrain.Sites.NetBrainSite? right) -> bool
+static Community.NetBrain.Sites.NetBrainSiteDefinition.operator !=(Community.NetBrain.Sites.NetBrainSiteDefinition? left, Community.NetBrain.Sites.NetBrainSiteDefinition? right) -> bool
+static Community.NetBrain.Sites.NetBrainSiteDefinition.operator ==(Community.NetBrain.Sites.NetBrainSiteDefinition? left, Community.NetBrain.Sites.NetBrainSiteDefinition? right) -> bool
+static Community.NetBrain.Sites.NetBrainSiteDynamicSearch.operator !=(Community.NetBrain.Sites.NetBrainSiteDynamicSearch? left, Community.NetBrain.Sites.NetBrainSiteDynamicSearch? right) -> bool
+static Community.NetBrain.Sites.NetBrainSiteDynamicSearch.operator ==(Community.NetBrain.Sites.NetBrainSiteDynamicSearch? left, Community.NetBrain.Sites.NetBrainSiteDynamicSearch? right) -> bool
+static Community.NetBrain.Sites.NetBrainSiteProperties.operator !=(Community.NetBrain.Sites.NetBrainSiteProperties? left, Community.NetBrain.Sites.NetBrainSiteProperties? right) -> bool
+static Community.NetBrain.Sites.NetBrainSiteProperties.operator ==(Community.NetBrain.Sites.NetBrainSiteProperties? left, Community.NetBrain.Sites.NetBrainSiteProperties? right) -> bool
+static Community.NetBrain.Sites.NetBrainSiteSearchCondition.operator !=(Community.NetBrain.Sites.NetBrainSiteSearchCondition? left, Community.NetBrain.Sites.NetBrainSiteSearchCondition? right) -> bool
+static Community.NetBrain.Sites.NetBrainSiteSearchCondition.operator ==(Community.NetBrain.Sites.NetBrainSiteSearchCondition? left, Community.NetBrain.Sites.NetBrainSiteSearchCondition? right) -> bool
+static Community.NetBrain.Sites.NetBrainSiteSelector.ById(string! id) -> Community.NetBrain.Sites.NetBrainSiteSelector!
+static Community.NetBrain.Sites.NetBrainSiteSelector.ByPath(string! path) -> Community.NetBrain.Sites.NetBrainSiteSelector!
+static Community.NetBrain.Sites.NetBrainSiteSelector.operator !=(Community.NetBrain.Sites.NetBrainSiteSelector? left, Community.NetBrain.Sites.NetBrainSiteSelector? right) -> bool
+static Community.NetBrain.Sites.NetBrainSiteSelector.operator ==(Community.NetBrain.Sites.NetBrainSiteSelector? left, Community.NetBrain.Sites.NetBrainSiteSelector? right) -> bool
 static Community.NetBrain.Tenants.NetBrainDomain.operator !=(Community.NetBrain.Tenants.NetBrainDomain? left, Community.NetBrain.Tenants.NetBrainDomain? right) -> bool
 static Community.NetBrain.Tenants.NetBrainDomain.operator ==(Community.NetBrain.Tenants.NetBrainDomain? left, Community.NetBrain.Tenants.NetBrainDomain? right) -> bool
 static Community.NetBrain.Tenants.NetBrainLicenseInfo.operator !=(Community.NetBrain.Tenants.NetBrainLicenseInfo? left, Community.NetBrain.Tenants.NetBrainLicenseInfo? right) -> bool
@@ -670,9 +805,30 @@ virtual Community.NetBrain.Services.NetBrainService.Devices.get -> Community.Net
 virtual Community.NetBrain.Services.NetBrainService.Discovery.get -> Community.NetBrain.Discovery.NetBrainDiscoveryClient!
 virtual Community.NetBrain.Services.NetBrainService.GetProductVersionAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.NetBrainProductVersion!>!
 virtual Community.NetBrain.Services.NetBrainService.SendAsync(System.Net.Http.HttpMethod! method, string! path, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string!, string!>>? query = null, System.Text.Json.Nodes.JsonNode? body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Text.Json.JsonElement>!
+virtual Community.NetBrain.Services.NetBrainService.Sites.get -> Community.NetBrain.Sites.NetBrainSitesClient!
 virtual Community.NetBrain.Services.NetBrainService.Tenants.get -> Community.NetBrain.Tenants.NetBrainTenantsClient!
 virtual Community.NetBrain.Services.NetBrainService.Topology.get -> Community.NetBrain.Topology.NetBrainTopologyClient!
 virtual Community.NetBrain.Services.NetBrainService.Version.get -> Community.NetBrain.NetBrainServiceVersion
+virtual Community.NetBrain.Sites.NetBrainR11SitesClient.GetPropertiesAsync(Community.NetBrain.Sites.NetBrainSiteSelector! site, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Sites.NetBrainSiteProperties!>!
+virtual Community.NetBrain.Sites.NetBrainR11SitesClient.SetDynamicSearchAsync(Community.NetBrain.Sites.NetBrainSiteSelector! site, Community.NetBrain.Sites.NetBrainSiteDynamicSearch! search, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Sites.NetBrainR11SitesClient.SetPropertiesAsync(Community.NetBrain.Sites.NetBrainSiteSelector! site, Community.NetBrain.Sites.NetBrainSiteProperties! properties, Community.NetBrain.Sites.NetBrainSiteType? category = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Sites.NetBrainSitesClient.AddDevicesAsync(Community.NetBrain.Sites.NetBrainSiteSelector! site, System.Collections.Generic.IReadOnlyList<string!>! hostnames, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Sites.NetBrainSitesClient.BeginTransactionAsync(System.TimeSpan? heartbeatInterval = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Sites.NetBrainSiteTransaction!>!
+virtual Community.NetBrain.Sites.NetBrainSitesClient.CreateAsync(System.Collections.Generic.IReadOnlyList<Community.NetBrain.Sites.NetBrainSiteDefinition!>! sites, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Sites.NetBrainSitesClient.CreateContainerAsync(string! sitePath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Sites.NetBrainSitesClient.CreateLeafAsync(string! sitePath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Sites.NetBrainSitesClient.DeleteAsync(Community.NetBrain.Sites.NetBrainSiteSelector! site, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Sites.NetBrainSitesClient.GetAsync(Community.NetBrain.Sites.NetBrainSiteSelector! site, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Sites.NetBrainSite!>!
+virtual Community.NetBrain.Sites.NetBrainSitesClient.GetChildSitesAsync(Community.NetBrain.Sites.NetBrainSiteSelector! site, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Sites.NetBrainSite!>!>!
+virtual Community.NetBrain.Sites.NetBrainSitesClient.GetDevicesAsync(Community.NetBrain.Sites.NetBrainSiteSelector! site, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Devices.NetBrainDevice!>!>!
+virtual Community.NetBrain.Sites.NetBrainSitesClient.RemoveDevicesAsync(Community.NetBrain.Sites.NetBrainSiteSelector! site, System.Collections.Generic.IReadOnlyList<string!>! hostnames, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Sites.NetBrainSitesClient.ReplaceDevicesAsync(Community.NetBrain.Sites.NetBrainSiteSelector! site, System.Collections.Generic.IReadOnlyList<string!>! hostnames, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Sites.NetBrainSiteTransaction.CommitAsync(bool rebuildSite = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Sites.NetBrainSiteTransaction.DisposeAsyncCore() -> System.Threading.Tasks.ValueTask
+virtual Community.NetBrain.Sites.NetBrainSiteTransaction.HeartbeatAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Sites.NetBrainSiteTransaction.IsCommitted.get -> bool
+virtual Community.NetBrain.Sites.NetBrainSiteTransaction.IsOpen.get -> bool
+virtual Community.NetBrain.Sites.NetBrainSiteTransaction.RollbackAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainTenant!>!>!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.ListDomainsAsync(string! tenantId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainDomain!>!>!
 virtual Community.NetBrain.Topology.NetBrainR12TopologyClient.EnumerateOneIpTableAsync(Community.NetBrain.Topology.NetBrainOneIpQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.Topology.NetBrainOneIpEntry!>!

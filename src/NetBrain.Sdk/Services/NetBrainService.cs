@@ -7,6 +7,7 @@ using Community.NetBrain.DeviceGroups;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Discovery;
 using Community.NetBrain.Http;
+using Community.NetBrain.Sites;
 using Community.NetBrain.Tenants;
 using Community.NetBrain.Topology;
 
@@ -24,6 +25,7 @@ public class NetBrainService
     private readonly NetBrainDevicesClient _devices;
     private readonly NetBrainDeviceGroupsClient _deviceGroups;
     private readonly NetBrainDiscoveryClient _discovery;
+    private readonly NetBrainSitesClient _sites;
     private readonly NetBrainTenantsClient _tenants;
     private readonly NetBrainTopologyClient _topology;
 
@@ -33,6 +35,7 @@ public class NetBrainService
         _devices = null!;
         _deviceGroups = null!;
         _discovery = null!;
+        _sites = null!;
         _tenants = null!;
         _topology = null!;
     }
@@ -44,6 +47,7 @@ public class NetBrainService
         _devices = new NetBrainDevicesClient(transport);
         _deviceGroups = new NetBrainDeviceGroupsClient(transport);
         _discovery = new NetBrainDiscoveryClient(transport);
+        _sites = new NetBrainSitesClient(transport);
         _tenants = new NetBrainTenantsClient(transport);
         _topology = new NetBrainTopologyClient(transport);
     }
@@ -59,6 +63,9 @@ public class NetBrainService
 
     /// <summary>Gets the discovery task calls.</summary>
     public virtual NetBrainDiscoveryClient Discovery => _discovery;
+
+    /// <summary>Gets the site calls: the site tree, site devices, and the site transactions changes are made in.</summary>
+    public virtual NetBrainSitesClient Sites => _sites;
 
     /// <summary>Gets the tenant and domain calls.</summary>
     public virtual NetBrainTenantsClient Tenants => _tenants;

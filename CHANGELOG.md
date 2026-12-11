@@ -7,6 +7,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Sites** (Site Management): `NetBrainService.Sites` reads the site tree and site devices and makes changes inside a `NetBrainSiteTransaction` that heartbeats while open and is always ended (committed, or discarded on dispose); R11 and later add site properties and dynamic search (`NetBrainR11SitesClient`); cmdlets `Get-NBSite`, `Get-NBSiteDevice`, `New-NBSite`, `Remove-NBSite`, `Add-NBSiteDevice`, `Remove-NBSiteDevice`, `Set-NBSiteDevice`, `Get-NBSiteProperty`, `Set-NBSiteProperty` and `Set-NBSiteDynamicSearch`, each making its changes in one transaction of its own.
+
 ## [0.1.0-alpha.1] - 2026-12-11
 
 ### Added

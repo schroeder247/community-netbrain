@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using Community.NetBrain.Http;
+using Community.NetBrain.Sites;
 
 namespace Community.NetBrain.Services;
 
@@ -11,10 +12,10 @@ namespace Community.NetBrain.Services;
 /// </summary>
 public class NetBrainR11Service : NetBrainService
 {
+    private readonly NetBrainR11SitesClient _sites;
+
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
-    protected NetBrainR11Service()
-    {
-    }
+    protected NetBrainR11Service() => _sites = null!;
 
     internal NetBrainR11Service(NetBrainTransport transport)
         : this(transport, NetBrainServiceVersion.R11)
@@ -22,7 +23,8 @@ public class NetBrainR11Service : NetBrainService
     }
 
     private protected NetBrainR11Service(NetBrainTransport transport, NetBrainServiceVersion version)
-        : base(transport, version)
-    {
-    }
+        : base(transport, version) => _sites = new NetBrainR11SitesClient(transport);
+
+    /// <summary>Gets the site calls, with site properties and dynamic search (R11.1a and later).</summary>
+    public override NetBrainR11SitesClient Sites => _sites;
 }

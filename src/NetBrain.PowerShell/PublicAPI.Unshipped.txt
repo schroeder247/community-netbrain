@@ -23,6 +23,14 @@ Community.NetBrain.PowerShell.Commands.AddNBDiscoverySeedCommand.SnmpCommunity.g
 Community.NetBrain.PowerShell.Commands.AddNBDiscoverySeedCommand.SnmpCommunity.set -> void
 Community.NetBrain.PowerShell.Commands.AddNBDiscoverySeedCommand.Task.get -> string!
 Community.NetBrain.PowerShell.Commands.AddNBDiscoverySeedCommand.Task.set -> void
+Community.NetBrain.PowerShell.Commands.AddNBSiteDeviceCommand
+Community.NetBrain.PowerShell.Commands.AddNBSiteDeviceCommand.AddNBSiteDeviceCommand() -> void
+Community.NetBrain.PowerShell.Commands.AddNBSiteDeviceCommand.Hostname.get -> string![]!
+Community.NetBrain.PowerShell.Commands.AddNBSiteDeviceCommand.Hostname.set -> void
+Community.NetBrain.PowerShell.Commands.AddNBSiteDeviceCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.AddNBSiteDeviceCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.AddNBSiteDeviceCommand.SiteId.get -> string!
+Community.NetBrain.PowerShell.Commands.AddNBSiteDeviceCommand.SiteId.set -> void
 Community.NetBrain.PowerShell.Commands.ConnectNBServerCommand
 Community.NetBrain.PowerShell.Commands.ConnectNBServerCommand.AllowUnencryptedCredential.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.ConnectNBServerCommand.AllowUnencryptedCredential.set -> void
@@ -161,6 +169,26 @@ Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand.SwitchName.get -> 
 Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand.SwitchName.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBProductVersionCommand
 Community.NetBrain.PowerShell.Commands.GetNBProductVersionCommand.GetNBProductVersionCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBSiteCommand
+Community.NetBrain.PowerShell.Commands.GetNBSiteCommand.GetNBSiteCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBSiteCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBSiteCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBSiteCommand.Recurse.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.GetNBSiteCommand.Recurse.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBSiteCommand.SiteId.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBSiteCommand.SiteId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBSiteDeviceCommand
+Community.NetBrain.PowerShell.Commands.GetNBSiteDeviceCommand.GetNBSiteDeviceCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBSiteDeviceCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBSiteDeviceCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBSiteDeviceCommand.SiteId.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBSiteDeviceCommand.SiteId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand
+Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.GetNBSitePropertyCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.SiteId.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.SiteId.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand.GetNBTenantCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand.Name.get -> string?
@@ -199,6 +227,12 @@ Community.NetBrain.PowerShell.Commands.NewNBDiscoveryTaskCommand.Schedule.get ->
 Community.NetBrain.PowerShell.Commands.NewNBDiscoveryTaskCommand.Schedule.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBDiscoveryTaskCommand.StartDate.get -> System.DateTime?
 Community.NetBrain.PowerShell.Commands.NewNBDiscoveryTaskCommand.StartDate.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBSiteCommand
+Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.Container.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.Container.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.NewNBSiteCommand() -> void
+Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.Path.get -> string![]!
+Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.Path.set -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBDeviceCommand
 Community.NetBrain.PowerShell.Commands.RemoveNBDeviceCommand.Hostname.get -> string![]?
 Community.NetBrain.PowerShell.Commands.RemoveNBDeviceCommand.Hostname.set -> void
@@ -225,6 +259,20 @@ Community.NetBrain.PowerShell.Commands.RemoveNBDiscoveryTaskCommand
 Community.NetBrain.PowerShell.Commands.RemoveNBDiscoveryTaskCommand.RemoveNBDiscoveryTaskCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBDiscoveryTaskCommand.Task.get -> string!
 Community.NetBrain.PowerShell.Commands.RemoveNBDiscoveryTaskCommand.Task.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteCommand.RemoveNBSiteCommand() -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteCommand.SiteId.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteCommand.SiteId.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteDeviceCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteDeviceCommand.Hostname.get -> string![]!
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteDeviceCommand.Hostname.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteDeviceCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteDeviceCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteDeviceCommand.RemoveNBSiteDeviceCommand() -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteDeviceCommand.SiteId.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBSiteDeviceCommand.SiteId.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAttributeCommand
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAttributeCommand.Hostname.get -> string!
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAttributeCommand.Hostname.set -> void
@@ -241,6 +289,50 @@ Community.NetBrain.PowerShell.Commands.SetNBDomainCommand.InputObject.set -> voi
 Community.NetBrain.PowerShell.Commands.SetNBDomainCommand.SetNBDomainCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBDomainCommand.Tenant.get -> string!
 Community.NetBrain.PowerShell.Commands.SetNBDomainCommand.Tenant.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSiteDeviceCommand
+Community.NetBrain.PowerShell.Commands.SetNBSiteDeviceCommand.Hostname.get -> string![]!
+Community.NetBrain.PowerShell.Commands.SetNBSiteDeviceCommand.Hostname.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSiteDeviceCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBSiteDeviceCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSiteDeviceCommand.SetNBSiteDeviceCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBSiteDeviceCommand.SiteId.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBSiteDeviceCommand.SiteId.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSiteDynamicSearchCommand
+Community.NetBrain.PowerShell.Commands.SetNBSiteDynamicSearchCommand.Condition.get -> Community.NetBrain.Sites.NetBrainSiteSearchCondition![]!
+Community.NetBrain.PowerShell.Commands.SetNBSiteDynamicSearchCommand.Condition.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSiteDynamicSearchCommand.Expression.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBSiteDynamicSearchCommand.Expression.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSiteDynamicSearchCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBSiteDynamicSearchCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSiteDynamicSearchCommand.SetNBSiteDynamicSearchCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBSiteDynamicSearchCommand.SiteId.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBSiteDynamicSearchCommand.SiteId.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Category.get -> Community.NetBrain.Sites.NetBrainSiteType?
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Category.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.ContactName.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.ContactName.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.CustomizedInfo.get -> System.Collections.Hashtable?
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.CustomizedInfo.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Description.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Description.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Email.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Email.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.EmployeeCount.get -> int?
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.EmployeeCount.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Location.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Location.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Phone.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Phone.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Region.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.Region.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.SetNBSitePropertyCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.SiteId.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.SiteId.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.SiteType.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.SiteType.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBDiscoveryTaskCommand
 Community.NetBrain.PowerShell.Commands.StartNBDiscoveryTaskCommand.PollIntervalSec.get -> int
 Community.NetBrain.PowerShell.Commands.StartNBDiscoveryTaskCommand.PollIntervalSec.set -> void
@@ -273,5 +365,8 @@ Community.NetBrain.PowerShell.NetBrainServerCmdlet
 Community.NetBrain.PowerShell.NetBrainServerCmdlet.Connection.get -> Community.NetBrain.PowerShell.NetBrainConnection?
 Community.NetBrain.PowerShell.NetBrainServerCmdlet.Connection.set -> void
 Community.NetBrain.PowerShell.NetBrainServerCmdlet.Dispose() -> void
+Community.NetBrain.PowerShell.NetBrainSiteCmdlet
+Community.NetBrain.PowerShell.NetBrainSiteCmdlet.Rebuild.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.NetBrainSiteCmdlet.Rebuild.set -> void
 override Community.NetBrain.PowerShell.NetBrainConnection.ToString() -> string!
 override Community.NetBrain.PowerShell.NetBrainConnectionTransformationAttribute.Transform(System.Management.Automation.EngineIntrinsics! engineIntrinsics, object? inputData) -> object?

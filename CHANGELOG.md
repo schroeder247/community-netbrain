@@ -33,6 +33,13 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   NetBrain has it. Four more reviewed defects (NB-API-059 to NB-API-062) record where these pages disagree with
   themselves.
 
+- **Licences and automation resource sharing** (R10.1 and later): `NetBrainR11Service.Tenants` answers the licence
+  templates new tenants and domains are filled in from, the system's licence with each module's remaining amount and
+  status, and shares runbook templates, Qapps, data view templates and parsers with other tenants;
+  `NetBrainR12Service.Tenants` adds what each domain uses of its licence (nodes per device type, seats). Cmdlets
+  `Get-NBLicenseTemplate`, `Get-NBSystemLicense`, `Get-NBDomainLicenseUsage` and `Copy-NBAutomationResource`. Four more
+  reviewed defects (NB-API-063 to NB-API-066), 66 in all.
+
 ### Changed
 
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
@@ -68,6 +75,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Known limitations
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
-- Licence templates, licence usage, automation resource sharing, change management, change analysis, TAF and the R12+
-  areas (AAM, ADT, TAF Lite) are reachable through `SendAsync`/`Invoke-NBApi` but not typed yet.
+- The 8.x family's License Node Information (another shape in each release), change management, change analysis, TAF
+  and the R12+ areas (AAM, ADT, TAF Lite) are reachable through `SendAsync`/`Invoke-NBApi` but not typed yet.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

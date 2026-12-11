@@ -81,3 +81,21 @@ internal sealed record DomainUserRequest(string UserName, IReadOnlyList<NetBrain
 
 /// <summary>Delete Users from Domain's body: the users by name, as its examples send them.</summary>
 internal sealed record DomainUserNamesRequest(string? DomainId, IReadOnlyList<string> Users);
+
+/// <summary>The tenant and domain licence templates' and License Node Information's reply (R10.1 and later).</summary>
+internal sealed class LicenseInfoEnvelope : NetBrainEnvelope
+{
+    public NetBrainLicenseInfo? LicenseInfo { get; set; }
+}
+
+internal sealed record ShareResourcesRequest(IReadOnlyList<NetBrainAutomationResource> Resources, IReadOnlyList<string>? Tenants);
+
+internal sealed class SharedResourcesEnvelope : NetBrainEnvelope
+{
+    public List<NetBrainSharedAutomationResource>? Resources { get; set; }
+}
+
+internal sealed class DomainLicenseUsageEnvelope : NetBrainEnvelope
+{
+    public List<NetBrainDomainLicenseUsage>? Data { get; set; }
+}

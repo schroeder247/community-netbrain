@@ -1487,6 +1487,121 @@
    ],
    "impact": "Whether an R10 server serves `/V1`, `/V2` or both, and whether it still requires a node count, cannot be told from the documentation.",
    "sdkHandling": "The 8.x family's client posts to `/V1` with `maximumNodes`, as every 8.x example does, and on HTTP 404 sends the same body once to `/V2` (logged); verify on an R10 server."
+  },
+  {
+   "id": "NB-API-063",
+   "category": "Response schema",
+   "severity": "medium",
+   "versions": [
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "GET /V3/CMDB/Tenants/LicenseTemplate; GET /V3/CMDB/Domains/LicenseTemplate/{tenantId}; GET /V3/System/nodeinfo",
+   "summary": "The licence template and License Node Information tables name the module list `licenseInfo.module`, while every example answers `modules`. License Node Information's table names the remaining amount `available_amount`, its example `available_max_amount`. The domain licence template's example answers status code 0, where every other reply's success is 790200.",
+   "evidence": [
+    "R10.1/Tenants and Domains Management/Get Tenant License Template.md:61",
+    "R13/Tenants and Domains Management/Get Tenant License Template.md:61",
+    "R13/Tenants and Domains Management/Get Tenant License Template.md:113",
+    "R13/Tenants and Domains Management/Get Domain License Template.md:61",
+    "R13/Tenants and Domains Management/Get Domain License Template.md:112",
+    "R13/Tenants and Domains Management/Get Domain License Template.md:119",
+    "R13/Tenants and Domains Management/License Node Information REST API.md:62",
+    "R13/Tenants and Domains Management/License Node Information REST API.md:65",
+    "R13/Tenants and Domains Management/License Node Information REST API.md:70",
+    "R13/Tenants and Domains Management/License Node Information REST API.md:92",
+    "R13/Tenants and Domains Management/License Node Information REST API.md:107",
+    "R13/Tenants and Domains Management/License Node Information REST API.md:112"
+   ],
+   "impact": "A client built from the tables finds no modules and no remaining amounts; one that takes only 790200 as success refuses the domain template's example reply.",
+   "sdkHandling": "Read both `module` and `modules`; read the remaining amount from `available_max_amount` and keep `available_amount` in AdditionalProperties; take status code 0 or 790200 as success for these calls."
+  },
+  {
+   "id": "NB-API-064",
+   "category": "Parameters",
+   "severity": "medium",
+   "versions": [
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "POST /V1/CMDB/Tenants/AutomationResources",
+   "summary": "Share Tenant Automation Resources types `resources.type` as a string and lists no value for it, types `tenants` as an array without saying of what (names or ids), and gives no request or reply example. Its reply table keys each resource's status by tenant name.",
+   "evidence": [
+    "R10.1/Tenants and Domains Management/Share Tenant Automation Resources.md:33",
+    "R10.1/Tenants and Domains Management/Share Tenant Automation Resources.md:39",
+    "R13/Tenants and Domains Management/Share Tenant Automation Resources.md:33",
+    "R13/Tenants and Domains Management/Share Tenant Automation Resources.md:39",
+    "R13/Tenants and Domains Management/Share Tenant Automation Resources.md:72"
+   ],
+   "impact": "A caller has to guess the resource type names and whether tenants are named or numbered.",
+   "sdkHandling": "Take the type as a string the caller supplies; send target tenants by name, as the reply names them; verify both on a live server."
+  },
+  {
+   "id": "NB-API-065",
+   "category": "Examples",
+   "severity": "medium",
+   "versions": [
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "GET /V1/CMDB/Domains/LicenseUsageSummary",
+   "summary": "Get Domain License Usage Summary describes `tenantId` as a domain id; its Python example sends the ids as query parameters while its cURL example sends them as a body on GET; its example reply is not valid JSON (two status codes, 0 and 790200, the second in Python quotes), names a module \"Foundataion\", and keys the seat history `30Days`, `l7Days` and `today` to strings such as \"68/101\" that the page does not explain.",
+   "evidence": [
+    "R12/Tenants and Domains Management/Get Domain License Usage Summary API.md:31",
+    "R13/Tenants and Domains Management/Get Domain License Usage Summary API.md:31",
+    "R13/Tenants and Domains Management/Get Domain License Usage Summary API.md:76",
+    "R13/Tenants and Domains Management/Get Domain License Usage Summary API.md:84",
+    "R13/Tenants and Domains Management/Get Domain License Usage Summary API.md:87",
+    "R13/Tenants and Domains Management/Get Domain License Usage Summary API.md:123",
+    "R13/Tenants and Domains Management/Get Domain License Usage Summary API.md:124",
+    "R13/Tenants and Domains Management/Get Domain License Usage Summary API.md:131",
+    "R13/Tenants and Domains Management/Get Domain License Usage Summary API.md:184"
+   ],
+   "impact": "Where the ids go, what success looks like and what the seat history means all have to be guessed.",
+   "sdkHandling": "Send the ids as query parameters, as the table and Python example do; take status code 0 or 790200 as success; keep the seat history as the strings the server writes, keyed as it keys them."
+  },
+  {
+   "id": "NB-API-066",
+   "category": "Versioning",
+   "severity": "low",
+   "versions": [
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a"
+   ],
+   "endpoint": "GET /V1/System/nodeinfo; GET /V2/System/nodeinfo",
+   "summary": "The 8.x family's License Node Information answers a different shape in each of its forms: V8.02 and V8.03 document `/V1` with node totals per tenant and domain (`totalMaximumNodes` and the like); R10 and R10.0a document `/V2` with `module` and `tech` lists and optional `tenantId` and `domainId` parameters, while their examples call `/V1`. R10.1 moved it to `/V3` with a third shape.",
+   "evidence": [
+    "V8.02/Tenants and Domains Management/License Node Information REST API.md:4",
+    "V8.03/Tenants and Domains Management/License Node Information REST API.md:4",
+    "V8.03/Tenants and Domains Management/License Node Information REST API.md:58",
+    "R10/Tenants and Domains Management/License Node Information REST API.md:4",
+    "R10/Tenants and Domains Management/License Node Information REST API.md:41",
+    "R10/Tenants and Domains Management/License Node Information REST API.md:65",
+    "R10/Tenants and Domains Management/License Node Information REST API.md:132",
+    "R10.1/Tenants and Domains Management/License Node Information REST API.md:4"
+   ],
+   "impact": "One typed answer cannot serve the 8.x family, and which shape an R10 server sends cannot be told from its documentation.",
+   "sdkHandling": "Type only the `/V3` form (R10.1 and later); the 8.x forms stay reachable through SendAsync and Invoke-NBApi."
   }
  ]
 }

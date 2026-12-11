@@ -24,4 +24,8 @@ namespace Community.NetBrain.Http;
 [JsonSerializable(typeof(TenantUsersRequest))]
 [JsonSerializable(typeof(DomainUsersRequest))]
 [JsonSerializable(typeof(DomainUserNamesRequest))]
+[JsonSerializable(typeof(LicenseInfoEnvelope))]
+[JsonSerializable(typeof(ShareResourcesRequest))]
+[JsonSerializable(typeof(SharedResourcesEnvelope))]
+[JsonSerializable(typeof(DomainLicenseUsageEnvelope))]
 internal sealed partial class TenantsJsonContext : JsonSerializerContext;

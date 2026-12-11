@@ -4,6 +4,7 @@ using Community.NetBrain.Benchmark;
 using Community.NetBrain.Http;
 using Community.NetBrain.Paths;
 using Community.NetBrain.Sites;
+using Community.NetBrain.Tenants;
 using Community.NetBrain.Users;
 
 namespace Community.NetBrain.Services;
@@ -11,7 +12,8 @@ namespace Community.NetBrain.Services;
 /// <summary>
 /// The service for R10.1 to R11.1b, the base of the modern line: every later family's service derives from it. R10.1 is
 /// NetBrain's one breaking release (tenants and domains on <c>/V3</c>; Calculate Path, Shared Device Settings and
-/// Trigger Run redesigned; TAF added). R11.1a added the sync of AD and LDAP users.
+/// Trigger Run redesigned; TAF added; licence templates and automation resource sharing added). R11.1a added the sync of AD
+/// and LDAP users.
 /// </summary>
 public class NetBrainR11Service : NetBrainService
 {
@@ -19,6 +21,7 @@ public class NetBrainR11Service : NetBrainService
     private readonly NetBrainR11BenchmarkClient _benchmark;
     private readonly NetBrainR11PathsClient _paths;
     private readonly NetBrainR11UsersClient _users;
+    private readonly NetBrainR11TenantsClient _tenants;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainR11Service()
@@ -27,6 +30,7 @@ public class NetBrainR11Service : NetBrainService
         _benchmark = null!;
         _paths = null!;
         _users = null!;
+        _tenants = null!;
     }
 
     internal NetBrainR11Service(NetBrainTransport transport)
@@ -41,6 +45,7 @@ public class NetBrainR11Service : NetBrainService
         _benchmark = new NetBrainR11BenchmarkClient(transport);
         _paths = new NetBrainR11PathsClient(transport);
         _users = new NetBrainR11UsersClient(transport);
+        _tenants = version >= NetBrainServiceVersion.R12 ? new NetBrainR12TenantsClient(transport) : new NetBrainR11TenantsClient(transport);
     }
 
     /// <summary>Gets the site calls, with site properties and dynamic search (R11.1a and later).</summary>
@@ -54,4 +59,7 @@ public class NetBrainR11Service : NetBrainService
 
     /// <summary>Gets the user calls, with the sync of AD and LDAP users.</summary>
     public override NetBrainR11UsersClient Users => _users;
+
+    /// <summary>Gets the tenant and domain calls, with licence templates, the system's licence and the sharing of automation resources.</summary>
+    public override NetBrainR11TenantsClient Tenants => _tenants;
 }

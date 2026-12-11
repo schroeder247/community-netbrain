@@ -128,4 +128,50 @@ public sealed class TenantCommandTests
 
         Assert.DoesNotContain(server.Requests, r => r.Path.StartsWith("/V1/CMDB/Tenants", StringComparison.OrdinalIgnoreCase));
     }
+
+    [Fact]
+    public async Task A_domain_licence_template_is_asked_for_by_the_named_tenant_s_id()
+    {
+        using ModuleServer server = new();
+        server.Answer("GET", "/V1/CMDB/Tenants", Tenants);
+        server.Answer("GET", "/V3/CMDB/Domains/LicenseTemplate/t-2", "\"licenseInfo\":{\"modules\":[{\"name\":\"Foundation\",\"amount\":0}]}");
+        await using NetBrainClient client = Client(server, NetBrainServiceVersion.R11);
+        using SmaPowerShell shell = Command("Get-NBLicenseTemplate", await ConnectAsync(client));
+        shell.AddParameter("Tenant", "Prod");
+
+        PSObject[] output = await InvokeAsync(shell);
+
+        Assert.False(shell.HadErrors, string.Join("; ", shell.Streams.Error));
+        Assert.Equal("Foundation", Assert.Single(Assert.IsType<NetBrainLicenseInfo>(Assert.Single(output).BaseObject).AllModules).Name);
+    }
+
+    [Fact]
+    public async Task Licence_usage_before_R12_is_one_version_error_and_nothing_is_sent()
+    {
+        using ModuleServer server = new();
+        await using NetBrainClient client = Client(server, NetBrainServiceVersion.R11);
+        using SmaPowerShell shell = Command("Get-NBDomainLicenseUsage", await ConnectAsync(client));
+
+        await InvokeAsync(shell);
+
+        Assert.IsType<NetBrainVersionException>(Assert.Single(shell.Streams.Error).Exception);
+        Assert.Empty(server.Requests);
+    }
+
+    [Fact]
+    public async Task Automation_resources_are_shared_without_overwriting_when_asked_and_each_status_is_written()
+    {
+        using ModuleServer server = new();
+        server.Answer("POST", "/V1/CMDB/Tenants/AutomationResources", "\"resources\":[{\"sourcePath\":\"Shared Parsers in Tenant/system\",\"tenants\":{\"Prod\":\"Success\"}}]");
+        await using NetBrainClient client = Client(server, NetBrainServiceVersion.R13);
+        using SmaPowerShell shell = Command("Copy-NBAutomationResource", await ConnectAsync(client));
+        shell.AddParameter("Path", "Shared Parsers in Tenant/system").AddParameter("Type", "Parser").AddParameter("TargetTenant", new[] { "Prod" }).AddParameter("NoOverwrite");
+
+        PSObject[] output = await InvokeAsync(shell);
+
+        Assert.False(shell.HadErrors, string.Join("; ", shell.Streams.Error));
+        Assert.Equal("Success", Assert.IsType<NetBrainSharedAutomationResource>(Assert.Single(output).BaseObject).Tenants["Prod"]);
+        Assert.Equal("{\"resources\":[{\"type\":\"Parser\",\"sourcePath\":\"Shared Parsers in Tenant/system\",\"overwrite\":false}],\"tenants\":[\"Prod\"]}",
+            server.Body("POST", "/V1/CMDB/Tenants/AutomationResources"));
+    }
 }

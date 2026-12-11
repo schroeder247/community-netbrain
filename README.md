@@ -13,7 +13,8 @@ Use it to:
 - run discovery, topology builds, benchmarks and path calculations, and wait for the run you started, not the previous one;
 - export and delete maps, and trigger diagnoses with a typed map per mode;
 - manage users, roles, device access policies and (R12+) external authentication;
-- create, change and delete tenants and domains in the licence form each release takes, and give users access to them;
+- create, change and delete tenants and domains in the licence form each release takes, give users access to them, read
+  licences and their usage, and share automation resources between tenants;
 - read topology (neighbors and the One-IP table on R12 and later);
 - call **every documented endpoint** of your server's release, typed or not, with a version check before it is sent.
 
@@ -51,8 +52,8 @@ The SDK has a service per family, each derived from the one before:
 |---|---|---|
 | `NetBrainService` (core) | all | devices, interfaces, modules, device groups, sites, discovery, topology builds, benchmarks, paths, maps, triggers, users, roles, device access, tenants and domains |
 | `NetBrainV8Service` | 7.1 – R10.0a | the 8.x form of what R10.1 changed: group devices, Calculate Path's flat body, benchmark and attribute shapes, tenants and domains licensed by node count |
-| `NetBrainR11Service` | R10.1 – R11.1b | base of the modern line: site properties and dynamic search, path state and Path Browser, benchmark results, AD/LDAP user sync |
-| `NetBrainR12Service` | R12 – R12.3a | OAuth and Token User sign-in, neighbors, One-IP table, device data tables, external authentication |
+| `NetBrainR11Service` | R10.1 – R11.1b | base of the modern line: site properties and dynamic search, path state and Path Browser, benchmark results, AD/LDAP user sync, licence templates, the system licence, automation resource sharing |
+| `NetBrainR12Service` | R12 – R12.3a | OAuth and Token User sign-in, neighbors, One-IP table, device data tables, external authentication, domain licence usage |
 | `NetBrainR13Service` | R13 | (plugins, GES, NBDownload via `SendAsync`) |
 
 The client asks the server which release it runs, or you pin a family. [docs/api-versions.md](docs/api-versions.md) shows

@@ -93,6 +93,22 @@ Community.NetBrain.PowerShell.Commands.ConnectNBServerCommand.Tenant.get -> stri
 Community.NetBrain.PowerShell.Commands.ConnectNBServerCommand.Tenant.set -> void
 Community.NetBrain.PowerShell.Commands.ConnectNBServerCommand.TokenUser.get -> System.Security.SecureString?
 Community.NetBrain.PowerShell.Commands.ConnectNBServerCommand.TokenUser.set -> void
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.CopyNBAutomationResourceCommand() -> void
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.Destination.get -> string?
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.Destination.set -> void
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.IncludeRelated.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.IncludeRelated.set -> void
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.NoOverwrite.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.NoOverwrite.set -> void
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.Path.get -> string![]!
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.SourceIsFolder.get -> bool?
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.SourceIsFolder.set -> void
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.TargetTenant.get -> string![]!
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.TargetTenant.set -> void
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.Type.get -> string!
+Community.NetBrain.PowerShell.Commands.CopyNBAutomationResourceCommand.Type.set -> void
 Community.NetBrain.PowerShell.Commands.DisconnectNBServerCommand
 Community.NetBrain.PowerShell.Commands.DisconnectNBServerCommand.All.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.DisconnectNBServerCommand.All.set -> void
@@ -277,6 +293,12 @@ Community.NetBrain.PowerShell.Commands.GetNBDomainCommand.Name.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBDomainCommand.Name.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDomainCommand.Tenant.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBDomainCommand.Tenant.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand
+Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand.Domain.get -> string?
+Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand.Domain.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand.GetNBDomainLicenseUsageCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand.Tenant.get -> string?
+Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand.Tenant.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand
 Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand.GetNBExternalAuthenticationCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand.Name.get -> string!
@@ -293,6 +315,10 @@ Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand.NameOnly.get -> Sys
 Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand.NameOnly.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand.Type.get -> Community.NetBrain.Interfaces.NetBrainInterfaceType?
 Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand.Type.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBLicenseTemplateCommand
+Community.NetBrain.PowerShell.Commands.GetNBLicenseTemplateCommand.GetNBLicenseTemplateCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBLicenseTemplateCommand.Tenant.get -> string?
+Community.NetBrain.PowerShell.Commands.GetNBLicenseTemplateCommand.Tenant.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.GetNBNeighborCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.Hostname.get -> string![]!
@@ -359,6 +385,8 @@ Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.Path.get -> stri
 Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.Path.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.SiteId.get -> string!
 Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.SiteId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBSystemLicenseCommand
+Community.NetBrain.PowerShell.Commands.GetNBSystemLicenseCommand.GetNBSystemLicenseCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand.GetNBTenantCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand.Name.get -> string?

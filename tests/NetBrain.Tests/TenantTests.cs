@@ -177,4 +177,115 @@ public sealed class TenantTests
         await Assert.ThrowsAsync<ArgumentException>(() => tenants.RemoveDomainUsersAsync("d-7", [], Ct));
         await Assert.ThrowsAsync<ArgumentException>(() => tenants.AssignUsersAsync("t-1", [new NetBrainTenantUserAssignment(" ")], Ct));
     }
+
+    [Fact]
+    public async Task Licence_templates_are_read_whichever_success_code_the_reply_carries()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V3/CMDB/Tenants/LicenseTemplate", _ => FakeNetBrain.Ok("""
+            "licenseInfo":{"networkTechs":[{"name":"Cisco ACI","amount":0},{"name":"WAP","amount":0}],"modules":[{"name":"Foundation","amount":0}]}
+            """));
+        fake.On("GET", "/V3/CMDB/Domains/LicenseTemplate/t-9", _ => (HttpStatusCode.OK, """
+            {"licenseInfo":{"modules":[{"name":"Foundation","amount":0}]},"statusCode":0}
+            """));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
+        NetBrainR11TenantsClient tenants = (await client.GetServiceAsync<NetBrainR11Service>(Ct)).Tenants;
+
+        NetBrainLicenseInfo tenant = await tenants.GetLicenseTemplateAsync(Ct);
+        NetBrainLicenseInfo domain = await tenants.GetDomainLicenseTemplateAsync("t-9", Ct);
+
+        Assert.Equal(["Foundation"], tenant.AllModules.Select(m => m.Name));
+        Assert.Equal(["Cisco ACI", "WAP"], tenant.NetworkTechs!.Select(t => t.Name));
+        Assert.Equal(("Foundation", 0), (Assert.Single(domain.AllModules).Name, domain.AllModules[0].Amount));
+    }
+
+    [Fact]
+    public async Task A_lenient_reply_with_any_other_status_code_is_still_a_refusal()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V3/System/nodeinfo", _ => FakeNetBrain.Refuse(795012, "License is expired."));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        NetBrainApiException refusal = await Assert.ThrowsAsync<NetBrainApiException>(async () =>
+            await (await client.GetServiceAsync<NetBrainR11Service>(Ct)).Tenants.GetSystemLicenseAsync(Ct));
+
+        Assert.Equal(795012, refusal.StatusCode);
+    }
+
+    [Fact]
+    public async Task The_system_licence_reads_each_item_s_most_and_remaining_amount_and_status_and_keeps_the_table_s_spelling()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V3/System/nodeinfo", _ => FakeNetBrain.Ok("""
+            "licenseInfo":{"networkTechs":[{"name":"WAP","max_amount":200000,"status":"In Use","available_max_amount":180000}],
+                           "modules":[{"name":"Foundation","max_amount":200000,"status":"In Use","available_amount":178945}]}
+            """));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+
+        NetBrainLicenseInfo licence = await (await client.GetServiceAsync<NetBrainR11Service>(Ct)).Tenants.GetSystemLicenseAsync(Ct);
+
+        NetBrainLicenseItem wap = Assert.Single(licence.NetworkTechs!);
+        Assert.Equal((200000, 180000, "In Use"), (wap.MaximumAmount, wap.AvailableAmount, wap.Status));
+        NetBrainLicenseItem foundation = Assert.Single(licence.AllModules);
+        Assert.Null(foundation.AvailableAmount);
+        Assert.Equal(178945, foundation.AdditionalProperties["available_amount"].GetInt32());
+    }
+
+    [Fact]
+    public async Task Automation_resources_are_shared_with_tenants_by_name_and_each_tenant_s_status_is_read()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("POST", "/V1/CMDB/Tenants/AutomationResources", _ => FakeNetBrain.Ok("""
+            "resources":[{"sourcePath":"Shared Parsers in Tenant/system","tenants":{"Lab":"Success","Prod":"Failed"}}]
+            """));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainR11TenantsClient tenants = (await client.GetServiceAsync<NetBrainR11Service>(Ct)).Tenants;
+
+        IReadOnlyList<NetBrainSharedAutomationResource> shared = await tenants.ShareAutomationResourcesAsync(
+            [new NetBrainAutomationResource("Parser", "Shared Parsers in Tenant/system") { SourceIsFolder = true, Overwrite = false }], ["Lab", "Prod"], Ct);
+
+        NetBrainSharedAutomationResource result = Assert.Single(shared);
+        Assert.Equal(("Success", "Failed"), (result.Tenants["Lab"], result.Tenants["Prod"]));
+        Assert.Equal("{\"resources\":[{\"type\":\"Parser\",\"sourcePath\":\"Shared Parsers in Tenant/system\",\"sourceIsFolder\":true,\"overwrite\":false}],\"tenants\":[\"Lab\",\"Prod\"]}",
+            fake.Calls("POST", "/V1/CMDB/Tenants/AutomationResources").Single().Body);
+        await Assert.ThrowsAsync<ArgumentException>(() => tenants.ShareAutomationResourcesAsync([new NetBrainAutomationResource("Parser", " ")], null, Ct));
+    }
+
+    [Fact]
+    public async Task Domain_licence_usage_is_asked_for_by_query_and_read_with_nodes_per_device_type_and_seats()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Domains/LicenseUsageSummary", _ => (HttpStatusCode.OK, """
+            {"statusCode":0,"statusDescription":"","data":[{"domainId":"d-1","domainName":"Core","tenantId":"t-1","tenantName":"Lab",
+              "licenseSummary":{"nodeLicenseUsage":[{"type":"Foundation","amount":1,"details":[{"deviceTypeName":"Router","amount":1}]},{"type":"WAP","amount":1}],
+                "seatLicenseUsage":{"current":{"domainUsedSeats":17,"systemUsedSeats":52},"historyOfMaxConcurrent":{"30Days":"68/101","today":"23/61"}}}}]}
+            """));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        NetBrainDomainLicenseUsage usage = Assert.Single(await (await client.GetServiceAsync<NetBrainR12Service>(Ct)).Tenants.GetDomainLicenseUsageAsync(tenantId: "t-1", cancellationToken: Ct));
+
+        Assert.Equal(("d-1", "Core", "Lab"), (usage.DomainId, usage.DomainName, usage.TenantName));
+        NetBrainNodeLicenseUsage foundation = usage.LicenseSummary!.NodeLicenseUsage[0];
+        Assert.Equal(("Router", 1), (Assert.Single(foundation.Details).DeviceTypeName, foundation.Details[0].Amount));
+        Assert.Empty(usage.LicenseSummary.NodeLicenseUsage[1].Details);
+        Assert.Equal((17, 52), (usage.LicenseSummary.SeatLicenseUsage!.Current!.DomainUsedSeats, usage.LicenseSummary.SeatLicenseUsage.Current.SystemUsedSeats));
+        Assert.Equal("68/101", usage.LicenseSummary.SeatLicenseUsage.HistoryOfMaxConcurrent["30Days"]);
+        FakeNetBrain.Recorded call = fake.Calls("GET", "/V1/CMDB/Domains/LicenseUsageSummary").Single();
+        Assert.Equal(["t-1"], call.QueryValues("tenantId"));
+        Assert.Empty(call.QueryValues("domainId"));
+        Assert.Equal(string.Empty, call.Body);
+    }
+
+    [Fact]
+    public async Task Each_family_s_service_answers_its_own_tenants_client()
+    {
+        using FakeNetBrain fake = new();
+        await using NetBrainClient v8 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
+        await using NetBrainClient r11 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
+        await using NetBrainClient r13 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        Assert.IsType<NetBrainV8TenantsClient>((await v8.GetServiceAsync(Ct)).Tenants);
+        Assert.IsType<NetBrainR11TenantsClient>((await r11.GetServiceAsync(Ct)).Tenants);
+        Assert.IsType<NetBrainR12TenantsClient>((await r13.GetServiceAsync(Ct)).Tenants);
+    }
 }

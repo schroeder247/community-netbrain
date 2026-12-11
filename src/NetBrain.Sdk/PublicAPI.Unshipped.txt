@@ -384,6 +384,216 @@ Community.NetBrain.Devices.NetBrainR12DevicesClient
 Community.NetBrain.Devices.NetBrainR12DevicesClient.NetBrainR12DevicesClient() -> void
 Community.NetBrain.Devices.NetBrainV8DevicesClient
 Community.NetBrain.Devices.NetBrainV8DevicesClient.NetBrainV8DevicesClient() -> void
+Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment
+Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.<Clone>$() -> Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment!
+Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.Deconstruct(out string! Plugin, out string? Server) -> void
+Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.Equals(Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment? other) -> bool
+Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.FrontServer.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.FrontServer.init -> void
+Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.NetBrainApiServerAssignment(string! Plugin, string? Server) -> void
+Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.Plugin.get -> string!
+Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.Plugin.init -> void
+Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.Server.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.Server.init -> void
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.<Clone>$() -> Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange!
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.Equals(Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange? other) -> bool
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.FrontServer.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.FrontServer.init -> void
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.FrontServerLocked.get -> bool?
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.FrontServerLocked.init -> void
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.LiveAccessLocked.get -> bool?
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.LiveAccessLocked.init -> void
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.LiveStatus.get -> int?
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.LiveStatus.init -> void
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.Locked.get -> bool?
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.Locked.init -> void
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.ManagementIpLocked.get -> bool?
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.ManagementIpLocked.init -> void
+Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.NetBrainBasicSettingsChange() -> void
+Community.NetBrain.DeviceSettings.NetBrainCliAccessMode
+Community.NetBrain.DeviceSettings.NetBrainCliAccessMode.Ssh = 1 -> Community.NetBrain.DeviceSettings.NetBrainCliAccessMode
+Community.NetBrain.DeviceSettings.NetBrainCliAccessMode.SshPublicKey = 2 -> Community.NetBrain.DeviceSettings.NetBrainCliAccessMode
+Community.NetBrain.DeviceSettings.NetBrainCliAccessMode.Telnet = 0 -> Community.NetBrain.DeviceSettings.NetBrainCliAccessMode
+Community.NetBrain.DeviceSettings.NetBrainCliMode
+Community.NetBrain.DeviceSettings.NetBrainCliMode.DirectAccess = 0 -> Community.NetBrain.DeviceSettings.NetBrainCliMode
+Community.NetBrain.DeviceSettings.NetBrainCliMode.ViaOtherDevice = 1 -> Community.NetBrain.DeviceSettings.NetBrainCliMode
+Community.NetBrain.DeviceSettings.NetBrainCliSettings
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.<Clone>$() -> Community.NetBrain.DeviceSettings.NetBrainCliSettings!
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.AccessMode.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.AccessMode.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.CheckSshFingerprint.get -> bool?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.CheckSshFingerprint.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.Equals(Community.NetBrain.DeviceSettings.NetBrainCliSettings? other) -> bool
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.ForceTimeout.get -> int?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.ForceTimeout.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.LoginPromptPassword.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.LoginPromptPassword.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.LoginPromptUsername.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.LoginPromptUsername.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.Mode.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.Mode.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.NetBrainCliSettings() -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.NonPrivilegePrompt.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.NonPrivilegePrompt.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.Port.get -> int?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.Port.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.PrivilegeLoginPrompt.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.PrivilegeLoginPrompt.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.PrivilegePasswordPrompt.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.PrivilegePasswordPrompt.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.PrivilegePrompt.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.PrivilegePrompt.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.PrivilegeUsername.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.PrivilegeUsername.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.SmartCliTelnetProxyId.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.SmartCliTelnetProxyId.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.SshFingerprintKey.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.SshFingerprintKey.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.TelnetProxyId.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.TelnetProxyId.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.Username.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettings.Username.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.<Clone>$() -> Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange!
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.AccessMode.get -> Community.NetBrain.DeviceSettings.NetBrainCliAccessMode?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.AccessMode.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.CheckSshFingerprint.get -> bool?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.CheckSshFingerprint.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.Equals(Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange? other) -> bool
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.ForceTimeout.get -> int?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.ForceTimeout.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.LoginPromptPassword.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.LoginPromptPassword.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.LoginPromptUsername.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.LoginPromptUsername.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.Mode.get -> Community.NetBrain.DeviceSettings.NetBrainCliMode?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.Mode.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.NetBrainCliSettingsChange() -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.NonPrivilegePrompt.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.NonPrivilegePrompt.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.Password.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.Password.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.Port.get -> int?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.Port.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.PrivilegeLoginPrompt.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.PrivilegeLoginPrompt.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.PrivilegePassword.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.PrivilegePassword.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.PrivilegePasswordPrompt.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.PrivilegePasswordPrompt.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.PrivilegePrompt.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.PrivilegePrompt.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.PrivilegeUsername.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.PrivilegeUsername.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.SmartCliTelnetProxyId.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.SmartCliTelnetProxyId.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.SshFingerprintKey.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.SshFingerprintKey.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.TelnetProxyId.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.TelnetProxyId.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.Username.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.Username.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.<Clone>$() -> Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp!
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.Equals(Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp? other) -> bool
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.LiveStatus.get -> int?
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.LiveStatus.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.ManagementIp.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.ManagementIp.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.NetBrainCustomizedManagementIp() -> void
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.ReadCommunity.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.ReadCommunity.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.RetrieveCpuOid.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.RetrieveCpuOid.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.RetrieveMemoryOid.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.RetrieveMemoryOid.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.SnmpVersion.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.SnmpVersion.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.V3Credential.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.V3Credential.init -> void
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.WriteCommunity.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.WriteCommunity.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceKey
+Community.NetBrain.DeviceSettings.NetBrainDeviceKey.<Clone>$() -> Community.NetBrain.DeviceSettings.NetBrainDeviceKey!
+Community.NetBrain.DeviceSettings.NetBrainDeviceKey.Deconstruct(out string? Hostname, out string? ManagementIp) -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceKey.Equals(Community.NetBrain.DeviceSettings.NetBrainDeviceKey? other) -> bool
+Community.NetBrain.DeviceSettings.NetBrainDeviceKey.Hostname.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainDeviceKey.Hostname.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceKey.ManagementIp.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainDeviceKey.ManagementIp.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceKey.NetBrainDeviceKey(string? Hostname, string? ManagementIp) -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.<Clone>$() -> Community.NetBrain.DeviceSettings.NetBrainDeviceSettings!
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.AdditionalProperties.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.ApiServers.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment!>?
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.ApiServers.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.Cli.get -> Community.NetBrain.DeviceSettings.NetBrainCliSettings?
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.Cli.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.Equals(Community.NetBrain.DeviceSettings.NetBrainDeviceSettings? other) -> bool
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.FrontServer.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.FrontServer.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.FrontServerLocked.get -> bool?
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.FrontServerLocked.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.Hostname.get -> string!
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.Hostname.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.LiveAccessLocked.get -> bool?
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.LiveAccessLocked.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.LiveStatus.get -> int?
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.LiveStatus.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.Locked.get -> bool?
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.Locked.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.ManagementIp.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.ManagementIp.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.ManagementIpLocked.get -> bool?
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.ManagementIpLocked.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.NetBrainDeviceSettings() -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.Snmp.get -> Community.NetBrain.DeviceSettings.NetBrainSnmpSettings?
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.Snmp.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.<Clone>$() -> Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery!
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.Equals(Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery? other) -> bool
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.Hostnames.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.Hostnames.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.ManagementIps.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.ManagementIps.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.NetBrainDeviceSettingsQuery() -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.Section.get -> Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsSection
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.Section.init -> void
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsSection
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsSection.All = 0 -> Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsSection
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsSection.ApiServers = 3 -> Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsSection
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsSection.Cli = 1 -> Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsSection
+Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsSection.Snmp = 2 -> Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsSection
+Community.NetBrain.DeviceSettings.NetBrainSharedDeviceSettingsClient
+Community.NetBrain.DeviceSettings.NetBrainSharedDeviceSettingsClient.NetBrainSharedDeviceSettingsClient() -> void
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.<Clone>$() -> Community.NetBrain.DeviceSettings.NetBrainSnmpSettings!
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.CustomizedManagementIp.get -> Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp?
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.CustomizedManagementIp.init -> void
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.Equals(Community.NetBrain.DeviceSettings.NetBrainSnmpSettings? other) -> bool
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.NetBrainSnmpSettings() -> void
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.Port.get -> int?
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.Port.init -> void
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.ReadCommunity.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.ReadCommunity.init -> void
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.RetrieveCpuOid.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.RetrieveCpuOid.init -> void
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.RetrieveMemoryOid.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.RetrieveMemoryOid.init -> void
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.SnmpId.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.SnmpId.init -> void
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.UseCustomizedManagementIp.get -> bool?
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.UseCustomizedManagementIp.init -> void
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.V3Credential.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.V3Credential.init -> void
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.Version.get -> int?
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.Version.init -> void
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.WriteCommunity.get -> string?
+Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.WriteCommunity.init -> void
 Community.NetBrain.Discovery.NetBrainCliType
 Community.NetBrain.Discovery.NetBrainCliType.Ssh = 1 -> Community.NetBrain.Discovery.NetBrainCliType
 Community.NetBrain.Discovery.NetBrainCliType.Telnet = 0 -> Community.NetBrain.Discovery.NetBrainCliType
@@ -2036,6 +2246,33 @@ override Community.NetBrain.Devices.NetBrainDeviceTableQuery.ToString() -> strin
 override Community.NetBrain.Devices.NetBrainR12DevicesClient.CreateAttributeAsync(Community.NetBrain.Devices.NetBrainAttributeDefinition! attribute, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 override Community.NetBrain.Devices.NetBrainV8DevicesClient.CreateAttributeAsync(Community.NetBrain.Devices.NetBrainAttributeDefinition! attribute, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 override Community.NetBrain.Devices.NetBrainV8DevicesClient.GetGroupDevicesAsync(string! groupPath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Devices.NetBrainDevice!>!>!
+override Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.Equals(object? obj) -> bool
+override Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.GetHashCode() -> int
+override Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.ToString() -> string!
+override Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.Equals(object? obj) -> bool
+override Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.GetHashCode() -> int
+override Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.ToString() -> string!
+override Community.NetBrain.DeviceSettings.NetBrainCliSettings.Equals(object? obj) -> bool
+override Community.NetBrain.DeviceSettings.NetBrainCliSettings.GetHashCode() -> int
+override Community.NetBrain.DeviceSettings.NetBrainCliSettings.ToString() -> string!
+override Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.Equals(object? obj) -> bool
+override Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.GetHashCode() -> int
+override Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.ToString() -> string!
+override Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.Equals(object? obj) -> bool
+override Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.GetHashCode() -> int
+override Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.ToString() -> string!
+override Community.NetBrain.DeviceSettings.NetBrainDeviceKey.Equals(object? obj) -> bool
+override Community.NetBrain.DeviceSettings.NetBrainDeviceKey.GetHashCode() -> int
+override Community.NetBrain.DeviceSettings.NetBrainDeviceKey.ToString() -> string!
+override Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.Equals(object? obj) -> bool
+override Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.GetHashCode() -> int
+override Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.ToString() -> string!
+override Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.Equals(object? obj) -> bool
+override Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.GetHashCode() -> int
+override Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.ToString() -> string!
+override Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.Equals(object? obj) -> bool
+override Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.GetHashCode() -> int
+override Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.ToString() -> string!
 override Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog.Equals(object? obj) -> bool
 override Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog.GetHashCode() -> int
 override Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog.ToString() -> string!
@@ -2380,6 +2617,26 @@ static Community.NetBrain.Devices.NetBrainDeviceQuery.operator !=(Community.NetB
 static Community.NetBrain.Devices.NetBrainDeviceQuery.operator ==(Community.NetBrain.Devices.NetBrainDeviceQuery? left, Community.NetBrain.Devices.NetBrainDeviceQuery? right) -> bool
 static Community.NetBrain.Devices.NetBrainDeviceTableQuery.operator !=(Community.NetBrain.Devices.NetBrainDeviceTableQuery? left, Community.NetBrain.Devices.NetBrainDeviceTableQuery? right) -> bool
 static Community.NetBrain.Devices.NetBrainDeviceTableQuery.operator ==(Community.NetBrain.Devices.NetBrainDeviceTableQuery? left, Community.NetBrain.Devices.NetBrainDeviceTableQuery? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.operator !=(Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment? left, Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.operator ==(Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment? left, Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.operator !=(Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange? left, Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange.operator ==(Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange? left, Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainCliSettings.operator !=(Community.NetBrain.DeviceSettings.NetBrainCliSettings? left, Community.NetBrain.DeviceSettings.NetBrainCliSettings? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainCliSettings.operator ==(Community.NetBrain.DeviceSettings.NetBrainCliSettings? left, Community.NetBrain.DeviceSettings.NetBrainCliSettings? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.operator !=(Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange? left, Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange.operator ==(Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange? left, Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.operator !=(Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp? left, Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp.operator ==(Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp? left, Community.NetBrain.DeviceSettings.NetBrainCustomizedManagementIp? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainDeviceKey.ByHostname(string! hostname) -> Community.NetBrain.DeviceSettings.NetBrainDeviceKey!
+static Community.NetBrain.DeviceSettings.NetBrainDeviceKey.ByManagementIp(string! managementIp) -> Community.NetBrain.DeviceSettings.NetBrainDeviceKey!
+static Community.NetBrain.DeviceSettings.NetBrainDeviceKey.operator !=(Community.NetBrain.DeviceSettings.NetBrainDeviceKey? left, Community.NetBrain.DeviceSettings.NetBrainDeviceKey? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainDeviceKey.operator ==(Community.NetBrain.DeviceSettings.NetBrainDeviceKey? left, Community.NetBrain.DeviceSettings.NetBrainDeviceKey? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.operator !=(Community.NetBrain.DeviceSettings.NetBrainDeviceSettings? left, Community.NetBrain.DeviceSettings.NetBrainDeviceSettings? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainDeviceSettings.operator ==(Community.NetBrain.DeviceSettings.NetBrainDeviceSettings? left, Community.NetBrain.DeviceSettings.NetBrainDeviceSettings? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.operator !=(Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery? left, Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.operator ==(Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery? left, Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.operator !=(Community.NetBrain.DeviceSettings.NetBrainSnmpSettings? left, Community.NetBrain.DeviceSettings.NetBrainSnmpSettings? right) -> bool
+static Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.operator ==(Community.NetBrain.DeviceSettings.NetBrainSnmpSettings? left, Community.NetBrain.DeviceSettings.NetBrainSnmpSettings? right) -> bool
 static Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog.operator !=(Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog? left, Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog? right) -> bool
 static Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog.operator ==(Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog? left, Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog? right) -> bool
 static Community.NetBrain.Discovery.NetBrainDiscoveryResult.operator !=(Community.NetBrain.Discovery.NetBrainDiscoveryResult? left, Community.NetBrain.Discovery.NetBrainDiscoveryResult? right) -> bool
@@ -2595,6 +2852,11 @@ virtual Community.NetBrain.Devices.NetBrainDevicesClient.GetFrontServerAsync(str
 virtual Community.NetBrain.Devices.NetBrainDevicesClient.GetGroupDevicesAsync(string! groupPath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Devices.NetBrainDevice!>!>!
 virtual Community.NetBrain.Devices.NetBrainDevicesClient.SetAttributeAsync(string! hostname, string! attributeName, string! value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Devices.NetBrainR12DevicesClient.GetTableDataAsync(Community.NetBrain.Devices.NetBrainDeviceTableQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Devices.NetBrainDeviceDataTable!>!
+virtual Community.NetBrain.DeviceSettings.NetBrainSharedDeviceSettingsClient.EnumerateAsync(Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.DeviceSettings.NetBrainDeviceSettings!>!
+virtual Community.NetBrain.DeviceSettings.NetBrainSharedDeviceSettingsClient.UpdateApiServersAsync(Community.NetBrain.DeviceSettings.NetBrainDeviceKey! device, System.Collections.Generic.IReadOnlyList<Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment!>! servers, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.DeviceSettings.NetBrainSharedDeviceSettingsClient.UpdateBasicAsync(Community.NetBrain.DeviceSettings.NetBrainDeviceKey! device, Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange! change, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.DeviceSettings.NetBrainSharedDeviceSettingsClient.UpdateCliAsync(Community.NetBrain.DeviceSettings.NetBrainDeviceKey! device, Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange! change, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.DeviceSettings.NetBrainSharedDeviceSettingsClient.UpdateSnmpAsync(Community.NetBrain.DeviceSettings.NetBrainDeviceKey! device, Community.NetBrain.DeviceSettings.NetBrainSnmpSettings! change, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.AddSeedsAsync(string! task, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Discovery.NetBrainDiscoverySeed!>! seeds, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.CreateAsync(Community.NetBrain.Discovery.NetBrainDiscoveryTaskDefinition! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.DeleteAsync(string! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
@@ -2649,6 +2911,7 @@ virtual Community.NetBrain.Services.NetBrainService.Modules.get -> Community.Net
 virtual Community.NetBrain.Services.NetBrainService.Paths.get -> Community.NetBrain.Paths.NetBrainPathsClient!
 virtual Community.NetBrain.Services.NetBrainService.Roles.get -> Community.NetBrain.Users.NetBrainRolesClient!
 virtual Community.NetBrain.Services.NetBrainService.SendAsync(System.Net.Http.HttpMethod! method, string! path, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string!, string!>>? query = null, System.Text.Json.Nodes.JsonNode? body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Text.Json.JsonElement>!
+virtual Community.NetBrain.Services.NetBrainService.SharedDeviceSettings.get -> Community.NetBrain.DeviceSettings.NetBrainSharedDeviceSettingsClient!
 virtual Community.NetBrain.Services.NetBrainService.Sites.get -> Community.NetBrain.Sites.NetBrainSitesClient!
 virtual Community.NetBrain.Services.NetBrainService.Tenants.get -> Community.NetBrain.Tenants.NetBrainTenantsClient!
 virtual Community.NetBrain.Services.NetBrainService.Topology.get -> Community.NetBrain.Topology.NetBrainTopologyClient!

@@ -9,6 +9,7 @@ Use it to:
 
 - list and filter devices with LINQ that NetBrain itself evaluates, a page at a time;
 - read and set device, interface and module attributes and configurations, and manage device groups;
+- read and change the settings NetBrain reaches devices with: front server, locks, CLI, SNMP and API servers;
 - change sites inside a site transaction that is always committed or discarded;
 - run discovery, topology builds, benchmarks and path calculations, and wait for the run you started, not the previous one;
 - export and delete maps, and trigger diagnoses with a typed map per mode;
@@ -50,7 +51,7 @@ The SDK has a service per family, each derived from the one before:
 
 | Service | NetBrain releases | Adds |
 |---|---|---|
-| `NetBrainService` (core) | all | devices, interfaces, modules, device groups, sites, discovery, topology builds, benchmarks, paths, maps, triggers, users, roles, device access, tenants and domains |
+| `NetBrainService` (core) | all | devices, interfaces, modules, device groups, shared device settings, sites, discovery, topology builds, benchmarks, paths, maps, triggers, users, roles, device access, tenants and domains |
 | `NetBrainV8Service` | 7.1 – R10.0a | the 8.x form of what R10.1 changed: group devices, Calculate Path's flat body, benchmark and attribute shapes, tenants and domains licensed by node count |
 | `NetBrainR11Service` | R10.1 – R11.1b | base of the modern line: site properties and dynamic search, path state and Path Browser, benchmark results, AD/LDAP user sync, licence templates, the system licence, automation resource sharing |
 | `NetBrainR12Service` | R12 – R12.3a | OAuth and Token User sign-in, neighbors, One-IP table, device data tables, external authentication, domain licence usage |

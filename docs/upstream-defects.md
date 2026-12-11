@@ -12,8 +12,8 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Authentication | 2 | 11 | 18 | high 1, medium 1 |
 | Reviewed: Path spelling | 2 | 9 | 18 | high 1, low 1 |
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
-| Reviewed: Versioning | 8 | 61 | 18 | high 5, medium 2, low 1 |
-| Reviewed: Parameters | 20 | 148 | 18 | high 1, medium 18, low 1 |
+| Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
+| Reviewed: Parameters | 21 | 162 | 18 | high 1, medium 19, low 1 |
 | Reviewed: Response schema | 9 | 57 | 18 | medium 7, low 2 |
 | Reviewed: Page structure | 4 | 17 | 18 | medium 1, low 3 |
 | Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2311** | **24304** | | |
+| **Total** | **2313** | **24324** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -639,6 +639,24 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** One typed answer cannot serve the 8.x family, and which shape an R10 server sends cannot be told from its documentation.
 - **SDK handling:** Type only the `/V3` form (R10.1 and later); the 8.x forms stay reachable through SendAsync and Invoke-NBApi.
 - **Evidence:** `V8.02/Tenants and Domains Management/License Node Information REST API.md:4`, `V8.03/Tenants and Domains Management/License Node Information REST API.md:4`, `V8.03/Tenants and Domains Management/License Node Information REST API.md:58`, `R10/Tenants and Domains Management/License Node Information REST API.md:4`, `R10/Tenants and Domains Management/License Node Information REST API.md:41`, `R10/Tenants and Domains Management/License Node Information REST API.md:65`, `R10/Tenants and Domains Management/License Node Information REST API.md:132`, `R10.1/Tenants and Domains Management/License Node Information REST API.md:4`
+
+### NB-API-067: PUT /V1/CMDB/SharedDeviceSettings/{CLISetting,SNMPSetting,APIServerSetting}
+
+- **Severity:** medium. **Category:** Versioning.
+- **Releases:** V8.03–R10.0a
+- **Summary:** From 8.03 to R10.0a the CLI, SNMP and API server update tables prefix every field with `shareDeviceSettings.`, as if the body were nested under it; every example of the same pages, and of every later release, sends the body flat (`HostName`, `ManageIp`, then the section). This qualifies NB-API-015: the wrapper R10.1 "dropped" appears only in the 8.x tables.
+- **Impact:** A client built from the 8.x tables nests the body; whether an 8.x server takes that, the flat body, or both is not documented.
+- **SDK handling:** Send the flat body in every family, as every example does; verify on an 8.x server.
+- **Evidence:** `V8.03/Shared Device Setting Management/Update device CLI settings API.md:28`, `V8.03/Shared Device Setting Management/Update device CLI settings API.md:58`, `V8.03/Shared Device Setting Management/Update device SNMP settings API.md:26`, `V8.03/Shared Device Setting Management/Update device API server settings API.md:26`, `R10.0a/Shared Device Setting Management/Update device CLI settings API.md:28`, `R13/Shared Device Setting Management/Update device CLI settings API.md:28`
+
+### NB-API-068: GET/PUT /V1/CMDB/SharedDeviceSettings/*
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** V8.03–R13
+- **Summary:** The Shared Device Settings pages name and type the same fields differently. The read tables call the third lock `Locked_liveAccess` and every example `Locked_cli_snmp_api`; reads answer the CLI mode and protocol as words ("Direct Access", "SSH") that updates take as numbers; the SNMP update table says `retrieve_CPU_OID` and `retrieve_memory_OID`, its example and the reads `retrieve_CPU` and `retrieve_memory`; the SNMP read table types `v3` as an object of v3 fields, every example as a credential alias string; the CLI update example capitalizes `CLI_credential_Password`; the read table's `privilege_login_prompt_username` is `privilege_login_prompt` in the examples; and the basic settings example sends `Locked` as the string "false".
+- **Impact:** A client built from the tables reads no third lock, no OIDs and a malformed `v3`, and sends field names the examples never use.
+- **SDK handling:** Read both lock and prompt spellings; read mode and protocol as text and send them as numbers; send `retrieve_CPU`, `retrieve_memory`, `v3` as an alias and `Locked_cli_snmp_api` as the examples do, and `CLI_credential_password` as the table names it; read Booleans written as strings.
+- **Evidence:** `R13/Shared Device Setting Management/Get shared device settings API.md:74`, `R13/Shared Device Setting Management/Get shared device settings API.md:129`, `R13/Shared Device Setting Management/Get shared device settings API.md:132`, `R13/Shared Device Setting Management/Get shared device settings API.md:133`, `R13/Shared Device Setting Management/Update device CLI settings API.md:31`, `R13/Shared Device Setting Management/Update device CLI settings API.md:35`, `R13/Shared Device Setting Management/Update device CLI settings API.md:80`, `R13/Shared Device Setting Management/Update device SNMP settings API.md:35`, `R13/Shared Device Setting Management/Update device SNMP settings API.md:72`, `R13/Shared Device Setting Management/Get device SNMP settings API.md:75`, `R13/Shared Device Setting Management/Get device SNMP settings API.md:111`, `R13/Shared Device Setting Management/Update device basic settings API.md:77`, `R13/Shared Device Setting Management/Get shared device settings API.md:88`, `R13/Shared Device Setting Management/Get shared device settings API.md:144`
 
 ## Mechanical findings
 

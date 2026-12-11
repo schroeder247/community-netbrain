@@ -1602,6 +1602,68 @@
    ],
    "impact": "One typed answer cannot serve the 8.x family, and which shape an R10 server sends cannot be told from its documentation.",
    "sdkHandling": "Type only the `/V3` form (R10.1 and later); the 8.x forms stay reachable through SendAsync and Invoke-NBApi."
+  },
+  {
+   "id": "NB-API-067",
+   "category": "Versioning",
+   "severity": "medium",
+   "versions": [
+    "V8.03",
+    "R10",
+    "R10.0a"
+   ],
+   "endpoint": "PUT /V1/CMDB/SharedDeviceSettings/{CLISetting,SNMPSetting,APIServerSetting}",
+   "summary": "From 8.03 to R10.0a the CLI, SNMP and API server update tables prefix every field with `shareDeviceSettings.`, as if the body were nested under it; every example of the same pages, and of every later release, sends the body flat (`HostName`, `ManageIp`, then the section). This qualifies NB-API-015: the wrapper R10.1 \"dropped\" appears only in the 8.x tables.",
+   "evidence": [
+    "V8.03/Shared Device Setting Management/Update device CLI settings API.md:28",
+    "V8.03/Shared Device Setting Management/Update device CLI settings API.md:58",
+    "V8.03/Shared Device Setting Management/Update device SNMP settings API.md:26",
+    "V8.03/Shared Device Setting Management/Update device API server settings API.md:26",
+    "R10.0a/Shared Device Setting Management/Update device CLI settings API.md:28",
+    "R13/Shared Device Setting Management/Update device CLI settings API.md:28"
+   ],
+   "impact": "A client built from the 8.x tables nests the body; whether an 8.x server takes that, the flat body, or both is not documented.",
+   "sdkHandling": "Send the flat body in every family, as every example does; verify on an 8.x server."
+  },
+  {
+   "id": "NB-API-068",
+   "category": "Parameters",
+   "severity": "medium",
+   "versions": [
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "GET/PUT /V1/CMDB/SharedDeviceSettings/*",
+   "summary": "The Shared Device Settings pages name and type the same fields differently. The read tables call the third lock `Locked_liveAccess` and every example `Locked_cli_snmp_api`; reads answer the CLI mode and protocol as words (\"Direct Access\", \"SSH\") that updates take as numbers; the SNMP update table says `retrieve_CPU_OID` and `retrieve_memory_OID`, its example and the reads `retrieve_CPU` and `retrieve_memory`; the SNMP read table types `v3` as an object of v3 fields, every example as a credential alias string; the CLI update example capitalizes `CLI_credential_Password`; the read table's `privilege_login_prompt_username` is `privilege_login_prompt` in the examples; and the basic settings example sends `Locked` as the string \"false\".",
+   "evidence": [
+    "R13/Shared Device Setting Management/Get shared device settings API.md:74",
+    "R13/Shared Device Setting Management/Get shared device settings API.md:129",
+    "R13/Shared Device Setting Management/Get shared device settings API.md:132",
+    "R13/Shared Device Setting Management/Get shared device settings API.md:133",
+    "R13/Shared Device Setting Management/Update device CLI settings API.md:31",
+    "R13/Shared Device Setting Management/Update device CLI settings API.md:35",
+    "R13/Shared Device Setting Management/Update device CLI settings API.md:80",
+    "R13/Shared Device Setting Management/Update device SNMP settings API.md:35",
+    "R13/Shared Device Setting Management/Update device SNMP settings API.md:72",
+    "R13/Shared Device Setting Management/Get device SNMP settings API.md:75",
+    "R13/Shared Device Setting Management/Get device SNMP settings API.md:111",
+    "R13/Shared Device Setting Management/Update device basic settings API.md:77",
+    "R13/Shared Device Setting Management/Get shared device settings API.md:88",
+    "R13/Shared Device Setting Management/Get shared device settings API.md:144"
+   ],
+   "impact": "A client built from the tables reads no third lock, no OIDs and a malformed `v3`, and sends field names the examples never use.",
+   "sdkHandling": "Read both lock and prompt spellings; read mode and protocol as text and send them as numbers; send `retrieve_CPU`, `retrieve_memory`, `v3` as an alias and `Locked_cli_snmp_api` as the examples do, and `CLI_credential_password` as the table names it; read Booleans written as strings."
   }
  ]
 }

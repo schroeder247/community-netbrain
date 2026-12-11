@@ -5,6 +5,7 @@ using System.Text.Json.Nodes;
 using Community.NetBrain.Benchmark;
 using Community.NetBrain.Catalog;
 using Community.NetBrain.DeviceGroups;
+using Community.NetBrain.DeviceSettings;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Discovery;
 using Community.NetBrain.Http;
@@ -44,6 +45,7 @@ public class NetBrainService
     private readonly NetBrainUsersClient _users;
     private readonly NetBrainRolesClient _roles;
     private readonly NetBrainDeviceAccessPoliciesClient _deviceAccessPolicies;
+    private readonly NetBrainSharedDeviceSettingsClient _sharedDeviceSettings;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainService()
@@ -63,6 +65,7 @@ public class NetBrainService
         _users = null!;
         _roles = null!;
         _deviceAccessPolicies = null!;
+        _sharedDeviceSettings = null!;
     }
 
     private protected NetBrainService(NetBrainTransport transport, NetBrainServiceVersion version)
@@ -84,6 +87,7 @@ public class NetBrainService
         _users = new NetBrainUsersClient(transport);
         _roles = new NetBrainRolesClient(transport);
         _deviceAccessPolicies = new NetBrainDeviceAccessPoliciesClient(transport);
+        _sharedDeviceSettings = new NetBrainSharedDeviceSettingsClient(transport);
     }
 
     /// <summary>Gets the release family this service talks to.</summary>
@@ -133,6 +137,9 @@ public class NetBrainService
 
     /// <summary>Gets the device access policy calls.</summary>
     public virtual NetBrainDeviceAccessPoliciesClient DeviceAccessPolicies => _deviceAccessPolicies;
+
+    /// <summary>Gets the calls on the settings NetBrain reaches devices with: front server, locks, CLI, SNMP and API servers.</summary>
+    public virtual NetBrainSharedDeviceSettingsClient SharedDeviceSettings => _sharedDeviceSettings;
 
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This service was made for a mock; override the members the test uses.");

@@ -40,6 +40,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `Get-NBLicenseTemplate`, `Get-NBSystemLicense`, `Get-NBDomainLicenseUsage` and `Copy-NBAutomationResource`. Four more
   reviewed defects (NB-API-063 to NB-API-066), 66 in all.
 
+- **Shared device settings** (8.03 and later, every family): `NetBrainService.SharedDeviceSettings` reads devices'
+  front server, locks, CLI, SNMP and API server settings (all, or one section), 100 devices to a call and paged, and
+  changes each section, sending only what is given; CLI passwords and SNMP community strings are left out of every
+  record's `ToString`. Cmdlets `Get-NBDeviceSetting`, `Set-NBDeviceBasicSetting`, `Set-NBDeviceCliSetting`,
+  `Set-NBDeviceSnmpSetting` and `Set-NBDeviceApiServer`, which take credentials as `PSCredential` and community
+  strings as `SecureString`. Reviewed defects NB-API-067 (the 8.x update tables nest a body no example nests) and
+  NB-API-068 (the pages' differing field names), 68 in all.
+
 ### Changed
 
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
@@ -96,6 +104,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Known limitations
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
-- The 8.x family's License Node Information (another shape in each release), change management, change analysis, TAF
-  and the R12+ areas (AAM, ADT, TAF Lite) are reachable through `SendAsync`/`Invoke-NBApi` but not typed yet.
+- The 8.x family's License Node Information (another shape in each release), network settings, tune device access,
+  change management, change analysis, TAF and the R12+ areas (AAM, ADT, TAF Lite) are reachable through
+  `SendAsync`/`Invoke-NBApi` but not typed yet.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

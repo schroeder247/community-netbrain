@@ -269,6 +269,14 @@ Community.NetBrain.PowerShell.Commands.GetNBDeviceModuleCommand.Name.get -> stri
 Community.NetBrain.PowerShell.Commands.GetNBDeviceModuleCommand.Name.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDeviceModuleCommand.NameOnly.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.GetNBDeviceModuleCommand.NameOnly.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand
+Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.GetNBDeviceSettingCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.Hostname.get -> string![]?
+Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.Hostname.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.ManagementIp.get -> string![]?
+Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.ManagementIp.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.Section.get -> Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsSection
+Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.Section.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand.GetNBDiscoveryResultCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand.ManagementIp.get -> string![]?
@@ -788,6 +796,14 @@ Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.SiteId.get
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.SiteId.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.SitePath.get -> string![]!
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.SitePath.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceApiServerCommand
+Community.NetBrain.PowerShell.Commands.SetNBDeviceApiServerCommand.ApiServer.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceApiServerCommand.ApiServer.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceApiServerCommand.Clear.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBDeviceApiServerCommand.Clear.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceApiServerCommand.Plugin.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBDeviceApiServerCommand.Plugin.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceApiServerCommand.SetNBDeviceApiServerCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAttributeCommand
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAttributeCommand.Hostname.get -> string!
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAttributeCommand.Hostname.set -> void
@@ -796,6 +812,44 @@ Community.NetBrain.PowerShell.Commands.SetNBDeviceAttributeCommand.Name.set -> v
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAttributeCommand.SetNBDeviceAttributeCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAttributeCommand.Value.get -> string!
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAttributeCommand.Value.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand.FrontServer.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand.FrontServer.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand.FrontServerLocked.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand.FrontServerLocked.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand.LiveAccessLocked.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand.LiveAccessLocked.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand.LiveStatus.get -> int?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand.LiveStatus.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand.Locked.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand.Locked.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand.ManagementIpLocked.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand.ManagementIpLocked.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceBasicSettingCommand.SetNBDeviceBasicSettingCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.AccessMode.get -> Community.NetBrain.DeviceSettings.NetBrainCliAccessMode?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.AccessMode.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.CheckSshFingerprint.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.CheckSshFingerprint.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.Credential.get -> System.Management.Automation.PSCredential?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.Credential.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.ForceTimeout.get -> int?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.ForceTimeout.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.Mode.get -> Community.NetBrain.DeviceSettings.NetBrainCliMode?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.Mode.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.Port.get -> int?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.Port.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.PrivilegeCredential.get -> System.Management.Automation.PSCredential?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.PrivilegeCredential.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.Prompt.get -> System.Collections.IDictionary?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.Prompt.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.SetNBDeviceCliSettingCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.SmartCliTelnetProxy.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.SmartCliTelnetProxy.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.SshFingerprintKey.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.SshFingerprintKey.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.TelnetProxy.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceCliSettingCommand.TelnetProxy.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBDeviceModuleAttributeCommand
 Community.NetBrain.PowerShell.Commands.SetNBDeviceModuleAttributeCommand.Attribute.get -> string!
 Community.NetBrain.PowerShell.Commands.SetNBDeviceModuleAttributeCommand.Attribute.set -> void
@@ -806,6 +860,30 @@ Community.NetBrain.PowerShell.Commands.SetNBDeviceModuleAttributeCommand.Module.
 Community.NetBrain.PowerShell.Commands.SetNBDeviceModuleAttributeCommand.SetNBDeviceModuleAttributeCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBDeviceModuleAttributeCommand.Value.get -> string!
 Community.NetBrain.PowerShell.Commands.SetNBDeviceModuleAttributeCommand.Value.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CpuOid.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CpuOid.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CustomizedManagementIp.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CustomizedManagementIp.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CustomizedReadCommunity.get -> System.Security.SecureString?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CustomizedReadCommunity.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CustomizedWriteCommunity.get -> System.Security.SecureString?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CustomizedWriteCommunity.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.MemoryOid.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.MemoryOid.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.Port.get -> int?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.Port.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.ReadCommunity.get -> System.Security.SecureString?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.ReadCommunity.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.SetNBDeviceSnmpSettingCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.UseCustomizedManagementIp.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.UseCustomizedManagementIp.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.V3Credential.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.V3Credential.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.Version.get -> int?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.Version.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.WriteCommunity.get -> System.Security.SecureString?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.WriteCommunity.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBDomainCommand
 Community.NetBrain.PowerShell.Commands.SetNBDomainCommand.Domain.get -> string?
 Community.NetBrain.PowerShell.Commands.SetNBDomainCommand.Domain.set -> void
@@ -1056,6 +1134,11 @@ Community.NetBrain.PowerShell.NetBrainConnectionCompleter.CompleteArgument(strin
 Community.NetBrain.PowerShell.NetBrainConnectionCompleter.NetBrainConnectionCompleter() -> void
 Community.NetBrain.PowerShell.NetBrainConnectionTransformationAttribute
 Community.NetBrain.PowerShell.NetBrainConnectionTransformationAttribute.NetBrainConnectionTransformationAttribute() -> void
+Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet
+Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.Hostname.get -> string?
+Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.Hostname.set -> void
+Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.ManagementIp.get -> string?
+Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.ManagementIp.set -> void
 Community.NetBrain.PowerShell.NetBrainModule
 Community.NetBrain.PowerShell.NetBrainModule.NetBrainModule() -> void
 Community.NetBrain.PowerShell.NetBrainModule.OnImport() -> void

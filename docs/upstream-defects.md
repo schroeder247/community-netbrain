@@ -35,10 +35,10 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | AUTH-LABEL | 254 | 3045 | 18 | low 254 |
 | LINKS | 154 | 1066 | 18 | medium 34, low 120 |
 | DUPLICATES | 9 | 348 | 17 | medium 9 |
-| GAPS | 15 | 22 | 10 | medium 14, low 1 |
+| GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2312** | **24310** | | |
+| **Total** | **2311** | **24304** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -1570,11 +1570,10 @@ Several pages of one release document the same method and path. 9 defects, 348 o
 
 ### GAPS
 
-An endpoint (or a whole area folder) documented in releases before and after, but missing in between. 15 defects, 22 occurrences.
+An endpoint (or a whole area folder) documented in releases before and after, but missing in between. 14 defects, 16 occurrences.
 
 | ID | Severity | Endpoint or page | Releases | Detail |
 |---|---|---|---|---|
-| GAPS-d6fc34 | medium | `GET /V1/CMDB/DeviceGroups` | V8.0–R10.0a | missing between V7.1a3 and R10.1 |
 | GAPS-8c4589 | medium | `GET /V1/CMDB/CM/Tasks/ScheduledTask` | R11.1b–R12.1 | missing between R11.1a and R12.3 |
 | GAPS-287d9b | medium | `POST /V1/CMDB/DeviceAccessPolicy` | V8.0 | missing between V7.1a3 and V8.01 |
 | GAPS-3df1f9 | medium | `DELETE /V1/CMDB/UserDeviceAccessPolicy` | V8.0 | missing between V7.1a3 and V8.01 |

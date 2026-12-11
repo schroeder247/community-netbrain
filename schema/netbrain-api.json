@@ -1290,6 +1290,7 @@
    "area": "Device Group Management",
    "name": "Get Device Group",
    "families": [
+    "V8",
     "R11",
     "R12",
     "R13"
@@ -1297,6 +1298,12 @@
    "versions": [
     "V7.1a1",
     "V7.1a3",
+    "V8.0",
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
     "R10.1",
     "R11",
     "R11.1",
@@ -1307,23 +1314,6 @@
     "R12.3",
     "R12.3a",
     "R13"
-   ]
-  },
-  {
-   "method": "GET",
-   "path": "/V1/CMDB/DeviceGroups/{groupname}",
-   "area": "Devices Management",
-   "name": "Get Device Group",
-   "families": [
-    "V8"
-   ],
-   "versions": [
-    "V8.0",
-    "V8.01",
-    "V8.02",
-    "V8.03",
-    "R10",
-    "R10.0a"
    ]
   },
   {

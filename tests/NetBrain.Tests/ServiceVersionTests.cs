@@ -95,6 +95,21 @@ public sealed class ServiceVersionTests
     }
 
     [Fact]
+    public async Task The_8x_device_group_list_is_catalogued_for_every_family_as_its_examples_call_it()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/DeviceGroups", _ => FakeNetBrain.Ok("\"deviceGroups\":[{\"id\":\"g1\",\"name\":\"#BGP 64512\",\"type\":2}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
+
+        System.Text.Json.JsonElement reply = await (await client.GetServiceAsync(Ct)).SendAsync(HttpMethod.Get, "/V1/CMDB/DeviceGroups", cancellationToken: Ct);
+
+        Assert.Equal("g1", reply.GetProperty("deviceGroups")[0].GetProperty("id").GetString());
+        Assert.Equal([NetBrainServiceVersion.V8, NetBrainServiceVersion.R11, NetBrainServiceVersion.R12, NetBrainServiceVersion.R13],
+            NetBrainClient.Catalog.Endpoints.Single(e => e.Method == "GET" && e.Path == "/V1/CMDB/DeviceGroups").ServiceVersions);
+        Assert.DoesNotContain(NetBrainClient.Catalog.Endpoints, e => e.Path.StartsWith("/V1/CMDB/DeviceGroups/{groupname}", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
     public async Task A_raw_call_answers_the_reply_s_json_after_its_status_is_checked()
     {
         using FakeNetBrain fake = new();
@@ -114,7 +129,7 @@ public sealed class ServiceVersionTests
     [Fact]
     public void The_catalog_lists_every_documented_endpoint_by_family()
     {
-        Assert.Equal(259, NetBrainClient.Catalog.Endpoints.Count);
+        Assert.Equal(258, NetBrainClient.Catalog.Endpoints.Count);
         Assert.Equal(245, NetBrainClient.Catalog.For(NetBrainServiceVersion.R13).Count());
         Assert.Equal("/V1/CMDB/Discovery/Tasks/{taskId}/Run", NetBrainClient.Catalog.Find(HttpMethod.Post, "/V1/CMDB/Discovery/Tasks/core-scan/Run")?.Path);
     }

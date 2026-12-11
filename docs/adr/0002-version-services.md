@@ -37,3 +37,9 @@ from then on only additions: R11.1b 173 endpoints, R12.3a 228, R13 245. 128 endp
 ## Consequences
 
 A family can only add or override, never remove; R10.1 onward has removed nothing, and `V8` branches off the core.
+
+## Amendments
+
+- **2026-12-11, to the context.** The catalog now reads 8.x Get Device Group as the list call its URL line and
+  examples make, not the group name its heading adds (docs/upstream-defects.md, HEADING-URL-504c27): 129 endpoints are
+  common to all families, 258 across all releases.

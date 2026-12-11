@@ -43,10 +43,13 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
-  listed for every family and the three Event Console calls are listed at all, 259 endpoints (245 on R13).
+  listed for every family and the three Event Console calls are listed at all; and 8.x Get Device Group is read as the
+  list call its examples make, not the name its heading adds: 258 endpoints (245 on R13), 129 in every family.
 
 ### Fixed
 
+- **`Invoke-NBApi /V1/CMDB/DeviceGroups` is no longer refused on 8.x**: the catalog took 8.x Get Device Group's
+  heading, which adds a group name no example sends, and so listed the call for R10.1 on only.
 - **Deleting a user without naming its server works on 8.01 and later**: `DeleteAsync` and `Remove-NBUser` sent
   the user name alone, a path only 7.1a1 and 8.0 document. The account is now looked up first and a local one deleted
   as `/{user}/NetBrain`; an unknown name is `NetBrainNotFoundException`, a name several servers share is NetBrain's own

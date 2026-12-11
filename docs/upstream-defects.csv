@@ -2612,7 +2612,6 @@ GAPS-8c4589,GAPS,medium,R11.1b R12 R12.1,Change Management,(no page),0,GET /V1/C
 GAPS-93119d,GAPS,medium,V7.1a3,User Management,(no page),0,DELETE /V1/CMDB/Users/{userName},missing between V7.1a1 and V8.0
 GAPS-94f60f,GAPS,medium,V8.0,Device Access Control,(no page),0,GET /V1/CMDB/DeviceAccessPolicy,missing between V7.1a3 and V8.01
 GAPS-ce2919,GAPS,medium,V8.0,Device Access Control,(no page),0,GET /V1/CMDB/UserDeviceAccessPolicy/UsersOfDeviceAccessPolicy,missing between V7.1a3 and V8.01
-GAPS-d6fc34,GAPS,medium,V8.0 V8.01 V8.02 V8.03 R10 R10.0a,Devices Management,(no page),0,GET /V1/CMDB/DeviceGroups,missing between V7.1a3 and R10.1
 GAPS-df018e,GAPS,medium,V8.0,User Management,(no page),0,DELETE /V1/CMDB/Users/{userName}/{authenticationserver},missing between V7.1a3 and V8.01
 GAPS-dfdc60,GAPS,medium,V8.0,Device Access Control,(no page),0,PUT /V1/CMDB/DeviceAccessPolicy,missing between V7.1a3 and V8.01
 PROSE-TYPO-04bf44,PROSE-TYPO,low,V7.1a1 V7.1a3 V8.0 V8.01 V8.02 V8.03 R10 R10.0a R10.1 R11 R11.1 R11.1a R11.1b R12 R12.1 R12.3 R12.3a R13,Discovery Task Management,Discovery Task Management/Delete Seed IPs to Discovery Task API.md,41,DELETE /V1/CMDB/Discovery/Tasks/{taskId}/Seeds,`mgmIP` (for `mgmtIP`)

@@ -10,13 +10,13 @@ What each NetBrain release's REST API offers, read from NetBrain's own documenta
 |---|---|--:|--:|--:|--:|--:|--:|
 | V7.1a1 |  | 93 |  |  | 93 | 0 | 0 |
 | V7.1a3 |  | 102 | 10 | 1 | 102 | 0 | 0 |
-| V8.0 |  | 101 | 10 | 11 | 101 | 0 | 0 |
+| V8.0 |  | 101 | 9 | 10 | 101 | 0 | 0 |
 | V8.01 |  | 115 | 15 | 1 | 115 | 0 | 0 |
 | V8.02 |  | 124 | 9 | 0 | 124 | 0 | 0 |
 | V8.03 | V8 | 136 | 12 | 0 | 136 | 0 | 0 |
 | R10 |  | 138 | 5 | 3 | 135 | 3 | 0 |
 | R10.0a |  | 146 | 8 | 0 | 143 | 3 | 0 |
-| R10.1 |  | 161 | 22 | 7 | 154 | 0 | 7 |
+| R10.1 |  | 161 | 21 | 6 | 154 | 0 | 7 |
 | R11 |  | 161 | 0 | 0 | 154 | 0 | 7 |
 | R11.1 |  | 164 | 3 | 0 | 157 | 0 | 7 |
 | R11.1a |  | 170 | 6 | 0 | 163 | 0 | 7 |
@@ -27,7 +27,7 @@ What each NetBrain release's REST API offers, read from NetBrain's own documenta
 | R12.3a | R12 | 228 | 1 | 1 | 183 | 0 | 45 |
 | R13 | R13 | 245 | 17 | 0 | 200 | 0 | 45 |
 
-259 distinct endpoints appear across all versions. Most "removed" counts are endpoints that moved (below) or headings NetBrain corrected.
+258 distinct endpoints appear across all versions. Most "removed" counts are endpoints that moved (below) or headings NetBrain corrected.
 
 ## Service families
 
@@ -40,14 +40,14 @@ What each NetBrain release's REST API offers, read from NetBrain's own documenta
 
 ## The shared core
 
-- **128** endpoints are in all four service families: the core service.
+- **129** endpoints are in all four service families: the core service.
 - **160** are in every release from R10.1 to R13.
 
 | Service | Adds over the service it builds on | Total |
 |---|--:|--:|
-| Core | 128 | 128 |
-| V8 | 8 | 136 |
-| R11 | 45 | 173 |
+| Core | 129 | 129 |
+| V8 | 7 | 136 |
+| R11 | 44 | 173 |
 | R12 | 56 | 228 |
 | R13 | 17 | 245 |
 
@@ -137,9 +137,9 @@ Same path, but the page lists different request or response fields than the rele
 | Change Management | 2 | 6 | 6 | 6 | 11 | 11 |
 | Data Center Operation |  |  |  |  | 6 | 6 |
 | Device Access Control |  | 9 | 9 | 9 | 9 | 9 |
-| Device Group Management | 1 | 5 | 5 | 6 | 6 | 6 |
+| Device Group Management | 1 | 6 | 6 | 6 | 6 | 6 |
 | Device Interfaces Management | 5 | 5 | 5 | 5 | 5 | 5 |
-| Devices Management | 10 | 12 | 12 | 11 | 12 | 12 |
+| Devices Management | 10 | 11 | 11 | 11 | 12 | 12 |
 | Discovery Task Management | 8 | 11 | 11 | 11 | 11 | 11 |
 | Event Console Management |  | 3 | 3 | 3 | 3 | 3 |
 | Event Driven Trigger |  | 2 | 2 | 2 | 2 | 2 |

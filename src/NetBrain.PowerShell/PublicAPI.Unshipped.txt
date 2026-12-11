@@ -277,6 +277,12 @@ Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.ManagementIp.ge
 Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.ManagementIp.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.Section.get -> Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsSection
 Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.Section.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDeviceTuneResultCommand
+Community.NetBrain.PowerShell.Commands.GetNBDeviceTuneResultCommand.GetNBDeviceTuneResultCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBDeviceTuneResultCommand.Hostname.get -> string![]?
+Community.NetBrain.PowerShell.Commands.GetNBDeviceTuneResultCommand.Hostname.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDeviceTuneResultCommand.TaskId.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBDeviceTuneResultCommand.TaskId.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand.GetNBDiscoveryResultCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand.ManagementIp.get -> string![]?
@@ -1088,6 +1094,18 @@ Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.TimeoutSec.ge
 Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.TimeoutSec.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.Wait.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.Wait.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBDeviceTuneCommand
+Community.NetBrain.PowerShell.Commands.StartNBDeviceTuneCommand.Check.get -> string![]?
+Community.NetBrain.PowerShell.Commands.StartNBDeviceTuneCommand.Check.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBDeviceTuneCommand.Hostname.get -> string![]?
+Community.NetBrain.PowerShell.Commands.StartNBDeviceTuneCommand.Hostname.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBDeviceTuneCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBDeviceTuneCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBDeviceTuneCommand.StartNBDeviceTuneCommand() -> void
+Community.NetBrain.PowerShell.Commands.StartNBDeviceTuneCommand.TimeoutSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBDeviceTuneCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBDeviceTuneCommand.Wait.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBDeviceTuneCommand.Wait.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBDiscoveryTaskCommand
 Community.NetBrain.PowerShell.Commands.StartNBDiscoveryTaskCommand.PollIntervalSec.get -> int
 Community.NetBrain.PowerShell.Commands.StartNBDiscoveryTaskCommand.PollIntervalSec.set -> void

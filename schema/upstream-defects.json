@@ -1701,6 +1701,28 @@
    ],
    "impact": "A client built from the URL lines and tables sends the type in the path, the settings to delete in the query and the passphrase under a name the examples never use, and finds nothing at the top of Get All's reply.",
    "sdkHandling": "Send the type as a query parameter and Delete's settings as a JSON body, as the examples do; send the passphrase as `passwordPhrase`; read Get All from `settings` or the top level, and every field whatever its case."
+  },
+  {
+   "id": "NB-API-070",
+   "category": "Parameters",
+   "severity": "low",
+   "versions": "all",
+   "endpoint": "POST /V1/CMDB/TuneDevices; GET /V1/CMDB/TuneDevices",
+   "summary": "The Tune Devices Access pages name and type fields two ways. Create's table capitalizes the checks (`IsCheckPing`), its examples write `isCheckPing`, and its cURL example sends them as the strings \"True\"; Create answers `status` as a Boolean where the result call answers a numbered state. The result call's table types `taskId` as a Boolean, calls `TuneState` a list of objects with capitalized fields (`Ping`, `MgrIp`), while the example answers one object with camelCase fields; its table writes `begin` and `count`, its cURL example `Begin` and `Count`.",
+   "evidence": [
+    "R13/Tune Devices Access API Design/Create Tune Devices Access Task ID API.md:30",
+    "R13/Tune Devices Access API Design/Create Tune Devices Access Task ID API.md:41",
+    "R13/Tune Devices Access API Design/Create Tune Devices Access Task ID API.md:149",
+    "R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:30",
+    "R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:31",
+    "R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:59",
+    "R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:68",
+    "R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:86",
+    "R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:87",
+    "R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:160"
+   ],
+   "impact": "A client built from the tables reads no tune state from the example reply and types the task id wrongly; the cURL example's strings may or may not be taken as Booleans.",
+   "sdkHandling": "Send the checks camelCase as JSON Booleans and `begin`/`count` lowercase; read `TuneState` as one object, field names case-insensitively."
   }
  ]
 }

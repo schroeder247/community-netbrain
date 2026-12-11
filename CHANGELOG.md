@@ -57,6 +57,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `Set-NBCliLoginCredential`, which refuse a parameter given for another kind and take every secret as a
   `PSCredential` or `SecureString` (or a key from `-KeyPath`). Reviewed defect NB-API-069.
 
+- **Tune device access** (every family): `NetBrainService.DeviceTuning` starts a tune task (ping, SNMP, CLI login
+  and enable mode, for named devices or all), reads its results 100 devices at a time, and `RunAndWaitAsync` follows
+  it to the end; the SNMP community string a result carries is left out of `ToString`. Cmdlets `Start-NBDeviceTune`
+  (piped devices in one task, `-Check`, `-Wait`) and `Get-NBDeviceTuneResult`. Reviewed defect NB-API-070, 70 in all.
+
 ### Changed
 
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
@@ -113,7 +118,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Known limitations
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
-- The 8.x family's License Node Information (another shape in each release), tune device access,
+- The 8.x family's License Node Information (another shape in each release),
   change management, change analysis, TAF and the R12+ areas (AAM, ADT, TAF Lite) are reachable through
   `SendAsync`/`Invoke-NBApi` but not typed yet.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

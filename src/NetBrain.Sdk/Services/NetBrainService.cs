@@ -6,6 +6,7 @@ using Community.NetBrain.Benchmark;
 using Community.NetBrain.Catalog;
 using Community.NetBrain.DeviceGroups;
 using Community.NetBrain.DeviceSettings;
+using Community.NetBrain.DeviceTuning;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Discovery;
 using Community.NetBrain.Http;
@@ -48,6 +49,7 @@ public class NetBrainService
     private readonly NetBrainDeviceAccessPoliciesClient _deviceAccessPolicies;
     private readonly NetBrainSharedDeviceSettingsClient _sharedDeviceSettings;
     private readonly NetBrainNetworkSettingsClient _networkSettings;
+    private readonly NetBrainDeviceTuningClient _deviceTuning;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainService()
@@ -69,6 +71,7 @@ public class NetBrainService
         _deviceAccessPolicies = null!;
         _sharedDeviceSettings = null!;
         _networkSettings = null!;
+        _deviceTuning = null!;
     }
 
     private protected NetBrainService(NetBrainTransport transport, NetBrainServiceVersion version)
@@ -92,6 +95,7 @@ public class NetBrainService
         _deviceAccessPolicies = new NetBrainDeviceAccessPoliciesClient(transport);
         _sharedDeviceSettings = new NetBrainSharedDeviceSettingsClient(transport);
         _networkSettings = new NetBrainNetworkSettingsClient(transport);
+        _deviceTuning = new NetBrainDeviceTuningClient(transport);
     }
 
     /// <summary>Gets the release family this service talks to.</summary>
@@ -147,6 +151,9 @@ public class NetBrainService
 
     /// <summary>Gets the calls that add, change and delete network settings: logins, SNMP credentials, jump boxes and SSH keys.</summary>
     public virtual NetBrainNetworkSettingsClient NetworkSettings => _networkSettings;
+
+    /// <summary>Gets the calls that tune devices' access: have NetBrain try reaching them, and answer how each went.</summary>
+    public virtual NetBrainDeviceTuningClient DeviceTuning => _deviceTuning;
 
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This service was made for a mock; override the members the test uses.");

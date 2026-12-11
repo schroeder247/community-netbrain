@@ -13,7 +13,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Path spelling | 2 | 9 | 18 | high 1, low 1 |
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
 | Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
-| Reviewed: Parameters | 22 | 178 | 18 | high 1, medium 20, low 1 |
+| Reviewed: Parameters | 23 | 188 | 18 | high 1, medium 20, low 2 |
 | Reviewed: Response schema | 9 | 57 | 18 | medium 7, low 2 |
 | Reviewed: Page structure | 4 | 17 | 18 | medium 1, low 3 |
 | Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2314** | **24340** | | |
+| **Total** | **2315** | **24350** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -666,6 +666,15 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A client built from the URL lines and tables sends the type in the path, the settings to delete in the query and the passphrase under a name the examples never use, and finds nothing at the top of Get All's reply.
 - **SDK handling:** Send the type as a query parameter and Delete's settings as a JSON body, as the examples do; send the passphrase as `passwordPhrase`; read Get All from `settings` or the top level, and every field whatever its case.
 - **Evidence:** `R13/Network Setting/Get Network Settings API.md:4`, `R13/Network Setting/Get Network Settings API.md:13`, `R13/Network Setting/Get Network Settings API.md:78`, `R13/Network Setting/Get Network Settings API.md:83`, `R13/Network Setting/Get Network Settings API.md:111`, `R13/Network Setting/Get Network Settings API.md:128`, `R13/Network Setting/Delete Network Settings API.md:26`, `R13/Network Setting/Delete Network Settings API.md:28`, `R13/Network Setting/Delete Network Settings API.md:127`, `R13/Network Setting/Delete Network Settings API.md:151`, `R13/Network Setting/Add Network Settings API.md:34`, `R13/Network Setting/Add Network Settings API.md:84`, `R13/Network Setting/Get All Network Settings.md:54`, `R13/Network Setting/Get All Network Settings.md:56`, `R13/Network Setting/Get All Network Settings.md:81`, `R13/Network Setting/Add Network Settings API.md:35`
+
+### NB-API-070: POST /V1/CMDB/TuneDevices; GET /V1/CMDB/TuneDevices
+
+- **Severity:** low. **Category:** Parameters.
+- **Releases:** all
+- **Summary:** The Tune Devices Access pages name and type fields two ways. Create's table capitalizes the checks (`IsCheckPing`), its examples write `isCheckPing`, and its cURL example sends them as the strings "True"; Create answers `status` as a Boolean where the result call answers a numbered state. The result call's table types `taskId` as a Boolean, calls `TuneState` a list of objects with capitalized fields (`Ping`, `MgrIp`), while the example answers one object with camelCase fields; its table writes `begin` and `count`, its cURL example `Begin` and `Count`.
+- **Impact:** A client built from the tables reads no tune state from the example reply and types the task id wrongly; the cURL example's strings may or may not be taken as Booleans.
+- **SDK handling:** Send the checks camelCase as JSON Booleans and `begin`/`count` lowercase; read `TuneState` as one object, field names case-insensitively.
+- **Evidence:** `R13/Tune Devices Access API Design/Create Tune Devices Access Task ID API.md:30`, `R13/Tune Devices Access API Design/Create Tune Devices Access Task ID API.md:41`, `R13/Tune Devices Access API Design/Create Tune Devices Access Task ID API.md:149`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:30`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:31`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:59`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:68`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:86`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:87`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:160`
 
 ## Mechanical findings
 

@@ -594,6 +594,70 @@ Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.Version.get -> int?
 Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.Version.init -> void
 Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.WriteCommunity.get -> string?
 Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.WriteCommunity.init -> void
+Community.NetBrain.DeviceTuning.NetBrainDeviceTuningClient
+Community.NetBrain.DeviceTuning.NetBrainDeviceTuningClient.NetBrainDeviceTuningClient() -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.<Clone>$() -> Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult!
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.DeviceName.get -> string!
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.DeviceName.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Enable.get -> string?
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Enable.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Equals(Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult? other) -> bool
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.FrontServer.get -> string?
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.FrontServer.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Hostname.get -> string?
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Hostname.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.LiveHostname.get -> string?
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.LiveHostname.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Log.get -> string?
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Log.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Login.get -> string?
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Login.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.ManagementInterface.get -> string?
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.ManagementInterface.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.ManagementIp.get -> string?
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.ManagementIp.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Model.get -> string?
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Model.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.NetBrainTuneDeviceResult() -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Ping.get -> string?
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Ping.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.SnmpReadCommunity.get -> string?
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.SnmpReadCommunity.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.TelnetSsh.get -> string?
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.TelnetSsh.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Vendor.get -> string?
+Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Vendor.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest.<Clone>$() -> Community.NetBrain.DeviceTuning.NetBrainTuneRequest!
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest.CheckCliEnable.get -> bool?
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest.CheckCliEnable.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest.CheckCliLogin.get -> bool?
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest.CheckCliLogin.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest.CheckPing.get -> bool?
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest.CheckPing.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest.CheckSnmp.get -> bool?
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest.CheckSnmp.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest.Equals(Community.NetBrain.DeviceTuning.NetBrainTuneRequest? other) -> bool
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest.Hostnames.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest.Hostnames.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneRequest.NetBrainTuneRequest() -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneResult
+Community.NetBrain.DeviceTuning.NetBrainTuneResult.<Clone>$() -> Community.NetBrain.DeviceTuning.NetBrainTuneResult!
+Community.NetBrain.DeviceTuning.NetBrainTuneResult.Devices.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult!>!
+Community.NetBrain.DeviceTuning.NetBrainTuneResult.Devices.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneResult.Equals(Community.NetBrain.DeviceTuning.NetBrainTuneResult? other) -> bool
+Community.NetBrain.DeviceTuning.NetBrainTuneResult.NetBrainTuneResult() -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneResult.Status.get -> Community.NetBrain.DeviceTuning.NetBrainTuneTaskStatus
+Community.NetBrain.DeviceTuning.NetBrainTuneResult.Status.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneResult.TaskId.get -> string!
+Community.NetBrain.DeviceTuning.NetBrainTuneResult.TaskId.init -> void
+Community.NetBrain.DeviceTuning.NetBrainTuneTaskStatus
+Community.NetBrain.DeviceTuning.NetBrainTuneTaskStatus.Invalid = -1 -> Community.NetBrain.DeviceTuning.NetBrainTuneTaskStatus
+Community.NetBrain.DeviceTuning.NetBrainTuneTaskStatus.Running = 1 -> Community.NetBrain.DeviceTuning.NetBrainTuneTaskStatus
+Community.NetBrain.DeviceTuning.NetBrainTuneTaskStatus.Started = 0 -> Community.NetBrain.DeviceTuning.NetBrainTuneTaskStatus
+Community.NetBrain.DeviceTuning.NetBrainTuneTaskStatus.Stopped = 3 -> Community.NetBrain.DeviceTuning.NetBrainTuneTaskStatus
+Community.NetBrain.DeviceTuning.NetBrainTuneTaskStatus.Stopping = 2 -> Community.NetBrain.DeviceTuning.NetBrainTuneTaskStatus
 Community.NetBrain.Discovery.NetBrainCliType
 Community.NetBrain.Discovery.NetBrainCliType.Ssh = 1 -> Community.NetBrain.Discovery.NetBrainCliType
 Community.NetBrain.Discovery.NetBrainCliType.Telnet = 0 -> Community.NetBrain.Discovery.NetBrainCliType
@@ -2479,6 +2543,15 @@ override Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.ToString(
 override Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.Equals(object? obj) -> bool
 override Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.GetHashCode() -> int
 override Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.ToString() -> string!
+override Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.Equals(object? obj) -> bool
+override Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.GetHashCode() -> int
+override Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.ToString() -> string!
+override Community.NetBrain.DeviceTuning.NetBrainTuneRequest.Equals(object? obj) -> bool
+override Community.NetBrain.DeviceTuning.NetBrainTuneRequest.GetHashCode() -> int
+override Community.NetBrain.DeviceTuning.NetBrainTuneRequest.ToString() -> string!
+override Community.NetBrain.DeviceTuning.NetBrainTuneResult.Equals(object? obj) -> bool
+override Community.NetBrain.DeviceTuning.NetBrainTuneResult.GetHashCode() -> int
+override Community.NetBrain.DeviceTuning.NetBrainTuneResult.ToString() -> string!
 override Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog.Equals(object? obj) -> bool
 override Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog.GetHashCode() -> int
 override Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog.ToString() -> string!
@@ -2875,6 +2948,12 @@ static Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.operator !=
 static Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery.operator ==(Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery? left, Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsQuery? right) -> bool
 static Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.operator !=(Community.NetBrain.DeviceSettings.NetBrainSnmpSettings? left, Community.NetBrain.DeviceSettings.NetBrainSnmpSettings? right) -> bool
 static Community.NetBrain.DeviceSettings.NetBrainSnmpSettings.operator ==(Community.NetBrain.DeviceSettings.NetBrainSnmpSettings? left, Community.NetBrain.DeviceSettings.NetBrainSnmpSettings? right) -> bool
+static Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.operator !=(Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult? left, Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult? right) -> bool
+static Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult.operator ==(Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult? left, Community.NetBrain.DeviceTuning.NetBrainTuneDeviceResult? right) -> bool
+static Community.NetBrain.DeviceTuning.NetBrainTuneRequest.operator !=(Community.NetBrain.DeviceTuning.NetBrainTuneRequest? left, Community.NetBrain.DeviceTuning.NetBrainTuneRequest? right) -> bool
+static Community.NetBrain.DeviceTuning.NetBrainTuneRequest.operator ==(Community.NetBrain.DeviceTuning.NetBrainTuneRequest? left, Community.NetBrain.DeviceTuning.NetBrainTuneRequest? right) -> bool
+static Community.NetBrain.DeviceTuning.NetBrainTuneResult.operator !=(Community.NetBrain.DeviceTuning.NetBrainTuneResult? left, Community.NetBrain.DeviceTuning.NetBrainTuneResult? right) -> bool
+static Community.NetBrain.DeviceTuning.NetBrainTuneResult.operator ==(Community.NetBrain.DeviceTuning.NetBrainTuneResult? left, Community.NetBrain.DeviceTuning.NetBrainTuneResult? right) -> bool
 static Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog.operator !=(Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog? left, Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog? right) -> bool
 static Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog.operator ==(Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog? left, Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog? right) -> bool
 static Community.NetBrain.Discovery.NetBrainDiscoveryResult.operator !=(Community.NetBrain.Discovery.NetBrainDiscoveryResult? left, Community.NetBrain.Discovery.NetBrainDiscoveryResult? right) -> bool
@@ -3115,6 +3194,9 @@ virtual Community.NetBrain.DeviceSettings.NetBrainSharedDeviceSettingsClient.Upd
 virtual Community.NetBrain.DeviceSettings.NetBrainSharedDeviceSettingsClient.UpdateBasicAsync(Community.NetBrain.DeviceSettings.NetBrainDeviceKey! device, Community.NetBrain.DeviceSettings.NetBrainBasicSettingsChange! change, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.DeviceSettings.NetBrainSharedDeviceSettingsClient.UpdateCliAsync(Community.NetBrain.DeviceSettings.NetBrainDeviceKey! device, Community.NetBrain.DeviceSettings.NetBrainCliSettingsChange! change, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.DeviceSettings.NetBrainSharedDeviceSettingsClient.UpdateSnmpAsync(Community.NetBrain.DeviceSettings.NetBrainDeviceKey! device, Community.NetBrain.DeviceSettings.NetBrainSnmpSettings! change, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.DeviceTuning.NetBrainDeviceTuningClient.GetResultAsync(string! taskId, System.Collections.Generic.IReadOnlyList<string!>? hostnames = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.DeviceTuning.NetBrainTuneResult!>!
+virtual Community.NetBrain.DeviceTuning.NetBrainDeviceTuningClient.RunAndWaitAsync(Community.NetBrain.DeviceTuning.NetBrainTuneRequest? request = null, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.DeviceTuning.NetBrainTuneResult!>!
+virtual Community.NetBrain.DeviceTuning.NetBrainDeviceTuningClient.StartAsync(Community.NetBrain.DeviceTuning.NetBrainTuneRequest? request = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.AddSeedsAsync(string! task, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Discovery.NetBrainDiscoverySeed!>! seeds, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.CreateAsync(Community.NetBrain.Discovery.NetBrainDiscoveryTaskDefinition! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.DeleteAsync(string! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
@@ -3170,6 +3252,7 @@ virtual Community.NetBrain.Services.NetBrainService.Benchmark.get -> Community.N
 virtual Community.NetBrain.Services.NetBrainService.DeviceAccessPolicies.get -> Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient!
 virtual Community.NetBrain.Services.NetBrainService.DeviceGroups.get -> Community.NetBrain.DeviceGroups.NetBrainDeviceGroupsClient!
 virtual Community.NetBrain.Services.NetBrainService.Devices.get -> Community.NetBrain.Devices.NetBrainDevicesClient!
+virtual Community.NetBrain.Services.NetBrainService.DeviceTuning.get -> Community.NetBrain.DeviceTuning.NetBrainDeviceTuningClient!
 virtual Community.NetBrain.Services.NetBrainService.Discovery.get -> Community.NetBrain.Discovery.NetBrainDiscoveryClient!
 virtual Community.NetBrain.Services.NetBrainService.GetProductVersionAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.NetBrainProductVersion!>!
 virtual Community.NetBrain.Services.NetBrainService.Interfaces.get -> Community.NetBrain.Interfaces.NetBrainInterfacesClient!

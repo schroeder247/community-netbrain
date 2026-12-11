@@ -46,4 +46,7 @@ internal static partial class NetBrainLog
 
     [LoggerMessage(1011, LogLevel.Debug, "{Method} {Path} is not in the endpoint catalog; sent without a version check")]
     public static partial void Uncatalogued(ILogger logger, string method, string path);
+
+    [LoggerMessage(1012, LogLevel.Information, "{Server} does not serve Get Product Version, which NetBrain documents from 8.02 on: taking it for 7.1 to 8.01, the {ServiceVersion} service (WithServiceVersion pins another)")]
+    public static partial void ServiceVersionAssumed(ILogger logger, string server, NetBrainServiceVersion serviceVersion);
 }

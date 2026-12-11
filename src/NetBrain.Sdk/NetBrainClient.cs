@@ -160,7 +160,18 @@ public class NetBrainClient : IDisposable, IAsyncDisposable
     private async Task<NetBrainService> ResolveAsync()
     {
         if (_pinned is { } pinned) return NetBrainService.Create(Transport, pinned);
-        NetBrainProductVersion version = await NetBrainService.ProductVersionAsync(Transport, CancellationToken.None).ConfigureAwait(false);
+        NetBrainProductVersion version;
+        try
+        {
+            version = await NetBrainService.ProductVersionAsync(Transport, CancellationToken.None).ConfigureAwait(false);
+        }
+        catch (NetBrainApiException refusal) when (refusal.HttpStatus == 404)
+        {
+            // NetBrain documents Get Product Version from 8.02 on, in every family since: a server that signs in but
+            // does not serve it is 7.1 to 8.01, of the 8.x family.
+            NetBrainLog.ServiceVersionAssumed(Transport.Logger, Transport.Server, NetBrainServiceVersion.V8);
+            return NetBrainService.Create(Transport, NetBrainServiceVersion.V8);
+        }
         NetBrainServiceVersion family = version.ServiceVersion ?? throw new InvalidDataException(
             "NetBrain reported the product version '" + version.ProductVersion + "', which names no release this SDK knows; pin the family with WithServiceVersion.");
         NetBrainLog.ServiceVersion(Transport.Logger, Transport.Server, version.ProductVersion, family);

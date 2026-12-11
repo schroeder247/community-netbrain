@@ -3,6 +3,8 @@
 using Community.NetBrain.Devices;
 using Community.NetBrain.Services;
 using Community.NetBrain.Topology;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Testing;
 using Xunit;
 
 namespace Community.NetBrain.Tests;
@@ -36,6 +38,34 @@ public sealed class ServiceVersionTests
         NetBrainService service = await client.GetServiceAsync(Ct);
 
         Assert.IsType(expected, service);
+    }
+
+    [Fact]
+    public async Task A_server_that_does_not_serve_Get_Product_Version_is_taken_for_7_1_to_8_01_and_logged()
+    {
+        FakeLogCollector collector = new();
+        using ILoggerFactory logging = LoggerFactory.Create(b => b.SetMinimumLevel(LogLevel.Trace).AddProvider(new FakeLoggerProvider(collector)));
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/System/ProductVersion", _ => (System.Net.HttpStatusCode.NotFound, "<html>Not Found</html>"));
+        await using NetBrainClient client = fake.Builder(logging).Build();
+
+        NetBrainService service = await client.GetServiceAsync(Ct);
+
+        Assert.IsType<NetBrainV8Service>(service);
+        Assert.Single(fake.Calls("GET", "/V1/System/ProductVersion"));
+        Assert.Contains(collector.GetSnapshot(), r => r.Id.Id == 1012);
+    }
+
+    [Fact]
+    public async Task A_refusal_of_Get_Product_Version_other_than_HTTP_404_is_still_thrown()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/System/ProductVersion", _ => FakeNetBrain.Refuse(793001, "System framework level error"));
+        await using NetBrainClient client = fake.Builder().Build();
+
+        NetBrainApiException refusal = await Assert.ThrowsAsync<NetBrainApiException>(() => client.GetServiceAsync(Ct));
+
+        Assert.Equal(793001, refusal.StatusCode);
     }
 
     [Fact]

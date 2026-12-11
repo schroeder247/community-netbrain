@@ -48,6 +48,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Servers of 7.1 to 8.01 connect without pinning the family**: the client picks the service from Get Product Version,
+  which NetBrain documents from 8.02 on, so these servers failed with a bare refusal. A server that signs in but answers
+  that call with HTTP 404 is now taken for the 8.x family, logged as event 1012.
 - **`Invoke-NBApi /V1/CMDB/DeviceGroups` is no longer refused on 8.x**: the catalog took 8.x Get Device Group's
   heading, which adds a group name no example sends, and so listed the call for R10.1 on only.
 - **Deleting a user without naming its server works on 8.01 and later**: `DeleteAsync` and `Remove-NBUser` sent

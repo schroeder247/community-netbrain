@@ -44,7 +44,11 @@
         'Set-NBDomain',
         'Start-NBDiscoveryTask'
     )
-    AliasesToExport      = @('New-NBSession', 'Set-NBSessionDomain', 'Get-NBConnectedSwitchPort')
+    AliasesToExport      = @(
+        'Get-NBConnectedSwitchPort',
+        'New-NBSession',
+        'Set-NBSessionDomain'
+    )
     FunctionsToExport    = @()
     VariablesToExport    = @()
     FormatsToProcess     = @('Community.NetBrain.format.ps1xml')

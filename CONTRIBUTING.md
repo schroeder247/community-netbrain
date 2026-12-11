@@ -14,7 +14,7 @@ tools/regenerate-catalog.sh --check
 ```
 
 A change to a public member is followed by `tools/refresh-public-api.sh`, and its `PublicAPI.Unshipped.txt` diff is
-part of the review.
+part of the review. A new or renamed cmdlet is followed by `python3 -I tools/update-module-manifest.py`.
 
 ## Rules
 

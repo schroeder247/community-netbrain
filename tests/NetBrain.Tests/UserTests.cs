@@ -3,6 +3,8 @@
 using System.Text.Json;
 using Community.NetBrain.Services;
 using Community.NetBrain.Users;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Testing;
 using Xunit;
 
 namespace Community.NetBrain.Tests;
@@ -112,16 +114,64 @@ public sealed class UserTests
     {
         using FakeNetBrain fake = new();
         fake.On("DELETE", "/V1/CMDB/Users/j doe/AD Corp", _ => FakeNetBrain.Ok());
-        fake.On("DELETE", "/V1/CMDB/Users/jdoe", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(version).Build();
-        NetBrainUsersClient users = (await client.GetServiceAsync(Ct)).Users;
 
-        await users.DeleteAsync("j doe", "AD Corp", Ct);
-        await users.DeleteAsync("jdoe", cancellationToken: Ct);
+        await (await client.GetServiceAsync(Ct)).Users.DeleteAsync("j doe", "AD Corp", Ct);
 
         Assert.Single(fake.Calls("DELETE", "/V1/CMDB/Users/j doe/AD Corp"));
+        Assert.Empty(fake.Calls("GET", "/V1/CMDB/Users"));
+    }
+
+    [Fact]
+    public async Task Without_a_server_a_local_account_is_looked_up_and_deleted_as_NetBrain_s_and_an_external_one_by_name_alone()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Users", call => FakeNetBrain.Ok("\"UserData\":[{\"username\":\"" + call.QueryValues("username")[0] + "\",\"authenticationType\":"
+            + (call.QueryValues("username")[0] == "jdoe" ? "0" : "2") + "}]"));
+        fake.On("DELETE", "/V1/CMDB/Users/jdoe/NetBrain", _ => FakeNetBrain.Ok());
+        fake.On("DELETE", "/V1/CMDB/Users/ldapuser", _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+        NetBrainUsersClient users = (await client.GetServiceAsync(Ct)).Users;
+
+        await users.DeleteAsync("jdoe", cancellationToken: Ct);
+        await users.DeleteAsync("ldapuser", cancellationToken: Ct);
+
+        Assert.Single(fake.Calls("DELETE", "/V1/CMDB/Users/jdoe/NetBrain"));
+        Assert.Single(fake.Calls("DELETE", "/V1/CMDB/Users/ldapuser"));
+        Assert.Empty(fake.Calls("DELETE", "/V1/CMDB/Users/jdoe"));
+    }
+
+    [Fact]
+    public async Task Without_a_server_an_unknown_name_is_refused_and_a_shared_one_answers_NetBrain_s_refusal()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Users", call => call.QueryValues("username")[0] == "user1"
+            ? FakeNetBrain.Refuse(792032, "There are users with the same name 'user1' in the system. You need to specify the authentication server.")
+            : FakeNetBrain.Refuse(791006, "username nobody does not exist."));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainUsersClient users = (await client.GetServiceAsync(Ct)).Users;
+
+        await Assert.ThrowsAsync<NetBrainNotFoundException>(() => users.DeleteAsync("nobody", cancellationToken: Ct));
+        NetBrainApiException shared = await Assert.ThrowsAsync<NetBrainApiException>(() => users.DeleteAsync("user1", cancellationToken: Ct));
+
+        Assert.Equal(792032, shared.StatusCode);
+        Assert.DoesNotContain(fake.Requests, r => r.Method == "DELETE");
+    }
+
+    [Fact]
+    public async Task A_404_on_the_two_segment_path_sends_the_name_alone_as_7_1a1_and_8_0_document_it()
+    {
+        FakeLogCollector collector = new();
+        using ILoggerFactory logging = LoggerFactory.Create(b => b.SetMinimumLevel(LogLevel.Trace).AddProvider(new FakeLoggerProvider(collector)));
+        using FakeNetBrain fake = new();
+        fake.On("DELETE", "/V1/CMDB/Users/jdoe/NetBrain", _ => (System.Net.HttpStatusCode.NotFound, "<html>Not Found</html>"));
+        fake.On("DELETE", "/V1/CMDB/Users/jdoe", _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder(logging).WithServiceVersion(NetBrainServiceVersion.V8).Build();
+
+        await (await client.GetServiceAsync(Ct)).Users.DeleteAsync("jdoe", "NetBrain", Ct);
+
         Assert.Single(fake.Calls("DELETE", "/V1/CMDB/Users/jdoe"));
-        Assert.Empty(fake.Calls("DELETE", "/V1/CMDB/Users"));
+        Assert.Contains(collector.GetSnapshot(), r => r.Id.Id == 1301);
     }
 
     [Fact]

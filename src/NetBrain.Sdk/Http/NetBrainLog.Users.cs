@@ -9,4 +9,7 @@ internal static partial class NetBrainLog
 {
     [LoggerMessage(1300, LogLevel.Information, "NetBrain answered {Method} {Endpoint} with HTTP 404; sending it once more as {Corrected}, the corrected spelling (docs/upstream-defects.md, NB-API-004)")]
     public static partial void ExternalAuthenticationRespelled(ILogger logger, string method, string endpoint, string corrected);
+
+    [LoggerMessage(1301, LogLevel.Information, "NetBrain answered DELETE {Endpoint} with HTTP 404; sending it once more as {Alone}, the form of 7.1a1 and 8.0")]
+    public static partial void UserDeleteByNameAlone(ILogger logger, string endpoint, string alone);
 }

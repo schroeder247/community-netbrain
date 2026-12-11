@@ -128,6 +128,90 @@ public class NetBrainDevicesClient
             NetBrainJsonContext.Default.DevicesEnvelope, ToDevices, cancellationToken);
     }
 
+    /// <summary>
+    /// Adds a customized attribute to the device schema (<c>POST /V1/CMDB/Devices/Attributes</c>); set its values with
+    /// <see cref="SetAttributeAsync"/>.
+    /// </summary>
+    /// <param name="attribute">The attribute.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The call's completion.</returns>
+    /// <remarks>
+    /// A table attribute's columns go in <c>columns</c>, as the pages of R10.1 to R12.1 document it;
+    /// <see cref="NetBrainV8DevicesClient"/> and <see cref="NetBrainR12DevicesClient"/> send them in <c>subDataType</c>,
+    /// as the 8.x, R12.3 and R13 pages do.
+    /// </remarks>
+    public virtual Task CreateAttributeAsync(NetBrainAttributeDefinition attribute, CancellationToken cancellationToken = default) =>
+        SendCreateAttributeAsync(attribute, columnsInSubDataType: false, cancellationToken);
+
+    /// <summary>Removes a customized attribute from the device schema (<c>DELETE /V1/CMDB/Devices/Attributes/{attributeName}</c>).</summary>
+    /// <param name="attributeName">The attribute's name (case-sensitive).</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The call's completion.</returns>
+    public virtual Task DeleteAttributeAsync(string attributeName, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(attributeName);
+        return Transport.SendAsync(NetBrainRequest.Delete("/V1/CMDB/Devices/Attributes/{attributeName}").Route("attributeName", attributeName), cancellationToken);
+    }
+
+    /// <summary>
+    /// Answers a device's configuration, a data table or a command's output from the current baseline
+    /// (<c>GET /V1/CMDB/Devices/DeviceRawData</c>, 8.0 and later).
+    /// </summary>
+    /// <param name="query">Which data of which device.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The data.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain has no such data, as when no benchmark retrieved it (791006, <see cref="NetBrainApiErrorKind.NotFound"/>).</exception>
+    public virtual Task<NetBrainDeviceData> GetDataAsync(NetBrainDeviceDataQuery query, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        string device = Value(query.Hostname) ?? Value(query.ManagementIp) ?? throw new ArgumentException("Name the device by hostname or management address.", nameof(query));
+        if (query.Kind == NetBrainDeviceDataKind.DataTable && Value(query.TableName) is null)
+            throw new ArgumentException("A data table read needs the table's name.", nameof(query));
+        if (query.Kind == NetBrainDeviceDataKind.CommandOutput && Value(query.Command) is null)
+            throw new ArgumentException("A command output read needs the command.", nameof(query));
+        // The page spells the address parameter IP; its own table and sample are the only witnesses.
+        NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/Devices/DeviceRawData")
+            .Query("hostname", Value(query.Hostname))
+            .Query("IP", Value(query.ManagementIp))
+            .Query("dataType", (int)query.Kind)
+            .Query("tableName", query.Kind == NetBrainDeviceDataKind.DataTable ? query.TableName : null)
+            .Query("vrf", Value(query.Vrf))
+            .Query("cmd", query.Kind == NetBrainDeviceDataKind.CommandOutput ? query.Command : null);
+        return Transport.SendAsync(request, DeviceDataJsonContext.Default.DeviceRawDataEnvelope,
+            reply => new NetBrainDeviceData(device, query.Kind, reply.Content ?? string.Empty, BaselineTime(reply.RetrievalTime)), cancellationToken);
+    }
+
+    /// <summary>Answers the front server that reaches a device (<c>GET /V1/CMDB/Devices/device/FrontServer</c>).</summary>
+    /// <param name="hostname">The device.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The front server.</returns>
+    /// <remarks>
+    /// The page's heading spells the path <c>/Devices/decive/FrontServer</c>; its address line and examples use
+    /// <c>/Devices/device/FrontServer</c>, which this calls (docs/upstream-defects.md, NB-API-005).
+    /// </remarks>
+    public virtual Task<NetBrainDeviceFrontServer> GetFrontServerAsync(string hostname, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(hostname);
+        return Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/Devices/device/FrontServer").Query("hostname", hostname),
+            DeviceDataJsonContext.Default.FrontServerEnvelope, reply => new NetBrainDeviceFrontServer(hostname, reply.Alias, reply.IpOrHostname), cancellationToken);
+    }
+
+    /// <summary>Sends Create Devices Attribute with a table's columns where the family takes them.</summary>
+    private protected Task SendCreateAttributeAsync(NetBrainAttributeDefinition attribute, bool columnsInSubDataType, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(attribute);
+        NetBrainRequest request = NetBrainRequest.Post("/V1/CMDB/Devices/Attributes")
+            .Body(AttributeDefinitionRequest.From(attribute, columnsInSubDataType), DeviceDataJsonContext.Default.AttributeDefinitionRequest);
+        return Transport.SendAsync(request, cancellationToken);
+    }
+
+    /// <summary>Answers a non-blank value, or <see langword="null"/>.</summary>
+    private protected static string? Value(string? text) => string.IsNullOrWhiteSpace(text) ? null : text;
+
+    /// <summary>Reads a baseline time; NetBrain writes <c>0001-01-01T00:00:00</c> when it has none.</summary>
+    private static DateTimeOffset? BaselineTime(string? text) =>
+        DateTimeOffset.TryParse(text, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal, out DateTimeOffset at) && at.Year > 1 ? at : null;
+
     private protected static IReadOnlyList<NetBrainDevice> ToDevices(DevicesEnvelope reply) => [.. (reply.Devices ?? []).Select(d => d.ToDevice())];
 
     private async IAsyncEnumerable<NetBrainDevice> PagesAsync(NetBrainDeviceQuery query, [EnumeratorCancellation] CancellationToken cancellationToken)

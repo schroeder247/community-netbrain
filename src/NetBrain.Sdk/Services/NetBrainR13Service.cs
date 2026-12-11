@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Community.NetBrain.Benchmark;
 using Community.NetBrain.Http;
 
 namespace Community.NetBrain.Services;
@@ -10,13 +11,14 @@ namespace Community.NetBrain.Services;
 /// </summary>
 public class NetBrainR13Service : NetBrainR12Service
 {
+    private readonly NetBrainR13BenchmarkClient _benchmark;
+
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
-    protected NetBrainR13Service()
-    {
-    }
+    protected NetBrainR13Service() => _benchmark = null!;
 
     internal NetBrainR13Service(NetBrainTransport transport)
-        : base(transport, NetBrainServiceVersion.R13)
-    {
-    }
+        : base(transport, NetBrainServiceVersion.R13) => _benchmark = new NetBrainR13BenchmarkClient(transport);
+
+    /// <summary>Gets the benchmark task calls, with the built-in live data and Analysis Plugins a task takes in R13.</summary>
+    public override NetBrainR13BenchmarkClient Benchmark => _benchmark;
 }

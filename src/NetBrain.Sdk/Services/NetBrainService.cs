@@ -2,11 +2,14 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Community.NetBrain.Benchmark;
 using Community.NetBrain.Catalog;
 using Community.NetBrain.DeviceGroups;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Discovery;
 using Community.NetBrain.Http;
+using Community.NetBrain.Interfaces;
+using Community.NetBrain.Modules;
 using Community.NetBrain.Sites;
 using Community.NetBrain.Tenants;
 using Community.NetBrain.Topology;
@@ -28,6 +31,9 @@ public class NetBrainService
     private readonly NetBrainSitesClient _sites;
     private readonly NetBrainTenantsClient _tenants;
     private readonly NetBrainTopologyClient _topology;
+    private readonly NetBrainInterfacesClient _interfaces;
+    private readonly NetBrainModulesClient _modules;
+    private readonly NetBrainBenchmarkClient _benchmark;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainService()
@@ -38,6 +44,9 @@ public class NetBrainService
         _sites = null!;
         _tenants = null!;
         _topology = null!;
+        _interfaces = null!;
+        _modules = null!;
+        _benchmark = null!;
     }
 
     private protected NetBrainService(NetBrainTransport transport, NetBrainServiceVersion version)
@@ -50,6 +59,9 @@ public class NetBrainService
         _sites = new NetBrainSitesClient(transport);
         _tenants = new NetBrainTenantsClient(transport);
         _topology = new NetBrainTopologyClient(transport);
+        _interfaces = new NetBrainInterfacesClient(transport);
+        _modules = new NetBrainModulesClient(transport);
+        _benchmark = new NetBrainBenchmarkClient(transport);
     }
 
     /// <summary>Gets the release family this service talks to.</summary>
@@ -72,6 +84,15 @@ public class NetBrainService
 
     /// <summary>Gets the topology calls.</summary>
     public virtual NetBrainTopologyClient Topology => _topology;
+
+    /// <summary>Gets the calls on devices' interfaces and their attributes.</summary>
+    public virtual NetBrainInterfacesClient Interfaces => _interfaces;
+
+    /// <summary>Gets the calls on devices' modules and their attributes.</summary>
+    public virtual NetBrainModulesClient Modules => _modules;
+
+    /// <summary>Gets the benchmark task calls.</summary>
+    public virtual NetBrainBenchmarkClient Benchmark => _benchmark;
 
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This service was made for a mock; override the members the test uses.");

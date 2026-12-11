@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Community.NetBrain.Devices;
 using Community.NetBrain.Http;
 using Community.NetBrain.Topology;
 
@@ -12,9 +13,14 @@ namespace Community.NetBrain.Services;
 public class NetBrainR12Service : NetBrainR11Service
 {
     private readonly NetBrainR12TopologyClient _topology;
+    private readonly NetBrainR12DevicesClient _devices;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
-    protected NetBrainR12Service() => _topology = null!;
+    protected NetBrainR12Service()
+    {
+        _topology = null!;
+        _devices = null!;
+    }
 
     internal NetBrainR12Service(NetBrainTransport transport)
         : this(transport, NetBrainServiceVersion.R12)
@@ -22,8 +28,15 @@ public class NetBrainR12Service : NetBrainR11Service
     }
 
     private protected NetBrainR12Service(NetBrainTransport transport, NetBrainServiceVersion version)
-        : base(transport, version) => _topology = new NetBrainR12TopologyClient(transport);
+        : base(transport, version)
+    {
+        _topology = new NetBrainR12TopologyClient(transport);
+        _devices = new NetBrainR12DevicesClient(transport);
+    }
 
     /// <summary>Gets the topology calls, with neighbors and the One-IP table.</summary>
     public override NetBrainR12TopologyClient Topology => _topology;
+
+    /// <summary>Gets the device inventory calls, with the current baseline's data tables.</summary>
+    public override NetBrainR12DevicesClient Devices => _devices;
 }

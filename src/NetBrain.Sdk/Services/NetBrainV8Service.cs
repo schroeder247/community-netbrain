@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Community.NetBrain.Benchmark;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Http;
 
@@ -11,13 +12,25 @@ namespace Community.NetBrain.Services;
 public class NetBrainV8Service : NetBrainService
 {
     private readonly NetBrainV8DevicesClient _devices;
+    private readonly NetBrainV8BenchmarkClient _benchmark;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
-    protected NetBrainV8Service() => _devices = null!;
+    protected NetBrainV8Service()
+    {
+        _devices = null!;
+        _benchmark = null!;
+    }
 
     internal NetBrainV8Service(NetBrainTransport transport)
-        : base(transport, NetBrainServiceVersion.V8) => _devices = new NetBrainV8DevicesClient(transport);
+        : base(transport, NetBrainServiceVersion.V8)
+    {
+        _devices = new NetBrainV8DevicesClient(transport);
+        _benchmark = new NetBrainV8BenchmarkClient(transport);
+    }
 
     /// <summary>Gets the device inventory calls, in their 8.x form.</summary>
     public override NetBrainV8DevicesClient Devices => _devices;
+
+    /// <summary>Gets the benchmark task calls, in their 8.x form.</summary>
+    public override NetBrainV8BenchmarkClient Benchmark => _benchmark;
 }

@@ -3,23 +3,27 @@
 using Community.NetBrain.Devices;
 using Community.NetBrain.Http;
 using Community.NetBrain.Topology;
+using Community.NetBrain.Users;
 
 namespace Community.NetBrain.Services;
 
 /// <summary>
 /// The service for R12 to R12.3a: R11's, with what R12 added (OAuth 2.0 and Token User sign-in, the neighbor and
-/// One-IP topology calls in their R12 shape, AAM, ADT and more through <see cref="NetBrainService.SendAsync"/>).
+/// One-IP topology calls in their R12 shape, external authentication from R12.3, AAM, ADT and more through
+/// <see cref="NetBrainService.SendAsync"/>).
 /// </summary>
 public class NetBrainR12Service : NetBrainR11Service
 {
     private readonly NetBrainR12TopologyClient _topology;
     private readonly NetBrainR12DevicesClient _devices;
+    private readonly NetBrainExternalAuthenticationClient _externalAuthentication;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainR12Service()
     {
         _topology = null!;
         _devices = null!;
+        _externalAuthentication = null!;
     }
 
     internal NetBrainR12Service(NetBrainTransport transport)
@@ -32,6 +36,7 @@ public class NetBrainR12Service : NetBrainR11Service
     {
         _topology = new NetBrainR12TopologyClient(transport);
         _devices = new NetBrainR12DevicesClient(transport);
+        _externalAuthentication = new NetBrainExternalAuthenticationClient(transport);
     }
 
     /// <summary>Gets the topology calls, with neighbors and the One-IP table.</summary>
@@ -39,4 +44,7 @@ public class NetBrainR12Service : NetBrainR11Service
 
     /// <summary>Gets the device inventory calls, with the current baseline's data tables.</summary>
     public override NetBrainR12DevicesClient Devices => _devices;
+
+    /// <summary>Gets the external authentication calls (AD and LDAP servers; NetBrain documents them from R12.3).</summary>
+    public virtual NetBrainExternalAuthenticationClient ExternalAuthentication => _externalAuthentication;
 }

@@ -4,19 +4,21 @@ using Community.NetBrain.Benchmark;
 using Community.NetBrain.Http;
 using Community.NetBrain.Paths;
 using Community.NetBrain.Sites;
+using Community.NetBrain.Users;
 
 namespace Community.NetBrain.Services;
 
 /// <summary>
 /// The service for R10.1 to R11.1b, the base of the modern line: every later family's service derives from it. R10.1 is
 /// NetBrain's one breaking release (tenants and domains on <c>/V3</c>; Calculate Path, Shared Device Settings and
-/// Trigger Run redesigned; TAF added).
+/// Trigger Run redesigned; TAF added). R11.1a added the sync of AD and LDAP users.
 /// </summary>
 public class NetBrainR11Service : NetBrainService
 {
     private readonly NetBrainR11SitesClient _sites;
     private readonly NetBrainR11BenchmarkClient _benchmark;
     private readonly NetBrainR11PathsClient _paths;
+    private readonly NetBrainR11UsersClient _users;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainR11Service()
@@ -24,6 +26,7 @@ public class NetBrainR11Service : NetBrainService
         _sites = null!;
         _benchmark = null!;
         _paths = null!;
+        _users = null!;
     }
 
     internal NetBrainR11Service(NetBrainTransport transport)
@@ -37,6 +40,7 @@ public class NetBrainR11Service : NetBrainService
         _sites = new NetBrainR11SitesClient(transport);
         _benchmark = new NetBrainR11BenchmarkClient(transport);
         _paths = new NetBrainR11PathsClient(transport);
+        _users = new NetBrainR11UsersClient(transport);
     }
 
     /// <summary>Gets the site calls, with site properties and dynamic search (R11.1a and later).</summary>
@@ -47,4 +51,7 @@ public class NetBrainR11Service : NetBrainService
 
     /// <summary>Gets the path calculation calls, with a calculation's state, waiting for it, and Path Browser.</summary>
     public override NetBrainR11PathsClient Paths => _paths;
+
+    /// <summary>Gets the user calls, with the sync of AD and LDAP users.</summary>
+    public override NetBrainR11UsersClient Users => _users;
 }

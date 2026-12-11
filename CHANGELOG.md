@@ -19,6 +19,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   on R10.1 and later; `Maps` exports and deletes maps; `Triggers` runs an API stub with one typed map per documented
   mode; and the cmdlets `Resolve-NBGateway`, `Start-`, `Get-` and `Stop-NBPathCalculation`, `Get-NBSavedPath`,
   `Export-NBMap`, `Remove-NBMap` and `Invoke-NBTrigger`.
+- **Users, roles, device access policies and external authentication**: `NetBrainService.Users` (accounts and usage reports; AD and LDAP sync from R11), `.Roles` and `.DeviceAccessPolicies` (policies and who holds them), and `NetBrainR12Service.ExternalAuthentication` on NetBrain's misspelled `ExternalAuthtication` path (sent once more under the corrected spelling on HTTP 404); 23 cmdlets from `Get-NBUser` to `Find-NBExternalGroup`, secrets taken only as `SecureString` or `PSCredential` and never printed.
 
 ## [0.1.0-alpha.1] - 2026-12-11
 

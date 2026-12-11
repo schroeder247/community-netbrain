@@ -16,6 +16,7 @@ using Community.NetBrain.Sites;
 using Community.NetBrain.Tenants;
 using Community.NetBrain.Topology;
 using Community.NetBrain.Triggers;
+using Community.NetBrain.Users;
 
 namespace Community.NetBrain.Services;
 
@@ -40,6 +41,9 @@ public class NetBrainService
     private readonly NetBrainPathsClient _paths;
     private readonly NetBrainMapsClient _maps;
     private readonly NetBrainTriggersClient _triggers;
+    private readonly NetBrainUsersClient _users;
+    private readonly NetBrainRolesClient _roles;
+    private readonly NetBrainDeviceAccessPoliciesClient _deviceAccessPolicies;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainService()
@@ -56,6 +60,9 @@ public class NetBrainService
         _paths = null!;
         _maps = null!;
         _triggers = null!;
+        _users = null!;
+        _roles = null!;
+        _deviceAccessPolicies = null!;
     }
 
     private protected NetBrainService(NetBrainTransport transport, NetBrainServiceVersion version)
@@ -74,6 +81,9 @@ public class NetBrainService
         _paths = new NetBrainPathsClient(transport);
         _maps = new NetBrainMapsClient(transport);
         _triggers = new NetBrainTriggersClient(transport);
+        _users = new NetBrainUsersClient(transport);
+        _roles = new NetBrainRolesClient(transport);
+        _deviceAccessPolicies = new NetBrainDeviceAccessPoliciesClient(transport);
     }
 
     /// <summary>Gets the release family this service talks to.</summary>
@@ -114,6 +124,15 @@ public class NetBrainService
 
     /// <summary>Gets the triggered diagnosis call.</summary>
     public virtual NetBrainTriggersClient Triggers => _triggers;
+
+    /// <summary>Gets the user account and usage report calls.</summary>
+    public virtual NetBrainUsersClient Users => _users;
+
+    /// <summary>Gets the role calls.</summary>
+    public virtual NetBrainRolesClient Roles => _roles;
+
+    /// <summary>Gets the device access policy calls.</summary>
+    public virtual NetBrainDeviceAccessPoliciesClient DeviceAccessPolicies => _deviceAccessPolicies;
 
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This service was made for a mock; override the members the test uses.");

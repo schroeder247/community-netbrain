@@ -1443,6 +1443,387 @@ Community.NetBrain.Triggers.NetBrainTriggerSiteMap.NetBrainTriggerSiteMap(string
 Community.NetBrain.Triggers.NetBrainTriggerStubMode
 Community.NetBrain.Triggers.NetBrainTriggerStubMode.OnDemand = 1 -> Community.NetBrain.Triggers.NetBrainTriggerStubMode
 Community.NetBrain.Triggers.NetBrainTriggerStubMode.RealTime = 0 -> Community.NetBrain.Triggers.NetBrainTriggerStubMode
+Community.NetBrain.Users.NetBrainAuthenticationType
+Community.NetBrain.Users.NetBrainAuthenticationType.ActiveDirectory = 1 -> Community.NetBrain.Users.NetBrainAuthenticationType
+Community.NetBrain.Users.NetBrainAuthenticationType.Ldap = 2 -> Community.NetBrain.Users.NetBrainAuthenticationType
+Community.NetBrain.Users.NetBrainAuthenticationType.Local = 0 -> Community.NetBrain.Users.NetBrainAuthenticationType
+Community.NetBrain.Users.NetBrainAuthenticationType.PortalAutoCreate = -1 -> Community.NetBrain.Users.NetBrainAuthenticationType
+Community.NetBrain.Users.NetBrainAuthenticationType.Saml = 4 -> Community.NetBrain.Users.NetBrainAuthenticationType
+Community.NetBrain.Users.NetBrainAuthenticationType.Tacacs = 3 -> Community.NetBrain.Users.NetBrainAuthenticationType
+Community.NetBrain.Users.NetBrainAuthenticationType.Token = -2 -> Community.NetBrain.Users.NetBrainAuthenticationType
+Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient
+Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.NetBrainDeviceAccessPoliciesClient() -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.<Clone>$() -> Community.NetBrain.Users.NetBrainDeviceAccessPolicy!
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Description.get -> string?
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Description.init -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Equals(Community.NetBrain.Users.NetBrainDeviceAccessPolicy? other) -> bool
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Id.get -> string!
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Id.init -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Name.get -> string!
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Name.init -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.NetBrainDeviceAccessPolicy() -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Privileges.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainDeviceAccessPrivilege>!
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Privileges.init -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Scope.get -> Community.NetBrain.Users.NetBrainDeviceAccessScope?
+Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Scope.init -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.<Clone>$() -> Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition!
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Deconstruct(out string! Name, out System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainDeviceAccessPrivilege>! Privileges) -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Description.get -> string?
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Description.init -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Equals(Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition? other) -> bool
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Name.get -> string!
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Name.init -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.NetBrainDeviceAccessPolicyDefinition(string! Name, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainDeviceAccessPrivilege>! Privileges) -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Privileges.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainDeviceAccessPrivilege>!
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Privileges.init -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.SiteIds.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.SiteIds.init -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.SitePaths.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.SitePaths.init -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPrivilege
+Community.NetBrain.Users.NetBrainDeviceAccessPrivilege.ExecuteNetworkChange = 2 -> Community.NetBrain.Users.NetBrainDeviceAccessPrivilege
+Community.NetBrain.Users.NetBrainDeviceAccessPrivilege.None = 0 -> Community.NetBrain.Users.NetBrainDeviceAccessPrivilege
+Community.NetBrain.Users.NetBrainDeviceAccessPrivilege.ViewData = 1 -> Community.NetBrain.Users.NetBrainDeviceAccessPrivilege
+Community.NetBrain.Users.NetBrainDeviceAccessScope
+Community.NetBrain.Users.NetBrainDeviceAccessScope.<Clone>$() -> Community.NetBrain.Users.NetBrainDeviceAccessScope!
+Community.NetBrain.Users.NetBrainDeviceAccessScope.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainDeviceAccessScope.Equals(Community.NetBrain.Users.NetBrainDeviceAccessScope? other) -> bool
+Community.NetBrain.Users.NetBrainDeviceAccessScope.NetBrainDeviceAccessScope() -> void
+Community.NetBrain.Users.NetBrainDeviceAccessScope.SiteIds.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.Users.NetBrainDeviceAccessScope.SiteIds.init -> void
+Community.NetBrain.Users.NetBrainDeviceAccessScope.Type.get -> Community.NetBrain.Users.NetBrainDeviceAccessScopeType
+Community.NetBrain.Users.NetBrainDeviceAccessScope.Type.init -> void
+Community.NetBrain.Users.NetBrainDeviceAccessScopeType
+Community.NetBrain.Users.NetBrainDeviceAccessScopeType.AllDevices = 0 -> Community.NetBrain.Users.NetBrainDeviceAccessScopeType
+Community.NetBrain.Users.NetBrainDeviceAccessScopeType.Sites = 1 -> Community.NetBrain.Users.NetBrainDeviceAccessScopeType
+Community.NetBrain.Users.NetBrainExternalAttributeMapping
+Community.NetBrain.Users.NetBrainExternalAttributeMapping.<Clone>$() -> Community.NetBrain.Users.NetBrainExternalAttributeMapping!
+Community.NetBrain.Users.NetBrainExternalAttributeMapping.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainExternalAttributeMapping.Enabled.get -> bool
+Community.NetBrain.Users.NetBrainExternalAttributeMapping.Enabled.init -> void
+Community.NetBrain.Users.NetBrainExternalAttributeMapping.Equals(Community.NetBrain.Users.NetBrainExternalAttributeMapping? other) -> bool
+Community.NetBrain.Users.NetBrainExternalAttributeMapping.MappingAttribute.get -> string?
+Community.NetBrain.Users.NetBrainExternalAttributeMapping.MappingAttribute.init -> void
+Community.NetBrain.Users.NetBrainExternalAttributeMapping.Name.get -> string!
+Community.NetBrain.Users.NetBrainExternalAttributeMapping.Name.init -> void
+Community.NetBrain.Users.NetBrainExternalAttributeMapping.NetBrainExternalAttributeMapping() -> void
+Community.NetBrain.Users.NetBrainExternalAuthentication
+Community.NetBrain.Users.NetBrainExternalAuthentication.<Clone>$() -> Community.NetBrain.Users.NetBrainExternalAuthentication!
+Community.NetBrain.Users.NetBrainExternalAuthentication.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainExternalAuthentication.Alias.get -> string!
+Community.NetBrain.Users.NetBrainExternalAuthentication.Alias.init -> void
+Community.NetBrain.Users.NetBrainExternalAuthentication.Description.get -> string?
+Community.NetBrain.Users.NetBrainExternalAuthentication.Description.init -> void
+Community.NetBrain.Users.NetBrainExternalAuthentication.DisplayServerName.get -> string?
+Community.NetBrain.Users.NetBrainExternalAuthentication.DisplayServerName.init -> void
+Community.NetBrain.Users.NetBrainExternalAuthentication.Enabled.get -> bool?
+Community.NetBrain.Users.NetBrainExternalAuthentication.Enabled.init -> void
+Community.NetBrain.Users.NetBrainExternalAuthentication.Equals(Community.NetBrain.Users.NetBrainExternalAuthentication? other) -> bool
+Community.NetBrain.Users.NetBrainExternalAuthentication.Id.get -> string?
+Community.NetBrain.Users.NetBrainExternalAuthentication.Id.init -> void
+Community.NetBrain.Users.NetBrainExternalAuthentication.NeedsUpdate.get -> bool?
+Community.NetBrain.Users.NetBrainExternalAuthentication.NeedsUpdate.init -> void
+Community.NetBrain.Users.NetBrainExternalAuthentication.NetBrainExternalAuthentication() -> void
+Community.NetBrain.Users.NetBrainExternalAuthentication.Server.get -> Community.NetBrain.Users.NetBrainExternalServer!
+Community.NetBrain.Users.NetBrainExternalAuthentication.Server.init -> void
+Community.NetBrain.Users.NetBrainExternalAuthentication.Type.get -> Community.NetBrain.Users.NetBrainAuthenticationType
+Community.NetBrain.Users.NetBrainExternalAuthentication.Type.init -> void
+Community.NetBrain.Users.NetBrainExternalAuthenticationClient
+Community.NetBrain.Users.NetBrainExternalAuthenticationClient.NetBrainExternalAuthenticationClient() -> void
+Community.NetBrain.Users.NetBrainExternalConnectType
+Community.NetBrain.Users.NetBrainExternalConnectType.Regular = 0 -> Community.NetBrain.Users.NetBrainExternalConnectType
+Community.NetBrain.Users.NetBrainExternalConnectType.Ssl = 1 -> Community.NetBrain.Users.NetBrainExternalConnectType
+Community.NetBrain.Users.NetBrainExternalGroup
+Community.NetBrain.Users.NetBrainExternalGroup.<Clone>$() -> Community.NetBrain.Users.NetBrainExternalGroup!
+Community.NetBrain.Users.NetBrainExternalGroup.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainExternalGroup.Equals(Community.NetBrain.Users.NetBrainExternalGroup? other) -> bool
+Community.NetBrain.Users.NetBrainExternalGroup.GroupName.get -> string?
+Community.NetBrain.Users.NetBrainExternalGroup.GroupName.init -> void
+Community.NetBrain.Users.NetBrainExternalGroup.Id.get -> string?
+Community.NetBrain.Users.NetBrainExternalGroup.Id.init -> void
+Community.NetBrain.Users.NetBrainExternalGroup.IsSystemAdmin.get -> bool?
+Community.NetBrain.Users.NetBrainExternalGroup.IsSystemAdmin.init -> void
+Community.NetBrain.Users.NetBrainExternalGroup.IsSystemManager.get -> bool?
+Community.NetBrain.Users.NetBrainExternalGroup.IsSystemManager.init -> void
+Community.NetBrain.Users.NetBrainExternalGroup.IsUserManager.get -> bool?
+Community.NetBrain.Users.NetBrainExternalGroup.IsUserManager.init -> void
+Community.NetBrain.Users.NetBrainExternalGroup.Name.get -> string!
+Community.NetBrain.Users.NetBrainExternalGroup.Name.init -> void
+Community.NetBrain.Users.NetBrainExternalGroup.NetBrainExternalGroup() -> void
+Community.NetBrain.Users.NetBrainExternalGroup.Path.get -> string?
+Community.NetBrain.Users.NetBrainExternalGroup.Path.init -> void
+Community.NetBrain.Users.NetBrainExternalGroup.PortalOnly.get -> bool?
+Community.NetBrain.Users.NetBrainExternalGroup.PortalOnly.init -> void
+Community.NetBrain.Users.NetBrainExternalGroup.SystemRoles.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Community.NetBrain.Users.NetBrainExternalGroup.SystemRoles.init -> void
+Community.NetBrain.Users.NetBrainExternalGroup.Tenants.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainExternalGroupTenant!>?
+Community.NetBrain.Users.NetBrainExternalGroup.Tenants.init -> void
+Community.NetBrain.Users.NetBrainExternalGroupDomain
+Community.NetBrain.Users.NetBrainExternalGroupDomain.<Clone>$() -> Community.NetBrain.Users.NetBrainExternalGroupDomain!
+Community.NetBrain.Users.NetBrainExternalGroupDomain.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainExternalGroupDomain.DevicePolicies.get -> System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>?
+Community.NetBrain.Users.NetBrainExternalGroupDomain.DevicePolicies.init -> void
+Community.NetBrain.Users.NetBrainExternalGroupDomain.Equals(Community.NetBrain.Users.NetBrainExternalGroupDomain? other) -> bool
+Community.NetBrain.Users.NetBrainExternalGroupDomain.Id.get -> string!
+Community.NetBrain.Users.NetBrainExternalGroupDomain.Id.init -> void
+Community.NetBrain.Users.NetBrainExternalGroupDomain.NetBrainExternalGroupDomain() -> void
+Community.NetBrain.Users.NetBrainExternalGroupDomain.Roles.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Community.NetBrain.Users.NetBrainExternalGroupDomain.Roles.init -> void
+Community.NetBrain.Users.NetBrainExternalGroupMatch
+Community.NetBrain.Users.NetBrainExternalGroupMatch.<Clone>$() -> Community.NetBrain.Users.NetBrainExternalGroupMatch!
+Community.NetBrain.Users.NetBrainExternalGroupMatch.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainExternalGroupMatch.Equals(Community.NetBrain.Users.NetBrainExternalGroupMatch? other) -> bool
+Community.NetBrain.Users.NetBrainExternalGroupMatch.Name.get -> string!
+Community.NetBrain.Users.NetBrainExternalGroupMatch.Name.init -> void
+Community.NetBrain.Users.NetBrainExternalGroupMatch.NetBrainExternalGroupMatch() -> void
+Community.NetBrain.Users.NetBrainExternalGroupMatch.Path.get -> string?
+Community.NetBrain.Users.NetBrainExternalGroupMatch.Path.init -> void
+Community.NetBrain.Users.NetBrainExternalGroupMatch.PortalOnly.get -> bool
+Community.NetBrain.Users.NetBrainExternalGroupMatch.PortalOnly.init -> void
+Community.NetBrain.Users.NetBrainExternalGroupMatch.SystemRoles.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.Users.NetBrainExternalGroupMatch.SystemRoles.init -> void
+Community.NetBrain.Users.NetBrainExternalGroupTenant
+Community.NetBrain.Users.NetBrainExternalGroupTenant.<Clone>$() -> Community.NetBrain.Users.NetBrainExternalGroupTenant!
+Community.NetBrain.Users.NetBrainExternalGroupTenant.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainExternalGroupTenant.Domains.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainExternalGroupDomain!>?
+Community.NetBrain.Users.NetBrainExternalGroupTenant.Domains.init -> void
+Community.NetBrain.Users.NetBrainExternalGroupTenant.Equals(Community.NetBrain.Users.NetBrainExternalGroupTenant? other) -> bool
+Community.NetBrain.Users.NetBrainExternalGroupTenant.Id.get -> string!
+Community.NetBrain.Users.NetBrainExternalGroupTenant.Id.init -> void
+Community.NetBrain.Users.NetBrainExternalGroupTenant.NetBrainExternalGroupTenant() -> void
+Community.NetBrain.Users.NetBrainExternalGroupTenant.Roles.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Community.NetBrain.Users.NetBrainExternalGroupTenant.Roles.init -> void
+Community.NetBrain.Users.NetBrainExternalServer
+Community.NetBrain.Users.NetBrainExternalServer.<Clone>$() -> Community.NetBrain.Users.NetBrainExternalServer!
+Community.NetBrain.Users.NetBrainExternalServer.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainExternalServer.Address.get -> string!
+Community.NetBrain.Users.NetBrainExternalServer.Address.init -> void
+Community.NetBrain.Users.NetBrainExternalServer.AdvancedSettings.get -> System.Text.Json.JsonElement?
+Community.NetBrain.Users.NetBrainExternalServer.AdvancedSettings.init -> void
+Community.NetBrain.Users.NetBrainExternalServer.AttributeMappings.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainExternalAttributeMapping!>?
+Community.NetBrain.Users.NetBrainExternalServer.AttributeMappings.init -> void
+Community.NetBrain.Users.NetBrainExternalServer.ConnectName.get -> string?
+Community.NetBrain.Users.NetBrainExternalServer.ConnectName.init -> void
+Community.NetBrain.Users.NetBrainExternalServer.ConnectPassword.get -> string?
+Community.NetBrain.Users.NetBrainExternalServer.ConnectPassword.init -> void
+Community.NetBrain.Users.NetBrainExternalServer.ConnectType.get -> Community.NetBrain.Users.NetBrainExternalConnectType
+Community.NetBrain.Users.NetBrainExternalServer.ConnectType.init -> void
+Community.NetBrain.Users.NetBrainExternalServer.Equals(Community.NetBrain.Users.NetBrainExternalServer? other) -> bool
+Community.NetBrain.Users.NetBrainExternalServer.GroupRoot.get -> string?
+Community.NetBrain.Users.NetBrainExternalServer.GroupRoot.init -> void
+Community.NetBrain.Users.NetBrainExternalServer.Groups.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainExternalGroup!>?
+Community.NetBrain.Users.NetBrainExternalServer.Groups.init -> void
+Community.NetBrain.Users.NetBrainExternalServer.NetBrainExternalServer() -> void
+Community.NetBrain.Users.NetBrainExternalServer.Port.get -> int?
+Community.NetBrain.Users.NetBrainExternalServer.Port.init -> void
+Community.NetBrain.Users.NetBrainExternalServer.UserRoot.get -> string?
+Community.NetBrain.Users.NetBrainExternalServer.UserRoot.init -> void
+Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainPrivilege.AccessLiveNetwork = 15 -> Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainPrivilege.CreateNetworkChange = 23 -> Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainPrivilege.DeviceManagement = 6 -> Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainPrivilege.DiscoverAndTuneDevices = 9 -> Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainPrivilege.DomainManagement = 2 -> Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainPrivilege.ExecuteNetworkChange = 24 -> Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainPrivilege.ManageDeviceSettings = 20 -> Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainPrivilege.ManageNetworkSettings = 21 -> Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainPrivilege.None = 0 -> Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainPrivilege.ScheduleBenchmark = 11 -> Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainPrivilege.SharedDeviceGroupManagement = 7 -> Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainPrivilege.SharePolicyManagement = 5 -> Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainPrivilege.SiteManagement = 8 -> Community.NetBrain.Users.NetBrainPrivilege
+Community.NetBrain.Users.NetBrainR11UsersClient
+Community.NetBrain.Users.NetBrainR11UsersClient.NetBrainR11UsersClient() -> void
+Community.NetBrain.Users.NetBrainRole
+Community.NetBrain.Users.NetBrainRole.<Clone>$() -> Community.NetBrain.Users.NetBrainRole!
+Community.NetBrain.Users.NetBrainRole.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainRole.Description.get -> string?
+Community.NetBrain.Users.NetBrainRole.Description.init -> void
+Community.NetBrain.Users.NetBrainRole.Equals(Community.NetBrain.Users.NetBrainRole? other) -> bool
+Community.NetBrain.Users.NetBrainRole.Name.get -> string!
+Community.NetBrain.Users.NetBrainRole.Name.init -> void
+Community.NetBrain.Users.NetBrainRole.NetBrainRole() -> void
+Community.NetBrain.Users.NetBrainRole.Privileges.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.Users.NetBrainRole.Privileges.init -> void
+Community.NetBrain.Users.NetBrainRolesClient
+Community.NetBrain.Users.NetBrainRolesClient.NetBrainRolesClient() -> void
+Community.NetBrain.Users.NetBrainUser
+Community.NetBrain.Users.NetBrainUser.<Clone>$() -> Community.NetBrain.Users.NetBrainUser!
+Community.NetBrain.Users.NetBrainUser.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainUser.AllowChangePassword.get -> bool?
+Community.NetBrain.Users.NetBrainUser.AllowChangePassword.init -> void
+Community.NetBrain.Users.NetBrainUser.AuthenticationType.get -> Community.NetBrain.Users.NetBrainAuthenticationType?
+Community.NetBrain.Users.NetBrainUser.AuthenticationType.init -> void
+Community.NetBrain.Users.NetBrainUser.CreationTime.get -> System.DateTimeOffset?
+Community.NetBrain.Users.NetBrainUser.CreationTime.init -> void
+Community.NetBrain.Users.NetBrainUser.DeactivatedTime.get -> string?
+Community.NetBrain.Users.NetBrainUser.DeactivatedTime.init -> void
+Community.NetBrain.Users.NetBrainUser.Department.get -> string?
+Community.NetBrain.Users.NetBrainUser.Department.init -> void
+Community.NetBrain.Users.NetBrainUser.Description.get -> string?
+Community.NetBrain.Users.NetBrainUser.Description.init -> void
+Community.NetBrain.Users.NetBrainUser.Email.get -> string?
+Community.NetBrain.Users.NetBrainUser.Email.init -> void
+Community.NetBrain.Users.NetBrainUser.Equals(Community.NetBrain.Users.NetBrainUser? other) -> bool
+Community.NetBrain.Users.NetBrainUser.FirstName.get -> string?
+Community.NetBrain.Users.NetBrainUser.FirstName.init -> void
+Community.NetBrain.Users.NetBrainUser.IsSystemAdmin.get -> bool?
+Community.NetBrain.Users.NetBrainUser.IsSystemAdmin.init -> void
+Community.NetBrain.Users.NetBrainUser.IsSystemManager.get -> bool?
+Community.NetBrain.Users.NetBrainUser.IsSystemManager.init -> void
+Community.NetBrain.Users.NetBrainUser.IsUserManager.get -> bool?
+Community.NetBrain.Users.NetBrainUser.IsUserManager.init -> void
+Community.NetBrain.Users.NetBrainUser.LastName.get -> string?
+Community.NetBrain.Users.NetBrainUser.LastName.init -> void
+Community.NetBrain.Users.NetBrainUser.LastUpdateTime.get -> System.DateTimeOffset?
+Community.NetBrain.Users.NetBrainUser.LastUpdateTime.init -> void
+Community.NetBrain.Users.NetBrainUser.NetBrainUser() -> void
+Community.NetBrain.Users.NetBrainUser.PhoneNumber.get -> string?
+Community.NetBrain.Users.NetBrainUser.PhoneNumber.init -> void
+Community.NetBrain.Users.NetBrainUser.Status.get -> Community.NetBrain.Users.NetBrainUserStatus
+Community.NetBrain.Users.NetBrainUser.Status.init -> void
+Community.NetBrain.Users.NetBrainUser.Tenants.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserTenant!>!
+Community.NetBrain.Users.NetBrainUser.Tenants.init -> void
+Community.NetBrain.Users.NetBrainUser.UserName.get -> string!
+Community.NetBrain.Users.NetBrainUser.UserName.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition
+Community.NetBrain.Users.NetBrainUserDefinition.<Clone>$() -> Community.NetBrain.Users.NetBrainUserDefinition!
+Community.NetBrain.Users.NetBrainUserDefinition.AllowChangePassword.get -> bool?
+Community.NetBrain.Users.NetBrainUserDefinition.AllowChangePassword.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition.AuthenticationServer.get -> string?
+Community.NetBrain.Users.NetBrainUserDefinition.AuthenticationServer.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition.DeactivatedTime.get -> string?
+Community.NetBrain.Users.NetBrainUserDefinition.DeactivatedTime.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition.Deconstruct(out string! UserName, out string! Email, out string! FirstName, out string! LastName) -> void
+Community.NetBrain.Users.NetBrainUserDefinition.Department.get -> string?
+Community.NetBrain.Users.NetBrainUserDefinition.Department.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition.Description.get -> string?
+Community.NetBrain.Users.NetBrainUserDefinition.Description.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition.Email.get -> string!
+Community.NetBrain.Users.NetBrainUserDefinition.Email.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition.Equals(Community.NetBrain.Users.NetBrainUserDefinition? other) -> bool
+Community.NetBrain.Users.NetBrainUserDefinition.ExternalUserIdentity.get -> string?
+Community.NetBrain.Users.NetBrainUserDefinition.ExternalUserIdentity.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition.FirstName.get -> string!
+Community.NetBrain.Users.NetBrainUserDefinition.FirstName.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition.IsSystemAdmin.get -> bool?
+Community.NetBrain.Users.NetBrainUserDefinition.IsSystemAdmin.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition.LastName.get -> string!
+Community.NetBrain.Users.NetBrainUserDefinition.LastName.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition.NetBrainUserDefinition(string! UserName, string! Email, string! FirstName, string! LastName) -> void
+Community.NetBrain.Users.NetBrainUserDefinition.Password.get -> string?
+Community.NetBrain.Users.NetBrainUserDefinition.Password.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition.PhoneNumber.get -> string?
+Community.NetBrain.Users.NetBrainUserDefinition.PhoneNumber.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition.Tenants.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserTenantAccess!>?
+Community.NetBrain.Users.NetBrainUserDefinition.Tenants.init -> void
+Community.NetBrain.Users.NetBrainUserDefinition.UserName.get -> string!
+Community.NetBrain.Users.NetBrainUserDefinition.UserName.init -> void
+Community.NetBrain.Users.NetBrainUserDomain
+Community.NetBrain.Users.NetBrainUserDomain.<Clone>$() -> Community.NetBrain.Users.NetBrainUserDomain!
+Community.NetBrain.Users.NetBrainUserDomain.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainUserDomain.Equals(Community.NetBrain.Users.NetBrainUserDomain? other) -> bool
+Community.NetBrain.Users.NetBrainUserDomain.Id.get -> string!
+Community.NetBrain.Users.NetBrainUserDomain.Id.init -> void
+Community.NetBrain.Users.NetBrainUserDomain.Name.get -> string?
+Community.NetBrain.Users.NetBrainUserDomain.Name.init -> void
+Community.NetBrain.Users.NetBrainUserDomain.NetBrainUserDomain() -> void
+Community.NetBrain.Users.NetBrainUserDomain.Roles.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.Users.NetBrainUserDomain.Roles.init -> void
+Community.NetBrain.Users.NetBrainUserDomainAccess
+Community.NetBrain.Users.NetBrainUserDomainAccess.<Clone>$() -> Community.NetBrain.Users.NetBrainUserDomainAccess!
+Community.NetBrain.Users.NetBrainUserDomainAccess.DomainName.get -> string!
+Community.NetBrain.Users.NetBrainUserDomainAccess.DomainName.init -> void
+Community.NetBrain.Users.NetBrainUserDomainAccess.DomainRoles.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.Users.NetBrainUserDomainAccess.DomainRoles.init -> void
+Community.NetBrain.Users.NetBrainUserDomainAccess.Equals(Community.NetBrain.Users.NetBrainUserDomainAccess? other) -> bool
+Community.NetBrain.Users.NetBrainUserDomainAccess.NetBrainUserDomainAccess() -> void
+Community.NetBrain.Users.NetBrainUserReference
+Community.NetBrain.Users.NetBrainUserReference.<Clone>$() -> Community.NetBrain.Users.NetBrainUserReference!
+Community.NetBrain.Users.NetBrainUserReference.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainUserReference.AuthenticationServer.get -> string?
+Community.NetBrain.Users.NetBrainUserReference.AuthenticationServer.init -> void
+Community.NetBrain.Users.NetBrainUserReference.Equals(Community.NetBrain.Users.NetBrainUserReference? other) -> bool
+Community.NetBrain.Users.NetBrainUserReference.NetBrainUserReference() -> void
+Community.NetBrain.Users.NetBrainUserReference.UserName.get -> string!
+Community.NetBrain.Users.NetBrainUserReference.UserName.init -> void
+Community.NetBrain.Users.NetBrainUsersClient
+Community.NetBrain.Users.NetBrainUsersClient.NetBrainUsersClient() -> void
+Community.NetBrain.Users.NetBrainUserSession
+Community.NetBrain.Users.NetBrainUserSession.<Clone>$() -> Community.NetBrain.Users.NetBrainUserSession!
+Community.NetBrain.Users.NetBrainUserSession.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainUserSession.DomainName.get -> string?
+Community.NetBrain.Users.NetBrainUserSession.DomainName.init -> void
+Community.NetBrain.Users.NetBrainUserSession.Duration.get -> string?
+Community.NetBrain.Users.NetBrainUserSession.Duration.init -> void
+Community.NetBrain.Users.NetBrainUserSession.Equals(Community.NetBrain.Users.NetBrainUserSession? other) -> bool
+Community.NetBrain.Users.NetBrainUserSession.IpAddress.get -> string?
+Community.NetBrain.Users.NetBrainUserSession.IpAddress.init -> void
+Community.NetBrain.Users.NetBrainUserSession.LoginTime.get -> string?
+Community.NetBrain.Users.NetBrainUserSession.LoginTime.init -> void
+Community.NetBrain.Users.NetBrainUserSession.LogoutTime.get -> string?
+Community.NetBrain.Users.NetBrainUserSession.LogoutTime.init -> void
+Community.NetBrain.Users.NetBrainUserSession.MachineName.get -> string?
+Community.NetBrain.Users.NetBrainUserSession.MachineName.init -> void
+Community.NetBrain.Users.NetBrainUserSession.NetBrainUserSession() -> void
+Community.NetBrain.Users.NetBrainUserSession.SeatLicenseFailures.get -> long
+Community.NetBrain.Users.NetBrainUserSession.SeatLicenseFailures.init -> void
+Community.NetBrain.Users.NetBrainUserSession.TenantName.get -> string?
+Community.NetBrain.Users.NetBrainUserSession.TenantName.init -> void
+Community.NetBrain.Users.NetBrainUserStatus
+Community.NetBrain.Users.NetBrainUserStatus.Active = 1 -> Community.NetBrain.Users.NetBrainUserStatus
+Community.NetBrain.Users.NetBrainUserStatus.Deactivated = 4 -> Community.NetBrain.Users.NetBrainUserStatus
+Community.NetBrain.Users.NetBrainUserStatus.Inactive = 2 -> Community.NetBrain.Users.NetBrainUserStatus
+Community.NetBrain.Users.NetBrainUserStatus.Pending = 3 -> Community.NetBrain.Users.NetBrainUserStatus
+Community.NetBrain.Users.NetBrainUserStatus.Unavailable = 5 -> Community.NetBrain.Users.NetBrainUserStatus
+Community.NetBrain.Users.NetBrainUserStatus.Unknown = 0 -> Community.NetBrain.Users.NetBrainUserStatus
+Community.NetBrain.Users.NetBrainUserTenant
+Community.NetBrain.Users.NetBrainUserTenant.<Clone>$() -> Community.NetBrain.Users.NetBrainUserTenant!
+Community.NetBrain.Users.NetBrainUserTenant.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainUserTenant.CanAddDomain.get -> bool
+Community.NetBrain.Users.NetBrainUserTenant.CanAddDomain.init -> void
+Community.NetBrain.Users.NetBrainUserTenant.Domains.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserDomain!>!
+Community.NetBrain.Users.NetBrainUserTenant.Domains.init -> void
+Community.NetBrain.Users.NetBrainUserTenant.Equals(Community.NetBrain.Users.NetBrainUserTenant? other) -> bool
+Community.NetBrain.Users.NetBrainUserTenant.IsAdmin.get -> bool
+Community.NetBrain.Users.NetBrainUserTenant.IsAdmin.init -> void
+Community.NetBrain.Users.NetBrainUserTenant.NetBrainUserTenant() -> void
+Community.NetBrain.Users.NetBrainUserTenant.TenantId.get -> string!
+Community.NetBrain.Users.NetBrainUserTenant.TenantId.init -> void
+Community.NetBrain.Users.NetBrainUserTenant.TenantName.get -> string?
+Community.NetBrain.Users.NetBrainUserTenant.TenantName.init -> void
+Community.NetBrain.Users.NetBrainUserTenantAccess
+Community.NetBrain.Users.NetBrainUserTenantAccess.<Clone>$() -> Community.NetBrain.Users.NetBrainUserTenantAccess!
+Community.NetBrain.Users.NetBrainUserTenantAccess.AllowCreateDomain.get -> bool?
+Community.NetBrain.Users.NetBrainUserTenantAccess.AllowCreateDomain.init -> void
+Community.NetBrain.Users.NetBrainUserTenantAccess.Domains.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserDomainAccess!>?
+Community.NetBrain.Users.NetBrainUserTenantAccess.Domains.init -> void
+Community.NetBrain.Users.NetBrainUserTenantAccess.Equals(Community.NetBrain.Users.NetBrainUserTenantAccess? other) -> bool
+Community.NetBrain.Users.NetBrainUserTenantAccess.IsTenantAdmin.get -> bool
+Community.NetBrain.Users.NetBrainUserTenantAccess.IsTenantAdmin.init -> void
+Community.NetBrain.Users.NetBrainUserTenantAccess.NetBrainUserTenantAccess() -> void
+Community.NetBrain.Users.NetBrainUserTenantAccess.TenantName.get -> string!
+Community.NetBrain.Users.NetBrainUserTenantAccess.TenantName.init -> void
+Community.NetBrain.Users.NetBrainUserUsage
+Community.NetBrain.Users.NetBrainUserUsage.<Clone>$() -> Community.NetBrain.Users.NetBrainUserUsage!
+Community.NetBrain.Users.NetBrainUserUsage.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Users.NetBrainUserUsage.Equals(Community.NetBrain.Users.NetBrainUserUsage? other) -> bool
+Community.NetBrain.Users.NetBrainUserUsage.FirstLoginTime.get -> string?
+Community.NetBrain.Users.NetBrainUserUsage.FirstLoginTime.init -> void
+Community.NetBrain.Users.NetBrainUserUsage.LastLogoutTime.get -> string?
+Community.NetBrain.Users.NetBrainUserUsage.LastLogoutTime.init -> void
+Community.NetBrain.Users.NetBrainUserUsage.Logins.get -> long
+Community.NetBrain.Users.NetBrainUserUsage.Logins.init -> void
+Community.NetBrain.Users.NetBrainUserUsage.NetBrainUserUsage() -> void
+Community.NetBrain.Users.NetBrainUserUsage.SeatLicenseFailures.get -> long
+Community.NetBrain.Users.NetBrainUserUsage.SeatLicenseFailures.init -> void
+Community.NetBrain.Users.NetBrainUserUsage.TotalOnlineTime.get -> string?
+Community.NetBrain.Users.NetBrainUserUsage.TotalOnlineTime.init -> void
+Community.NetBrain.Users.NetBrainUserUsage.UserName.get -> string!
+Community.NetBrain.Users.NetBrainUserUsage.UserName.init -> void
 override Community.NetBrain.Catalog.NetBrainEndpoint.Equals(object? obj) -> bool
 override Community.NetBrain.Catalog.NetBrainEndpoint.GetHashCode() -> int
 override Community.NetBrain.Catalog.NetBrainEndpoint.ToString() -> string!
@@ -1559,6 +1940,7 @@ override Community.NetBrain.Paths.NetBrainSavedPath.GetHashCode() -> int
 override Community.NetBrain.Paths.NetBrainSavedPath.ToString() -> string!
 override Community.NetBrain.Paths.NetBrainV8PathsClient.StartAsync(Community.NetBrain.Paths.NetBrainPathRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 override Community.NetBrain.Services.NetBrainR11Service.Paths.get -> Community.NetBrain.Paths.NetBrainR11PathsClient!
+override Community.NetBrain.Services.NetBrainR11Service.Users.get -> Community.NetBrain.Users.NetBrainR11UsersClient!
 override Community.NetBrain.Services.NetBrainR12Service.Topology.get -> Community.NetBrain.Topology.NetBrainR12TopologyClient!
 override Community.NetBrain.Services.NetBrainR13Service.Benchmark.get -> Community.NetBrain.Benchmark.NetBrainR13BenchmarkClient!
 override Community.NetBrain.Services.NetBrainV8Service.Benchmark.get -> Community.NetBrain.Benchmark.NetBrainV8BenchmarkClient!
@@ -1692,6 +2074,66 @@ override sealed Community.NetBrain.Triggers.NetBrainTriggerLegacyContextMap.Equa
 override sealed Community.NetBrain.Triggers.NetBrainTriggerPathMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerMap? other) -> bool
 override sealed Community.NetBrain.Triggers.NetBrainTriggerQappMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerMap? other) -> bool
 override sealed Community.NetBrain.Triggers.NetBrainTriggerSiteMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerMap? other) -> bool
+override Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainDeviceAccessPolicy.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainDeviceAccessPolicy.ToString() -> string!
+override Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.ToString() -> string!
+override Community.NetBrain.Users.NetBrainDeviceAccessScope.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainDeviceAccessScope.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainDeviceAccessScope.ToString() -> string!
+override Community.NetBrain.Users.NetBrainExternalAttributeMapping.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainExternalAttributeMapping.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainExternalAttributeMapping.ToString() -> string!
+override Community.NetBrain.Users.NetBrainExternalAuthentication.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainExternalAuthentication.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainExternalAuthentication.ToString() -> string!
+override Community.NetBrain.Users.NetBrainExternalGroup.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainExternalGroup.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainExternalGroup.ToString() -> string!
+override Community.NetBrain.Users.NetBrainExternalGroupDomain.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainExternalGroupDomain.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainExternalGroupDomain.ToString() -> string!
+override Community.NetBrain.Users.NetBrainExternalGroupMatch.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainExternalGroupMatch.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainExternalGroupMatch.ToString() -> string!
+override Community.NetBrain.Users.NetBrainExternalGroupTenant.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainExternalGroupTenant.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainExternalGroupTenant.ToString() -> string!
+override Community.NetBrain.Users.NetBrainExternalServer.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainExternalServer.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainExternalServer.ToString() -> string!
+override Community.NetBrain.Users.NetBrainRole.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainRole.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainRole.ToString() -> string!
+override Community.NetBrain.Users.NetBrainUser.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainUser.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainUser.ToString() -> string!
+override Community.NetBrain.Users.NetBrainUserDefinition.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainUserDefinition.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainUserDefinition.ToString() -> string!
+override Community.NetBrain.Users.NetBrainUserDomain.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainUserDomain.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainUserDomain.ToString() -> string!
+override Community.NetBrain.Users.NetBrainUserDomainAccess.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainUserDomainAccess.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainUserDomainAccess.ToString() -> string!
+override Community.NetBrain.Users.NetBrainUserReference.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainUserReference.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainUserReference.ToString() -> string!
+override Community.NetBrain.Users.NetBrainUserSession.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainUserSession.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainUserSession.ToString() -> string!
+override Community.NetBrain.Users.NetBrainUserTenant.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainUserTenant.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainUserTenant.ToString() -> string!
+override Community.NetBrain.Users.NetBrainUserTenantAccess.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainUserTenantAccess.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainUserTenantAccess.ToString() -> string!
+override Community.NetBrain.Users.NetBrainUserUsage.Equals(object? obj) -> bool
+override Community.NetBrain.Users.NetBrainUserUsage.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainUserUsage.ToString() -> string!
 static Community.NetBrain.Catalog.NetBrainEndpoint.operator !=(Community.NetBrain.Catalog.NetBrainEndpoint? left, Community.NetBrain.Catalog.NetBrainEndpoint? right) -> bool
 static Community.NetBrain.Catalog.NetBrainEndpoint.operator ==(Community.NetBrain.Catalog.NetBrainEndpoint? left, Community.NetBrain.Catalog.NetBrainEndpoint? right) -> bool
 static Community.NetBrain.Catalog.NetBrainEndpointCatalog.Default.get -> Community.NetBrain.Catalog.NetBrainEndpointCatalog!
@@ -1847,6 +2289,46 @@ static Community.NetBrain.Triggers.NetBrainTriggerResult.operator !=(Community.N
 static Community.NetBrain.Triggers.NetBrainTriggerResult.operator ==(Community.NetBrain.Triggers.NetBrainTriggerResult? left, Community.NetBrain.Triggers.NetBrainTriggerResult? right) -> bool
 static Community.NetBrain.Triggers.NetBrainTriggerSiteMap.operator !=(Community.NetBrain.Triggers.NetBrainTriggerSiteMap? left, Community.NetBrain.Triggers.NetBrainTriggerSiteMap? right) -> bool
 static Community.NetBrain.Triggers.NetBrainTriggerSiteMap.operator ==(Community.NetBrain.Triggers.NetBrainTriggerSiteMap? left, Community.NetBrain.Triggers.NetBrainTriggerSiteMap? right) -> bool
+static Community.NetBrain.Users.NetBrainDeviceAccessPolicy.operator !=(Community.NetBrain.Users.NetBrainDeviceAccessPolicy? left, Community.NetBrain.Users.NetBrainDeviceAccessPolicy? right) -> bool
+static Community.NetBrain.Users.NetBrainDeviceAccessPolicy.operator ==(Community.NetBrain.Users.NetBrainDeviceAccessPolicy? left, Community.NetBrain.Users.NetBrainDeviceAccessPolicy? right) -> bool
+static Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.operator !=(Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition? left, Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition? right) -> bool
+static Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.operator ==(Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition? left, Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition? right) -> bool
+static Community.NetBrain.Users.NetBrainDeviceAccessScope.operator !=(Community.NetBrain.Users.NetBrainDeviceAccessScope? left, Community.NetBrain.Users.NetBrainDeviceAccessScope? right) -> bool
+static Community.NetBrain.Users.NetBrainDeviceAccessScope.operator ==(Community.NetBrain.Users.NetBrainDeviceAccessScope? left, Community.NetBrain.Users.NetBrainDeviceAccessScope? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalAttributeMapping.operator !=(Community.NetBrain.Users.NetBrainExternalAttributeMapping? left, Community.NetBrain.Users.NetBrainExternalAttributeMapping? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalAttributeMapping.operator ==(Community.NetBrain.Users.NetBrainExternalAttributeMapping? left, Community.NetBrain.Users.NetBrainExternalAttributeMapping? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalAuthentication.operator !=(Community.NetBrain.Users.NetBrainExternalAuthentication? left, Community.NetBrain.Users.NetBrainExternalAuthentication? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalAuthentication.operator ==(Community.NetBrain.Users.NetBrainExternalAuthentication? left, Community.NetBrain.Users.NetBrainExternalAuthentication? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalGroup.operator !=(Community.NetBrain.Users.NetBrainExternalGroup? left, Community.NetBrain.Users.NetBrainExternalGroup? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalGroup.operator ==(Community.NetBrain.Users.NetBrainExternalGroup? left, Community.NetBrain.Users.NetBrainExternalGroup? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalGroupDomain.operator !=(Community.NetBrain.Users.NetBrainExternalGroupDomain? left, Community.NetBrain.Users.NetBrainExternalGroupDomain? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalGroupDomain.operator ==(Community.NetBrain.Users.NetBrainExternalGroupDomain? left, Community.NetBrain.Users.NetBrainExternalGroupDomain? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalGroupMatch.operator !=(Community.NetBrain.Users.NetBrainExternalGroupMatch? left, Community.NetBrain.Users.NetBrainExternalGroupMatch? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalGroupMatch.operator ==(Community.NetBrain.Users.NetBrainExternalGroupMatch? left, Community.NetBrain.Users.NetBrainExternalGroupMatch? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalGroupTenant.operator !=(Community.NetBrain.Users.NetBrainExternalGroupTenant? left, Community.NetBrain.Users.NetBrainExternalGroupTenant? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalGroupTenant.operator ==(Community.NetBrain.Users.NetBrainExternalGroupTenant? left, Community.NetBrain.Users.NetBrainExternalGroupTenant? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalServer.operator !=(Community.NetBrain.Users.NetBrainExternalServer? left, Community.NetBrain.Users.NetBrainExternalServer? right) -> bool
+static Community.NetBrain.Users.NetBrainExternalServer.operator ==(Community.NetBrain.Users.NetBrainExternalServer? left, Community.NetBrain.Users.NetBrainExternalServer? right) -> bool
+static Community.NetBrain.Users.NetBrainRole.operator !=(Community.NetBrain.Users.NetBrainRole? left, Community.NetBrain.Users.NetBrainRole? right) -> bool
+static Community.NetBrain.Users.NetBrainRole.operator ==(Community.NetBrain.Users.NetBrainRole? left, Community.NetBrain.Users.NetBrainRole? right) -> bool
+static Community.NetBrain.Users.NetBrainUser.operator !=(Community.NetBrain.Users.NetBrainUser? left, Community.NetBrain.Users.NetBrainUser? right) -> bool
+static Community.NetBrain.Users.NetBrainUser.operator ==(Community.NetBrain.Users.NetBrainUser? left, Community.NetBrain.Users.NetBrainUser? right) -> bool
+static Community.NetBrain.Users.NetBrainUserDefinition.operator !=(Community.NetBrain.Users.NetBrainUserDefinition? left, Community.NetBrain.Users.NetBrainUserDefinition? right) -> bool
+static Community.NetBrain.Users.NetBrainUserDefinition.operator ==(Community.NetBrain.Users.NetBrainUserDefinition? left, Community.NetBrain.Users.NetBrainUserDefinition? right) -> bool
+static Community.NetBrain.Users.NetBrainUserDomain.operator !=(Community.NetBrain.Users.NetBrainUserDomain? left, Community.NetBrain.Users.NetBrainUserDomain? right) -> bool
+static Community.NetBrain.Users.NetBrainUserDomain.operator ==(Community.NetBrain.Users.NetBrainUserDomain? left, Community.NetBrain.Users.NetBrainUserDomain? right) -> bool
+static Community.NetBrain.Users.NetBrainUserDomainAccess.operator !=(Community.NetBrain.Users.NetBrainUserDomainAccess? left, Community.NetBrain.Users.NetBrainUserDomainAccess? right) -> bool
+static Community.NetBrain.Users.NetBrainUserDomainAccess.operator ==(Community.NetBrain.Users.NetBrainUserDomainAccess? left, Community.NetBrain.Users.NetBrainUserDomainAccess? right) -> bool
+static Community.NetBrain.Users.NetBrainUserReference.operator !=(Community.NetBrain.Users.NetBrainUserReference? left, Community.NetBrain.Users.NetBrainUserReference? right) -> bool
+static Community.NetBrain.Users.NetBrainUserReference.operator ==(Community.NetBrain.Users.NetBrainUserReference? left, Community.NetBrain.Users.NetBrainUserReference? right) -> bool
+static Community.NetBrain.Users.NetBrainUserSession.operator !=(Community.NetBrain.Users.NetBrainUserSession? left, Community.NetBrain.Users.NetBrainUserSession? right) -> bool
+static Community.NetBrain.Users.NetBrainUserSession.operator ==(Community.NetBrain.Users.NetBrainUserSession? left, Community.NetBrain.Users.NetBrainUserSession? right) -> bool
+static Community.NetBrain.Users.NetBrainUserTenant.operator !=(Community.NetBrain.Users.NetBrainUserTenant? left, Community.NetBrain.Users.NetBrainUserTenant? right) -> bool
+static Community.NetBrain.Users.NetBrainUserTenant.operator ==(Community.NetBrain.Users.NetBrainUserTenant? left, Community.NetBrain.Users.NetBrainUserTenant? right) -> bool
+static Community.NetBrain.Users.NetBrainUserTenantAccess.operator !=(Community.NetBrain.Users.NetBrainUserTenantAccess? left, Community.NetBrain.Users.NetBrainUserTenantAccess? right) -> bool
+static Community.NetBrain.Users.NetBrainUserTenantAccess.operator ==(Community.NetBrain.Users.NetBrainUserTenantAccess? left, Community.NetBrain.Users.NetBrainUserTenantAccess? right) -> bool
+static Community.NetBrain.Users.NetBrainUserUsage.operator !=(Community.NetBrain.Users.NetBrainUserUsage? left, Community.NetBrain.Users.NetBrainUserUsage? right) -> bool
+static Community.NetBrain.Users.NetBrainUserUsage.operator ==(Community.NetBrain.Users.NetBrainUserUsage? left, Community.NetBrain.Users.NetBrainUserUsage? right) -> bool
 virtual Community.NetBrain.DeviceGroups.NetBrainDeviceGroupsClient.AddMembersAsync(string! groupId, System.Collections.Generic.IReadOnlyList<string!>! hostnames, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.DeviceGroups.NetBrainDeviceGroupsClient.CreateAsync(string! name, Community.NetBrain.DeviceGroups.NetBrainDeviceGroupType type = Community.NetBrain.DeviceGroups.NetBrainDeviceGroupType.Shared, string? description = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.DeviceGroups.NetBrainDeviceGroupsClient.DeleteAsync(string! groupId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
@@ -1908,6 +2390,8 @@ virtual Community.NetBrain.Paths.NetBrainR11PathsClient.EnumerateSavedPathsAsync
 virtual Community.NetBrain.Paths.NetBrainR11PathsClient.GetStatusAsync(string! taskId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Paths.NetBrainPathCalculationStatus>!
 virtual Community.NetBrain.Paths.NetBrainR11PathsClient.RunAndWaitAsync(Community.NetBrain.Paths.NetBrainPathRequest! request, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Paths.NetBrainPathCalculation!>!
 virtual Community.NetBrain.Paths.NetBrainR11PathsClient.WaitAsync(string! taskId, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Paths.NetBrainPathCalculation!>!
+virtual Community.NetBrain.Services.NetBrainR12Service.ExternalAuthentication.get -> Community.NetBrain.Users.NetBrainExternalAuthenticationClient!
+virtual Community.NetBrain.Services.NetBrainService.DeviceAccessPolicies.get -> Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient!
 virtual Community.NetBrain.Services.NetBrainService.DeviceGroups.get -> Community.NetBrain.DeviceGroups.NetBrainDeviceGroupsClient!
 virtual Community.NetBrain.Services.NetBrainService.Devices.get -> Community.NetBrain.Devices.NetBrainDevicesClient!
 virtual Community.NetBrain.Services.NetBrainService.Discovery.get -> Community.NetBrain.Discovery.NetBrainDiscoveryClient!
@@ -1916,11 +2400,13 @@ virtual Community.NetBrain.Services.NetBrainService.Interfaces.get -> Community.
 virtual Community.NetBrain.Services.NetBrainService.Modules.get -> Community.NetBrain.Modules.NetBrainModulesClient!
 virtual Community.NetBrain.Services.NetBrainService.Maps.get -> Community.NetBrain.Maps.NetBrainMapsClient!
 virtual Community.NetBrain.Services.NetBrainService.Paths.get -> Community.NetBrain.Paths.NetBrainPathsClient!
+virtual Community.NetBrain.Services.NetBrainService.Roles.get -> Community.NetBrain.Users.NetBrainRolesClient!
 virtual Community.NetBrain.Services.NetBrainService.SendAsync(System.Net.Http.HttpMethod! method, string! path, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string!, string!>>? query = null, System.Text.Json.Nodes.JsonNode? body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Text.Json.JsonElement>!
 virtual Community.NetBrain.Services.NetBrainService.Sites.get -> Community.NetBrain.Sites.NetBrainSitesClient!
 virtual Community.NetBrain.Services.NetBrainService.Tenants.get -> Community.NetBrain.Tenants.NetBrainTenantsClient!
 virtual Community.NetBrain.Services.NetBrainService.Topology.get -> Community.NetBrain.Topology.NetBrainTopologyClient!
 virtual Community.NetBrain.Services.NetBrainService.Triggers.get -> Community.NetBrain.Triggers.NetBrainTriggersClient!
+virtual Community.NetBrain.Services.NetBrainService.Users.get -> Community.NetBrain.Users.NetBrainUsersClient!
 virtual Community.NetBrain.Services.NetBrainService.Version.get -> Community.NetBrain.NetBrainServiceVersion
 virtual Community.NetBrain.Sites.NetBrainR11SitesClient.GetPropertiesAsync(Community.NetBrain.Sites.NetBrainSiteSelector! site, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Sites.NetBrainSiteProperties!>!
 virtual Community.NetBrain.Sites.NetBrainR11SitesClient.SetDynamicSearchAsync(Community.NetBrain.Sites.NetBrainSiteSelector! site, Community.NetBrain.Sites.NetBrainSiteDynamicSearch! search, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
@@ -1954,3 +2440,30 @@ virtual Community.NetBrain.Triggers.NetBrainTriggerMap.EqualityContract.get -> S
 virtual Community.NetBrain.Triggers.NetBrainTriggerMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerMap? other) -> bool
 virtual Community.NetBrain.Triggers.NetBrainTriggerMap.PrintMembers(System.Text.StringBuilder! builder) -> bool
 virtual Community.NetBrain.Triggers.NetBrainTriggersClient.RunAsync(Community.NetBrain.Triggers.NetBrainTriggerRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Triggers.NetBrainTriggerResult!>!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.AssignUserPoliciesAsync(string! userName, System.Collections.Generic.IReadOnlyList<string!>! policies, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.CreateAsync(Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition! policy, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.DeleteAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.GetAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainDeviceAccessPolicy?>!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.GetPolicyUsersAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserReference!>!>!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.GetUserPoliciesAsync(string! userName, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<string!>!>!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainDeviceAccessPolicy!>!>!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.RemoveUserPoliciesAsync(string! userName, System.Collections.Generic.IReadOnlyList<string!>! policies, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.SetUserPoliciesAsync(string! userName, System.Collections.Generic.IReadOnlyList<string!>! policies, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.UpdateAsync(Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition! policy, string? newName = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainExternalAuthenticationClient.DeleteAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainExternalAuthenticationClient.GetAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainExternalAuthentication?>!
+virtual Community.NetBrain.Users.NetBrainExternalAuthenticationClient.SaveAsync(Community.NetBrain.Users.NetBrainExternalAuthentication! configuration, string? testUserName = null, string? testPassword = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainExternalAuthenticationClient.SearchGroupsAsync(Community.NetBrain.Users.NetBrainAuthenticationType type, Community.NetBrain.Users.NetBrainExternalServer! server, string? keyword = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.Users.NetBrainExternalGroupMatch!>!
+virtual Community.NetBrain.Users.NetBrainR11UsersClient.SyncExternalUsersAsync(System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainAuthenticationType>? serverTypes = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainRolesClient.CreateAsync(string! roleName, string? description = null, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainPrivilege>? privileges = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainRolesClient.DeleteAsync(string! roleName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainRolesClient.GetAsync(string! roleName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainRole?>!
+virtual Community.NetBrain.Users.NetBrainRolesClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainRole!>!>!
+virtual Community.NetBrain.Users.NetBrainRolesClient.UpdateAsync(string! roleName, string? newRoleName = null, string? description = null, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainPrivilege>? privileges = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainUsersClient.CreateAsync(Community.NetBrain.Users.NetBrainUserDefinition! user, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainUsersClient.DeleteAsync(string! userName, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainUsersClient.GetAsync(string! userName, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainUser?>!
+virtual Community.NetBrain.Users.NetBrainUsersClient.GetUsageDetailsAsync(string! userName, string? authenticationServer = null, string? tenantId = null, string? domainId = null, System.DateTimeOffset? since = null, System.DateTimeOffset? until = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserSession!>!>!
+virtual Community.NetBrain.Users.NetBrainUsersClient.GetUsageReportAsync(string? tenantId = null, string? domainId = null, System.DateTimeOffset? since = null, System.DateTimeOffset? until = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserUsage!>!>!
+virtual Community.NetBrain.Users.NetBrainUsersClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUser!>!>!
+virtual Community.NetBrain.Users.NetBrainUsersClient.UpdateAsync(Community.NetBrain.Users.NetBrainUserDefinition! user, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!

@@ -22,26 +22,60 @@ public class NetBrainR12TopologyClient : NetBrainTopologyClient
     {
     }
 
+    /// <summary>The most devices Get Device Neighbors answers per call (10 to 100; 50 when not asked).</summary>
+    private const int NeighborPage = 100;
+
     /// <summary>Answers the neighbor connections of devices in the given topologies.</summary>
     /// <param name="hostnames">The devices.</param>
     /// <param name="types">The topologies; <see cref="NetBrainTopologyType.Layer3"/> and <see cref="NetBrainTopologyType.Layer2"/> when empty.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>One entry per connection.</returns>
-    public virtual Task<IReadOnlyList<NetBrainNeighbor>> GetNeighborsAsync(IReadOnlyList<string> hostnames, IReadOnlyList<NetBrainTopologyType>? types = null, CancellationToken cancellationToken = default)
+    /// <remarks>
+    /// From R12, NetBrain answers this call a page of devices at a time: 50 unless <c>limit</c> asks for up to 100, the
+    /// rest from <c>skip</c> on (R12/Topology Management/Get Device Neighbors by Topology Type API.md:60-61). So the
+    /// devices are asked for 100 at a time, and each such call is paged on, <c>skip</c> advanced by the devices answered,
+    /// until every device asked for is answered, or a page is empty or brings no device not answered already (a name
+    /// NetBrain does not know, or a server that ignores <c>skip</c>).
+    /// </remarks>
+    public virtual async Task<IReadOnlyList<NetBrainNeighbor>> GetNeighborsAsync(IReadOnlyList<string> hostnames, IReadOnlyList<NetBrainTopologyType>? types = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(hostnames);
         if (hostnames.Count == 0) throw new ArgumentException("Name at least one device.", nameof(hostnames));
         IReadOnlyList<NetBrainTopologyType> topologies = types is { Count: > 0 } ? types : [NetBrainTopologyType.Layer3, NetBrainTopologyType.Layer2];
-        // NetBrain takes repeated parameters (hostname=a&hostname=b); a JSON array in the query fails with HTTP 500.
-        NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/Topology/Devices/Neighbors")
-            .Query("hostname", hostnames)
-            .Query("topoType", topologies.Select(t => ((int)t).ToString(System.Globalization.CultureInfo.InvariantCulture)))
-            .Query("version", "1");
-        return Transport.SendAsync(request, NetBrainJsonContext.Default.NeighborsEnvelope, static reply => (IReadOnlyList<NetBrainNeighbor>)[..
-            from entry in reply.Topology ?? []
-            from neighbor in entry.Neighbors ?? []
-            select new NetBrainNeighbor(entry.Hostname ?? string.Empty, neighbor.Interface, neighbor.Media, neighbor.Topology,
-                neighbor.ConnectedDevice?.Device, neighbor.ConnectedDevice?.Interface)], cancellationToken);
+        string[] topoTypes = [.. topologies.Select(t => ((int)t).ToString(System.Globalization.CultureInfo.InvariantCulture))];
+        List<NetBrainNeighbor> neighbors = [];
+        foreach (string[] batch in hostnames.Chunk(NeighborPage))
+        {
+            HashSet<string> answered = new(StringComparer.OrdinalIgnoreCase);
+            int asked = batch.Distinct(StringComparer.OrdinalIgnoreCase).Count();
+            for (int skip = 0; ;)
+            {
+                // NetBrain takes repeated parameters (hostname=a&hostname=b); a JSON array in the query fails with HTTP 500.
+                NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/Topology/Devices/Neighbors")
+                    .Query("hostname", batch)
+                    .Query("topoType", topoTypes)
+                    .Query("version", "1")
+                    .Query("skip", skip)
+                    .Query("limit", NeighborPage);
+                List<NeighborEntryWire> page = await Transport.SendAsync(request, NetBrainJsonContext.Default.NeighborsEnvelope,
+                    static reply => reply.Topology ?? [], cancellationToken).ConfigureAwait(false);
+                bool more = false;
+                foreach (NeighborEntryWire entry in page)
+                {
+                    string hostname = entry.Hostname ?? string.Empty;
+                    if (!answered.Add(hostname)) continue;
+                    more = true;
+                    foreach (NeighborWire neighbor in entry.Neighbors ?? [])
+                    {
+                        neighbors.Add(new NetBrainNeighbor(hostname, neighbor.Interface, neighbor.Media, neighbor.Topology,
+                            neighbor.ConnectedDevice?.Device, neighbor.ConnectedDevice?.Interface));
+                    }
+                }
+                if (!more || answered.Count >= asked) break;
+                skip += page.Count;
+            }
+        }
+        return neighbors;
     }
 
     /// <summary>Lists One-IP table rows matching <paramref name="query"/>, a page at a time as the caller reads.</summary>

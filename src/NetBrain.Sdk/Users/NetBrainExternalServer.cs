@@ -15,7 +15,7 @@ namespace Community.NetBrain.Users;
 public sealed record NetBrainExternalServer
 {
     /// <summary>Gets the server's address, such as <c>ldap.example.com/dc=example,dc=com</c>.</summary>
-    public string Address { get; init; } = string.Empty;
+    public string Address { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the organizational unit the user groups are in, such as <c>ou=Groups</c> (<c>group_root</c>).</summary>
     [JsonPropertyName("group_root")]

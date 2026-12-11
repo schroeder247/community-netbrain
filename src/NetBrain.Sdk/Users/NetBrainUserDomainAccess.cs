@@ -9,8 +9,8 @@ namespace Community.NetBrain.Users;
 public sealed record NetBrainUserDomainAccess
 {
     /// <summary>Gets the domain's name.</summary>
-    public string DomainName { get; init; } = string.Empty;
+    public string DomainName { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the user's roles in the domain, by name (NetBrain's example writes <c>domainAdmin</c>).</summary>
-    public IReadOnlyList<string> DomainRoles { get; init; } = [];
+    public IReadOnlyList<string> DomainRoles { get; init => field = value ?? []; } = [];
 }

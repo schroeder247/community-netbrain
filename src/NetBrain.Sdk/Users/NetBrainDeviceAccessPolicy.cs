@@ -9,16 +9,16 @@ namespace Community.NetBrain.Users;
 public sealed record NetBrainDeviceAccessPolicy
 {
     /// <summary>Gets the policy id.</summary>
-    public string Id { get; init; } = string.Empty;
+    public string Id { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the policy name, which names it in every other call.</summary>
-    public string Name { get; init; } = string.Empty;
+    public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the description.</summary>
     public string? Description { get; init; }
 
     /// <summary>Gets what the policy allows on its devices.</summary>
-    public IReadOnlyList<NetBrainDeviceAccessPrivilege> Privileges { get; init; } = [];
+    public IReadOnlyList<NetBrainDeviceAccessPrivilege> Privileges { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets which devices the policy covers.</summary>
     public NetBrainDeviceAccessScope? Scope { get; init; }

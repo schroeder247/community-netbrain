@@ -9,10 +9,10 @@ namespace Community.NetBrain.Discovery;
 public sealed record NetBrainDiscoveryTask
 {
     /// <summary>Gets the task id.</summary>
-    public string Id { get; init; } = string.Empty;
+    public string Id { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the task name.</summary>
-    public string Name { get; init; } = string.Empty;
+    public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets whether the task is enabled.</summary>
     public bool Enable { get; init; }

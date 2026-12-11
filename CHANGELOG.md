@@ -45,6 +45,13 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
   listed for every family and the three Event Console calls are listed at all, 259 endpoints (245 on R13).
 
+### Fixed
+
+- **On .NET 10, a field a reply leaves out reads as the record's default** (an empty string or list), no longer as
+  null where the type says it cannot be: .NET 10's JSON source generator sets an omitted init-only property to null,
+  overwriting its initializer. Fifty-eight properties in 36 records, from `NetBrainRole.Privileges` to
+  `NetBrainExternalAuthentication.Server`; .NET 11 was not affected.
+
 ## [0.1.0-alpha.1] - 2026-12-11
 
 ### Added

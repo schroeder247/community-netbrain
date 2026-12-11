@@ -12,7 +12,7 @@ namespace Community.NetBrain.Tenants;
 public sealed record NetBrainLicenseItem
 {
     /// <summary>Gets the module or technology name.</summary>
-    public string Name { get; init; } = string.Empty;
+    public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the amount assigned.</summary>
     public int Amount { get; init; }

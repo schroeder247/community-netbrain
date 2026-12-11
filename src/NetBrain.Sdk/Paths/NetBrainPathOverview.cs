@@ -14,14 +14,14 @@ public sealed record NetBrainPathOverview
 {
     /// <summary>Gets the paths, such as the L3 path and the L2 path.</summary>
     [JsonPropertyName("path_list")]
-    public IReadOnlyList<NetBrainPathDetail> Paths { get; init; } = [];
+    public IReadOnlyList<NetBrainPathDetail> Paths { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets the calculation's state, such as <c>Success</c>.</summary>
     public string? Status { get; init; }
 
     /// <summary>Gets why the calculation failed, as NetBrain sent it.</summary>
     [JsonPropertyName("failure_reasons")]
-    public IReadOnlyList<JsonElement> FailureReasons { get; init; } = [];
+    public IReadOnlyList<JsonElement> FailureReasons { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]

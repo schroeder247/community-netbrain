@@ -11,7 +11,7 @@ namespace Community.NetBrain;
 public sealed partial record NetBrainProductVersion
 {
     /// <summary>Gets the product version, such as <c>12.1</c> or <c>8.01</c>.</summary>
-    public string ProductVersion { get; init; } = string.Empty;
+    public string ProductVersion { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the software build version, such as <c>8.0.01</c>.</summary>
     public string? SoftwareVersion { get; init; }

@@ -10,7 +10,7 @@ public sealed record NetBrainDiscoveryResult
 {
     /// <summary>Gets the management IP address.</summary>
     [JsonPropertyName("mgmtIP")]
-    public string ManagementIp { get; init; } = string.Empty;
+    public string ManagementIp { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the domain the device belongs to.</summary>
     public string? DomainId { get; init; }

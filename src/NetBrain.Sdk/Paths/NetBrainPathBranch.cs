@@ -10,7 +10,7 @@ public sealed record NetBrainPathBranch
 {
     /// <summary>Gets the hops, in order.</summary>
     [JsonPropertyName("hop_detail_list")]
-    public IReadOnlyList<NetBrainPathHopDetail> Hops { get; init; } = [];
+    public IReadOnlyList<NetBrainPathHopDetail> Hops { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets the branch's state, such as <c>Success</c> or <c>Failed</c>.</summary>
     public string? Status { get; init; }

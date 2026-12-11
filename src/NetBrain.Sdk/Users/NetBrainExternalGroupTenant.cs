@@ -9,7 +9,7 @@ namespace Community.NetBrain.Users;
 public sealed record NetBrainExternalGroupTenant
 {
     /// <summary>Gets the tenant id.</summary>
-    public string Id { get; init; } = string.Empty;
+    public string Id { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the members' roles in the tenant, such as <c>tenantAdmin</c>.</summary>
     public IReadOnlyList<string>? Roles { get; init; }

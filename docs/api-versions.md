@@ -10,21 +10,21 @@ What each NetBrain release's REST API offers, read from NetBrain's own documenta
 |---|---|--:|--:|--:|--:|--:|--:|
 | V7.1a1 |  | 92 |  |  | 92 | 0 | 0 |
 | V7.1a3 |  | 101 | 10 | 1 | 101 | 0 | 0 |
-| V8.0 |  | 97 | 6 | 10 | 97 | 0 | 0 |
+| V8.0 |  | 97 | 7 | 11 | 97 | 0 | 0 |
 | V8.01 |  | 111 | 15 | 1 | 111 | 0 | 0 |
-| V8.02 |  | 119 | 8 | 0 | 119 | 0 | 0 |
-| V8.03 | V8 | 130 | 11 | 0 | 130 | 0 | 0 |
-| R10 |  | 133 | 5 | 2 | 130 | 3 | 0 |
-| R10.0a |  | 141 | 8 | 0 | 138 | 3 | 0 |
-| R10.1 |  | 156 | 21 | 6 | 149 | 0 | 7 |
-| R11 |  | 156 | 0 | 0 | 149 | 0 | 7 |
-| R11.1 |  | 159 | 3 | 0 | 152 | 0 | 7 |
-| R11.1a |  | 165 | 7 | 1 | 158 | 0 | 7 |
-| R11.1b | R11 | 168 | 5 | 2 | 161 | 0 | 7 |
-| R12 |  | 181 | 13 | 0 | 166 | 0 | 15 |
-| R12.1 |  | 207 | 26 | 0 | 167 | 0 | 40 |
-| R12.3 |  | 224 | 17 | 0 | 179 | 0 | 45 |
-| R12.3a | R12 | 225 | 3 | 2 | 180 | 0 | 45 |
+| V8.02 |  | 120 | 9 | 0 | 120 | 0 | 0 |
+| V8.03 | V8 | 132 | 12 | 0 | 132 | 0 | 0 |
+| R10 |  | 134 | 5 | 3 | 131 | 3 | 0 |
+| R10.0a |  | 142 | 8 | 0 | 139 | 3 | 0 |
+| R10.1 |  | 157 | 22 | 7 | 150 | 0 | 7 |
+| R11 |  | 157 | 0 | 0 | 150 | 0 | 7 |
+| R11.1 |  | 160 | 3 | 0 | 153 | 0 | 7 |
+| R11.1a |  | 166 | 6 | 0 | 159 | 0 | 7 |
+| R11.1b | R11 | 169 | 5 | 2 | 162 | 0 | 7 |
+| R12 |  | 182 | 13 | 0 | 167 | 0 | 15 |
+| R12.1 |  | 208 | 26 | 0 | 168 | 0 | 40 |
+| R12.3 |  | 225 | 18 | 1 | 180 | 0 | 45 |
+| R12.3a | R12 | 225 | 1 | 1 | 180 | 0 | 45 |
 | R13 | R13 | 242 | 17 | 0 | 197 | 0 | 45 |
 
 256 distinct endpoints appear across all versions. Most "removed" counts are endpoints that moved (below) or headings NetBrain corrected.
@@ -40,15 +40,15 @@ What each NetBrain release's REST API offers, read from NetBrain's own documenta
 
 ## The shared core
 
-- **122** endpoints are in all four service families: the core service.
-- **153** are in every release from R10.1 to R13.
+- **124** endpoints are in all four service families: the core service.
+- **156** are in every release from R10.1 to R13.
 
 | Service | Adds over the service it builds on | Total |
 |---|--:|--:|
-| Core | 122 | 122 |
-| V8 | 8 | 130 |
-| R11 | 46 | 168 |
-| R12 | 58 | 225 |
+| Core | 124 | 124 |
+| V8 | 8 | 132 |
+| R11 | 45 | 169 |
+| R12 | 57 | 225 |
 | R13 | 17 | 242 |
 
 ## Endpoints that moved
@@ -58,15 +58,12 @@ The same operation under a new path; the newer family's service overrides the co
 | Operation | Path | Releases |
 |---|---|---|
 | Delete User (DELETE) | `/V1/CMDB/Users/{userName}` | V7.1a1 – V8.0 |
-| Delete User (DELETE) | `/V1/CMDB/Users` | V7.1a3 – R13 |
-| Get Change Management Scheduled Task (GET) | `/V1/CMDB/CM/Tasks/ScheduledTask` | V8.02 – R11.1a |
-| Get Change Management Scheduled Task (GET) | `/V1/CM/Tasks/ScheduledTask` | R11.1b – R13 |
-| Check Export Task Status (GET) | `/V1/CMDB` | V8.03 – R12.3 |
-| Check Export Task Status (GET) | `/V1/CMDB/ChangeAnalysis/Export/Tasks/{taskId}/Status` | R12.3a – R13 |
+| Delete User (DELETE) | `/V1/CMDB/Users/{userName}/{authenticationserver}` | V7.1a3 – R13 |
+| Get Change Management Scheduled Task (GET) | `/V1/CMDB/CM/Tasks/ScheduledTask` | V8.02 – R13 |
+| Get Change Management Scheduled Task (GET) | `/V1/CM/Tasks/ScheduledTask` | R11.1b – R12.1 |
 | Get Group Devices (GET) | `/V1/CMDB/Devices/GroupDevices/{groupName}` | V7.1a1 – R10.0a |
 | Get Group Devices (GET) | `/V1/CMDB/Devices/GroupDevices` | R10.1 – R13 |
-| Get Product Version (GET) | `/V1/System/nodeinfo` | V8.02 – R11.1 |
-| Get Product Version (GET) | `/V1/System/ProductVersion` | R11.1a – R13 |
+| License Node Information (GET) | `/V1/System/nodeinfo` | V8.02 – V8.03 |
 | License Node Information (GET) | `/V2/System/nodeinfo` | R10 – R10.0a |
 | License Node Information (GET) | `/V3/System/nodeinfo` | R10.1 – R13 |
 | Get Application Information (GET) | `/V3/AAM/Application/{Id}` | R12.1 – R13 |
@@ -136,13 +133,13 @@ Same path, but the page lists different request or response fields than the rele
 | Audit Logs |  | 1 | 1 | 1 | 1 | 1 |
 | Authentication and Authorization | 3 | 4 | 4 | 4 | 4 | 4 |
 | Benchmark Task Management | 6 | 6 | 8 | 8 | 8 | 8 |
-| Change Analysis Report |  | 2 | 2 | 2 | 3 | 3 |
+| Change Analysis Report |  | 3 | 3 | 3 | 3 | 3 |
 | Change Management | 2 | 6 | 6 | 6 | 11 | 11 |
 | Data Center Operation |  |  |  |  | 6 | 6 |
 | Device Access Control |  | 9 | 9 | 9 | 9 | 9 |
-| Device Group Management | 1 | 6 | 6 | 6 | 6 | 6 |
+| Device Group Management | 1 | 5 | 5 | 6 | 6 | 6 |
 | Device Interfaces Management | 5 | 5 | 5 | 5 | 5 | 5 |
-| Devices Management | 10 | 11 | 11 | 11 | 12 | 12 |
+| Devices Management | 10 | 12 | 12 | 11 | 12 | 12 |
 | Discovery Task Management | 8 | 11 | 11 | 11 | 11 | 11 |
 | Event Driven Trigger |  | 2 | 2 | 2 | 2 | 2 |
 | External Authentication |  |  |  |  | 4 | 4 |
@@ -162,12 +159,12 @@ Same path, but the page lists different request or response fields than the rele
 | Site Management | 14 | 14 | 14 | 16 | 16 | 16 |
 | TAF (Triggered Automation Framework) |  |  |  | 10 | 10 | 10 |
 | TAF Lite (Triggered Automation Framework Lite) |  |  |  |  | 6 | 6 |
-| Tenants and Domains Management | 11 | 11 | 12 | 15 | 16 | 16 |
+| Tenants and Domains Management | 11 | 12 | 12 | 15 | 16 | 16 |
 | Topology Management | 4 | 4 | 4 | 4 | 5 | 5 |
 | Trigger Diagnosis API | 1 | 1 | 1 | 1 | 1 | 1 |
 | Tune Devices Access API Design | 2 | 2 | 2 | 2 | 2 | 2 |
 | User Management | 6 | 6 | 6 | 7 | 7 | 7 |
 | User Roles Management | 4 | 4 | 4 | 4 | 4 | 4 |
-| **Total** | **92** | **130** | **141** | **168** | **225** | **242** |
+| **Total** | **92** | **132** | **142** | **169** | **225** | **242** |
 
 The Data Retrieve API repositories (`NetBrain-Data-Retrieve-API-*`) are not a REST API: they catalogue the Python helpers inside NetBrain's automation runtime, so they are out of scope.

@@ -24,13 +24,13 @@ public sealed class DiscoveryTests
             time.Advance(TimeSpan.FromSeconds(10));
             return FakeNetBrain.Ok("\"taskStatus\":" + states.Dequeue());
         });
-        fake.On("GET", "/V1/CMDB/Discovery/Tasks/nightly/Results", _ => FakeNetBrain.Ok("\"devices\":[{\"mgmtIP\":\"10.0.0.1\",\"hostname\":\"r1\",\"telenetSSH\":\"Success\"}]"));
+        fake.On("GET", "/V1/CMDB/Discovery/Tasks/nightly/Results", _ => FakeNetBrain.Ok("\"devices\":[{\"mgmtIP\":\"10.0.0.1\",\"hostname\":\"r1\",\"telnetSSH\":\"Success\",\"frontServerOrGroupId\":\"fs1\"}]"));
         await using NetBrainClient client = fake.Builder().UseTimeProvider(time).WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
         IReadOnlyList<NetBrainDiscoveryResult> results = await (await client.GetServiceAsync(Ct)).Discovery.RunAndWaitAsync("nightly", cancellationToken: Ct);
 
         Assert.Equal(4, fake.Calls("GET", "/V1/CMDB/Discovery/Tasks/nightly/Status").Count);
-        Assert.Equal(("r1", "Success"), (results.Single().Hostname, results.Single().TelnetSsh));
+        Assert.Equal(("r1", "Success", "fs1"), (results.Single().Hostname, results.Single().TelnetSsh, results.Single().FrontServer));
     }
 
     [Fact]

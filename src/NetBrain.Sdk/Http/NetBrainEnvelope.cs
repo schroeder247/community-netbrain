@@ -7,8 +7,10 @@ namespace Community.NetBrain.Http;
 
 /// <summary>
 /// The envelope every NetBrain reply carries: <c>statusCode</c> (790200 is success) and <c>statusDescription</c>,
-/// beside the reply's own fields. A refusal usually arrives as HTTP 200 with another code, so the transport reads this
-/// before anything else. Each reply shape derives from it, and one generic unwrap turns any envelope into its result.
+/// beside the reply's own fields. NetBrain does not document how this code relates to the HTTP status: pages show
+/// refusals answered with HTTP 200, and R13's code tables pair codes with 400 to 500 (docs/upstream-defects.md, NB-API-001).
+/// The transport reads it on every reply, success or HTTP error. Each reply shape derives from it, and one generic unwrap
+/// turns any envelope into its result.
 /// </summary>
 internal class NetBrainEnvelope
 {

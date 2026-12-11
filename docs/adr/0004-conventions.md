@@ -15,7 +15,7 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
    token, password, secret or body ever is. The module routes the SDK's records to Verbose, Debug and Warning.
 4. **JSON.** Source-generated only (the SDK is trim- and AOT-safe); replies are read case-insensitively and keep the
    fields no type names (`AdditionalProperties`).
-5. **Errors.** NetBrain's refusals, which usually arrive as HTTP 200, are `NetBrainApiException` with the status code
+5. **Errors.** NetBrain's refusals, answered with HTTP 200 or an HTTP error (the relation is undocumented), are `NetBrainApiException` with the status code
    and a `Kind`; unreachable servers stay the BCL's exceptions; a call a family lacks is `NetBrainVersionException`.
 6. **Mockability.** Clients and services have protected constructors and virtual members.
 7. **LINQ.** A condition is translated to what NetBrain filters by, or refused; nothing is fetched to be filtered locally.

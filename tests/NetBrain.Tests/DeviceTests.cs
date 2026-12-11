@@ -90,6 +90,18 @@ public sealed class DeviceTests
     }
 
     [Fact]
+    public async Task A_refusal_that_arrives_as_an_HTTP_error_still_carries_NetBrain_s_code()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Devices/Attributes", _ => (System.Net.HttpStatusCode.Forbidden, "{\"statusCode\":795003,\"statusDescription\":\"Insufficient permissions\"}"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        NetBrainApiException refusal = await Assert.ThrowsAsync<NetBrainApiException>(async () => await (await client.GetServiceAsync(Ct)).Devices.GetAttributesAsync("core1", cancellationToken: Ct));
+
+        Assert.Equal((795003, NetBrainApiErrorKind.Permission, 403), (refusal.StatusCode, refusal.Kind, refusal.HttpStatus));
+    }
+
+    [Fact]
     public async Task A_refusal_that_arrives_as_HTTP_200_is_thrown_with_its_kind()
     {
         using FakeNetBrain fake = new();

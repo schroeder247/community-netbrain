@@ -18,7 +18,7 @@ import os
 import re
 
 HEAD = re.compile(r'^(?:#{1,4}\s*)?\**\s*(GET|POST|PUT|DELETE|PATCH)\s*\**\s+(\S.*)$')
-URL = re.compile(r'API Server URL\**\s*:?[^\n]*?(ServicesAPI[^\n]*)', re.I)
+URL = re.compile(r'API Server URL\**\s*:?[^\n]*?(?:\n[^\n]*?)?(ServicesAPI[^\n]*)', re.I)
 SECTION = re.compile(r'^#{1,4}\s*(.+?)\s*$')
 
 
@@ -41,6 +41,7 @@ def display_path(raw):
     p = re.sub(r'/+', '/', p)
     p = re.sub(r'/?\{\?[^}]*\}.*$', '', p)                 # query templates: {?hostname}
     p = re.sub(r'\{\s*([^}\s]*)[^}]*\}', r'{\1}', p)        # "{taskId or taskName}" -> "{taskId}"
+    p = re.sub(r'\s*/\s*', '/', p.strip())                    # "/V1/CMDB /ChangeAnalysis" -> one path
     p = re.split(r'[?|&\s]', p)[0].rstrip('/').rstrip('.')
     return p
 
@@ -105,7 +106,10 @@ def read_version(root):
                         heads.append((m.group(1), m.group(2)))
             url = URL.search(text)
             if len(heads) == 1 and url:
-                pairs = [(heads[0][0], display_path(url.group(1)))]
+                from_url, from_head = display_path(url.group(1)), display_path(heads[0][1])
+                a, b = from_url.lower().split('/'), from_head.lower().split('/')
+                longer = from_head if len(b) > len(a) and b[:len(a)] == a else from_url
+                pairs = [(heads[0][0], longer)]
             else:
                 pairs = [(method, display_path(p)) for method, p in heads]
             request, response = table_fields(text)

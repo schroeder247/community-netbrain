@@ -29,6 +29,34 @@
  "endpoints": [
   {
    "method": "DELETE",
+   "path": "/V1/CM/Tasks/ScheduleTask",
+   "area": "Change Management",
+   "name": "Delete Change Management Scheduled Task",
+   "families": [
+    "V8",
+    "R11",
+    "R12",
+    "R13"
+   ],
+   "versions": [
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ]
+  },
+  {
+   "method": "DELETE",
    "path": "/V1/CMDB/ApiServers/AWSAccounts/{id}",
    "area": "API Server Management",
    "name": "Delete AWS Account",
@@ -85,35 +113,7 @@
   },
   {
    "method": "DELETE",
-   "path": "/V1/CMDB/CM/Tasks/ScheduledTask",
-   "area": "Change Management",
-   "name": "Delete Change Management Scheduled Task",
-   "families": [
-    "V8",
-    "R11",
-    "R12",
-    "R13"
-   ],
-   "versions": [
-    "V8.02",
-    "V8.03",
-    "R10",
-    "R10.0a",
-    "R10.1",
-    "R11",
-    "R11.1",
-    "R11.1a",
-    "R11.1b",
-    "R12",
-    "R12.1",
-    "R12.3",
-    "R12.3a",
-    "R13"
-   ]
-  },
-  {
-   "method": "DELETE",
-   "path": "/V1/CMDB/DeviceAccessPolicy",
+   "path": "/V1/CMDB/DeviceAccessPolicy/{policyName}",
    "area": "Device Access Control",
    "name": "Delete Device Access Policy",
    "families": [
@@ -265,7 +265,7 @@
   },
   {
    "method": "DELETE",
-   "path": "/V1/CMDB/Discovery/Tasks",
+   "path": "/V1/CMDB/Discovery/Tasks/{task}",
    "area": "Discovery Task Management",
    "name": "Delete Schedule Discovery",
    "families": [
@@ -717,7 +717,18 @@
   },
   {
    "method": "DELETE",
-   "path": "/V1/CMDB/Users",
+   "path": "/V1/CMDB/Users/{userName}",
+   "area": "User Management",
+   "name": "Delete User",
+   "families": [],
+   "versions": [
+    "V7.1a1",
+    "V8.0"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/V1/CMDB/Users/{userName}/{authenticationserver}",
    "area": "User Management",
    "name": "Delete User",
    "families": [
@@ -743,17 +754,6 @@
     "R12.3",
     "R12.3a",
     "R13"
-   ]
-  },
-  {
-   "method": "DELETE",
-   "path": "/V1/CMDB/Users/{userName}",
-   "area": "User Management",
-   "name": "Delete User",
-   "families": [],
-   "versions": [
-    "V7.1a1",
-    "V8.0"
    ]
   },
   {
@@ -920,40 +920,12 @@
    "area": "Change Management",
    "name": "Get Change Management Scheduled Task",
    "families": [
-    "R11",
-    "R12",
-    "R13"
-   ],
-   "versions": [
-    "R11.1b",
-    "R12",
-    "R12.1",
-    "R12.3",
-    "R12.3a",
-    "R13"
-   ]
-  },
-  {
-   "method": "GET",
-   "path": "/V1/CMDB",
-   "area": "Change Analysis Report",
-   "name": "Check Export Task Status",
-   "families": [
-    "V8",
     "R11"
    ],
    "versions": [
-    "V8.03",
-    "R10",
-    "R10.0a",
-    "R10.1",
-    "R11",
-    "R11.1",
-    "R11.1a",
     "R11.1b",
     "R12",
-    "R12.1",
-    "R12.3"
+    "R12.1"
    ]
   },
   {
@@ -1148,10 +1120,23 @@
    "area": "Change Analysis Report",
    "name": "Download Change Analysis Report",
    "families": [
+    "V8",
+    "R11",
     "R12",
     "R13"
    ],
    "versions": [
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
     "R12.3a",
     "R13"
    ]
@@ -1162,10 +1147,23 @@
    "area": "Change Analysis Report",
    "name": "Check Export Task Status",
    "families": [
+    "V8",
+    "R11",
     "R12",
     "R13"
    ],
    "versions": [
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
     "R12.3a",
     "R13"
    ]
@@ -1176,7 +1174,9 @@
    "area": "Change Management",
    "name": "Get Change Management Scheduled Task",
    "families": [
-    "V8"
+    "V8",
+    "R12",
+    "R13"
    ],
    "versions": [
     "V8.02",
@@ -1186,7 +1186,10 @@
     "R10.1",
     "R11",
     "R11.1",
-    "R11.1a"
+    "R11.1a",
+    "R12.3",
+    "R12.3a",
+    "R13"
    ]
   },
   {
@@ -1257,7 +1260,6 @@
    "area": "Device Group Management",
    "name": "Get Device Group",
    "families": [
-    "V8",
     "R11",
     "R12",
     "R13"
@@ -1265,12 +1267,6 @@
    "versions": [
     "V7.1a1",
     "V7.1a3",
-    "V8.0",
-    "V8.01",
-    "V8.02",
-    "V8.03",
-    "R10",
-    "R10.0a",
     "R10.1",
     "R11",
     "R11.1",
@@ -1281,6 +1277,23 @@
     "R12.3",
     "R12.3a",
     "R13"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/V1/CMDB/DeviceGroups/{groupname}",
+   "area": "Devices Management",
+   "name": "Get Device Group",
+   "families": [
+    "V8"
+   ],
+   "versions": [
+    "V8.0",
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a"
    ]
   },
   {
@@ -1707,7 +1720,7 @@
   },
   {
    "method": "GET",
-   "path": "/V1/CMDB/EventDriven/Events",
+   "path": "/V1/CMDB/EventDriven/Events/{nbEventId}",
    "area": "Event Driven Trigger",
    "name": "Get Triggered Event Status",
    "families": [
@@ -2921,19 +2934,14 @@
   {
    "method": "GET",
    "path": "/V1/System/nodeinfo",
-   "area": "Authentication and Authorization",
-   "name": "Get Product Version",
+   "area": "Tenants and Domains Management",
+   "name": "License Node Information",
    "families": [
     "V8"
    ],
    "versions": [
     "V8.02",
-    "V8.03",
-    "R10",
-    "R10.0a",
-    "R10.1",
-    "R11",
-    "R11.1"
+    "V8.03"
    ]
   },
   {
@@ -2942,11 +2950,19 @@
    "area": "Authentication and Authorization",
    "name": "Get Product Version",
    "families": [
+    "V8",
     "R11",
     "R12",
     "R13"
    ],
    "versions": [
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
     "R11.1a",
     "R11.1b",
     "R12",
@@ -5393,7 +5409,7 @@
   },
   {
    "method": "PUT",
-   "path": "/V1/CMDB/CM/Tasks/ScheduledTask",
+   "path": "/V1/CMDB/CM/Tasks/ScheduledTask/\\<runbook_id/ticket_id\\>",
    "area": "Change Management",
    "name": "Update Change Management Scheduled Task",
    "families": [

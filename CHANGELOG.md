@@ -18,6 +18,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   discovery (including `RunAndWaitAsync`), tenants and domains, and topology (neighbors and One-IP table on R12+).
 - **Every documented endpoint** through `NetBrainService.SendAsync` and `Invoke-NBApi`, checked against an embedded
   catalog of 256 endpoints across 18 NetBrain releases (ADR 0003).
+- **Refusals** as `NetBrainApiException` with NetBrain's status code and a `Kind`, read from the reply body whether
+  NetBrain answered with HTTP 200 or an HTTP error.
 - **Sign-in** with a user login (local or external authentication server), a Token User token or OAuth client
   credentials; one sign-in per client, the working domain applied before first use, a single renewal when NetBrain ends
   the session, sign-out on dispose (ADR 0005).
@@ -29,7 +31,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed from the earlier NetBrain.Api module
 
 - Removing discovery seeds removes them (the earlier module added them); the privilege user name is sent under the field
-  name NetBrain documents; `-CertValidation $false` is honoured; tokens, headers and bodies are no longer logged.
+  name NetBrain documents; discovery results read `telnetSSH` and `frontServerOrGroupId` as NetBrain's replies spell
+  them; `-CertValidation $false` is honoured; tokens, headers and bodies are no longer logged.
 
 ### Known limitations
 

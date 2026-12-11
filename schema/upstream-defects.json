@@ -1,0 +1,764 @@
+{
+ "$comment": "Reviewed defects in NetBrain's REST API and its documentation that a mechanical check cannot find. Each entry was confirmed against the docs pinned in tools/netbrain-sources.lock. Summaries are our own words; NetBrain's text is not copied. Evidence: <doc-version>/<page path relative to 'REST APIs Documentation'>:<line> (README.md is the repository root), or 'repository metadata: ...'. tools/regenerate-catalog.sh checks that every cited line exists and renders these into docs/upstream-defects.md.",
+ "defects": [
+  {
+   "id": "NB-API-001",
+   "category": "Error model",
+   "severity": "high",
+   "versions": "all",
+   "endpoint": "all endpoints",
+   "summary": "Every response carries its own outcome code in the body (`statusCode`, 790200 = success, 79xxxx otherwise) next to the HTTP status, and the docs never state how the two relate. No page documents its codes before V8.03; 18 of 175 endpoint pages do in R10.1 and 31 of 255 in R13, and only the 10 pages new in R13 give the HTTP status per code (400, 403, 404, 409, 500). Older code tables list body codes only, and the samples branch on HTTP 200 alone and never read `statusCode`.",
+   "evidence": [
+    "R13/NetBrain Download/Install NetBrain Download Library API.md:203",
+    "R13/Tenants and Domains Management/Add Tenant API.md:81",
+    "R10.1/Tenants and Domains Management/Add Tenant API.md:81",
+    "R13/Discovery Task Management/Get Discovery Tasks Status API.md:106",
+    "R13/Discovery Task Management/Get Discovery Tasks Status API.md:148",
+    "R13/User Management/Sync AD & LADP Users API.md:82"
+   ],
+   "impact": "A client that trusts the HTTP status alone may treat a refused call as success (the docs do not rule out a 2xx with a failure code), and a client that reads only the body has no list of codes for most endpoints. Error handling cannot be generated from the docs.",
+   "sdkHandling": "Check both: raise on a non-2xx status, and on a 2xx whose body `statusCode` is present and not 790200. Map known codes (790200, 791000-791007, 792004, 792007, 793001, 793404, 794001, 794004, 794005, 794011, 795003, 795011, 795026) to typed errors and keep the raw code and description for the rest."
+  },
+  {
+   "id": "NB-API-002",
+   "category": "Authentication",
+   "severity": "medium",
+   "versions": "all",
+   "endpoint": "all authenticated endpoints",
+   "summary": "The authentication table of nearly every page names \"Bearer Authentication\", but the same page's header table and samples send the session token in a custom `token` header. No page shows an `Authorization: Bearer` header.",
+   "evidence": [
+    "R13/Discovery Task Management/Delete Schedule Discovery API.md:22",
+    "R13/Discovery Task Management/Delete Schedule Discovery API.md:50",
+    "R13/Discovery Task Management/Delete Schedule Discovery API.md:87",
+    "R13/Devices Management/Get Devices API.md:30",
+    "R13/Devices Management/Get Devices API.md:67"
+   ],
+   "impact": "A client built from the label (or from a generic Bearer auth handler) sends `Authorization: Bearer <token>` and is rejected as unauthenticated.",
+   "sdkHandling": "Send the token in a `token` header (the samples use `Token`; HTTP header names are case-insensitive). Never send it as `Authorization: Bearer`."
+  },
+  {
+   "id": "NB-API-003",
+   "category": "Authentication",
+   "severity": "high",
+   "versions": [
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "POST /ServicesAPI/auth/oauth2/token",
+   "summary": "The OAuth 2.0 client-credentials sign-in, which the page recommends, is described only as numbered steps inside the Login page: no method line, no API Server URL line, no response table, and a path outside the `/ServicesAPI/API` root every other endpoint uses. The body must be form-encoded (the page warns that JSON fails), the returned access token goes in the same `Token` header as a session token, and the page does not say whether a working domain must still be selected with `PUT /V1/Session/CurrentDomain` or how expiry (`expires_in`) is handled.",
+   "evidence": [
+    "R13/Authentication and Authorization/Login API.md:299",
+    "R13/Authentication and Authorization/Login API.md:301",
+    "R13/Authentication and Authorization/Login API.md:331",
+    "R13/Authentication and Authorization/Login API.md:342",
+    "R13/Authentication and Authorization/Login API.md:345",
+    "R12/Authentication and Authorization/Login API.md:299"
+   ],
+   "impact": "A client following the session-login pattern (JSON body, `/ServicesAPI/API` root) fails to get a token; a client that skips domain selection may get domain-scoped calls refused; token renewal has to be guessed.",
+   "sdkHandling": "Post `grant_type=client_credentials`, `client_id` and `client_secret` form-encoded to `/ServicesAPI/auth/oauth2/token`; read `access_token`, `token_type`, `expires_in`; send the token in the `token` header; renew before `expires_in` elapses; still call `PUT /V1/Session/CurrentDomain` when a domain is configured, and treat a refusal there as non-fatal until verified on a live server."
+  },
+  {
+   "id": "NB-API-004",
+   "category": "Path spelling",
+   "severity": "high",
+   "versions": [
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "/V1/CMDB/ExternalAuthtication (GET, DELETE, POST SaveExternalAuth, POST SearchGroup)",
+   "summary": "All four External Authentication endpoints are documented under `ExternalAuthtication`, a misspelling of \"Authentication\", and the heading, the URL line, the Python samples and the cURL samples all agree on it, so the misspelling is most likely the path the server serves.",
+   "evidence": [
+    "R12.3/External Authentication/Get External LDAP Authentication.md:4",
+    "R13/External Authentication/Search Group.md:4",
+    "R13/External Authentication/Search Group.md:14",
+    "R13/External Authentication/Search Group.md:88",
+    "R13/External Authentication/Delete External Authentication.md:69"
+   ],
+   "impact": "A client that corrects the spelling gets 404. If NetBrain fixes the path later, clients pinned to the misspelling break.",
+   "sdkHandling": "Use the misspelled segment exactly, in one constant, so a later correction is a one-line change; on 404, retry once with `ExternalAuthentication`."
+  },
+  {
+   "id": "NB-API-005",
+   "category": "Path spelling",
+   "severity": "low",
+   "versions": "all",
+   "endpoint": "GET /V1/CMDB/Devices/device/FrontServer",
+   "summary": "The Get Front Server page's method line reads `/Devices/decive/FrontServer`; its URL line and samples use `/Devices/device/FrontServer`. The heading has never been corrected.",
+   "evidence": [
+    "V7.1a1/Devices Management/Get Front Server of A Device API.md:4",
+    "R13/Devices Management/Get Front Server of A Device API.md:4",
+    "R13/Devices Management/Get Front Server of A Device API.md:13",
+    "R13/Devices Management/Get Front Server of A Device API.md:99"
+   ],
+   "impact": "A client generated from headings calls a path that does not exist.",
+   "sdkHandling": "Use `/V1/CMDB/Devices/device/FrontServer` (URL line and samples agree)."
+  },
+  {
+   "id": "NB-API-006",
+   "category": "Path",
+   "severity": "high",
+   "versions": [
+    "V8.0",
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "DELETE /V1/CMDB/Discovery/Tasks/{task}",
+   "summary": "Delete Schedule Discovery contradicts itself three ways: the heading puts the task (name or ID) in the path, the API Server URL line ends at `/Tasks`, the parameter table lists `taskName` and `taskID` as two required query parameters, and the sample deletes `/Tasks/<name>` with no query string. The seed's claim that the URL line and sample disagree holds; the heading sides with the sample.",
+   "evidence": [
+    "V8.01/Discovery Task Management/Delete Schedule Discovery API.md:4",
+    "V8.01/Discovery Task Management/Delete Schedule Discovery API.md:15",
+    "R13/Discovery Task Management/Delete Schedule Discovery API.md:15",
+    "R13/Discovery Task Management/Delete Schedule Discovery API.md:32",
+    "R13/Discovery Task Management/Delete Schedule Discovery API.md:33",
+    "R13/Discovery Task Management/Delete Schedule Discovery API.md:89"
+   ],
+   "impact": "A client following the URL line sends `DELETE /V1/CMDB/Discovery/Tasks` with query parameters, which the sample never does; the effect of a DELETE on the collection is undocumented. Our own catalog records the URL-line form.",
+   "sdkHandling": "Send `DELETE /V1/CMDB/Discovery/Tasks/{nameOrId}` (path-escaped), as the heading and sample do; never send a bare collection DELETE."
+  },
+  {
+   "id": "NB-API-007",
+   "category": "Path",
+   "severity": "medium",
+   "versions": [
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1"
+   ],
+   "endpoint": "GET /V1/System/ProductVersion",
+   "summary": "The Get Product Version page's method line reads `GET /V1/System/nodeinfo` (the License Node Information path) while its API Server URL line, which wraps onto a second line, and both samples call `/V1/System/ProductVersion`. The page title was always Get Product Version; the method line was corrected in R11.1a.",
+   "evidence": [
+    "V8.02/Authentication and Authorization/Get Product Version API.md:4",
+    "V8.02/Authentication and Authorization/Get Product Version API.md:17",
+    "V8.02/Authentication and Authorization/Get Product Version API.md:93",
+    "R11.1/Authentication and Authorization/Get Product Version API.md:4",
+    "R11.1a/Authentication and Authorization/Get Product Version API.md:4"
+   ],
+   "impact": "A reader of the heading calls License Node Information instead and parses the wrong response. Our catalog, which cannot read the wrapped URL line, records the heading's path for V8.02-R11.1.",
+   "sdkHandling": "Call `/V1/System/ProductVersion` for every release from V8.02 on."
+  },
+  {
+   "id": "NB-API-008",
+   "category": "Versioning",
+   "severity": "high",
+   "versions": [
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "GET /V1/CMDB/Devices",
+   "summary": "A `version` query parameter picks between two response shapes on one path, and its default flipped: `0` (old names `hostname`, `deviceTypeName`, `firstDiscoverTime`) through R11.1b, `1` (new names `name`, `subTypeName`, `fDiscoveryTime`) from R12. The R12+ explanation calls the path's `/V1` segment a \"URL query parameter\", calls `version` a request body parameter although the page says there is no body, and says V2/V3 in the path change the shape although no V2 or V3 Devices endpoint is documented. `fullattr` (and `version` before R12) is marked required with `*` in front of the name yet has a default.",
+   "evidence": [
+    "R11.1b/Devices Management/Get Devices API.md:37",
+    "R11.1b/Devices Management/Get Devices API.md:67",
+    "R12/Devices Management/Get Devices API.md:46",
+    "R12/Devices Management/Get Devices API.md:77",
+    "R13/Devices Management/Get Devices API.md:11",
+    "R13/Devices Management/Get Devices API.md:13",
+    "R13/Devices Management/Get Devices API.md:34",
+    "R13/Devices Management/Get Devices API.md:45"
+   ],
+   "impact": "The same request without `version` returns differently named fields on R11 and R12 servers, so a model bound to one set silently reads nulls on the other. Sending `version` in a body (as the prose suggests) does nothing on a GET.",
+   "sdkHandling": "Always send `version=1` as a query parameter and bind the R12 names; accept the old names as fallbacks when talking to R10.1-R11.1b servers. Send `fullattr` explicitly. Do not call V2/V3 Devices paths."
+  },
+  {
+   "id": "NB-API-009",
+   "category": "Parameters",
+   "severity": "medium",
+   "versions": [
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "GET /V1/CMDB/Topology/Devices/Neighbors",
+   "summary": "The page itself records a server defect: a JSON-style bracketed array in the query string (more than one value) makes the server fail with HTTP 500 instead of a 4xx; only repeated parameters work. Other list-valued query parameters (Get Devices `hostname`/`ip`, Delete Seed IPs `ips`) give no serialization rule at all.",
+   "evidence": [
+    "R12/Topology Management/Get Device Neighbors by Topology Type API.md:49",
+    "R13/Topology Management/Get Device Neighbors by Topology Type API.md:45",
+    "R13/Topology Management/Get Device Neighbors by Topology Type API.md:49"
+   ],
+   "impact": "A client that serializes lists as JSON gets server errors that look like outages, and retries make it worse.",
+   "sdkHandling": "Serialize every list-valued query parameter as repeated `name=value` pairs; never send bracketed JSON in a query string; do not retry a 500 caused by a request the client built."
+  },
+  {
+   "id": "NB-API-010",
+   "category": "Path",
+   "severity": "medium",
+   "versions": [
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "/V1/CMDB/DeviceGroups/{deviceGroupID}[/devices] (Delete Device Group, Add/Delete/Get Devices of Group)",
+   "summary": "The URL lines of four Device Group pages contain a doubled slash (`/API/V1//CMDB/DeviceGroups/...`), in every release since the area appeared.",
+   "evidence": [
+    "V8.01/Device Group Management/Delete Device Group.md:13",
+    "R13/Device Group Management/Delete Device Group.md:14",
+    "R13/Device Group Management/Get Devices of Group.md:14",
+    "R13/Device Group Management/Add Devices to Group.md:14",
+    "R13/Device Group Management/Delete Devices from Group.md:14"
+   ],
+   "impact": "A client that builds URLs from the URL line sends `//CMDB`, which some servers and proxies normalize and others reject or route differently.",
+   "sdkHandling": "Collapse repeated slashes when building paths; use `/V1/CMDB/DeviceGroups/{deviceGroupID}` and `.../devices`."
+  },
+  {
+   "id": "NB-API-011",
+   "category": "Parameters",
+   "severity": "medium",
+   "versions": "all",
+   "endpoint": "/V1/CMDB/Discovery/Tasks/{task}/... (Status, Results, Run, Seeds, LiveAccessLog)",
+   "summary": "The discovery task pages document the single path segment as two required, body-style fields (`tasks.id*` and `tasks.name*`, or `tasksId*` and `tasksName*` on the Results page) with a note that exactly one may be given, and name the segment differently from page to page (`{taskId or taskName}`, `{task}`, `{taskId}`).",
+   "evidence": [
+    "R13/Discovery Task Management/Get Discovery Tasks Status API.md:4",
+    "R13/Discovery Task Management/Get Discovery Tasks Status API.md:33",
+    "R13/Discovery Task Management/Get Discovery Tasks Status API.md:34",
+    "R13/Discovery Task Management/Get Discovery Tasks Status API.md:36",
+    "R13/Discovery Task Management/Get Discovery Tasks Result API.md:32",
+    "R13/Discovery Task Management/Delete Schedule Discovery API.md:4"
+   ],
+   "impact": "Generated clients expose two required arguments where one path value is meant, or put `tasks.id` in a body; whether the server tells a name from an ID by format is not stated.",
+   "sdkHandling": "Expose one `task` argument (name or ID), path-escape it, and document that an ID and a name are both accepted."
+  },
+  {
+   "id": "NB-API-012",
+   "category": "Response schema",
+   "severity": "medium",
+   "versions": "all",
+   "endpoint": "GET /V1/CMDB/DeviceGroups",
+   "summary": "Corrected seed: the response table does list `id`, `name` and `type`, but as top-level fields, while the response wraps them in a `deviceGroups` array that the table never mentions. The `type` enumeration silently gained value 4 (policy device group) in V8.01.",
+   "evidence": [
+    "V7.1a1/Devices Management/Get Device Group API.md:55",
+    "V7.1a1/Devices Management/Get Device Group API.md:65",
+    "V8.01/Devices Management/Get Device Group API.md:57",
+    "R13/Device Group Management/Get Device Group API.md:59",
+    "R13/Device Group Management/Get Device Group API.md:61",
+    "R13/Device Group Management/Get Device Group API.md:66"
+   ],
+   "impact": "A model built from the table reads nothing; a strict enum of 0/1/2 fails on 4.",
+   "sdkHandling": "Model the response as `{ deviceGroups: [{ id, name, type }] }`; keep `type` an open integer enum."
+  },
+  {
+   "id": "NB-API-013",
+   "category": "Versioning",
+   "severity": "high",
+   "versions": "all",
+   "endpoint": "GET /V1/CMDB/Devices/GroupDevices",
+   "summary": "Get Group Devices took the group as a path segment (`/GroupDevices/{groupName}`) through R10.0a and as a `path` query parameter (the full group path) from R10.1, on the same `/V1` path and operation, with no deprecation note on either side. The R13 sample puts an unencoded group path with spaces in the query string.",
+   "evidence": [
+    "R10.0a/Devices Management/Get Group Devices API.md:13",
+    "R10.0a/Devices Management/Get Group Devices API.md:31",
+    "R10.1/Devices Management/Get Group Devices API.md:13",
+    "R10.1/Devices Management/Get Group Devices API.md:35",
+    "R13/Devices Management/Get Group Devices API.md:35",
+    "R13/Devices Management/Get Group Devices API.md:130"
+   ],
+   "impact": "A client written against one release calls a path the other release does not serve; the change is invisible in the `/V1` version segment.",
+   "sdkHandling": "Pick the form by server release: path segment up to R10.0a, `?path=` (URL-encoded) from R10.1."
+  },
+  {
+   "id": "NB-API-014",
+   "category": "Versioning",
+   "severity": "high",
+   "versions": "all",
+   "endpoint": "POST/PUT /V{1,2,3}/CMDB/Tenants and /V{1,2,3}/CMDB/Domains",
+   "summary": "Add Tenant and Add Domain moved from `/V1` to `/V2` in R10 and to `/V3` in R10.1, while Update Tenant and Update Domain stayed on `/V1` through R10.0a and jumped straight to `/V3`. The bodies changed with the moves (`maximumNodes` dropped; `licenseInfo` and `advancedOptions` with database connection settings added in R10.1). The R10 and R10.0a `/V2` pages' own samples still call `/V1`.",
+   "evidence": [
+    "V8.03/Tenants and Domains Management/Add Tenant API.md:4",
+    "V8.03/Tenants and Domains Management/Add Tenant API.md:28",
+    "R10/Tenants and Domains Management/Add Tenant API.md:4",
+    "R10/Tenants and Domains Management/Add Tenant API.md:95",
+    "R10/Tenants and Domains Management/Add Domain API.md:100",
+    "R10.0a/Tenants and Domains Management/Update Tenant API.md:4",
+    "R10.1/Tenants and Domains Management/Add Tenant API.md:4",
+    "R10.1/Tenants and Domains Management/Add Tenant API.md:29"
+   ],
+   "impact": "Tenant and domain provisioning needs a different path and body per release family, and the R10 docs do not even agree with themselves on which one to call.",
+   "sdkHandling": "Select by server release: Add on /V1 up to V8.03, /V2 for R10-R10.0a, /V3 from R10.1; Update on /V1 up to R10.0a, /V3 from R10.1. Verify the R10 /V2 paths on a live server before relying on them."
+  },
+  {
+   "id": "NB-API-015",
+   "category": "Versioning",
+   "severity": "high",
+   "versions": [
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "POST /V1/CMDB/Path/Calculation; PUT /V1/CMDB/SharedDeviceSettings/{CLISetting,SNMPSetting,APIServerSetting}",
+   "summary": "R10.1 redesigned request bodies on unchanged `/V1` paths: Calculate Path replaced the flat `sourceGwIP`/`sourceGwDev`/`sourceGwIntf` fields with a `sourceGateway` object and added `advanced`, `routingScheme` and `group`; the Shared Device Settings updates dropped the `shareDeviceSettings` wrapper. Corrected seed: the Trigger Run (`POST /V1/Triggers/Run`) changes in R10.1 are additions, not a redesign, so they are left out.",
+   "evidence": [
+    "R10.0a/Path Management/Calculate Path API.md:29",
+    "R10.1/Path Management/Calculate Path API.md:30",
+    "R10.1/Path Management/Calculate Path API.md:38",
+    "R10.0a/Shared Device Setting Management/Update device CLI settings API.md:28",
+    "R10.1/Shared Device Setting Management/Update device CLI settings API.md:28"
+   ],
+   "impact": "A request valid for an R10.0a server is malformed for R10.1 (and the reverse) although the URL is identical; servers may ignore unknown fields and compute a different path silently.",
+   "sdkHandling": "Keep two request models per affected operation and choose by server release (detected from `GET /V1/System/ProductVersion`)."
+  },
+  {
+   "id": "NB-API-016",
+   "category": "Page structure",
+   "severity": "medium",
+   "versions": [
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "POST /V1/Triggers/Run",
+   "summary": "Ten Trigger Diagnosis pages (two in V8.01, ten from V8.02 on) each document `POST /V1/Triggers/Run` with a different `map_setting` payload, and five more pages describe payload fragments with no method line. Nothing says the pages are variants of one operation or which fields combine.",
+   "evidence": [
+    "R13/Trigger Diagnosis API/Trigger Diagnosis API.md:4",
+    "R13/Trigger Diagnosis API/Trigger Map API -- Open Site Map.md:4",
+    "R13/Trigger Diagnosis API/Trigger Map API -- Open Path Map.md:4",
+    "R13/Trigger Diagnosis API/Trigger Map API -- Open Existing Map.md:4"
+   ],
+   "impact": "Generated clients get ten colliding operations or one with an unknown union body.",
+   "sdkHandling": "Expose one TriggerRun operation with a request type whose `map_setting` is a discriminated union keyed by `map_create_mode`."
+  },
+  {
+   "id": "NB-API-017",
+   "category": "Path",
+   "severity": "high",
+   "versions": [
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "/V1/CMDB/CM/Tasks/ScheduledTask (Create, Get, Update, Delete)",
+   "summary": "The four Change Management scheduled-task pages use three paths: `/V1/CMDB/CM/Tasks/ScheduledTask` (headings, most URL lines, cURL), `/V1/CM/Tasks/ScheduleTask` (every Python sample and the Delete URL line) and `/V1/CM/Tasks/ScheduledTask` (the Get heading since R11.1b). The Update URL line ends in a `<runbook_id/ticket_id>` placeholder whose slash makes the segment count ambiguous. The URL lines wrap onto a second line and the method lines carry no heading markup.",
+   "evidence": [
+    "R13/Change Management/CM Scheduling/Create Change Management Scheduled Task REST API.md:4",
+    "R13/Change Management/CM Scheduling/Create Change Management Scheduled Task REST API.md:120",
+    "R13/Change Management/CM Scheduling/Create Change Management Scheduled Task REST API.md:154",
+    "R13/Change Management/CM Scheduling/Delete Change Management Scheduled Task API.md:26",
+    "R13/Change Management/CM Scheduling/Get Change Management Scheduled Task REST API.md:4",
+    "R13/Change Management/CM Scheduling/Update Change Management Scheduled Task API.md:27",
+    "V8.02/Change Management/Delete Change Management Scheduled Task API.md:26"
+   ],
+   "impact": "At most one of the three spellings is served; a client has a two-in-three chance of a 404 per operation. Our catalog, which cannot read the wrapped URL lines, records the headings and reports a move in R11.1b that is only a heading edit.",
+   "sdkHandling": "Use `/V1/CMDB/CM/Tasks/ScheduledTask` (heading, URL line and cURL agree for Create, Get and Update); on 404 fall back to `/V1/CM/Tasks/ScheduleTask`. Verify on a live server."
+  },
+  {
+   "id": "NB-API-018",
+   "category": "Path",
+   "severity": "medium",
+   "versions": [
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "POST /V1/CMDB/Users/SyncExternalUsers",
+   "summary": "The Sync AD/LDAP Users page's method line is `POST /V1/CMDB/Users` (the Add User path) while its URL line and samples use `/V1/CMDB/Users/SyncExternalUsers`; the page name says \"LADP\", and its only response example is a failure (794011).",
+   "evidence": [
+    "R13/User Management/Sync AD & LADP Users API.md:3",
+    "R13/User Management/Sync AD & LADP Users API.md:12",
+    "R13/User Management/Sync AD & LADP Users API.md:82",
+    "R13/User Management/Sync AD & LADP Users API.md:102"
+   ],
+   "impact": "A client following the heading creates a user instead of synchronizing external users.",
+   "sdkHandling": "Use `/V1/CMDB/Users/SyncExternalUsers`; model the success response as status only."
+  },
+  {
+   "id": "NB-API-019",
+   "category": "Path",
+   "severity": "medium",
+   "versions": "all",
+   "endpoint": "GET /V1/CMDB/Users/DetailUsageReport",
+   "summary": "The Get Detail Usage Report page's method line names `/V1/CMDB/Users/UsageReport`, which is the summary report's path, while its URL line and samples use `/V1/CMDB/Users/DetailUsageReport`.",
+   "evidence": [
+    "V7.1a1/User Management/Get Detail Usage Report of Users API.md:4",
+    "V7.1a1/User Management/Get Detail Usage Report of Users API.md:13",
+    "R13/User Management/Get Detail Usage Report of Users API.md:4",
+    "R13/User Management/Get Detail Usage Report of Users API.md:221"
+   ],
+   "impact": "A client following the heading silently gets the summary report instead of the per-user detail.",
+   "sdkHandling": "Use `/V1/CMDB/Users/DetailUsageReport` for the detail report and `/V1/CMDB/Users/UsageReport` for the summary."
+  },
+  {
+   "id": "NB-API-020",
+   "category": "Path",
+   "severity": "medium",
+   "versions": [
+    "V7.1a1",
+    "V7.1a3",
+    "V8.0",
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3"
+   ],
+   "endpoint": "PUT /V1/CMDB/Roles",
+   "summary": "Corrected seed (it is not R12.3 only): the Update Role page's method line reads `PUT /V1/CMDB/Path/Calculation`, copied from another page, in every release from V7.1a1 to R12.3; the URL line and samples use `/V1/CMDB/Roles`. Fixed in R12.3a.",
+   "evidence": [
+    "V7.1a1/User Roles Management/Update Role API.md:4",
+    "V7.1a1/User Roles Management/Update Role API.md:13",
+    "R12.3/User Roles Management/Update Role API.md:4",
+    "R12.3a/User Roles Management/Update Role API.md:4"
+   ],
+   "impact": "A client following the heading sends a role body to the path calculation endpoint.",
+   "sdkHandling": "Use `PUT /V1/CMDB/Roles`."
+  },
+  {
+   "id": "NB-API-021",
+   "category": "Path",
+   "severity": "medium",
+   "versions": [
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3"
+   ],
+   "endpoint": "/V1/CMDB/ChangeAnalysis/Export/Tasks[/{taskId}/Status|/{taskId}/Download]",
+   "summary": "Corrected seed: the Check Export Task Status heading is not truncated; it omits the `/CMDB` segment (`/V1/ChangeAnalysis/...`), as do the Create Export Task and Download headings (the latter also lacks its leading slash). The URL lines of Status and Download have a stray space after `CMDB` (`/V1/CMDB /ChangeAnalysis/...`), which makes a parser stop at `/V1/CMDB`. Both were fixed in R12.3a.",
+   "evidence": [
+    "V8.03/Change Analysis Report/Check Export Task Status API.md:4",
+    "V8.03/Change Analysis Report/Check Export Task Status API.md:13",
+    "R12.3/Change Analysis Report/Check Export Task Status API.md:13",
+    "R12.3/Change Analysis Report/Download Change Analysis Report API.md:4",
+    "R12.3/Change Analysis Report/Download Change Analysis Report API.md:13",
+    "R12.3a/Change Analysis Report/Check Export Task Status API.md:4"
+   ],
+   "impact": "Neither the heading nor the URL line can be used as written. Our catalog reads `GET /V1/CMDB` for Check Export Task Status up to R12.3 and, because Download collides with it, loses Download for those releases.",
+   "sdkHandling": "Use `/V1/CMDB/ChangeAnalysis/Export/Tasks`, `.../{taskId}/Status` and `.../{taskId}/Download` for every release from V8.03."
+  },
+  {
+   "id": "NB-API-022",
+   "category": "Response schema",
+   "severity": "medium",
+   "versions": "all",
+   "endpoint": "GET /V1/CMDB/Discovery/Tasks/{task}/Results",
+   "summary": "The response table names the field `devices.telenetSSH` but the sample returns `telnetSSH`, so the table carries the typo and `telnetSSH` is the API's name. The table also says `frontServer` where the sample returns `frontServerOrGroupId`, and lists `domainId`, which the sample lacks.",
+   "evidence": [
+    "V7.1a1/Discovery Task Management/Get Discovery Tasks Result API.md:79",
+    "V7.1a1/Discovery Task Management/Get Discovery Tasks Result API.md:98",
+    "R13/Discovery Task Management/Get Discovery Tasks Result API.md:72",
+    "R13/Discovery Task Management/Get Discovery Tasks Result API.md:79",
+    "R13/Discovery Task Management/Get Discovery Tasks Result API.md:91",
+    "R13/Discovery Task Management/Get Discovery Tasks Result API.md:98"
+   ],
+   "impact": "A model built from the table never fills two of the eleven fields.",
+   "sdkHandling": "Bind `telnetSSH` and `frontServerOrGroupId`; keep `domainId` optional."
+  },
+  {
+   "id": "NB-API-023",
+   "category": "Parameters",
+   "severity": "medium",
+   "versions": "all",
+   "endpoint": "DELETE /V1/CMDB/Devices",
+   "summary": "Delete Devices marks both `IPs` and `hostnames` required while each row's description says the field is optional and that at least one of the two lists must be non-empty.",
+   "evidence": [
+    "V7.1a1/Devices Management/Delete Devices API.md:34",
+    "V7.1a1/Devices Management/Delete Devices API.md:35",
+    "R13/Devices Management/Delete Devices API.md:32",
+    "R13/Devices Management/Delete Devices API.md:33"
+   ],
+   "impact": "Generated clients force callers to pass both lists; the server behaviour when both are given is undocumented.",
+   "sdkHandling": "Make both optional and validate client-side that at least one is non-empty."
+  },
+  {
+   "id": "NB-API-024",
+   "category": "Behaviour",
+   "severity": "high",
+   "versions": "all",
+   "endpoint": "DELETE /V1/CMDB/Discovery/Tasks/{task}/Seeds",
+   "summary": "Restated seed: the `ips` list is documented as a query parameter and the sample sends it as one, so table and sample agree. The real defect is that the list is optional and omitting it removes every seed of the task, a destructive default on a DELETE, and the list's query serialization is not specified (see NB-API-009).",
+   "evidence": [
+    "V7.1a1/Discovery Task Management/Delete Seed IPs to Discovery Task API.md:41",
+    "R13/Discovery Task Management/Delete Seed IPs to Discovery Task API.md:41",
+    "R13/Discovery Task Management/Delete Seed IPs to Discovery Task API.md:106",
+    "R13/Discovery Task Management/Delete Seed IPs to Discovery Task API.md:115"
+   ],
+   "impact": "A caller who passes an empty list, or whose serializer drops an empty list, wipes the task's seeds.",
+   "sdkHandling": "Require a non-empty list in the SDK method and expose removing all seeds as a separate, explicitly named method."
+  },
+  {
+   "id": "NB-API-025",
+   "category": "Page structure",
+   "severity": "low",
+   "versions": "all",
+   "endpoint": "POST /V1/Session",
+   "summary": "The Login page carries a stray \"OpenAPI version 1.0.0\" line, but NetBrain publishes no OpenAPI description for this API in any release.",
+   "evidence": [
+    "V7.1a1/Authentication and Authorization/Login API.md:3",
+    "R11.1b/Authentication and Authorization/Login API.md:3",
+    "R13/Authentication and Authorization/Login API.md:13"
+   ],
+   "impact": "Readers look for a machine-readable description that does not exist; this SDK's catalog has to be scraped from Markdown.",
+   "sdkHandling": "none yet (the SDK embeds its own catalog, schema/netbrain-api.json)."
+  },
+  {
+   "id": "NB-API-026",
+   "category": "Repository",
+   "severity": "medium",
+   "versions": "all",
+   "endpoint": "(documentation repositories)",
+   "summary": "None of the 18 repositories has a licence file or a tag; they are edited in place (the R11.1b, R12, R12.1, R12.3, R12.3a and R13 commits pinned here are all dated 2026-12-01). R10.1's default branch is `10.1.2` while a `main` branch at another commit also exists, and R10.0a has a stray `azure-api-server` branch. The README indexes link into other releases' repositories: all of R10.0a's into R10, most of R11.1's into R11, and R10.1, R11 and R11.1a into an R10 `main` branch that does not exist.",
+   "evidence": [
+    "repository metadata: git ls-files of the 18 pinned commits lists no LICENSE or COPYING file",
+    "repository metadata: git ls-remote lists no tags in any of the 18 repositories",
+    "repository metadata: R10.1 HEAD is refs/heads/10.1.2; refs/heads/main points at another commit",
+    "repository metadata: commit dates in .netbrain-sources/<v>/.git for R11.1b to R13 are 2026-12-01",
+    "R10.0a/README.md:12",
+    "R10.1/README.md:97",
+    "R11.1/README.md:12",
+    "R11/README.md:43"
+   ],
+   "impact": "Nothing can be redistributed, a release's docs can change under a pinned reader, and readers who follow README links land in another release's pages.",
+   "sdkHandling": "Pin by commit (tools/netbrain-sources.lock), never copy NetBrain text, and regenerate the catalog and this report when a pin moves."
+  },
+  {
+   "id": "NB-API-027",
+   "category": "Page structure",
+   "severity": "low",
+   "versions": [
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "all pages (\"Version\" line)",
+   "summary": "Corrected seed: the switch to DD/MM/YYYY did not start in R13. Pages in DD/MM appear from R11.1 and mix with MM/DD pages in every release up to R12.3a; R13 rewrote all unambiguous dates to DD/MM, so the same page shows a different date string than in R12.3a and dates such as 02/01/2019 cannot be read either way.",
+   "evidence": [
+    "R11.1/Incident Report/Export API Triggered Task Report.md:11",
+    "V8.0/Discovery Task Management/Delete Schedule Discovery API.md:13",
+    "R12.3a/Discovery Task Management/Delete Schedule Discovery API.md:13",
+    "R13/Discovery Task Management/Delete Schedule Discovery API.md:13"
+   ],
+   "impact": "Page dates cannot be used to tell which page changed when.",
+   "sdkHandling": "none needed; the SDK pins commits, not page dates."
+  },
+  {
+   "id": "NB-API-028",
+   "category": "Examples",
+   "severity": "medium",
+   "versions": "all",
+   "endpoint": "all pages with samples",
+   "summary": "The samples carry real-looking secrets and infrastructure: session tokens in `token` variables and headers, Postman tokens, literal passwords in request bodies, an OAuth client ID and secret and a full access token on the Login page, private IP addresses and NetBrain-internal and customer host names. Counts per kind are in the EXAMPLE-SECRETS section; the values are not reproduced here.",
+   "evidence": [
+    "R13/Discovery Task Management/Delete Schedule Discovery API.md:84",
+    "R13/Discovery Task Management/Delete Schedule Discovery API.md:86",
+    "R13/Discovery Task Management/Delete Schedule Discovery API.md:131",
+    "R13/Authentication and Authorization/Login API.md:43",
+    "R13/Authentication and Authorization/Login API.md:328",
+    "R13/Authentication and Authorization/Login API.md:342"
+   ],
+   "impact": "Anything copied from the docs into tests or fixtures carries live-looking credentials; secret scanners flag them; if any are real, they are exposed.",
+   "sdkHandling": "Never copy sample values into the SDK, its tests or its docs; use obviously fake placeholders."
+  },
+  {
+   "id": "NB-API-029",
+   "category": "Path",
+   "severity": "medium",
+   "versions": [
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "POST /V1/CMDB/DeviceGroups; GET /V1/CMDB/PathBrowser/Paths",
+   "summary": "Two URL lines leave out the `/API` segment (`/ServicesAPI/V1/...`): Add Device Group in V8.01-V8.03 and Get Saved Paths from R10.1. Their own samples call `/ServicesAPI/API/V1/...`.",
+   "evidence": [
+    "V8.01/Device Group Management/Add Device Group.md:13",
+    "V8.01/Device Group Management/Add Device Group.md:98",
+    "R13/Path Browser/Get Saved Paths API.md:15",
+    "R13/Path Browser/Get Saved Paths API.md:78"
+   ],
+   "impact": "A client built from the URL line misses the API root and gets 404.",
+   "sdkHandling": "Always prefix `/ServicesAPI/API`."
+  },
+  {
+   "id": "NB-API-030",
+   "category": "Response schema",
+   "severity": "low",
+   "versions": [
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "GET /V1/CMDB/Devices",
+   "summary": "The response table types `devices` as `string[]`, while it is a list of device objects (the table's own `devices.*` rows and the samples show objects).",
+   "evidence": [
+    "R10.1/Devices Management/Get Devices API.md:64",
+    "R13/Devices Management/Get Devices API.md:74",
+    "R13/Devices Management/Get Devices API.md:127"
+   ],
+   "impact": "A model generated from the type fails to deserialize every response.",
+   "sdkHandling": "Model `devices` as a list of objects with an extension bag for custom attributes."
+  },
+  {
+   "id": "NB-API-031",
+   "category": "Response schema",
+   "severity": "medium",
+   "versions": [
+    "V8.0",
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "GET /V1/CMDB/EventConsole",
+   "summary": "The Get Event Console page gives value 1 to two choices of `eventType` (my events and global events), so the value for global events is unknown; the page also has no method line, and the parameter is typed `string` though its values are numbers.",
+   "evidence": [
+    "V8.0/Event Console Management/Get Event console.md:23",
+    "R13/Event Console Management/Get Event console.md:10",
+    "R13/Event Console Management/Get Event console.md:23"
+   ],
+   "impact": "A client cannot ask for global events with confidence.",
+   "sdkHandling": "Expose `eventType` as a raw integer with named constants for 1 (my) and 2 (shared) only, until the global value is verified on a server."
+  },
+  {
+   "id": "NB-API-032",
+   "category": "Parameters",
+   "severity": "medium",
+   "versions": "all",
+   "endpoint": "Site Management endpoints (sitePath / siteId)",
+   "summary": "The `^` marker means \"optional\" on the pages that define it, but on the Site Management pages it means \"one of these two is required\" (`sitePath` or `siteId`), and many pages use `^` with no legend at all.",
+   "evidence": [
+    "V7.1a1/Site Management/Get Site Info API.md:33",
+    "R13/Site Management/Get Site Info API.md:36",
+    "R13/AAM (Application Assurance Module)/Create New Application.md:30",
+    "R13/Topology Management/Get Device Neighbors by Topology Type API.md:56"
+   ],
+   "impact": "A generator that maps `^` to optional produces Site calls that can omit both identifiers and be refused.",
+   "sdkHandling": "Model each Site Management call with a required site selector (path or ID) instead of two optional strings."
+  },
+  {
+   "id": "NB-API-033",
+   "category": "Behaviour",
+   "severity": "medium",
+   "versions": [
+    "R13"
+   ],
+   "endpoint": "POST /V1/CMDB/Path/Calculation",
+   "summary": "The R13 page records that Calculate Path accepts an empty `sourceGateway`, or one holding only a gateway name, returns success and a task ID, and the calculation then fails; the error only shows in the path status. Earlier releases do not say how invalid gateway input is handled.",
+   "evidence": [
+    "R13/Path Management/Calculate Path API.md:223"
+   ],
+   "impact": "A success response does not mean the path will be calculated; callers who stop at the task ID report false successes.",
+   "sdkHandling": "Resolve the gateway with `GET /V1/CMDB/Path/Gateways` before calculating, reject an incomplete gateway client-side, and always poll the task status before reporting success."
+  }
+ ]
+}

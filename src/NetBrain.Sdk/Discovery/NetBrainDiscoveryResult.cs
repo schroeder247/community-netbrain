@@ -21,7 +21,9 @@ public sealed record NetBrainDiscoveryResult
     /// <summary>Gets the hostname.</summary>
     public string? Hostname { get; init; }
 
-    /// <summary>Gets the front server that discovered the device.</summary>
+    /// <summary>Gets the front server or front server group that discovered the device.</summary>
+    /// <remarks>NetBrain's table names the field <c>frontServer</c>; its replies use <c>frontServerOrGroupId</c> (docs/upstream-defects.md).</remarks>
+    [JsonPropertyName("frontServerOrGroupId")]
     public string? FrontServer { get; init; }
 
     /// <summary>Gets whether the device answered ping.</summary>
@@ -43,8 +45,9 @@ public sealed record NetBrainDiscoveryResult
     /// <summary>Gets whether the configuration was retrieved.</summary>
     public string? Config { get; init; }
 
-    /// <summary>Gets whether Telnet or SSH access succeeded (NetBrain spells the field <c>telenetSSH</c>).</summary>
-    [JsonPropertyName("telenetSSH")]
+    /// <summary>Gets whether Telnet or SSH access succeeded.</summary>
+    /// <remarks>NetBrain's table spells the field <c>telenetSSH</c>; its replies use <c>telnetSSH</c> (docs/upstream-defects.md).</remarks>
+    [JsonPropertyName("telnetSSH")]
     public string? TelnetSsh { get; init; }
 
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>

@@ -39,8 +39,7 @@ Audit Logs,Audit Logs,GET,/V1/CMDB/AuditLogs,V1,V8.03,R13,,,,,,,,x,x,x,x,x,x,x,x
 Authentication and Authorization,Logout,DELETE,/V1/Session,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Authentication and Authorization,Login,POST,/V1/Session,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Authentication and Authorization,Specify A Working Domain,PUT,/V1/Session/CurrentDomain,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
-Authentication and Authorization,Get Product Version,GET,/V1/System/nodeinfo,V1,V8.02,R11.1,,,,,,,x,x,x,x,x,x,x,,,,,,,
-Authentication and Authorization,Get Product Version,GET,/V1/System/ProductVersion,V1,R11.1a,R13,,,,,,,,,,,,,,x,x,x,x,x,x,x
+Authentication and Authorization,Get Product Version,GET,/V1/System/ProductVersion,V1,V8.02,R13,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Benchmark Task Management,Get Benchmark Run Result Device Detail,POST,/V1/CMDB/Benchmark/Result/DeviceInfo,V1,R10.0a,R13,,,,,,,,,,x,x,x,x,x,x,x,x,x,x,x
 Benchmark Task Management,Get Benchmark Run Result Device List by Filter,POST,/V1/CMDB/Benchmark/Result/DeviceList,V1,R10.0a,R13,,,,,,,,,,x,x,x,x,x,x,x,x,x,x,x
 Benchmark Task Management,Add Benchmark Task,POST,/V1/CMDB/Benchmark/Tasks,V1,V7.1a1,R13,V8.02 (request +7/-1); V8.03 (request +1/-7); R10.1 (request +1/-1); R13 (request +8/-0),,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
@@ -49,17 +48,16 @@ Benchmark Task Management,Delete Benchmark Task,DELETE,/V1/CMDB/Benchmark/Tasks/
 Benchmark Task Management,Run Benchmark Task Now,POST,/V1/CMDB/Benchmark/Tasks/{taskname}/Run,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Benchmark Task Management,Get Benchmark Task Runs,GET,/V1/CMDB/Benchmark/Tasks/{taskname}/Runs,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Benchmark Task Management,Get Benchmark Task Status,GET,/V1/CMDB/Benchmark/Tasks/{taskname}/Status,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
-Change Analysis Report,Check Export Task Status,GET,/V1/CMDB,V1,V8.03,R12.3,,,,,,,,x,x,x,x,x,x,x,x,x,x,x,,
 Change Analysis Report,Create Export Task For Change Analysis Report,POST,/V1/CMDB/ChangeAnalysis/Export/Tasks,V1,V8.03,R13,,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x
-Change Analysis Report,Download Change Analysis Report,GET,/V1/CMDB/ChangeAnalysis/Export/Tasks/{taskId}/Download,V1,R12.3a,R13,,,,,,,,,,,,,,,,,,,x,x
-Change Analysis Report,Check Export Task Status,GET,/V1/CMDB/ChangeAnalysis/Export/Tasks/{taskId}/Status,V1,R12.3a,R13,,,,,,,,,,,,,,,,,,,x,x
+Change Analysis Report,Download Change Analysis Report,GET,/V1/CMDB/ChangeAnalysis/Export/Tasks/{taskId}/Download,V1,V8.03,R13,,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x
+Change Analysis Report,Check Export Task Status,GET,/V1/CMDB/ChangeAnalysis/Export/Tasks/{taskId}/Status,V1,V8.03,R13,,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x
 Change Management,CM Approval Process - Change State,POST,/V1/CM/Approval/State,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Change Management,CM Approval Process - Binding Runbook,POST,/V1/CM/Binding,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
-Change Management,Get Change Management Scheduled Task,GET,/V1/CM/Tasks/ScheduledTask,V1,R11.1b,R13,,,,,,,,,,,,,,,x,x,x,x,x,x
-Change Management,Delete Change Management Scheduled Task,DELETE,/V1/CMDB/CM/Tasks/ScheduledTask,V1,V8.02,R13,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x
-Change Management,Get Change Management Scheduled Task,GET,/V1/CMDB/CM/Tasks/ScheduledTask,V1,V8.02,R11.1a,,,,,,,x,x,x,x,x,x,x,x,,,,,,
+Change Management,Get Change Management Scheduled Task,GET,/V1/CM/Tasks/ScheduledTask,V1,R11.1b,R12.1,,,,,,,,,,,,,,,x,x,x,,,
+Change Management,Delete Change Management Scheduled Task,DELETE,/V1/CM/Tasks/ScheduleTask,V1,V8.02,R13,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x
+Change Management,Get Change Management Scheduled Task,GET,/V1/CMDB/CM/Tasks/ScheduledTask,V1,V8.02,R13,,R11.1b R12 R12.1,,,,,x,x,x,x,x,x,x,x,,,,x,x,x
 Change Management,Create Change Management Scheduled Task,POST,/V1/CMDB/CM/Tasks/ScheduledTask,V1,V8.02,R13,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x
-Change Management,Update Change Management Scheduled Task,PUT,/V1/CMDB/CM/Tasks/ScheduledTask,V1,V8.02,R13,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x
+Change Management,Update Change Management Scheduled Task,PUT,/V1/CMDB/CM/Tasks/ScheduledTask/\<runbook_id/ticket_id\>,V1,V8.02,R13,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Change Management,Create Change Management Task,POST,/V3/CM,V3,R12.3,R13,,,,,,,,,,,,,,,,,,x,x,x
 Change Management,Execute Change Management Task,POST,/V3/CM/Execute,V3,R12.3,R13,,,,,,,,,,,,,,,,,,x,x,x
 Change Management,Get Change Management Task Execution Status,GET,/V3/CM/Status/{taskId},V3,R12.3,R13,,,,,,,,,,,,,,,,,,x,x,x
@@ -71,16 +69,16 @@ Data Center Operation,Migrate Tenants to New FSC,POST,/V1/CMDB/fsc/migrate-tenan
 Data Center Operation,Transfer Tenants from One FSC to Another,POST,/V1/CMDB/fsc/transfer-tenants,V1,R12,R13,,,,,,,,,,,,,,,,x,x,x,x,x
 Data Center Operation,Switch Data Center Status,POST,/V1/data-center/opr,V1,R12,R13,,,,,,,,,,,,,,,,x,x,x,x,x
 Data Center Operation,Get Data Center Status,GET,/V1/data-center/status,V1,R12.3,R13,,,,,,,,,,,,,,,,,,x,x,x
-Device Access Control,Delete Device Access Policy,DELETE,/V1/CMDB/DeviceAccessPolicy,V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Access Control,Get Device Access Policies,GET,/V1/CMDB/DeviceAccessPolicy,V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Access Control,Add Device Access Policy,POST,/V1/CMDB/DeviceAccessPolicy,V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Access Control,Update Device Access Policy,PUT,/V1/CMDB/DeviceAccessPolicy,V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
+Device Access Control,Delete Device Access Policy,DELETE,/V1/CMDB/DeviceAccessPolicy/{policyName},V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Access Control,Remove Device Access Policies From User,DELETE,/V1/CMDB/UserDeviceAccessPolicy,V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Access Control,Get User Device Access Policy,GET,/V1/CMDB/UserDeviceAccessPolicy,V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Access Control,Set User Device Access Policy,POST,/V1/CMDB/UserDeviceAccessPolicy,V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Access Control,Assign Device Access Policies To User,POST,/V1/CMDB/UserDeviceAccessPolicy/AssignDeviceAccessPolicies,V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Access Control,Get Users of One Device Access Policy,GET,/V1/CMDB/UserDeviceAccessPolicy/UsersOfDeviceAccessPolicy,V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
-Device Group Management,Get Device Group,GET,/V1/CMDB/DeviceGroups,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
+Device Group Management,Get Device Group,GET,/V1/CMDB/DeviceGroups,V1,V7.1a1,R13,,V8.0 V8.01 V8.02 V8.03 R10 R10.0a,x,x,,,,,,,x,x,x,x,x,x,x,x,x,x
 Device Group Management,Add Device Group,POST,/V1/CMDB/DeviceGroups,V1,V8.01,R13,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Group Management,Delete Device Group,DELETE,/V1/CMDB/DeviceGroups/{deviceGroupID},V1,V8.01,R13,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Group Management,Delete Devices from Group,DELETE,/V1/CMDB/DeviceGroups/{deviceGroupID}/devices,V1,V8.01,R13,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
@@ -92,6 +90,7 @@ Device Interfaces Management,Get Interface Attributes,GET,/V1/CMDB/Interfaces/At
 Device Interfaces Management,Create Interface Attribute,POST,/V1/CMDB/Interfaces/Attributes,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Interfaces Management,Set Interface Attributes,PUT,/V1/CMDB/Interfaces/Attributes,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Devices Management,Get Device Configuration,GET,/V1/CMDB/DataEngine/DeviceData/Configuration,V1,V7.1a1,R13,R12.3a (request +1/-0),,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
+Devices Management,Get Device Group,GET,/V1/CMDB/DeviceGroups/{groupname},V1,V8.0,R10.0a,,,,,x,x,x,x,x,x,,,,,,,,,,
 Devices Management,Delete Devices,DELETE,/V1/CMDB/Devices,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Devices Management,Get Devices,GET,/V1/CMDB/Devices,V1,V7.1a1,R13,"V8.01 (request +5/-0, response +4/-0); R10.1 (request +1/-0, response +3/-2); R12 (response +4/-4)",,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Devices Management,Get Device Attributes,GET,/V1/CMDB/Devices/Attributes,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
@@ -104,7 +103,6 @@ Devices Management,Get Device's Current Baseline Data Table,GET,/V1/CMDB/Devices
 Devices Management,Get Group Devices,GET,/V1/CMDB/Devices/GroupDevices,V1,R10.1,R13,,,,,,,,,,,x,x,x,x,x,x,x,x,x,x
 Devices Management,Get Group Devices,GET,/V1/CMDB/Devices/GroupDevices/{groupName},V1,V7.1a1,R10.0a,,,x,x,x,x,x,x,x,x,,,,,,,,,,
 Devices Management,Get Connected Switch Ports of an End System,GET,/V1/CMDB/Topology/Devices/{ip}/ConnectedSwitchPort,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
-Discovery Task Management,Delete Schedule Discovery,DELETE,/V1/CMDB/Discovery/Tasks,V1,V8.0,R13,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Discovery Task Management,Get All Discovery Tasks,GET,/V1/CMDB/Discovery/Tasks,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Discovery Task Management,Create Schedule Discovery,POST,/V1/CMDB/Discovery/Tasks,V1,V8.0,R13,V8.02 (request +7/-0); V8.03 (request +0/-7); R12.1 (request +1/-1),,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Discovery Task Management,Edit Schedule Discovery,PUT,/V1/CMDB/Discovery/Tasks,V1,V8.0,R13,R12.1 (request +1/-0),,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
@@ -113,10 +111,11 @@ Discovery Task Management,Delete Seed IPs to Discovery Task,DELETE,/V1/CMDB/Disc
 Discovery Task Management,Get All Seed IPs from Discovery Task,GET,/V1/CMDB/Discovery/Tasks/{taskId}/Seeds,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Discovery Task Management,Add Seed IPs to Discovery Task,POST,/V1/CMDB/Discovery/Tasks/{taskId}/Seeds,V1,V7.1a1,R13,R12.3 (request +1/-1),,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Discovery Task Management,Get Discovery Tasks Status,GET,/V1/CMDB/Discovery/Tasks/{taskId}/Status,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
+Discovery Task Management,Delete Schedule Discovery,DELETE,/V1/CMDB/Discovery/Tasks/{task},V1,V8.0,R13,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Discovery Task Management,Get Discovery Task Live Access Log,GET,/V1/CMDB/Discovery/Tasks/{task}/LiveAccessLog,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Discovery Task Management,Get Discovery Tasks Result,GET,/V1/CMDB/Discovery/Tasks/{task}/Results,V1,V7.1a1,R13,V8.01 (response +1/-1),,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
-Event Driven Trigger,Get Triggered Event Status,GET,/V1/CMDB/EventDriven/Events,V1,V8.02,R13,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Event Driven Trigger,Create triggered event,POST,/V1/CMDB/EventDriven/Events,V1,V8.02,R13,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x
+Event Driven Trigger,Get Triggered Event Status,GET,/V1/CMDB/EventDriven/Events/{nbEventId},V1,V8.02,R13,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 External Authentication,Delete External Authentication,DELETE,/V1/CMDB/ExternalAuthtication,V1,R12.3,R13,,,,,,,,,,,,,,,,,,x,x,x
 External Authentication,Get External LDAP Authentication,GET,/V1/CMDB/ExternalAuthtication,V1,R12.3,R13,,,,,,,,,,,,,,,,,,x,x,x
 External Authentication,Save External Authentication,POST,/V1/CMDB/ExternalAuthtication/SaveExternalAuth,V1,R12.3,R13,,,,,,,,,,,,,,,,,,x,x,x
@@ -225,6 +224,7 @@ Tenants and Domains Management,Update Tenant,PUT,/V1/CMDB/Tenants,V1,V7.1a1,R10.
 Tenants and Domains Management,Share Tenant Automation Resources,POST,/V1/CMDB/Tenants/AutomationResources,V1,R10.1,R13,,,,,,,,,,,x,x,x,x,x,x,x,x,x,x
 Tenants and Domains Management,Assign Users to Tenant,POST,/V1/CMDB/Tenants/Users,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Tenants and Domains Management,Delete Tenant,DELETE,/V1/CMDB/Tenants/{tenantId},V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
+Tenants and Domains Management,License Node Information,GET,/V1/System/nodeinfo,V1,V8.02,V8.03,,,,,,,x,x,,,,,,,,,,,,
 Tenants and Domains Management,Add Domain,POST,/V2/CMDB/Domains,V2,R10,R10.0a,,,,,,,,,x,x,,,,,,,,,,
 Tenants and Domains Management,Add Tenant,POST,/V2/CMDB/Tenants,V2,R10,R10.0a,,,,,,,,,x,x,,,,,,,,,,
 Tenants and Domains Management,License Node Information,GET,/V2/System/nodeinfo,V2,R10,R10.0a,,,,,,,,,x,x,,,,,,,,,,
@@ -243,7 +243,6 @@ Topology Management,Get Topology Build Task Status,GET,/V1/CMDB/Topology/Tasks/{
 Trigger Diagnosis API,Trigger Diagnosis,POST,/V1/Triggers/Run,V1,V7.1a1,R13,V8.0 (request +50/-44); V8.02 (request +15/-0); R10.1 (request +18/-0); R11.1b (request +10/-1),,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Tune Devices Access API Design,Get Tune Devices Access Task Result,GET,/V1/CMDB/TuneDevices,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Tune Devices Access API Design,Create Tune Devices Access Task ID,POST,/V1/CMDB/TuneDevices,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
-User Management,Delete User,DELETE,/V1/CMDB/Users,V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 User Management,Get Users,GET,/V1/CMDB/Users,V1,V7.1a1,R13,"V7.1a3 (request +1/-0, response +3/-0); V8.0 (request +0/-1, response +0/-3)",,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 User Management,Add User,POST,/V1/CMDB/Users,V1,V7.1a1,R13,V7.1a3 (request +2/-1); V8.0 (request +1/-2); V8.01 (request +2/-1),,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 User Management,Update User,PUT,/V1/CMDB/Users,V1,V7.1a1,R13,V7.1a3 (request +1/-1); V8.0 (request +1/-1); V8.01 (request +1/-1),,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
@@ -251,6 +250,7 @@ User Management,Get Detail Usage Report of Users,GET,/V1/CMDB/Users/DetailUsageR
 User Management,Sync AD & LADP Users,POST,/V1/CMDB/Users/SyncExternalUsers,V1,R11.1a,R13,,,,,,,,,,,,,,x,x,x,x,x,x,x
 User Management,Get Usage Report of Users,GET,/V1/CMDB/Users/UsageReport,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 User Management,Delete User,DELETE,/V1/CMDB/Users/{userName},V1,V7.1a1,V8.0,,V7.1a3,x,,x,,,,,,,,,,,,,,,
+User Management,Delete User,DELETE,/V1/CMDB/Users/{userName}/{authenticationserver},V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 User Roles Management,Get Role Information,GET,/V1/CMDB/Roles,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 User Roles Management,Add Role,POST,/V1/CMDB/Roles,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 User Roles Management,Update Role,PUT,/V1/CMDB/Roles,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x

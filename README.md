@@ -105,8 +105,8 @@ Coming from the earlier `NetBrain.Api` module: [docs/MIGRATING.md](docs/MIGRATIN
 
 - `-Verbose` shows each sign-in and refusal; `-Debug` shows every call by endpoint. Tokens, passwords and request
   bodies are never logged.
-- A refusal carries NetBrain's status code and its kind (`NotFound`, `Permission`, `InvalidToken`, …), even when NetBrain
-  answered HTTP 200, as it usually does.
+- A refusal carries NetBrain's status code and its kind (`NotFound`, `Permission`, `InvalidToken`, …), whether NetBrain
+  answered with HTTP 200 or an HTTP error: its documentation never says which it will be.
 - NetBrain's own documentation has many defects; [docs/upstream-defects.md](docs/upstream-defects.md) lists them and
   how the SDK works around each.
 

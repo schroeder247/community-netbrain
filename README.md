@@ -13,7 +13,8 @@ Use it to:
 - run discovery, topology builds, benchmarks and path calculations, and wait for the run you started, not the previous one;
 - export and delete maps, and trigger diagnoses with a typed map per mode;
 - manage users, roles, device access policies and (R12+) external authentication;
-- read tenants, domains and topology (neighbors and the One-IP table on R12 and later);
+- create, change and delete tenants and domains in the licence form each release takes, and give users access to them;
+- read topology (neighbors and the One-IP table on R12 and later);
 - call **every documented endpoint** of your server's release, typed or not, with a version check before it is sent.
 
 This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain is a trademark of
@@ -49,7 +50,7 @@ The SDK has a service per family, each derived from the one before:
 | Service | NetBrain releases | Adds |
 |---|---|---|
 | `NetBrainService` (core) | all | devices, interfaces, modules, device groups, sites, discovery, topology builds, benchmarks, paths, maps, triggers, users, roles, device access, tenants and domains |
-| `NetBrainV8Service` | 7.1 – R10.0a | the 8.x form of what R10.1 changed: group devices, Calculate Path's flat body, benchmark and attribute shapes |
+| `NetBrainV8Service` | 7.1 – R10.0a | the 8.x form of what R10.1 changed: group devices, Calculate Path's flat body, benchmark and attribute shapes, tenants and domains licensed by node count |
 | `NetBrainR11Service` | R10.1 – R11.1b | base of the modern line: site properties and dynamic search, path state and Path Browser, benchmark results, AD/LDAP user sync |
 | `NetBrainR12Service` | R12 – R12.3a | OAuth and Token User sign-in, neighbors, One-IP table, device data tables, external authentication |
 | `NetBrainR13Service` | R13 | (plugins, GES, NBDownload via `SendAsync`) |
@@ -98,6 +99,8 @@ Connect-NBServer netbrain.example.com -Credential (Get-Credential) -Tenant 'Init
 Get-NBDevice -Filter @{ vendor = 'Cisco' } | Get-NBDeviceConnectedSwitchPort
 Get-NBDiscoveryTask 'Nightly*' | Start-NBDiscoveryTask -Wait
 Get-NBSite 'My Network/HQ' -Recurse | Get-NBSiteDevice
+New-NBDomain -Tenant 'Initial Tenant' -Name Lab -Module @{ Foundation = 50 }
+Add-NBDomainUser alice, bob -Domain Lab -Role Engineer
 Start-NBPathCalculation -Source 10.1.1.10 -Destination 10.2.2.20 -Wait
 Get-NBApiEndpoint -Area 'Site Management'
 Invoke-NBApi /V1/CMDB/Sites/ChildSites -Query @{ sitePath = 'My Network' }

@@ -101,7 +101,7 @@ public class NetBrainService
     /// <summary>Gets the site calls: the site tree, site devices, and the site transactions changes are made in.</summary>
     public virtual NetBrainSitesClient Sites => _sites;
 
-    /// <summary>Gets the tenant and domain calls.</summary>
+    /// <summary>Gets the tenant and domain calls: reading, creating, changing and deleting them, and who can reach them.</summary>
     public virtual NetBrainTenantsClient Tenants => _tenants;
 
     /// <summary>Gets the topology calls.</summary>

@@ -1392,6 +1392,101 @@
    ],
    "impact": "Report times cannot be placed on a timeline without knowing the server's zone and locale; an account expiry in the wrong format may be ignored or misread.",
    "sdkHandling": "Send `fromDate`/`toDate` in UTC as documented; keep the report times and `deactivatedTime` as the strings the server writes, unparsed."
+  },
+  {
+   "id": "NB-API-059",
+   "category": "Parameters",
+   "severity": "medium",
+   "versions": [
+    "V7.1a1",
+    "V7.1a3",
+    "V8.0",
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a"
+   ],
+   "endpoint": "PUT /V1/CMDB/Domains; POST /V1/CMDB/Domains",
+   "summary": "Up to R10.0a, Update Domain's table, Python and cURL examples name the domain `DomainId`, capitalized, while the page's own request sample writes `domainId`. Add Domain's response table names the new domain's id `tenantId`, while its example answers `domainId`.",
+   "evidence": [
+    "V7.1a1/Tenants and Domains Management/Update Domain API.md:27",
+    "V7.1a1/Tenants and Domains Management/Update Domain API.md:39",
+    "V8.03/Tenants and Domains Management/Update Domain API.md:27",
+    "V8.03/Tenants and Domains Management/Update Domain API.md:38",
+    "V8.03/Tenants and Domains Management/Update Domain API.md:108",
+    "V8.03/Tenants and Domains Management/Update Domain API.md:139",
+    "R10.0a/Tenants and Domains Management/Update Domain API.md:27",
+    "V8.03/Tenants and Domains Management/Add Domain API.md:71",
+    "V8.03/Tenants and Domains Management/Add Domain API.md:82",
+    "V7.1a1/Tenants and Domains Management/Add Domain API.md:72"
+   ],
+   "impact": "A server that binds field names case-sensitively ignores one of the two spellings, and a client reading the table looks for the new domain's id under the wrong name.",
+   "sdkHandling": "Send `DomainId` on Update Domain, as the table and both full examples do; read the new domain's id from `domainId`, as the example answers it."
+  },
+  {
+   "id": "NB-API-060",
+   "category": "Examples",
+   "severity": "medium",
+   "versions": "all",
+   "endpoint": "POST /V1/CMDB/Tenants/Users",
+   "summary": "Assign Users to Tenant's table lists `users` as objects with `userName` and a Boolean `isTenantAdmin`. Its request sample shows `users` as a single object, with `username` and `isTenantAdmin` set to a user name; its Python example sends `username` with a Boolean and its cURL example `username` with the string \"True\". The page's error examples name the field `userName`.",
+   "evidence": [
+    "V7.1a1/Tenants and Domains Management/Assign Users to Tenant API.md:29",
+    "R13/Tenants and Domains Management/Assign Users to Tenant API.md:29",
+    "R13/Tenants and Domains Management/Assign Users to Tenant API.md:30",
+    "R13/Tenants and Domains Management/Assign Users to Tenant API.md:38",
+    "R13/Tenants and Domains Management/Assign Users to Tenant API.md:39",
+    "R13/Tenants and Domains Management/Assign Users to Tenant API.md:40",
+    "R13/Tenants and Domains Management/Assign Users to Tenant API.md:110",
+    "R13/Tenants and Domains Management/Assign Users to Tenant API.md:111",
+    "R13/Tenants and Domains Management/Assign Users to Tenant API.md:143",
+    "R13/Tenants and Domains Management/Assign Users to Tenant API.md:144",
+    "R13/Tenants and Domains Management/Assign Users to Tenant API.md:166"
+   ],
+   "impact": "No two parts of the page agree on the field's spelling, the list's shape or the flag's type; the examples' `username` working suggests, without saying, that the server reads names case-insensitively.",
+   "sdkHandling": "Send a list of `{userName, isTenantAdmin}` objects with a JSON Boolean, as the table types them and the error messages name them."
+  },
+  {
+   "id": "NB-API-061",
+   "category": "Parameters",
+   "severity": "low",
+   "versions": "all",
+   "endpoint": "PUT /V1/CMDB/Domains/Users",
+   "summary": "Delete Users from Domain's table types `users` as a list of objects and names no field of them; every example sends a list of user names.",
+   "evidence": [
+    "V7.1a1/Tenants and Domains Management/Delete Users from Domain API.md:28",
+    "R13/Tenants and Domains Management/Delete Users from Domain API.md:28",
+    "R13/Tenants and Domains Management/Delete Users from Domain API.md:89",
+    "R13/Tenants and Domains Management/Delete Users from Domain API.md:123"
+   ],
+   "impact": "A client built from the table cannot know what goes in each object.",
+   "sdkHandling": "Send the users as a list of names, as the examples do."
+  },
+  {
+   "id": "NB-API-062",
+   "category": "Versioning",
+   "severity": "medium",
+   "versions": [
+    "R10",
+    "R10.0a"
+   ],
+   "endpoint": "POST /V2/CMDB/Tenants; POST /V2/CMDB/Domains",
+   "summary": "R10 and R10.0a document Add Tenant and Add Domain on `/V2` with tables that drop `maximumNodes` (Add Tenant lists `tenantName` alone), while the same pages' examples post to `/V1` with `maximumNodes` (Add Domain's request sample as the string \"5\") and their error examples refuse a request without it. This adds to NB-API-014, which records the move itself.",
+   "evidence": [
+    "R10/Tenants and Domains Management/Add Tenant API.md:4",
+    "R10/Tenants and Domains Management/Add Tenant API.md:27",
+    "R10/Tenants and Domains Management/Add Tenant API.md:95",
+    "R10/Tenants and Domains Management/Add Tenant API.md:102",
+    "R10/Tenants and Domains Management/Add Tenant API.md:131",
+    "R10/Tenants and Domains Management/Add Domain API.md:4",
+    "R10/Tenants and Domains Management/Add Domain API.md:40",
+    "R10/Tenants and Domains Management/Add Domain API.md:100",
+    "R10/Tenants and Domains Management/Add Domain API.md:179",
+    "R10.0a/Tenants and Domains Management/Add Domain API.md:179"
+   ],
+   "impact": "Whether an R10 server serves `/V1`, `/V2` or both, and whether it still requires a node count, cannot be told from the documentation.",
+   "sdkHandling": "The 8.x family's client posts to `/V1` with `maximumNodes`, as every 8.x example does, and on HTTP 404 sends the same body once to `/V2` (logged); verify on an R10 server."
   }
  ]
 }

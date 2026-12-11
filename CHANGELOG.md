@@ -23,6 +23,15 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   mode; and the cmdlets `Resolve-NBGateway`, `Start-`, `Get-` and `Stop-NBPathCalculation`, `Get-NBSavedPath`,
   `Export-NBMap`, `Remove-NBMap` and `Invoke-NBTrigger`.
 - **Users, roles, device access policies and external authentication**: `NetBrainService.Users` (accounts and usage reports; AD and LDAP sync from R11), `.Roles` and `.DeviceAccessPolicies` (policies and who holds them), and `NetBrainR12Service.ExternalAuthentication` on NetBrain's misspelled `ExternalAuthtication` path (sent once more under the corrected spelling on HTTP 404); 23 cmdlets from `Get-NBUser` to `Find-NBExternalGroup`, secrets taken only as `SecureString` or `PSCredential` and never printed.
+- **Tenant and domain management**: `NetBrainService.Tenants` creates and changes tenants and domains with a licence
+  per module and network technology on `/V3` (with a tenant's own MongoDB databases, whose passwords are never
+  printed), deletes them, and gives users access to tenants and to domains with their roles there or takes it away;
+  `NetBrainV8Service.Tenants` creates and changes them by node count on `/V1`, and sends a creation once more on `/V2`
+  when a server answers HTTP 404, as R10 and R10.0a document it. Cmdlets `New-NBTenant`, `Set-NBTenant`,
+  `Remove-NBTenant`, `Add-NBTenantUser`, `New-NBDomain`, `Set-NBDomainProperty`, `Remove-NBDomain`, `Add-NBDomainUser`
+  and `Remove-NBDomainUser`, which name tenants and domains by name or id and send what a change leaves out as
+  NetBrain has it. Four more reviewed defects (NB-API-059 to NB-API-062) record where these pages disagree with
+  themselves.
 
 ### Changed
 
@@ -59,6 +68,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Known limitations
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
-- Tenant and domain creation, change management, change analysis, TAF and the R12+ areas (AAM, ADT, TAF Lite) are
-  reachable through `SendAsync`/`Invoke-NBApi` but not typed yet.
+- Licence templates, licence usage, automation resource sharing, change management, change analysis, TAF and the R12+
+  areas (AAM, ADT, TAF Lite) are reachable through `SendAsync`/`Invoke-NBApi` but not typed yet.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

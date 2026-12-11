@@ -1042,6 +1042,18 @@ Community.NetBrain.Sites.NetBrainSiteType
 Community.NetBrain.Sites.NetBrainSiteType.Container = 1 -> Community.NetBrain.Sites.NetBrainSiteType
 Community.NetBrain.Sites.NetBrainSiteType.Leaf = 2 -> Community.NetBrain.Sites.NetBrainSiteType
 Community.NetBrain.Sites.NetBrainSiteType.Root = 0 -> Community.NetBrain.Sites.NetBrainSiteType
+Community.NetBrain.Tenants.NetBrainDatabaseConnection
+Community.NetBrain.Tenants.NetBrainDatabaseConnection.<Clone>$() -> Community.NetBrain.Tenants.NetBrainDatabaseConnection!
+Community.NetBrain.Tenants.NetBrainDatabaseConnection.Equals(Community.NetBrain.Tenants.NetBrainDatabaseConnection? other) -> bool
+Community.NetBrain.Tenants.NetBrainDatabaseConnection.NetBrainDatabaseConnection() -> void
+Community.NetBrain.Tenants.NetBrainDatabaseConnection.Password.get -> string?
+Community.NetBrain.Tenants.NetBrainDatabaseConnection.Password.init -> void
+Community.NetBrain.Tenants.NetBrainDatabaseConnection.ReplicaSet.get -> string?
+Community.NetBrain.Tenants.NetBrainDatabaseConnection.ReplicaSet.init -> void
+Community.NetBrain.Tenants.NetBrainDatabaseConnection.Servers.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Community.NetBrain.Tenants.NetBrainDatabaseConnection.Servers.init -> void
+Community.NetBrain.Tenants.NetBrainDatabaseConnection.User.get -> string?
+Community.NetBrain.Tenants.NetBrainDatabaseConnection.User.init -> void
 Community.NetBrain.Tenants.NetBrainDomain
 Community.NetBrain.Tenants.NetBrainDomain.<Clone>$() -> Community.NetBrain.Tenants.NetBrainDomain!
 Community.NetBrain.Tenants.NetBrainDomain.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -1057,6 +1069,37 @@ Community.NetBrain.Tenants.NetBrainDomain.Name.init -> void
 Community.NetBrain.Tenants.NetBrainDomain.NetBrainDomain() -> void
 Community.NetBrain.Tenants.NetBrainDomain.TenantId.get -> string!
 Community.NetBrain.Tenants.NetBrainDomain.TenantId.init -> void
+Community.NetBrain.Tenants.NetBrainDomainDefinition
+Community.NetBrain.Tenants.NetBrainDomainDefinition.<Clone>$() -> Community.NetBrain.Tenants.NetBrainDomainDefinition!
+Community.NetBrain.Tenants.NetBrainDomainDefinition.Deconstruct(out string! Name) -> void
+Community.NetBrain.Tenants.NetBrainDomainDefinition.Description.get -> string?
+Community.NetBrain.Tenants.NetBrainDomainDefinition.Description.init -> void
+Community.NetBrain.Tenants.NetBrainDomainDefinition.Equals(Community.NetBrain.Tenants.NetBrainDomainDefinition? other) -> bool
+Community.NetBrain.Tenants.NetBrainDomainDefinition.License.get -> Community.NetBrain.Tenants.NetBrainLicenseInfo?
+Community.NetBrain.Tenants.NetBrainDomainDefinition.License.init -> void
+Community.NetBrain.Tenants.NetBrainDomainDefinition.MaximumNodes.get -> int?
+Community.NetBrain.Tenants.NetBrainDomainDefinition.MaximumNodes.init -> void
+Community.NetBrain.Tenants.NetBrainDomainDefinition.Name.get -> string!
+Community.NetBrain.Tenants.NetBrainDomainDefinition.Name.init -> void
+Community.NetBrain.Tenants.NetBrainDomainDefinition.NetBrainDomainDefinition(string! Name) -> void
+Community.NetBrain.Tenants.NetBrainDomainRole
+Community.NetBrain.Tenants.NetBrainDomainRole.DomainAdmin = 2 -> Community.NetBrain.Tenants.NetBrainDomainRole
+Community.NetBrain.Tenants.NetBrainDomainRole.DomainUser = 5 -> Community.NetBrain.Tenants.NetBrainDomainRole
+Community.NetBrain.Tenants.NetBrainDomainRole.Engineer = 7 -> Community.NetBrain.Tenants.NetBrainDomainRole
+Community.NetBrain.Tenants.NetBrainDomainRole.Guest = 8 -> Community.NetBrain.Tenants.NetBrainDomainRole
+Community.NetBrain.Tenants.NetBrainDomainRole.NetworkChangeCreator = 9 -> Community.NetBrain.Tenants.NetBrainDomainRole
+Community.NetBrain.Tenants.NetBrainDomainRole.NetworkChangeExecutor = 10 -> Community.NetBrain.Tenants.NetBrainDomainRole
+Community.NetBrain.Tenants.NetBrainDomainRole.None = 0 -> Community.NetBrain.Tenants.NetBrainDomainRole
+Community.NetBrain.Tenants.NetBrainDomainRole.PowerUser = 6 -> Community.NetBrain.Tenants.NetBrainDomainRole
+Community.NetBrain.Tenants.NetBrainDomainUserAssignment
+Community.NetBrain.Tenants.NetBrainDomainUserAssignment.<Clone>$() -> Community.NetBrain.Tenants.NetBrainDomainUserAssignment!
+Community.NetBrain.Tenants.NetBrainDomainUserAssignment.Deconstruct(out string! UserName) -> void
+Community.NetBrain.Tenants.NetBrainDomainUserAssignment.Equals(Community.NetBrain.Tenants.NetBrainDomainUserAssignment? other) -> bool
+Community.NetBrain.Tenants.NetBrainDomainUserAssignment.NetBrainDomainUserAssignment(string! UserName) -> void
+Community.NetBrain.Tenants.NetBrainDomainUserAssignment.Roles.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainDomainRole>?
+Community.NetBrain.Tenants.NetBrainDomainUserAssignment.Roles.init -> void
+Community.NetBrain.Tenants.NetBrainDomainUserAssignment.UserName.get -> string!
+Community.NetBrain.Tenants.NetBrainDomainUserAssignment.UserName.init -> void
 Community.NetBrain.Tenants.NetBrainLicenseInfo
 Community.NetBrain.Tenants.NetBrainLicenseInfo.<Clone>$() -> Community.NetBrain.Tenants.NetBrainLicenseInfo!
 Community.NetBrain.Tenants.NetBrainLicenseInfo.AllModules.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainLicenseItem!>!
@@ -1095,8 +1138,42 @@ Community.NetBrain.Tenants.NetBrainTenant.LicenseInfo.init -> void
 Community.NetBrain.Tenants.NetBrainTenant.Name.get -> string!
 Community.NetBrain.Tenants.NetBrainTenant.Name.init -> void
 Community.NetBrain.Tenants.NetBrainTenant.NetBrainTenant() -> void
+Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions
+Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.<Clone>$() -> Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions!
+Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.Equals(Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions? other) -> bool
+Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.LiveData.get -> Community.NetBrain.Tenants.NetBrainDatabaseConnection?
+Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.LiveData.init -> void
+Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.NetBrainTenantDatabaseOptions() -> void
+Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.TenantData.get -> Community.NetBrain.Tenants.NetBrainDatabaseConnection?
+Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.TenantData.init -> void
+Community.NetBrain.Tenants.NetBrainTenantDefinition
+Community.NetBrain.Tenants.NetBrainTenantDefinition.<Clone>$() -> Community.NetBrain.Tenants.NetBrainTenantDefinition!
+Community.NetBrain.Tenants.NetBrainTenantDefinition.DatabaseOptions.get -> Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions?
+Community.NetBrain.Tenants.NetBrainTenantDefinition.DatabaseOptions.init -> void
+Community.NetBrain.Tenants.NetBrainTenantDefinition.Deconstruct(out string! Name) -> void
+Community.NetBrain.Tenants.NetBrainTenantDefinition.Description.get -> string?
+Community.NetBrain.Tenants.NetBrainTenantDefinition.Description.init -> void
+Community.NetBrain.Tenants.NetBrainTenantDefinition.Equals(Community.NetBrain.Tenants.NetBrainTenantDefinition? other) -> bool
+Community.NetBrain.Tenants.NetBrainTenantDefinition.License.get -> Community.NetBrain.Tenants.NetBrainLicenseInfo?
+Community.NetBrain.Tenants.NetBrainTenantDefinition.License.init -> void
+Community.NetBrain.Tenants.NetBrainTenantDefinition.MaximumNodes.get -> int?
+Community.NetBrain.Tenants.NetBrainTenantDefinition.MaximumNodes.init -> void
+Community.NetBrain.Tenants.NetBrainTenantDefinition.Name.get -> string!
+Community.NetBrain.Tenants.NetBrainTenantDefinition.Name.init -> void
+Community.NetBrain.Tenants.NetBrainTenantDefinition.NetBrainTenantDefinition(string! Name) -> void
 Community.NetBrain.Tenants.NetBrainTenantsClient
 Community.NetBrain.Tenants.NetBrainTenantsClient.NetBrainTenantsClient() -> void
+Community.NetBrain.Tenants.NetBrainTenantUserAssignment
+Community.NetBrain.Tenants.NetBrainTenantUserAssignment.<Clone>$() -> Community.NetBrain.Tenants.NetBrainTenantUserAssignment!
+Community.NetBrain.Tenants.NetBrainTenantUserAssignment.Deconstruct(out string! UserName) -> void
+Community.NetBrain.Tenants.NetBrainTenantUserAssignment.Equals(Community.NetBrain.Tenants.NetBrainTenantUserAssignment? other) -> bool
+Community.NetBrain.Tenants.NetBrainTenantUserAssignment.IsTenantAdmin.get -> bool?
+Community.NetBrain.Tenants.NetBrainTenantUserAssignment.IsTenantAdmin.init -> void
+Community.NetBrain.Tenants.NetBrainTenantUserAssignment.NetBrainTenantUserAssignment(string! UserName) -> void
+Community.NetBrain.Tenants.NetBrainTenantUserAssignment.UserName.get -> string!
+Community.NetBrain.Tenants.NetBrainTenantUserAssignment.UserName.init -> void
+Community.NetBrain.Tenants.NetBrainV8TenantsClient
+Community.NetBrain.Tenants.NetBrainV8TenantsClient.NetBrainV8TenantsClient() -> void
 Community.NetBrain.Topology.NetBrainConnectedSwitchPort
 Community.NetBrain.Topology.NetBrainConnectedSwitchPort.<Clone>$() -> Community.NetBrain.Topology.NetBrainConnectedSwitchPort!
 Community.NetBrain.Topology.NetBrainConnectedSwitchPort.Deconstruct(out string! EndSystem, out string! Hostname, out string! Interface) -> void
@@ -1946,6 +2023,7 @@ override Community.NetBrain.Services.NetBrainR13Service.Benchmark.get -> Communi
 override Community.NetBrain.Services.NetBrainV8Service.Benchmark.get -> Community.NetBrain.Benchmark.NetBrainV8BenchmarkClient!
 override Community.NetBrain.Services.NetBrainV8Service.Devices.get -> Community.NetBrain.Devices.NetBrainV8DevicesClient!
 override Community.NetBrain.Services.NetBrainV8Service.Paths.get -> Community.NetBrain.Paths.NetBrainV8PathsClient!
+override Community.NetBrain.Services.NetBrainV8Service.Tenants.get -> Community.NetBrain.Tenants.NetBrainV8TenantsClient!
 override Community.NetBrain.Sites.NetBrainSite.Equals(object? obj) -> bool
 override Community.NetBrain.Sites.NetBrainSite.GetHashCode() -> int
 override Community.NetBrain.Sites.NetBrainSite.ToString() -> string!
@@ -1964,9 +2042,18 @@ override Community.NetBrain.Sites.NetBrainSiteSearchCondition.ToString() -> stri
 override Community.NetBrain.Sites.NetBrainSiteSelector.Equals(object? obj) -> bool
 override Community.NetBrain.Sites.NetBrainSiteSelector.GetHashCode() -> int
 override Community.NetBrain.Sites.NetBrainSiteSelector.ToString() -> string!
+override Community.NetBrain.Tenants.NetBrainDatabaseConnection.Equals(object? obj) -> bool
+override Community.NetBrain.Tenants.NetBrainDatabaseConnection.GetHashCode() -> int
+override Community.NetBrain.Tenants.NetBrainDatabaseConnection.ToString() -> string!
 override Community.NetBrain.Tenants.NetBrainDomain.Equals(object? obj) -> bool
 override Community.NetBrain.Tenants.NetBrainDomain.GetHashCode() -> int
 override Community.NetBrain.Tenants.NetBrainDomain.ToString() -> string!
+override Community.NetBrain.Tenants.NetBrainDomainDefinition.Equals(object? obj) -> bool
+override Community.NetBrain.Tenants.NetBrainDomainDefinition.GetHashCode() -> int
+override Community.NetBrain.Tenants.NetBrainDomainDefinition.ToString() -> string!
+override Community.NetBrain.Tenants.NetBrainDomainUserAssignment.Equals(object? obj) -> bool
+override Community.NetBrain.Tenants.NetBrainDomainUserAssignment.GetHashCode() -> int
+override Community.NetBrain.Tenants.NetBrainDomainUserAssignment.ToString() -> string!
 override Community.NetBrain.Tenants.NetBrainLicenseInfo.Equals(object? obj) -> bool
 override Community.NetBrain.Tenants.NetBrainLicenseInfo.GetHashCode() -> int
 override Community.NetBrain.Tenants.NetBrainLicenseInfo.ToString() -> string!
@@ -1976,6 +2063,19 @@ override Community.NetBrain.Tenants.NetBrainLicenseItem.ToString() -> string!
 override Community.NetBrain.Tenants.NetBrainTenant.Equals(object? obj) -> bool
 override Community.NetBrain.Tenants.NetBrainTenant.GetHashCode() -> int
 override Community.NetBrain.Tenants.NetBrainTenant.ToString() -> string!
+override Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.Equals(object? obj) -> bool
+override Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.GetHashCode() -> int
+override Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.ToString() -> string!
+override Community.NetBrain.Tenants.NetBrainTenantDefinition.Equals(object? obj) -> bool
+override Community.NetBrain.Tenants.NetBrainTenantDefinition.GetHashCode() -> int
+override Community.NetBrain.Tenants.NetBrainTenantDefinition.ToString() -> string!
+override Community.NetBrain.Tenants.NetBrainTenantUserAssignment.Equals(object? obj) -> bool
+override Community.NetBrain.Tenants.NetBrainTenantUserAssignment.GetHashCode() -> int
+override Community.NetBrain.Tenants.NetBrainTenantUserAssignment.ToString() -> string!
+override Community.NetBrain.Tenants.NetBrainV8TenantsClient.CreateAsync(Community.NetBrain.Tenants.NetBrainTenantDefinition! tenant, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+override Community.NetBrain.Tenants.NetBrainV8TenantsClient.CreateDomainAsync(string! tenantId, Community.NetBrain.Tenants.NetBrainDomainDefinition! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+override Community.NetBrain.Tenants.NetBrainV8TenantsClient.UpdateAsync(string! tenantId, Community.NetBrain.Tenants.NetBrainTenantDefinition! tenant, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+override Community.NetBrain.Tenants.NetBrainV8TenantsClient.UpdateDomainAsync(string! tenantId, string! domainId, Community.NetBrain.Tenants.NetBrainDomainDefinition! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 override Community.NetBrain.Topology.NetBrainConnectedSwitchPort.Equals(object? obj) -> bool
 override Community.NetBrain.Topology.NetBrainConnectedSwitchPort.GetHashCode() -> int
 override Community.NetBrain.Topology.NetBrainConnectedSwitchPort.ToString() -> string!
@@ -2232,14 +2332,26 @@ static Community.NetBrain.Sites.NetBrainSiteSelector.ById(string! id) -> Communi
 static Community.NetBrain.Sites.NetBrainSiteSelector.ByPath(string! path) -> Community.NetBrain.Sites.NetBrainSiteSelector!
 static Community.NetBrain.Sites.NetBrainSiteSelector.operator !=(Community.NetBrain.Sites.NetBrainSiteSelector? left, Community.NetBrain.Sites.NetBrainSiteSelector? right) -> bool
 static Community.NetBrain.Sites.NetBrainSiteSelector.operator ==(Community.NetBrain.Sites.NetBrainSiteSelector? left, Community.NetBrain.Sites.NetBrainSiteSelector? right) -> bool
+static Community.NetBrain.Tenants.NetBrainDatabaseConnection.operator !=(Community.NetBrain.Tenants.NetBrainDatabaseConnection? left, Community.NetBrain.Tenants.NetBrainDatabaseConnection? right) -> bool
+static Community.NetBrain.Tenants.NetBrainDatabaseConnection.operator ==(Community.NetBrain.Tenants.NetBrainDatabaseConnection? left, Community.NetBrain.Tenants.NetBrainDatabaseConnection? right) -> bool
 static Community.NetBrain.Tenants.NetBrainDomain.operator !=(Community.NetBrain.Tenants.NetBrainDomain? left, Community.NetBrain.Tenants.NetBrainDomain? right) -> bool
 static Community.NetBrain.Tenants.NetBrainDomain.operator ==(Community.NetBrain.Tenants.NetBrainDomain? left, Community.NetBrain.Tenants.NetBrainDomain? right) -> bool
+static Community.NetBrain.Tenants.NetBrainDomainDefinition.operator !=(Community.NetBrain.Tenants.NetBrainDomainDefinition? left, Community.NetBrain.Tenants.NetBrainDomainDefinition? right) -> bool
+static Community.NetBrain.Tenants.NetBrainDomainDefinition.operator ==(Community.NetBrain.Tenants.NetBrainDomainDefinition? left, Community.NetBrain.Tenants.NetBrainDomainDefinition? right) -> bool
+static Community.NetBrain.Tenants.NetBrainDomainUserAssignment.operator !=(Community.NetBrain.Tenants.NetBrainDomainUserAssignment? left, Community.NetBrain.Tenants.NetBrainDomainUserAssignment? right) -> bool
+static Community.NetBrain.Tenants.NetBrainDomainUserAssignment.operator ==(Community.NetBrain.Tenants.NetBrainDomainUserAssignment? left, Community.NetBrain.Tenants.NetBrainDomainUserAssignment? right) -> bool
 static Community.NetBrain.Tenants.NetBrainLicenseInfo.operator !=(Community.NetBrain.Tenants.NetBrainLicenseInfo? left, Community.NetBrain.Tenants.NetBrainLicenseInfo? right) -> bool
 static Community.NetBrain.Tenants.NetBrainLicenseInfo.operator ==(Community.NetBrain.Tenants.NetBrainLicenseInfo? left, Community.NetBrain.Tenants.NetBrainLicenseInfo? right) -> bool
 static Community.NetBrain.Tenants.NetBrainLicenseItem.operator !=(Community.NetBrain.Tenants.NetBrainLicenseItem? left, Community.NetBrain.Tenants.NetBrainLicenseItem? right) -> bool
 static Community.NetBrain.Tenants.NetBrainLicenseItem.operator ==(Community.NetBrain.Tenants.NetBrainLicenseItem? left, Community.NetBrain.Tenants.NetBrainLicenseItem? right) -> bool
 static Community.NetBrain.Tenants.NetBrainTenant.operator !=(Community.NetBrain.Tenants.NetBrainTenant? left, Community.NetBrain.Tenants.NetBrainTenant? right) -> bool
 static Community.NetBrain.Tenants.NetBrainTenant.operator ==(Community.NetBrain.Tenants.NetBrainTenant? left, Community.NetBrain.Tenants.NetBrainTenant? right) -> bool
+static Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.operator !=(Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions? left, Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions? right) -> bool
+static Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.operator ==(Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions? left, Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions? right) -> bool
+static Community.NetBrain.Tenants.NetBrainTenantDefinition.operator !=(Community.NetBrain.Tenants.NetBrainTenantDefinition? left, Community.NetBrain.Tenants.NetBrainTenantDefinition? right) -> bool
+static Community.NetBrain.Tenants.NetBrainTenantDefinition.operator ==(Community.NetBrain.Tenants.NetBrainTenantDefinition? left, Community.NetBrain.Tenants.NetBrainTenantDefinition? right) -> bool
+static Community.NetBrain.Tenants.NetBrainTenantUserAssignment.operator !=(Community.NetBrain.Tenants.NetBrainTenantUserAssignment? left, Community.NetBrain.Tenants.NetBrainTenantUserAssignment? right) -> bool
+static Community.NetBrain.Tenants.NetBrainTenantUserAssignment.operator ==(Community.NetBrain.Tenants.NetBrainTenantUserAssignment? left, Community.NetBrain.Tenants.NetBrainTenantUserAssignment? right) -> bool
 static Community.NetBrain.Topology.NetBrainConnectedSwitchPort.operator !=(Community.NetBrain.Topology.NetBrainConnectedSwitchPort? left, Community.NetBrain.Topology.NetBrainConnectedSwitchPort? right) -> bool
 static Community.NetBrain.Topology.NetBrainConnectedSwitchPort.operator ==(Community.NetBrain.Topology.NetBrainConnectedSwitchPort? left, Community.NetBrain.Topology.NetBrainConnectedSwitchPort? right) -> bool
 static Community.NetBrain.Topology.NetBrainNeighbor.operator !=(Community.NetBrain.Topology.NetBrainNeighbor? left, Community.NetBrain.Topology.NetBrainNeighbor? right) -> bool
@@ -2428,8 +2540,17 @@ virtual Community.NetBrain.Sites.NetBrainSiteTransaction.HeartbeatAsync(System.T
 virtual Community.NetBrain.Sites.NetBrainSiteTransaction.IsCommitted.get -> bool
 virtual Community.NetBrain.Sites.NetBrainSiteTransaction.IsOpen.get -> bool
 virtual Community.NetBrain.Sites.NetBrainSiteTransaction.RollbackAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.AssignDomainUsersAsync(string? domainId, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainDomainUserAssignment!>! users, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.AssignUsersAsync(string? tenantId, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainTenantUserAssignment!>! users, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.CreateAsync(Community.NetBrain.Tenants.NetBrainTenantDefinition! tenant, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.CreateDomainAsync(string! tenantId, Community.NetBrain.Tenants.NetBrainDomainDefinition! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.DeleteAsync(string! tenantId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.DeleteDomainAsync(string! domainId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainTenant!>!>!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.ListDomainsAsync(string! tenantId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainDomain!>!>!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.RemoveDomainUsersAsync(string? domainId, System.Collections.Generic.IReadOnlyList<string!>! userNames, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.UpdateAsync(string! tenantId, Community.NetBrain.Tenants.NetBrainTenantDefinition! tenant, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.UpdateDomainAsync(string! tenantId, string! domainId, Community.NetBrain.Tenants.NetBrainDomainDefinition! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Topology.NetBrainR12TopologyClient.EnumerateOneIpTableAsync(Community.NetBrain.Topology.NetBrainOneIpQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.Topology.NetBrainOneIpEntry!>!
 virtual Community.NetBrain.Topology.NetBrainR12TopologyClient.GetNeighborsAsync(System.Collections.Generic.IReadOnlyList<string!>! hostnames, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Topology.NetBrainTopologyType>? types = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Topology.NetBrainNeighbor!>!>!
 virtual Community.NetBrain.Topology.NetBrainTopologyClient.GetBuildStatusAsync(string! taskId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Topology.NetBrainTopologyBuildStatus>!

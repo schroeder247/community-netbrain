@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using Community.NetBrain.Benchmark;
 using Community.NetBrain.Http;
+using Community.NetBrain.NetworkSettings;
 using Community.NetBrain.Paths;
 using Community.NetBrain.Sites;
 using Community.NetBrain.Tenants;
@@ -22,6 +23,7 @@ public class NetBrainR11Service : NetBrainService
     private readonly NetBrainR11PathsClient _paths;
     private readonly NetBrainR11UsersClient _users;
     private readonly NetBrainR11TenantsClient _tenants;
+    private readonly NetBrainR11NetworkSettingsClient _networkSettings;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainR11Service()
@@ -31,6 +33,7 @@ public class NetBrainR11Service : NetBrainService
         _paths = null!;
         _users = null!;
         _tenants = null!;
+        _networkSettings = null!;
     }
 
     internal NetBrainR11Service(NetBrainTransport transport)
@@ -46,6 +49,7 @@ public class NetBrainR11Service : NetBrainService
         _paths = new NetBrainR11PathsClient(transport);
         _users = new NetBrainR11UsersClient(transport);
         _tenants = version >= NetBrainServiceVersion.R12 ? new NetBrainR12TenantsClient(transport) : new NetBrainR11TenantsClient(transport);
+        _networkSettings = version >= NetBrainServiceVersion.R12 ? new NetBrainR12NetworkSettingsClient(transport) : new NetBrainR11NetworkSettingsClient(transport);
     }
 
     /// <summary>Gets the site calls, with site properties and dynamic search (R11.1a and later).</summary>
@@ -62,4 +66,7 @@ public class NetBrainR11Service : NetBrainService
 
     /// <summary>Gets the tenant and domain calls, with licence templates, the system's licence and the sharing of automation resources.</summary>
     public override NetBrainR11TenantsClient Tenants => _tenants;
+
+    /// <summary>Gets the network setting calls, with the Telnet/SSH logins listed and the devices that use them (R11.1 and later).</summary>
+    public override NetBrainR11NetworkSettingsClient NetworkSettings => _networkSettings;
 }

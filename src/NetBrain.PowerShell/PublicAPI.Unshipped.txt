@@ -333,6 +333,16 @@ Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.Hostname.get -> stri
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.Hostname.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.TopologyType.get -> Community.NetBrain.Topology.NetBrainTopologyType[]?
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.TopologyType.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingCommand
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingCommand.Alias.get -> string?
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingCommand.Alias.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingCommand.GetNBNetworkSettingCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingCommand.Kind.get -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind?
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingCommand.Kind.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingDeviceCommand
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingDeviceCommand.Alias.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingDeviceCommand.Alias.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingDeviceCommand.GetNBNetworkSettingDeviceCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand
 Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand.Dns.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand.Dns.set -> void
@@ -600,6 +610,8 @@ Community.NetBrain.PowerShell.Commands.NewNBExternalAuthenticationCommand.Type.g
 Community.NetBrain.PowerShell.Commands.NewNBExternalAuthenticationCommand.Type.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBExternalAuthenticationCommand.UserRoot.get -> string?
 Community.NetBrain.PowerShell.Commands.NewNBExternalAuthenticationCommand.UserRoot.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBNetworkSettingCommand
+Community.NetBrain.PowerShell.Commands.NewNBNetworkSettingCommand.NewNBNetworkSettingCommand() -> void
 Community.NetBrain.PowerShell.Commands.NewNBRoleCommand
 Community.NetBrain.PowerShell.Commands.NewNBRoleCommand.Description.get -> string?
 Community.NetBrain.PowerShell.Commands.NewNBRoleCommand.Description.set -> void
@@ -734,6 +746,12 @@ Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand
 Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand.RemoveNBMapCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand.Url.get -> System.Uri!
 Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand.Url.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBNetworkSettingCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBNetworkSettingCommand.Alias.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBNetworkSettingCommand.Alias.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBNetworkSettingCommand.Kind.get -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind
+Community.NetBrain.PowerShell.Commands.RemoveNBNetworkSettingCommand.Kind.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBNetworkSettingCommand.RemoveNBNetworkSettingCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBRoleCommand
 Community.NetBrain.PowerShell.Commands.RemoveNBRoleCommand.Name.get -> string!
 Community.NetBrain.PowerShell.Commands.RemoveNBRoleCommand.Name.set -> void
@@ -780,6 +798,12 @@ Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.NewName.set -> 
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.Schedule.get -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule?
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.Schedule.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.SetNBBenchmarkTaskCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBCliLoginCredentialCommand
+Community.NetBrain.PowerShell.Commands.SetNBCliLoginCredentialCommand.Credential.get -> System.Management.Automation.PSCredential!
+Community.NetBrain.PowerShell.Commands.SetNBCliLoginCredentialCommand.Credential.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBCliLoginCredentialCommand.IncludeLocked.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBCliLoginCredentialCommand.IncludeLocked.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBCliLoginCredentialCommand.SetNBCliLoginCredentialCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.AllDevices.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.AllDevices.set -> void
@@ -946,6 +970,8 @@ Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Interface.
 Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.SetNBInterfaceAttributeCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Value.get -> string!
 Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Value.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBNetworkSettingCommand
+Community.NetBrain.PowerShell.Commands.SetNBNetworkSettingCommand.SetNBNetworkSettingCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBRoleCommand
 Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Description.get -> string?
 Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Description.set -> void
@@ -1143,6 +1169,57 @@ Community.NetBrain.PowerShell.NetBrainModule
 Community.NetBrain.PowerShell.NetBrainModule.NetBrainModule() -> void
 Community.NetBrain.PowerShell.NetBrainModule.OnImport() -> void
 Community.NetBrain.PowerShell.NetBrainModule.OnRemove(System.Management.Automation.PSModuleInfo! psModuleInfo) -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.AccessMode.get -> Community.NetBrain.DeviceSettings.NetBrainCliAccessMode?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.AccessMode.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Alias.get -> string!
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Alias.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.CliMode.get -> Community.NetBrain.NetworkSettings.NetBrainCliLoginMode?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.CliMode.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Credential.get -> System.Management.Automation.PSCredential?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Credential.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.IpAddress.get -> string?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.IpAddress.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.KeyContent.get -> System.Security.SecureString?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.KeyContent.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.KeyName.get -> string?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.KeyName.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.KeyPath.get -> string?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.KeyPath.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Kind.get -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Kind.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Md5KeyContent.get -> string?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Md5KeyContent.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Passphrase.get -> System.Security.SecureString?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Passphrase.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Port.get -> int?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Port.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Prompt.get -> System.Collections.IDictionary?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Prompt.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.QuitCommand.get -> string?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.QuitCommand.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.ReadCommunity.get -> System.Security.SecureString?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.ReadCommunity.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.SnmpVersion.get -> string?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.SnmpVersion.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.SshCommand.get -> string?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.SshCommand.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.TelnetCommand.get -> string?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.TelnetCommand.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.UserName.get -> string?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.UserName.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3AuthMode.get -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthMode?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3AuthMode.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3AuthProtocol.get -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthProtocol?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3AuthProtocol.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3ContextName.get -> string?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3ContextName.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3Credential.get -> System.Management.Automation.PSCredential?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3Credential.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3EncryptPassword.get -> System.Security.SecureString?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3EncryptPassword.set -> void
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3EncryptProtocol.get -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3EncryptProtocol.set -> void
 Community.NetBrain.PowerShell.NetBrainRecordTransformationAttribute
 Community.NetBrain.PowerShell.NetBrainRecordTransformationAttribute.NetBrainRecordTransformationAttribute(System.Type! recordType) -> void
 Community.NetBrain.PowerShell.NetBrainRecordTransformationAttribute.RecordType.get -> System.Type!

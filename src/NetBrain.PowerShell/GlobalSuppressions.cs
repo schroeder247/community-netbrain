@@ -8,3 +8,5 @@ using System.Diagnostics.CodeAnalysis;
     Target = "~N:Community.NetBrain.PowerShell.Commands", Justification = "PowerShell binds array parameters.")]
 [assembly: SuppressMessage("Usage", "CA2227:Collection properties should be read only", Scope = "namespaceanddescendants",
     Target = "~N:Community.NetBrain.PowerShell.Commands", Justification = "PowerShell binds hashtable parameters through their setters.")]
+[assembly: SuppressMessage("Usage", "CA2227:Collection properties should be read only", Scope = "member",
+    Target = "~P:Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Prompt", Justification = "PowerShell binds hashtable parameters through their setters.")]

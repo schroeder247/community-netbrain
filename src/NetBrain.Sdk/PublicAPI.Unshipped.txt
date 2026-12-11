@@ -886,6 +886,212 @@ Community.NetBrain.NetBrainVersionException
 Community.NetBrain.NetBrainVersionException.NetBrainVersionException() -> void
 Community.NetBrain.NetBrainVersionException.NetBrainVersionException(string! message) -> void
 Community.NetBrain.NetBrainVersionException.NetBrainVersionException(string! message, System.Exception! innerException) -> void
+Community.NetBrain.NetworkSettings.NetBrainCliLoginMode
+Community.NetBrain.NetworkSettings.NetBrainCliLoginMode.Password = 0 -> Community.NetBrain.NetworkSettings.NetBrainCliLoginMode
+Community.NetBrain.NetworkSettings.NetBrainCliLoginMode.PublicKey = 2 -> Community.NetBrain.NetworkSettings.NetBrainCliLoginMode
+Community.NetBrain.NetworkSettings.NetBrainJumpBox
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.<Clone>$() -> Community.NetBrain.NetworkSettings.NetBrainJumpBox!
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.Alias.get -> string!
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.Alias.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.CommandPrompt.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.CommandPrompt.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.Deconstruct(out string! Alias) -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.Equals(Community.NetBrain.NetworkSettings.NetBrainJumpBox? other) -> bool
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.IpAddress.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.IpAddress.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.KeyName.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.KeyName.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.LoginPrompt.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.LoginPrompt.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.Mode.get -> Community.NetBrain.DeviceSettings.NetBrainCliAccessMode?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.Mode.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.NetBrainJumpBox(string! Alias) -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.Password.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.Password.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.PasswordPrompt.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.PasswordPrompt.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.Port.get -> int?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.Port.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.QuitCommand.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.QuitCommand.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.SpecialCommand.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.SpecialCommand.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.SpecialCommandModePrompt.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.SpecialCommandModePrompt.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.SpecialCommandPassword.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.SpecialCommandPassword.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.SpecialCommandPasswordPrompt.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.SpecialCommandPasswordPrompt.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.SshCommand.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.SshCommand.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.TelnetCommand.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.TelnetCommand.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.UserName.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.UserName.init -> void
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.YesNoPrompt.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainJumpBox.YesNoPrompt.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.<Clone>$() -> Community.NetBrain.NetworkSettings.NetBrainNetworkSetting!
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.AdditionalProperties.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.Alias.get -> string!
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.Alias.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.CliMode.get -> int?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.CliMode.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.DeviceCount.get -> int?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.DeviceCount.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.Equals(Community.NetBrain.NetworkSettings.NetBrainNetworkSetting? other) -> bool
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.Id.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.Id.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.IpAddress.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.IpAddress.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.KeyName.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.KeyName.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.Kind.get -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.Kind.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.NetBrainNetworkSetting() -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.Port.get -> int?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.Port.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.SnmpVersion.get -> int?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.SnmpVersion.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.UserName.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.UserName.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.<Clone>$() -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice!
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.Equals(Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice? other) -> bool
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.Hostname.get -> string!
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.Hostname.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.ManagementIp.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.ManagementIp.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.Model.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.Model.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.NetBrainNetworkSettingDevice() -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.Vendor.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.Vendor.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind.FrontServer = 5 -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind.JumpBox = 3 -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind.PrivateKey = 4 -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind.PrivilegeLogin = 1 -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind.Snmp = 2 -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind.TelnetLogin = 0 -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.<Clone>$() -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange!
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.Equals(Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange? other) -> bool
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.JumpBox.get -> Community.NetBrain.NetworkSettings.NetBrainJumpBox?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.JumpBox.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.NetBrainNetworkSettingsChange() -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.PrivateKey.get -> Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.PrivateKey.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.PrivilegeLogin.get -> Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.PrivilegeLogin.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.Snmp.get -> Community.NetBrain.NetworkSettings.NetBrainSnmpCredential?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.Snmp.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.TelnetLogin.get -> Community.NetBrain.NetworkSettings.NetBrainTelnetLogin?
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.TelnetLogin.init -> void
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsClient
+Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsClient.NetBrainNetworkSettingsClient() -> void
+Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin
+Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.<Clone>$() -> Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin!
+Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.Alias.get -> string!
+Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.Alias.init -> void
+Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.Deconstruct(out string! Alias) -> void
+Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.Equals(Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin? other) -> bool
+Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.NetBrainPrivilegeLogin(string! Alias) -> void
+Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.Password.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.Password.init -> void
+Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.UserName.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.UserName.init -> void
+Community.NetBrain.NetworkSettings.NetBrainR11NetworkSettingsClient
+Community.NetBrain.NetworkSettings.NetBrainR11NetworkSettingsClient.NetBrainR11NetworkSettingsClient() -> void
+Community.NetBrain.NetworkSettings.NetBrainR12NetworkSettingsClient
+Community.NetBrain.NetworkSettings.NetBrainR12NetworkSettingsClient.NetBrainR12NetworkSettingsClient() -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpCredential
+Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.<Clone>$() -> Community.NetBrain.NetworkSettings.NetBrainSnmpCredential!
+Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.Alias.get -> string!
+Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.Alias.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.Deconstruct(out string! Alias) -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.Equals(Community.NetBrain.NetworkSettings.NetBrainSnmpCredential? other) -> bool
+Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.NetBrainSnmpCredential(string! Alias) -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.ReadCommunity.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.ReadCommunity.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.V3.get -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential?
+Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.V3.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.Version.get -> int?
+Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.Version.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthMode
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthMode.AuthNoPriv = 2 -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthMode
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthMode.AuthPriv = 3 -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthMode
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthMode.NoAuthNoPriv = 1 -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthMode
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthMode.None = 0 -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthMode
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthProtocol
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthProtocol.Md5 = 1 -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthProtocol
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthProtocol.None = 0 -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthProtocol
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthProtocol.Sha = 2 -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthProtocol
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.<Clone>$() -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential!
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.AuthMode.get -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthMode?
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.AuthMode.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.AuthPassword.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.AuthPassword.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.AuthProtocol.get -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3AuthProtocol?
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.AuthProtocol.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.ContextName.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.ContextName.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.EncryptPassword.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.EncryptPassword.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.EncryptProtocol.get -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol?
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.EncryptProtocol.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.Equals(Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential? other) -> bool
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.NetBrainSnmpV3Credential() -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.UserName.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.UserName.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol.Aes = 2 -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol.Aes192 = 3 -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol.Aes256 = 4 -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol.Des = 1 -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol
+Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol.None = 0 -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.<Clone>$() -> Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey!
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.Alias.get -> string!
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.Alias.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.Deconstruct(out string! Alias) -> void
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.Equals(Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey? other) -> bool
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.KeyContent.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.KeyContent.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.KeyName.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.KeyName.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.Md5KeyContent.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.Md5KeyContent.init -> void
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.NetBrainSshPrivateKey(string! Alias) -> void
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.Passphrase.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.Passphrase.init -> void
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.<Clone>$() -> Community.NetBrain.NetworkSettings.NetBrainTelnetLogin!
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.Alias.get -> string!
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.Alias.init -> void
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.CliMode.get -> Community.NetBrain.NetworkSettings.NetBrainCliLoginMode?
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.CliMode.init -> void
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.Deconstruct(out string! Alias) -> void
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.Equals(Community.NetBrain.NetworkSettings.NetBrainTelnetLogin? other) -> bool
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.KeyName.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.KeyName.init -> void
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.NetBrainTelnetLogin(string! Alias) -> void
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.Password.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.Password.init -> void
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.UserName.get -> string?
+Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.UserName.init -> void
+Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage
+Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.<Clone>$() -> Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage!
+Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.Alias.get -> string!
+Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.Alias.init -> void
+Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.DeviceCount.get -> int
+Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.DeviceCount.init -> void
+Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.Devices.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice!>!
+Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.Devices.init -> void
+Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.Equals(Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage? other) -> bool
+Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.NetBrainTelnetLoginUsage() -> void
 Community.NetBrain.Paths.NetBrainPathBranch
 Community.NetBrain.Paths.NetBrainPathBranch.<Clone>$() -> Community.NetBrain.Paths.NetBrainPathBranch!
 Community.NetBrain.Paths.NetBrainPathBranch.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -2303,6 +2509,36 @@ override Community.NetBrain.NetBrainProductVersion.Equals(object? obj) -> bool
 override Community.NetBrain.NetBrainProductVersion.GetHashCode() -> int
 override Community.NetBrain.NetBrainProductVersion.ToString() -> string!
 override Community.NetBrain.NetBrainTokenUserCredential.ToString() -> string!
+override Community.NetBrain.NetworkSettings.NetBrainJumpBox.Equals(object? obj) -> bool
+override Community.NetBrain.NetworkSettings.NetBrainJumpBox.GetHashCode() -> int
+override Community.NetBrain.NetworkSettings.NetBrainJumpBox.ToString() -> string!
+override Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.Equals(object? obj) -> bool
+override Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.GetHashCode() -> int
+override Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.ToString() -> string!
+override Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.Equals(object? obj) -> bool
+override Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.GetHashCode() -> int
+override Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.ToString() -> string!
+override Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.Equals(object? obj) -> bool
+override Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.GetHashCode() -> int
+override Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.ToString() -> string!
+override Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.Equals(object? obj) -> bool
+override Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.GetHashCode() -> int
+override Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.ToString() -> string!
+override Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.Equals(object? obj) -> bool
+override Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.GetHashCode() -> int
+override Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.ToString() -> string!
+override Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.Equals(object? obj) -> bool
+override Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.GetHashCode() -> int
+override Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.ToString() -> string!
+override Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.Equals(object? obj) -> bool
+override Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.GetHashCode() -> int
+override Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.ToString() -> string!
+override Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.Equals(object? obj) -> bool
+override Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.GetHashCode() -> int
+override Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.ToString() -> string!
+override Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.Equals(object? obj) -> bool
+override Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.GetHashCode() -> int
+override Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.ToString() -> string!
 override Community.NetBrain.Paths.NetBrainPathBranch.Equals(object? obj) -> bool
 override Community.NetBrain.Paths.NetBrainPathBranch.GetHashCode() -> int
 override Community.NetBrain.Paths.NetBrainPathBranch.ToString() -> string!
@@ -2344,11 +2580,13 @@ override Community.NetBrain.Paths.NetBrainSavedPath.GetHashCode() -> int
 override Community.NetBrain.Paths.NetBrainSavedPath.ToString() -> string!
 override Community.NetBrain.Paths.NetBrainV8PathsClient.StartAsync(Community.NetBrain.Paths.NetBrainPathRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 override Community.NetBrain.Services.NetBrainR11Service.Benchmark.get -> Community.NetBrain.Benchmark.NetBrainR11BenchmarkClient!
+override Community.NetBrain.Services.NetBrainR11Service.NetworkSettings.get -> Community.NetBrain.NetworkSettings.NetBrainR11NetworkSettingsClient!
 override Community.NetBrain.Services.NetBrainR11Service.Paths.get -> Community.NetBrain.Paths.NetBrainR11PathsClient!
 override Community.NetBrain.Services.NetBrainR11Service.Sites.get -> Community.NetBrain.Sites.NetBrainR11SitesClient!
 override Community.NetBrain.Services.NetBrainR11Service.Tenants.get -> Community.NetBrain.Tenants.NetBrainR11TenantsClient!
 override Community.NetBrain.Services.NetBrainR11Service.Users.get -> Community.NetBrain.Users.NetBrainR11UsersClient!
 override Community.NetBrain.Services.NetBrainR12Service.Devices.get -> Community.NetBrain.Devices.NetBrainR12DevicesClient!
+override Community.NetBrain.Services.NetBrainR12Service.NetworkSettings.get -> Community.NetBrain.NetworkSettings.NetBrainR12NetworkSettingsClient!
 override Community.NetBrain.Services.NetBrainR12Service.Tenants.get -> Community.NetBrain.Tenants.NetBrainR12TenantsClient!
 override Community.NetBrain.Services.NetBrainR12Service.Topology.get -> Community.NetBrain.Topology.NetBrainR12TopologyClient!
 override Community.NetBrain.Services.NetBrainR13Service.Benchmark.get -> Community.NetBrain.Benchmark.NetBrainR13BenchmarkClient!
@@ -2668,6 +2906,26 @@ static Community.NetBrain.NetBrainProductVersion.operator !=(Community.NetBrain.
 static Community.NetBrain.NetBrainProductVersion.operator ==(Community.NetBrain.NetBrainProductVersion? left, Community.NetBrain.NetBrainProductVersion? right) -> bool
 static Community.NetBrain.NetBrainServiceCollectionExtensions.AddNetBrainClient(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! name, System.Action<Community.NetBrain.NetBrainClientBuilder!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
 static Community.NetBrain.NetBrainServiceCollectionExtensions.AddNetBrainClient(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Community.NetBrain.NetBrainClientBuilder!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Community.NetBrain.NetworkSettings.NetBrainJumpBox.operator !=(Community.NetBrain.NetworkSettings.NetBrainJumpBox? left, Community.NetBrain.NetworkSettings.NetBrainJumpBox? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainJumpBox.operator ==(Community.NetBrain.NetworkSettings.NetBrainJumpBox? left, Community.NetBrain.NetworkSettings.NetBrainJumpBox? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.operator !=(Community.NetBrain.NetworkSettings.NetBrainNetworkSetting? left, Community.NetBrain.NetworkSettings.NetBrainNetworkSetting? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainNetworkSetting.operator ==(Community.NetBrain.NetworkSettings.NetBrainNetworkSetting? left, Community.NetBrain.NetworkSettings.NetBrainNetworkSetting? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.operator !=(Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice? left, Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice.operator ==(Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice? left, Community.NetBrain.NetworkSettings.NetBrainNetworkSettingDevice? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.operator !=(Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange? left, Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange.operator ==(Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange? left, Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.operator !=(Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin? left, Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin.operator ==(Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin? left, Community.NetBrain.NetworkSettings.NetBrainPrivilegeLogin? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.operator !=(Community.NetBrain.NetworkSettings.NetBrainSnmpCredential? left, Community.NetBrain.NetworkSettings.NetBrainSnmpCredential? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainSnmpCredential.operator ==(Community.NetBrain.NetworkSettings.NetBrainSnmpCredential? left, Community.NetBrain.NetworkSettings.NetBrainSnmpCredential? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.operator !=(Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential? left, Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential.operator ==(Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential? left, Community.NetBrain.NetworkSettings.NetBrainSnmpV3Credential? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.operator !=(Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey? left, Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey.operator ==(Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey? left, Community.NetBrain.NetworkSettings.NetBrainSshPrivateKey? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.operator !=(Community.NetBrain.NetworkSettings.NetBrainTelnetLogin? left, Community.NetBrain.NetworkSettings.NetBrainTelnetLogin? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainTelnetLogin.operator ==(Community.NetBrain.NetworkSettings.NetBrainTelnetLogin? left, Community.NetBrain.NetworkSettings.NetBrainTelnetLogin? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.operator !=(Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage? left, Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage? right) -> bool
+static Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage.operator ==(Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage? left, Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage? right) -> bool
 static Community.NetBrain.Paths.NetBrainPathBranch.operator !=(Community.NetBrain.Paths.NetBrainPathBranch? left, Community.NetBrain.Paths.NetBrainPathBranch? right) -> bool
 static Community.NetBrain.Paths.NetBrainPathBranch.operator ==(Community.NetBrain.Paths.NetBrainPathBranch? left, Community.NetBrain.Paths.NetBrainPathBranch? right) -> bool
 static Community.NetBrain.Paths.NetBrainPathCalculation.operator !=(Community.NetBrain.Paths.NetBrainPathCalculation? left, Community.NetBrain.Paths.NetBrainPathCalculation? right) -> bool
@@ -2889,6 +3147,15 @@ virtual Community.NetBrain.NetBrainClient.GetServiceAsync(System.Threading.Cance
 virtual Community.NetBrain.NetBrainClient.GetServiceAsync<TService>(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<TService!>!
 virtual Community.NetBrain.NetBrainClient.SetWorkingDomainAsync(string! tenantId, string? domainId = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.NetBrainClient.SignOutAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsClient.AddAsync(Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange! settings, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsClient.DeleteAsync(Community.NetBrain.NetworkSettings.NetBrainNetworkSettingKind kind, string! aliasName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsClient.UpdateAsync(Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsChange! settings, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.NetworkSettings.NetBrainR11NetworkSettingsClient.EnumerateDevicesAsync(string! aliasName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<string!>!
+virtual Community.NetBrain.NetworkSettings.NetBrainR11NetworkSettingsClient.GetTelnetLoginUsageAsync(string! aliasName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage!>!
+virtual Community.NetBrain.NetworkSettings.NetBrainR11NetworkSettingsClient.ListTelnetLoginsAsync(string? aliasName = null, string? userName = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.NetworkSettings.NetBrainNetworkSetting!>!>!
+virtual Community.NetBrain.NetworkSettings.NetBrainR11NetworkSettingsClient.RefreshTelnetLoginCountsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.NetworkSettings.NetBrainR12NetworkSettingsClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.NetworkSettings.NetBrainNetworkSetting!>!>!
+virtual Community.NetBrain.NetworkSettings.NetBrainR12NetworkSettingsClient.UpdateCliLoginCredentialAsync(string! userName, string! password, bool? updateLockedSettings = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Paths.NetBrainPathsClient.GetOverviewAsync(string! taskId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Paths.NetBrainPathOverview!>!>!
 virtual Community.NetBrain.Paths.NetBrainPathsClient.GetResultAsync(string! taskId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Paths.NetBrainPathHop!>!>!
 virtual Community.NetBrain.Paths.NetBrainPathsClient.ResolveGatewaysAsync(string! ipOrHost, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Paths.NetBrainPathGateway!>!>!
@@ -2908,6 +3175,7 @@ virtual Community.NetBrain.Services.NetBrainService.GetProductVersionAsync(Syste
 virtual Community.NetBrain.Services.NetBrainService.Interfaces.get -> Community.NetBrain.Interfaces.NetBrainInterfacesClient!
 virtual Community.NetBrain.Services.NetBrainService.Maps.get -> Community.NetBrain.Maps.NetBrainMapsClient!
 virtual Community.NetBrain.Services.NetBrainService.Modules.get -> Community.NetBrain.Modules.NetBrainModulesClient!
+virtual Community.NetBrain.Services.NetBrainService.NetworkSettings.get -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsClient!
 virtual Community.NetBrain.Services.NetBrainService.Paths.get -> Community.NetBrain.Paths.NetBrainPathsClient!
 virtual Community.NetBrain.Services.NetBrainService.Roles.get -> Community.NetBrain.Users.NetBrainRolesClient!
 virtual Community.NetBrain.Services.NetBrainService.SendAsync(System.Net.Http.HttpMethod! method, string! path, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string!, string!>>? query = null, System.Text.Json.Nodes.JsonNode? body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Text.Json.JsonElement>!

@@ -1664,6 +1664,43 @@
    ],
    "impact": "A client built from the tables reads no third lock, no OIDs and a malformed `v3`, and sends field names the examples never use.",
    "sdkHandling": "Read both lock and prompt spellings; read mode and protocol as text and send them as numbers; send `retrieve_CPU`, `retrieve_memory`, `v3` as an alias and `Locked_cli_snmp_api` as the examples do, and `CLI_credential_password` as the table names it; read Booleans written as strings."
+  },
+  {
+   "id": "NB-API-069",
+   "category": "Parameters",
+   "severity": "medium",
+   "versions": [
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "GET /V1/CMDB/NetworkSettings{,/All}; DELETE /V1/CMDB/NetworkSettings; POST/PUT /V1/CMDB/NetworkSettings",
+   "summary": "The Network Setting pages disagree with themselves. Get Network Settings' heading has no type, its URL line puts the type in the path (`/NetworkSettings/{type}`), and its examples send it as a query parameter; its example reply is not valid JSON and writes `username` and `KeyName` where the table says `userName` and `keyName`. Delete Network Settings says it takes no body and lists the settings as query parameters, while both examples send them as a JSON body. The private key's passphrase is `passphrase` in the Add and Update tables and `passwordPhrase` in their examples and in Get All's reply. Get All's table lists the kinds at the top level, its example under `settings`, and names two of them `jumpbox` and `sshPrivateKey` where Add and Update say `jumpBox` and `privateKey`.",
+   "evidence": [
+    "R13/Network Setting/Get Network Settings API.md:4",
+    "R13/Network Setting/Get Network Settings API.md:13",
+    "R13/Network Setting/Get Network Settings API.md:78",
+    "R13/Network Setting/Get Network Settings API.md:83",
+    "R13/Network Setting/Get Network Settings API.md:111",
+    "R13/Network Setting/Get Network Settings API.md:128",
+    "R13/Network Setting/Delete Network Settings API.md:26",
+    "R13/Network Setting/Delete Network Settings API.md:28",
+    "R13/Network Setting/Delete Network Settings API.md:127",
+    "R13/Network Setting/Delete Network Settings API.md:151",
+    "R13/Network Setting/Add Network Settings API.md:34",
+    "R13/Network Setting/Add Network Settings API.md:84",
+    "R13/Network Setting/Get All Network Settings.md:54",
+    "R13/Network Setting/Get All Network Settings.md:56",
+    "R13/Network Setting/Get All Network Settings.md:81",
+    "R13/Network Setting/Add Network Settings API.md:35"
+   ],
+   "impact": "A client built from the URL lines and tables sends the type in the path, the settings to delete in the query and the passphrase under a name the examples never use, and finds nothing at the top of Get All's reply.",
+   "sdkHandling": "Send the type as a query parameter and Delete's settings as a JSON body, as the examples do; send the passphrase as `passwordPhrase`; read Get All from `settings` or the top level, and every field whatever its case."
   }
  ]
 }

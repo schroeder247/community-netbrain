@@ -13,7 +13,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Path spelling | 2 | 9 | 18 | high 1, low 1 |
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
 | Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
-| Reviewed: Parameters | 21 | 162 | 18 | high 1, medium 19, low 1 |
+| Reviewed: Parameters | 22 | 178 | 18 | high 1, medium 20, low 1 |
 | Reviewed: Response schema | 9 | 57 | 18 | medium 7, low 2 |
 | Reviewed: Page structure | 4 | 17 | 18 | medium 1, low 3 |
 | Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2313** | **24324** | | |
+| **Total** | **2314** | **24340** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -657,6 +657,15 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A client built from the tables reads no third lock, no OIDs and a malformed `v3`, and sends field names the examples never use.
 - **SDK handling:** Read both lock and prompt spellings; read mode and protocol as text and send them as numbers; send `retrieve_CPU`, `retrieve_memory`, `v3` as an alias and `Locked_cli_snmp_api` as the examples do, and `CLI_credential_password` as the table names it; read Booleans written as strings.
 - **Evidence:** `R13/Shared Device Setting Management/Get shared device settings API.md:74`, `R13/Shared Device Setting Management/Get shared device settings API.md:129`, `R13/Shared Device Setting Management/Get shared device settings API.md:132`, `R13/Shared Device Setting Management/Get shared device settings API.md:133`, `R13/Shared Device Setting Management/Update device CLI settings API.md:31`, `R13/Shared Device Setting Management/Update device CLI settings API.md:35`, `R13/Shared Device Setting Management/Update device CLI settings API.md:80`, `R13/Shared Device Setting Management/Update device SNMP settings API.md:35`, `R13/Shared Device Setting Management/Update device SNMP settings API.md:72`, `R13/Shared Device Setting Management/Get device SNMP settings API.md:75`, `R13/Shared Device Setting Management/Get device SNMP settings API.md:111`, `R13/Shared Device Setting Management/Update device basic settings API.md:77`, `R13/Shared Device Setting Management/Get shared device settings API.md:88`, `R13/Shared Device Setting Management/Get shared device settings API.md:144`
+
+### NB-API-069: GET /V1/CMDB/NetworkSettings{,/All}; DELETE /V1/CMDB/NetworkSettings; POST/PUT /V1/CMDB/NetworkSettings
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** R11.1–R13
+- **Summary:** The Network Setting pages disagree with themselves. Get Network Settings' heading has no type, its URL line puts the type in the path (`/NetworkSettings/{type}`), and its examples send it as a query parameter; its example reply is not valid JSON and writes `username` and `KeyName` where the table says `userName` and `keyName`. Delete Network Settings says it takes no body and lists the settings as query parameters, while both examples send them as a JSON body. The private key's passphrase is `passphrase` in the Add and Update tables and `passwordPhrase` in their examples and in Get All's reply. Get All's table lists the kinds at the top level, its example under `settings`, and names two of them `jumpbox` and `sshPrivateKey` where Add and Update say `jumpBox` and `privateKey`.
+- **Impact:** A client built from the URL lines and tables sends the type in the path, the settings to delete in the query and the passphrase under a name the examples never use, and finds nothing at the top of Get All's reply.
+- **SDK handling:** Send the type as a query parameter and Delete's settings as a JSON body, as the examples do; send the passphrase as `passwordPhrase`; read Get All from `settings` or the top level, and every field whatever its case.
+- **Evidence:** `R13/Network Setting/Get Network Settings API.md:4`, `R13/Network Setting/Get Network Settings API.md:13`, `R13/Network Setting/Get Network Settings API.md:78`, `R13/Network Setting/Get Network Settings API.md:83`, `R13/Network Setting/Get Network Settings API.md:111`, `R13/Network Setting/Get Network Settings API.md:128`, `R13/Network Setting/Delete Network Settings API.md:26`, `R13/Network Setting/Delete Network Settings API.md:28`, `R13/Network Setting/Delete Network Settings API.md:127`, `R13/Network Setting/Delete Network Settings API.md:151`, `R13/Network Setting/Add Network Settings API.md:34`, `R13/Network Setting/Add Network Settings API.md:84`, `R13/Network Setting/Get All Network Settings.md:54`, `R13/Network Setting/Get All Network Settings.md:56`, `R13/Network Setting/Get All Network Settings.md:81`, `R13/Network Setting/Add Network Settings API.md:35`
 
 ## Mechanical findings
 

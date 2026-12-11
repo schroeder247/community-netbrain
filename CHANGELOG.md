@@ -48,6 +48,15 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   strings as `SecureString`. Reviewed defects NB-API-067 (the 8.x update tables nest a body no example nests) and
   NB-API-068 (the pages' differing field names), 68 in all.
 
+- **Network settings**: `NetBrainService.NetworkSettings` adds, changes and deletes the Telnet/SSH and privilege
+  logins, SNMP v1/v2c and v3 credentials, jump boxes and SSH private keys discovery and live access use, several kinds
+  in one call, every secret left out of `ToString`; from R11.1 it lists the Telnet/SSH logins with their device counts
+  and pages the devices that use one, from R11.1a it recounts and checks them, and from R12 it lists every setting
+  of every kind (R12.3) and changes a CLI account's password wherever it is used. Cmdlets `Get-NBNetworkSetting`,
+  `New-NBNetworkSetting`, `Set-NBNetworkSetting`, `Remove-NBNetworkSetting`, `Get-NBNetworkSettingDevice` and
+  `Set-NBCliLoginCredential`, which refuse a parameter given for another kind and take every secret as a
+  `PSCredential` or `SecureString` (or a key from `-KeyPath`). Reviewed defect NB-API-069.
+
 ### Changed
 
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
@@ -104,7 +113,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Known limitations
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
-- The 8.x family's License Node Information (another shape in each release), network settings, tune device access,
+- The 8.x family's License Node Information (another shape in each release), tune device access,
   change management, change analysis, TAF and the R12+ areas (AAM, ADT, TAF Lite) are reachable through
   `SendAsync`/`Invoke-NBApi` but not typed yet.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

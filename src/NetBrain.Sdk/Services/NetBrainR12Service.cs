@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using Community.NetBrain.Devices;
 using Community.NetBrain.Http;
+using Community.NetBrain.NetworkSettings;
 using Community.NetBrain.Tenants;
 using Community.NetBrain.Topology;
 using Community.NetBrain.Users;
@@ -51,4 +52,7 @@ public class NetBrainR12Service : NetBrainR11Service
 
     /// <summary>Gets the tenant and domain calls, with the licence usage of domains.</summary>
     public override NetBrainR12TenantsClient Tenants => (NetBrainR12TenantsClient)base.Tenants;
+
+    /// <summary>Gets the network setting calls, with every setting listed (R12.3 and later) and CLI login passwords changed.</summary>
+    public override NetBrainR12NetworkSettingsClient NetworkSettings => (NetBrainR12NetworkSettingsClient)base.NetworkSettings;
 }

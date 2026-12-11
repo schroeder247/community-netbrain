@@ -12,6 +12,7 @@ using Community.NetBrain.Http;
 using Community.NetBrain.Interfaces;
 using Community.NetBrain.Maps;
 using Community.NetBrain.Modules;
+using Community.NetBrain.NetworkSettings;
 using Community.NetBrain.Paths;
 using Community.NetBrain.Sites;
 using Community.NetBrain.Tenants;
@@ -46,6 +47,7 @@ public class NetBrainService
     private readonly NetBrainRolesClient _roles;
     private readonly NetBrainDeviceAccessPoliciesClient _deviceAccessPolicies;
     private readonly NetBrainSharedDeviceSettingsClient _sharedDeviceSettings;
+    private readonly NetBrainNetworkSettingsClient _networkSettings;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainService()
@@ -66,6 +68,7 @@ public class NetBrainService
         _roles = null!;
         _deviceAccessPolicies = null!;
         _sharedDeviceSettings = null!;
+        _networkSettings = null!;
     }
 
     private protected NetBrainService(NetBrainTransport transport, NetBrainServiceVersion version)
@@ -88,6 +91,7 @@ public class NetBrainService
         _roles = new NetBrainRolesClient(transport);
         _deviceAccessPolicies = new NetBrainDeviceAccessPoliciesClient(transport);
         _sharedDeviceSettings = new NetBrainSharedDeviceSettingsClient(transport);
+        _networkSettings = new NetBrainNetworkSettingsClient(transport);
     }
 
     /// <summary>Gets the release family this service talks to.</summary>
@@ -140,6 +144,9 @@ public class NetBrainService
 
     /// <summary>Gets the calls on the settings NetBrain reaches devices with: front server, locks, CLI, SNMP and API servers.</summary>
     public virtual NetBrainSharedDeviceSettingsClient SharedDeviceSettings => _sharedDeviceSettings;
+
+    /// <summary>Gets the calls that add, change and delete network settings: logins, SNMP credentials, jump boxes and SSH keys.</summary>
+    public virtual NetBrainNetworkSettingsClient NetworkSettings => _networkSettings;
 
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This service was made for a mock; override the members the test uses.");

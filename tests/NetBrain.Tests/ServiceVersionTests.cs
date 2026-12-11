@@ -114,8 +114,8 @@ public sealed class ServiceVersionTests
     [Fact]
     public void The_catalog_lists_every_documented_endpoint_by_family()
     {
-        Assert.Equal(256, NetBrainClient.Catalog.Endpoints.Count);
-        Assert.Equal(242, NetBrainClient.Catalog.For(NetBrainServiceVersion.R13).Count());
+        Assert.Equal(259, NetBrainClient.Catalog.Endpoints.Count);
+        Assert.Equal(245, NetBrainClient.Catalog.For(NetBrainServiceVersion.R13).Count());
         Assert.Equal("/V1/CMDB/Discovery/Tasks/{taskId}/Run", NetBrainClient.Catalog.Find(HttpMethod.Post, "/V1/CMDB/Discovery/Tasks/core-scan/Run")?.Path);
     }
 }

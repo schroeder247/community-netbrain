@@ -11,14 +11,14 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Error model | 1 | 6 | 18 | high 1 |
 | Reviewed: Authentication | 2 | 11 | 18 | high 1, medium 1 |
 | Reviewed: Path spelling | 2 | 9 | 18 | high 1, low 1 |
-| Reviewed: Path | 9 | 45 | 18 | high 2, medium 7 |
-| Reviewed: Versioning | 4 | 27 | 18 | high 4 |
-| Reviewed: Parameters | 4 | 17 | 18 | medium 4 |
-| Reviewed: Response schema | 4 | 18 | 18 | medium 3, low 1 |
-| Reviewed: Page structure | 3 | 11 | 18 | medium 1, low 2 |
-| Reviewed: Behaviour | 2 | 5 | 18 | high 1, medium 1 |
+| Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
+| Reviewed: Versioning | 6 | 43 | 18 | high 5, medium 1 |
+| Reviewed: Parameters | 17 | 129 | 18 | high 1, medium 16 |
+| Reviewed: Response schema | 8 | 45 | 18 | medium 6, low 2 |
+| Reviewed: Page structure | 4 | 17 | 18 | medium 1, low 3 |
+| Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
 | Reviewed: Repository | 1 | 8 | 18 | medium 1 |
-| Reviewed: Examples | 1 | 6 | 18 | medium 1 |
+| Reviewed: Examples | 4 | 25 | 18 | medium 2, low 2 |
 | HEADING-URL | 24 | 281 | 18 | medium 24 |
 | PATH-TYPO | 6 | 44 | 18 | high 5, low 1 |
 | URL-MALFORMED | 84 | 660 | 18 | medium 14, low 70 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 15 | 22 | 10 | medium 14, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2279** | **24048** | | |
+| **Total** | **2304** | **24241** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -176,7 +176,7 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 
 - **Severity:** high. **Category:** Versioning.
 - **Releases:** R10.1–R13
-- **Summary:** R10.1 redesigned request bodies on unchanged `/V1` paths: Calculate Path replaced the flat `sourceGwIP`/`sourceGwDev`/`sourceGwIntf` fields with a `sourceGateway` object and added `advanced`, `routingScheme` and `group`; the Shared Device Settings updates dropped the `shareDeviceSettings` wrapper. Corrected seed: the Trigger Run (`POST /V1/Triggers/Run`) changes in R10.1 are additions, not a redesign, so they are left out.
+- **Summary:** R10.1 redesigned request bodies on unchanged `/V1` paths: Calculate Path replaced the flat `sourceGwIP`/`sourceGwDev`/`sourceGwIntf` fields with a `sourceGateway` object and added `advanced`, `routingScheme` and `group`; the Shared Device Settings updates dropped the `shareDeviceSettings` wrapper. Corrected seed: the Trigger Run (`POST /V1/Triggers/Run`) changes in R10.1 are additions, not a redesign, so they are left out. Qualified by NB-API-041: from V8.0 to R10.0a a second page of each release already documents the `sourceGateway` body beside the flat one, so R10.1 retired the flat body rather than introducing the new one.
 - **Impact:** A request valid for an R10.0a server is malformed for R10.1 (and the reverse) although the URL is identical; servers may ignore unknown fields and compute a different path silently.
 - **SDK handling:** Keep two request models per affected operation and choose by server release (detected from `GET /V1/System/ProductVersion`).
 - **Evidence:** `R10.0a/Path Management/Calculate Path API.md:29`, `R10.1/Path Management/Calculate Path API.md:30`, `R10.1/Path Management/Calculate Path API.md:38`, `R10.0a/Shared Device Setting Management/Update device CLI settings API.md:28`, `R10.1/Shared Device Setting Management/Update device CLI settings API.md:28`
@@ -342,6 +342,231 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A success response does not mean the path will be calculated; callers who stop at the task ID report false successes.
 - **SDK handling:** Resolve the gateway with `GET /V1/CMDB/Path/Gateways` before calculating, reject an incomplete gateway client-side, and always poll the task status before reporting success.
 - **Evidence:** `R13/Path Management/Calculate Path API.md:223`
+
+### NB-API-034: DELETE /V1/CMDB/Sites/Devices
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** all
+- **Summary:** Delete Site Devices writes the site and the devices as query templates in its heading, says there is no request body and heads its parameter table "Query Parameters", but its full example and its cURL call send `sitePath` and the device list as a JSON body, in every release. The two examples also disagree on the list's name: `Devices` in the Python example, `devices` in the table and the cURL call.
+- **Impact:** A client built from the heading and table sends a DELETE with query parameters and no body; nothing says whether the server reads them, so the devices may stay in the site or the call may be refused as missing its parameters.
+- **SDK handling:** Send `siteId` or `sitePath` and `devices` as a JSON body, as both examples do, inside an open site transaction.
+- **Evidence:** `V7.1a1/Site Management/Delete Site Devices API.md:4`, `V7.1a1/Site Management/Delete Site Devices API.md:26`, `V7.1a1/Site Management/Delete Site Devices API.md:103`, `R13/Site Management/Delete Site Devices API.md:29`, `R13/Site Management/Delete Site Devices API.md:31`, `R13/Site Management/Delete Site Devices API.md:102`, `R13/Site Management/Delete Site Devices API.md:106`, `R13/Site Management/Delete Site Devices API.md:132`
+
+### NB-API-035: POST/PUT /V1/CMDB/Sites/Devices (Add Site Devices, Replace Site Devices)
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** all
+- **Summary:** The request tables of Add and Replace Site Devices name the site identifier `sitesId`, while their samples send `siteId` (as every other site page does), and the samples mix the device list's case: `Devices` in the request sample and the Python example, `devices` in the table and the cURL call.
+- **Impact:** A client generated from the table sends `sitesId`, which the server does not take as the site (the R11.1b and later Create Dynamic Search page shows `sitesId` refused as if no site were given); whether the device list's name is case-sensitive is not documented.
+- **SDK handling:** Send `siteId` (or `sitePath`) and `devices`.
+- **Evidence:** `V7.1a1/Site Management/Add Site Devices API.md:30`, `V7.1a1/Site Management/Add Site Devices API.md:48`, `R13/Site Management/Add Site Devices API.md:33`, `R13/Site Management/Add Site Devices API.md:35`, `R13/Site Management/Add Site Devices API.md:51`, `R13/Site Management/Add Site Devices API.md:52`, `R13/Site Management/Add Site Devices API.md:153`, `R13/Site Management/Replace Site Devices API.md:33`, `R13/Site Management/Replace Site Devices API.md:123`
+
+### NB-API-036: GET /V1/CMDB/Sites/SiteInfo
+
+- **Severity:** medium. **Category:** Response schema.
+- **Releases:** all
+- **Summary:** Get Site Info's response table types `siteInfo` as an object, but its first response sample returns it as a list holding one site; from R10.1 a second sample returns an object, as the table says. The list sample also gives `siteType` 0, the root's code, for a site three levels below the root.
+- **Impact:** A strictly typed client fails to read one of the two documented shapes.
+- **SDK handling:** Read `siteInfo` as an object, and as the first entry when it is a list.
+- **Evidence:** `V7.1a1/Site Management/Get Site Info API.md:59`, `V7.1a1/Site Management/Get Site Info API.md:69`, `R13/Site Management/Get Site Info API.md:62`, `R13/Site Management/Get Site Info API.md:72`, `R13/Site Management/Get Site Info API.md:77`, `R13/Site Management/Get Site Info API.md:84`
+
+### NB-API-037: PUT /V1/CMDB/Sites/Transactions
+
+- **Severity:** medium. **Category:** Behaviour.
+- **Releases:** all
+- **Summary:** Commit Site Transaction's description says a commit always starts a site rebuild, while its table makes `rebuildSite` optional and false by default. The cURL call sends the flag as the string "True", and the error examples show an empty value and a number both accepted with success, so the samples cannot settle which reading the server follows.
+- **Impact:** A caller cannot tell whether a commit without the flag rebuilds the sites (a dynamic search only fills its site on a rebuild), nor whether an unexpected value is honoured or ignored.
+- **SDK handling:** Always send `rebuildSite` as a JSON Boolean, false unless the caller asks for a rebuild.
+- **Evidence:** `V7.1a1/Site Management/Commit Site Transaction API.md:5`, `V7.1a1/Site Management/Commit Site Transaction API.md:27`, `R13/Site Management/Commit Site Transaction API.md:5`, `R13/Site Management/Commit Site Transaction API.md:30`, `R13/Site Management/Commit Site Transaction API.md:128`, `R13/Site Management/Commit Site Transaction API.md:157`
+
+### NB-API-038: PUT /V1/CMDB/Sites/SiteInfo (Update Site Properties)
+
+- **Severity:** medium. **Category:** Examples.
+- **Releases:** R11.1a–R13
+- **Summary:** Update Site Properties' request sample is a dynamic search filter (`filter`, `expression`, `conditions`), apparently copied from the dynamic search page, while its table, full example and cURL call send `properties`. The page never says whether the call must run inside a site transaction, which the pages that add or remove devices or create sites state explicitly.
+- **Impact:** A client built from the sample sends a filter that the call does not take; a caller who skips the transaction may be refused, one who opens one locks site editing for others without knowing it is needed.
+- **SDK handling:** Send `properties` as the table and the full example do. No transaction is required by the SDK call; the PowerShell cmdlet makes the change inside one.
+- **Evidence:** `R11.1a/Site Management/Update Site Properties API.md:46`, `R11.1a/Site Management/Update Site Properties API.md:153`, `R13/Site Management/Update Site Properties API.md:3`, `R13/Site Management/Update Site Properties API.md:49`, `R13/Site Management/Update Site Properties API.md:156`, `R13/Site Management/Update Site Properties API.md:187`, `R13/Site Management/Add Site Devices API.md:7`
+
+### NB-API-039: PUT /V1/CMDB/Sites/Leaf/DynamicSearch
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** R11.1a–R13
+- **Summary:** The operator table of Create Dynamic Search gives, for string schemas, code 1 as "does not contain" and code 5 as "does not match", while 0 is "matches" and 4 "contains"; by the table's own pattern (the next odd code negates the even one), the two labels look swapped. Corrected seed: the table is the same in R11.1a (page "Create Dynamic Search in Site API"), not only R11.1b-R13. R11.1a also names the site `sitesId` and types `filter` as a string, while its examples send an object; R11.1b renamed it `siteId`, typed `filter` as an object, and shows `sitesId` refused in an error example.
+- **Impact:** If the labels are swapped, a "does not contain" condition built from the table selects the wrong devices for the site, silently; an R11.1a client following its table sends a site key and a filter type the server refuses.
+- **SDK handling:** Name the operator codes as the table does (1 `DoesNotMatchAny`, 5 `DoesNotMatch`) and document the doubt on them; send `siteId` or `sitePath` and `filter` as an object.
+- **Evidence:** `R11.1a/Site Management/Create Dynamic Search in Site API.md:26`, `R11.1a/Site Management/Create Dynamic Search in Site API.md:28`, `R11.1a/Site Management/Create Dynamic Search in Site API.md:32`, `R11.1a/Site Management/Create Dynamic Search in Site API.md:44`, `R11.1b/Site Management/Create Dynamic Search API.md:29`, `R11.1b/Site Management/Create Dynamic Search API.md:31`, `R13/Site Management/Create Dynamic Search API.md:35`, `R13/Site Management/Create Dynamic Search API.md:229`
+
+### NB-API-040: POST /V1/CMDB/Sites/Leaf
+
+- **Severity:** low. **Category:** Page structure.
+- **Releases:** all
+- **Summary:** The Create A Leaf Site page's description says the call creates a container site, while its title, its address and its examples are all about leaf sites (the description is the Create A Parent Site page's, whose own copy of the sentence is garbled).
+- **Impact:** A reader cannot tell from the description which kind of site the call makes; only a leaf site can hold devices.
+- **SDK handling:** Treat `POST /V1/CMDB/Sites/Leaf` as creating a leaf site and `POST /V1/CMDB/Sites/Parent` a container site, as the addresses and examples say.
+- **Evidence:** `V7.1a1/Site Management/Create A Leaf Site API.md:5`, `V7.1a1/Site Management/Create A Leaf Site API.md:11`, `R13/Site Management/Create A Leaf Site API.md:4`, `R13/Site Management/Create A Leaf Site API.md:5`, `R13/Site Management/Create A Leaf Site API.md:19`, `R13/Site Management/Create A Parent Site API.md:5`
+
+### NB-API-041: POST /V1/CMDB/Path/Calculation; GET /V1/CMDB/Path/Gateways
+
+- **Severity:** high. **Category:** Versioning.
+- **Releases:** V8.0–R10.0a
+- **Summary:** From V8.0 to R10.0a two pages of one release document Calculate Path with different bodies: "Calculate Path API" (dated 01/30/2019) the flat `sourceGwIP`/`sourceGwDev`/`sourceGwIntf` fields with `pathAnalysisSet`, and "Path Calculation API" (dated 06/27/2019, the later one) a `sourceGateway` object with `advanced`. Resolve Gateway's reply differs the same way: `devName`/`intfName`/`ip` on its own page, `gatewayName`/`type`/`payload` on the Path Calculation page. This qualifies NB-API-015: the `sourceGateway` body R10.1 "introduced" was documented since V8.0, and R10.1 retired the flat one.
+- **Impact:** Which body an 8.x or R10 server takes is not documented, and may differ between servers of one release; a client that picks the body by release alone can send the shape the server rejects.
+- **SDK handling:** The V8 client resolves the gateway first and sends the body matching the reply's shape: the flat fields with `pathAnalysisSet` for an `ip`/`devName`/`intfName` gateway, `sourceGateway` for a `gatewayName`/`type`/`payload` one.
+- **Evidence:** `V8.0/Path Management/Calculate Path API.md:11`, `V8.0/Path Management/Calculate Path API.md:29`, `V8.0/Path Management/Calculate Path API.md:34`, `V8.0/Path Management/Path Calculation API.md:164`, `V8.0/Path Management/Path Calculation API.md:182`, `V8.0/Path Management/Path Calculation API.md:190`, `V8.0/Path Management/Resolve Device Gateway API.md:58`, `V8.0/Path Management/Path Calculation API.md:61`, `R10.0a/Path Management/Calculate Path API.md:29`, `R10.0a/Path Management/Path Calculation API.md:182`
+
+### NB-API-042: POST /V1/CMDB/Path/Calculation (flat 7.x/8.x body)
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** V7.1a1–R10.0a
+- **Summary:** In the flat Calculate Path body, the table types `isLive` as an integer (0 baseline, 1 live) and the cURL call sends 1, while the Python example sends the Boolean `False`. Corrected seed: this holds from V7.1a1, not only 8.x. The "Path Calculation API" page of V8.0-R10.0a types the same field as a Boolean.
+- **Impact:** A strictly typed server may refuse one of the two forms; which one is not documented.
+- **SDK handling:** Send `isLive` as 0 or 1 in the flat body, as its table and cURL call write it, and as a Boolean in the `sourceGateway` body.
+- **Evidence:** `V7.1a1/Path Management/Calculate Path API.md:36`, `V7.1a1/Path Management/Calculate Path API.md:107`, `V7.1a1/Path Management/Calculate Path API.md:157`, `V8.03/Path Management/Calculate Path API.md:36`, `V8.03/Path Management/Calculate Path API.md:107`, `V8.03/Path Management/Calculate Path API.md:157`, `V8.0/Path Management/Path Calculation API.md:189`
+
+### NB-API-043: POST /V1/CMDB/Path/Calculation; GET /V1/CMDB/PathBrowser/Paths
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** V8.02–R13
+- **Summary:** Calculate Path describes `group` as the group for a unicast calculation, required when `routingScheme` is 0 (`UNICAST`), while Get Saved Paths calls the same field the multicast group and the AAM path pages require it only for multicast.
+- **Impact:** A client following Calculate Path demands a group for every unicast path, which no other page asks for, or omits it for multicast, where the other pages need it.
+- **SDK handling:** Send `group` as the caller gives it, with neither rule enforced.
+- **Evidence:** `V8.02/Path Management/Path Calculation API.md:198`, `R13/Path Management/Calculate Path API.md:45`, `R13/Path Management/Calculate Path API.md:46`, `R13/Path Management/Path Calculation API.md:189`, `R13/Path Browser/Get Saved Paths API.md:65`, `R13/AAM (Application Assurance Module)/Add Path to Application.md:40`
+
+### NB-API-044: GET /V1/CMDB/Path/Calculation/{taskID}/OverView
+
+- **Severity:** medium. **Category:** Response schema.
+- **Releases:** R12.3–R13
+- **Summary:** From R12.3 the Path Calculation Overview response sample (on its own page and in step 3 of the Path Calculation page) is a JSON array holding one object, while the table lists `path_overview`, `statusCode` and `statusDescription` as top-level fields of an object, and the page's own full example prints an object, as earlier releases do. Corrected seed: the table does not say "array"; only the sample does. The page's Python example calls `/Result` instead of `/OverView`, so it demonstrates another endpoint.
+- **Impact:** A client typed from the sample fails on the object the full example shows, and the reverse; the Python example cannot be used to check the overview call.
+- **SDK handling:** Read the reply as an object with `path_overview`, as the full example and earlier releases show.
+- **Evidence:** `R12.3/Path Management/Get Path Calculation Overview API.md:84`, `R13/Path Management/Get Path Calculation Overview API.md:61`, `R13/Path Management/Get Path Calculation Overview API.md:79`, `R13/Path Management/Get Path Calculation Overview API.md:84`, `R13/Path Management/Get Path Calculation Overview API.md:288`, `R13/Path Management/Get Path Calculation Overview API.md:305`, `R13/Path Management/Path Calculation API.md:401`, `R12.1/Path Management/Path Calculation API.md:399`
+
+### NB-API-045: POST /V1/Triggers/Run
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** all
+- **Summary:** Trigger Run contradicts itself in five ways. (1) The main page puts `include_neighbor` and `neighbor_type` inside `map_devices_para`, the "Open Multi devices map" page at `map_setting` level (both from V8.02), and that page's request sample is unbalanced, so the nesting cannot be read from it. (2) `source_port`, `destination_port` and `protocol` are typed string but sent as numbers. (3) The reply table lists `statusCode`/`statusDescription`, but the reply examples carry neither and refusals come back as `{"error": "..."}`. (4) `mapType` is documented as a string naming the map creation mode (0-4), but every reply example returns the number 1, for device, site, existing and path maps alike. (5) R11.1b-R13 list `specificData` at the top level, where R10.1-R11.1a and every example put it under `option`.
+- **Impact:** Generated clients misplace the neighbor flags, send the wrong JSON types, wait for a `statusCode` that never comes, and cannot tell a refusal from a success by the documented fields.
+- **SDK handling:** Send the neighbor flags in `map_devices_para`, ports and protocol as numbers; read `mapType` as a number; treat an `error` member as a refusal and a reply without `statusCode` as success. `option` is passed through as the caller writes it (the examples nest `specificData` in it).
+- **Evidence:** `R13/Trigger Diagnosis API/Trigger Diagnosis API.md:99`, `R13/Trigger Diagnosis API/Trigger Map API -- Open Multi devices map.md:43`, `R13/Trigger Diagnosis API/Trigger Diagnosis API.md:56`, `R13/Trigger Diagnosis API/Trigger Diagnosis API.md:63`, `R13/Trigger Diagnosis API/Trigger Diagnosis API.md:237`, `R13/Trigger Diagnosis API/Trigger Diagnosis API.md:242`, `R13/Trigger Diagnosis API/Trigger Diagnosis API.md:387`, `R13/Trigger Diagnosis API/Trigger Diagnosis API.md:389`, `R13/Trigger Diagnosis API/Trigger Diagnosis API.md:399`, `R13/Trigger Diagnosis API/Trigger Diagnosis API.md:560`, `R13/Trigger Diagnosis API/Trigger Diagnosis API.md:803`, `V7.1a1/Trigger Diagnosis API/Trigger Diagnosis API.md:293`, `R11.1a/Trigger Diagnosis API/Trigger Diagnosis API.md:159`, `R11.1b/Trigger Diagnosis API/Trigger Diagnosis API.md:160`, `R11.1b/Trigger Diagnosis API/Trigger Diagnosis API.md:325`
+
+### NB-API-046: POST /V1/CMDB/Devices/Attributes
+
+- **Severity:** medium. **Category:** Versioning.
+- **Releases:** all
+- **Summary:** Where a table attribute's columns go moved and moved back: Create Devices Attribute puts them in a `columns` list in R10.1-R12.1, and in `subDataType` (typed string, yet described as holding the column objects) in V7.1a1-R10.0a and R12.3-R13. Corrected seed: `subDataType` is not only V8.03, R12.3a and R13 but every release outside R10.1-R12.1; the interface and module attribute pages use `subDataType` throughout.
+- **Impact:** A table attribute created with the other release's field may be created without columns or refused; which field an R12 or R12.1 server takes is not knowable from the pinned R12.3a page.
+- **SDK handling:** Follow each family's pinned page: `columns` for R11 (R11.1b), `subDataType` for V8 (V8.03), R12 (R12.3a) and R13.
+- **Evidence:** `V8.03/Devices Management/Create Devices Attribute API.md:33`, `R10.1/Devices Management/Create Devices Attribute API.md:34`, `R11.1b/Devices Management/Create Devices Attribute API.md:34`, `R12.1/Devices Management/Create Devices Attribute API.md:164`, `R12.3/Devices Management/Create Devices Attribute API.md:33`, `R13/Devices Management/Create Devices Attribute API.md:33`
+
+### NB-API-047: DELETE /V1/CMDB/Modules/Attributes
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** all
+- **Summary:** Delete Module Attribute says there is no request body and lists `attributeName` under query parameters, but its full example and cURL call send `attributeName` in a JSON body (the example's own comment wonders why), in every release.
+- **Impact:** A client built from the table sends a query parameter the server may not read and the attribute stays.
+- **SDK handling:** Send `attributeName` as a JSON body, as both examples do.
+- **Evidence:** `V7.1a1/Module Management/Delete Module Attribute API.md:24`, `V7.1a1/Module Management/Delete Module Attribute API.md:31`, `R13/Module Management/Delete Module Attribute API.md:24`, `R13/Module Management/Delete Module Attribute API.md:26`, `R13/Module Management/Delete Module Attribute API.md:31`, `R13/Module Management/Delete Module Attribute API.md:89`, `R13/Module Management/Delete Module Attribute API.md:92`, `R13/Module Management/Delete Module Attribute API.md:116`
+
+### NB-API-048: GET /V1/CMDB/Interfaces/Attributes (interfaceType)
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** R10–R13
+- **Summary:** From R10, Get Interface Attributes names the physical interface type "physical interface" in its `interfaceType` list, where V7.1a3-V8.03 named it `intfs`; the same release's Create and Delete Interface Attribute pages and the Set Interface Attributes error example still use `intfs`. Corrected seed: the change is in R10, not R11.
+- **Impact:** A client that sends the documented value (with a space) for physical interfaces may get nothing or an error; `intfs` is undocumented for this call from R10.
+- **SDK handling:** Ask for physical interfaces by leaving `interfaceType` out, which the page says returns them; use `intfs` where a type must be named (attribute create and delete).
+- **Evidence:** `V8.03/Device Interfaces Management/Get Interface Attributes API.md:33`, `R10/Device Interfaces Management/Get Interface Attributes API.md:33`, `R13/Device Interfaces Management/Get Interface Attributes API.md:33`, `R13/Device Interfaces Management/Get Interface Attributes API.md:36`, `R13/Device Interfaces Management/Create Interface Attribute API.md:27`, `R13/Device Interfaces Management/Create Interface Attribute API.md:233`, `R13/Device Interfaces Management/Delete Interface Attribute API.md:31`, `R13/Device Interfaces Management/Set Interface Attributes API.md:260`
+
+### NB-API-049: /V1/CMDB/Interfaces/Attributes; /V1/CMDB/Benchmark/Result/DeviceList; /V1/CMDB/Modules; /V1/CMDB/Benchmark/Tasks
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** all
+- **Summary:** Field names whose table spelling differs from the examples: `InterfaceType` in the Create and Delete Interface Attribute tables, `interfaceType` in their examples; `InterfaceName` in the Set Interface Attributes table, `interfaceName` in its samples; `RunId` in the benchmark DeviceList table (R10.0a on), `runId` in its samples; `moudules` in the Get All Modules table, `modules` in the replies (the mechanical FIELD-NAME-971842 and TABLE-VS-EXAMPLE-3c326a); and the Add/Update Benchmark Task tables spell `sRecalculateSite` where V8.02 (Add) and R10.1 on write `isRecalculateSite`. Corrected seed: `sRecalculateSite` is in every release from V7.1a1 to R10.0a (Add: all but V8.02), not only V8.01, R10 and R10.0a, and no example sends the flag.
+- **Impact:** JSON member and query names may be matched case-sensitively; a client generated from the tables sends names the examples never use, and a misspelled `sRecalculateSite` is silently ignored.
+- **SDK handling:** Send the examples' spellings (`interfaceType`, `interfaceName`, `runId`), read `modules`, and send `isRecalculateSite` to every family.
+- **Evidence:** `R13/Device Interfaces Management/Create Interface Attribute API.md:27`, `R13/Device Interfaces Management/Create Interface Attribute API.md:117`, `R13/Device Interfaces Management/Delete Interface Attribute API.md:31`, `R13/Device Interfaces Management/Delete Interface Attribute API.md:123`, `R13/Device Interfaces Management/Set Interface Attributes API.md:30`, `R13/Device Interfaces Management/Set Interface Attributes API.md:62`, `R13/Benchmark Task Management/Get Benchmark Run Result Device List by Filter API.md:28`, `R13/Benchmark Task Management/Get Benchmark Run Result Device List by Filter API.md:94`, `R13/Module Management/Get All Modules of A Device API.md:55`, `R13/Module Management/Get All Modules of A Device API.md:64`, `V8.01/Benchmark Task Management/Add Benchmark Task API.md:45`, `V8.02/Benchmark Task Management/Add Benchmark Task API.md:51`, `R10.0a/Benchmark Task Management/Update Benchmark Task API.md:42`, `R10.1/Benchmark Task Management/Update Benchmark Task API.md:42`
+
+### NB-API-050: POST /V1/CMDB/Devices/Attributes; POST /V1/CMDB/Interfaces/Attributes; POST /V1/CMDB/Modules/Attributes
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** all
+- **Summary:** How to make a new attribute apply to every device type is documented three ways: the Create Devices Attribute page of R10.1-R12.1 says an empty list `[]` (and its samples send one); that page in the other releases and the interface and module pages in all releases say null; and their samples send the string "null". The module page also types `deviceTypeNames` as a string, not a list. Corrected seed: these are the attribute-creation pages, not Benchmark or Topology pages, which have no `deviceTypeNames` field; and the `[]` wording spans R10.1-R12.1, not R11 only.
+- **Impact:** The string "null" is a device type name to a strict server, and `[]` may mean "no device types"; either can create an attribute that applies to nothing.
+- **SDK handling:** Send JSON null for "all device types" (the field is always written), and a list of names otherwise.
+- **Evidence:** `V8.03/Devices Management/Create Devices Attribute API.md:31`, `R10.1/Devices Management/Create Devices Attribute API.md:31`, `R12.1/Devices Management/Create Devices Attribute API.md:44`, `R13/Devices Management/Create Devices Attribute API.md:31`, `R13/Devices Management/Create Devices Attribute API.md:43`, `R13/Device Interfaces Management/Create Interface Attribute API.md:30`, `R13/Module Management/Create Module Attribute API.md:28`, `R13/Module Management/Create Module Attribute API.md:41`
+
+### NB-API-051: DELETE /V1/CMDB/Users/{userName}/{authenticationServer}
+
+- **Severity:** medium. **Category:** Path.
+- **Releases:** V7.1a3, V8.01–R13
+- **Summary:** Reviewed reading of the mechanical HEADING-URL-ea22da: Delete User's URL line ends at `/V1/CMDB/Users` while the heading, the Python example and the cURL call all put the user name and the authentication server in the path, so the URL line is the outlier. The path-parameter table makes the server segment optional without saying what path to use without it, and spells the parameters differently from the heading (`username` and `authenticationServer` against `{userName}` and `{authenticationserver}`). V8.0 reverts to the one-segment `/V1/CMDB/Users/{userName}` of V7.1a1.
+- **Impact:** A client following the URL line sends a DELETE to the user collection with no user named.
+- **SDK handling:** Send `DELETE /V1/CMDB/Users/{userName}/{authenticationserver}`, and `/V1/CMDB/Users/{userName}` when no server is given.
+- **Evidence:** `R13/User Management/Delete User API.md:4`, `R13/User Management/Delete User API.md:13`, `R13/User Management/Delete User API.md:31`, `R13/User Management/Delete User API.md:32`, `R13/User Management/Delete User API.md:108`, `R13/User Management/Delete User API.md:132`, `V8.0/User Management/Delete User API.md:4`
+
+### NB-API-052: PUT /V1/CMDB/Users
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** V7.1a3, V8.01–R13
+- **Summary:** Update User's table marks `password` required, yet its request sample and full example omit it, and the page's opening note says that a field left null or empty is not changed. Corrected seed: in V7.1a1 and V8.0 the examples still send a password; the omission starts in V7.1a3 and in V8.01.
+- **Impact:** A client that enforces the table forces callers to reset a password on every update; one that follows the examples relies on an undocumented exception.
+- **SDK handling:** Send only the fields the caller sets on update; `password` only when given.
+- **Evidence:** `R13/User Management/Update User API.md:7`, `R13/User Management/Update User API.md:42`, `R13/User Management/Update User API.md:56`, `V8.01/User Management/Update User API.md:35`, `V7.1a1/User Management/Update User API.md:54`
+
+### NB-API-053: GET /V1/CMDB/DeviceAccessPolicy
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** V7.1a3, V8.01–R13
+- **Summary:** Get Device Access Policies lists `name` under "Path Parameters", while its heading writes it as a query template and both examples send it as a query parameter (`?name=...`).
+- **Impact:** A client generated from the table builds `/V1/CMDB/DeviceAccessPolicy/{name}`, a path no page documents.
+- **SDK handling:** Send `name` as a query parameter.
+- **Evidence:** `V7.1a3/Device Access Control/Get Device Access Policies API.md:26`, `R13/Device Access Control/Get Device Access Policies API.md:4`, `R13/Device Access Control/Get Device Access Policies API.md:26`, `R13/Device Access Control/Get Device Access Policies API.md:31`, `R13/Device Access Control/Get Device Access Policies API.md:116`, `R13/Device Access Control/Get Device Access Policies API.md:148`
+
+### NB-API-054: POST /V1/CMDB/ExternalAuthtication/SaveExternalAuth
+
+- **Severity:** high. **Category:** Parameters.
+- **Releases:** R12.3–R13
+- **Summary:** The Save External Authentication table cannot be followed to build the request its example sends. It lists the server fields (`address`, `group_root`, `port`, ...) beside `businessObj` instead of inside it, and the three admin flags (`isSystemAdmin`, `isSystemManager`, `isUserManager`) beside the server, where the example puts them on each group. It omits `id`, `alias`, `type`, `enabled`, `testUserName`, `testPassword` and `attributeMappings`, all of which the example sends. It says nothing about creating versus updating (the example carries an `id`), and no Save field holds the bind password: `connectPwd` is documented only on Search Group. Corrected seed: R12.3 has the same page, not only R12.3a and R13.
+- **Impact:** A configuration built from the table is malformed; one built from the example may overwrite an existing configuration by id, and may be saved without the password NetBrain needs to bind to the directory.
+- **SDK handling:** Follow the example: server fields in `businessObj`, role flags on each group, `id` only when updating, `alias`, `type`, `enabled` and the test account at the top level; send `connectPwd` in `businessObj` when the caller gives one.
+- **Evidence:** `R12.3/External Authentication/Save External Authentication.md:36`, `R13/External Authentication/Save External Authentication.md:28`, `R13/External Authentication/Save External Authentication.md:29`, `R13/External Authentication/Save External Authentication.md:36`, `R13/External Authentication/Save External Authentication.md:86`, `R13/External Authentication/Save External Authentication.md:128`, `R13/External Authentication/Save External Authentication.md:161`, `R13/External Authentication/Save External Authentication.md:195`, `R13/External Authentication/Save External Authentication.md:200`, `R13/External Authentication/Search Group.md:38`
+
+### NB-API-055: POST /V1/CMDB/ExternalAuthtication/SearchGroup
+
+- **Severity:** low. **Category:** Response schema.
+- **Releases:** R12.3–R13
+- **Summary:** The Search Group response table names a group's distinguished name `group.content.paths`; the response sample returns `path`.
+- **Impact:** A client typed from the table reads no path for any group.
+- **SDK handling:** Read `path`, as the sample returns it.
+- **Evidence:** `R12.3/External Authentication/Search Group.md:68`, `R13/External Authentication/Search Group.md:68`, `R13/External Authentication/Search Group.md:125`
+
+### NB-API-056: PUT /V1/CMDB/Roles
+
+- **Severity:** low. **Category:** Examples.
+- **Releases:** all
+- **Summary:** An Update Role error example shows privilege 7 refused as an invalid parameter, while Add Role's privilege table lists 7 as Shared Device Group Management. The example's input also carries other invalid values (numbers for the role name and description) and its message says "Add Role", so it proves little either way.
+- **Impact:** A reader cannot tell whether privilege 7 can be granted by Update Role.
+- **SDK handling:** Keep privilege 7 (`SharedDeviceGroupManagement`) and send it when asked; a refusal surfaces as a NetBrainApiException with the server's code.
+- **Evidence:** `V7.1a1/User Roles Management/Update Role API.md:229`, `R13/User Roles Management/Update Role API.md:221`, `R13/User Roles Management/Update Role API.md:229`, `R13/User Roles Management/Add Role API.md:258`
+
+### NB-API-057: POST/PUT /V1/CMDB/Users
+
+- **Severity:** low. **Category:** Examples.
+- **Releases:** V7.1a3, V8.01–R13
+- **Summary:** The Add User and Update User tables type `isSystemAdmin` and a tenant's `allowCreateDomain` as Booleans, while every example sends them as the strings "true" and "false".
+- **Impact:** A server that parses strings loosely treats "false" as true in some languages; a strict one refuses the examples. Which form the server takes is not documented.
+- **SDK handling:** Send JSON Booleans, as the tables type them.
+- **Evidence:** `V7.1a3/User Management/Add User API.md:58`, `R13/User Management/Add User API.md:39`, `R13/User Management/Add User API.md:58`, `R13/User Management/Add User API.md:62`, `R13/User Management/Update User API.md:49`, `R13/User Management/Update User API.md:50`, `R13/User Management/Update User API.md:66`, `R13/User Management/Update User API.md:70`
+
+### NB-API-058: GET /V1/CMDB/Users/UsageReport; GET /V1/CMDB/Users/DetailUsageReport; /V1/CMDB/Users (deactivatedTime)
+
+- **Severity:** medium. **Category:** Response schema.
+- **Releases:** all
+- **Summary:** The usage reports take `fromDate` and `toDate` as ISO 8601 UTC (`yyyy-MM-ddThh:mm:ssZ`) but return sign-in and sign-out times in a US-style local format with no time zone (month/day/year, 12-hour clock), and online time as free text ("99h 57m 37s"). `deactivatedTime` (Add, Update and Get Users) is a string with no documented format; the examples only ever send it empty.
+- **Impact:** Report times cannot be placed on a timeline without knowing the server's zone and locale; an account expiry in the wrong format may be ignored or misread.
+- **SDK handling:** Send `fromDate`/`toDate` in UTC as documented; keep the report times and `deactivatedTime` as the strings the server writes, unparsed.
+- **Evidence:** `V7.1a1/User Management/Get Usage Report of Users API.md:77`, `R13/User Management/Get Usage Report of Users API.md:33`, `R13/User Management/Get Usage Report of Users API.md:63`, `R13/User Management/Get Usage Report of Users API.md:77`, `R13/User Management/Get Usage Report of Users API.md:79`, `R13/User Management/Get Detail Usage Report of Users API.md:69`, `R13/User Management/Get Detail Usage Report of Users API.md:85`, `R13/User Management/Add User API.md:38`, `R13/User Management/Add User API.md:57`, `R13/User Management/Get Users API.md:74`
 
 ## Mechanical findings
 

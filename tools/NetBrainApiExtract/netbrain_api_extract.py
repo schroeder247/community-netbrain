@@ -8,7 +8,9 @@ the page's short name and the field names its request and response tables list. 
 through tools/regenerate-catalog.sh, which fetches the pinned docs first.
 
 Where a page's heading and its "API Server URL" line disagree, the URL line wins: the headings carry most of the
-typos (measured on R13: 15 of 247 single-endpoint pages disagree).
+typos (measured on R13: 15 of 247 single-endpoint pages disagree). A page with a URL line but no method line takes
+its method from its own examples (Python `requests.<verb>`, cURL `-X`/`--request`), and only from examples that call
+the URL line's path and agree on one method; otherwise the page is left out.
 """
 import argparse
 import collections
@@ -20,6 +22,8 @@ import re
 HEAD = re.compile(r'^(?:#{1,4}\s*)?\**\s*(GET|POST|PUT|DELETE|PATCH)\s*\**\s+(\S.*)$')
 URL = re.compile(r'API Server URL\**\s*:?[^\n]*?(?:\n[^\n]*?)?(ServicesAPI[^\n]*)', re.I)
 SECTION = re.compile(r'^#{1,4}\s*(.+?)\s*$')
+PY_CALL = re.compile(r'\brequests\.(get|post|put|delete|patch)\(\s*([^,)]*)')
+CURL_METHOD = re.compile(r'(?:-X|--request)\s*[\'"]?([A-Za-z]+)')
 
 
 def read_lock(path):
@@ -48,6 +52,49 @@ def display_path(raw):
 
 def endpoint_key(method, path):
     return method + ' ' + re.sub(r'\{[^}]*\}?|<[^>]*>', '{}', path).lower()
+
+
+def example_method(text, path):
+    """For a page without a method line: the one method its Python and cURL examples use to call path, else None.
+
+    Only calls whose URL matches path count (same segments, case-insensitive; a path parameter or a computed part of
+    the example's URL matches any segment). Commented-out Python lines are skipped; the samples keep some."""
+    def calls_path(raw):
+        raw = raw[raw.find('ServicesAPI'):]
+        raw = re.sub(r'["\']\s*\+\s*[^"\'+]+?\s*\+\s*["\']', '{}', raw)     # "a/" + str(x) + "/b"
+        raw = re.sub(r'["\']\s*\+\s*[^"\'+]+$', '{}', raw)                   # "a/" + x
+        a, b = display_path(re.split(r'["\'\s]', raw)[0]).split('/'), path.split('/')
+        return len(a) == len(b) and all('{' in x or '{' in y or x.lower() == y.lower() for x, y in zip(a, b))
+
+    fences, body, in_code = [], [], False
+    for line in text.splitlines():
+        if line.strip().startswith('```'):
+            if in_code:
+                fences.append(body)
+            body, in_code = [], not in_code
+        elif in_code:
+            body.append(line)
+    methods = set()
+    for body in fences:
+        joined = '\n'.join(body)
+        if re.search(r'(^|\n)\s*curl\b', joined):
+            m, u = CURL_METHOD.search(joined), re.search(r'https?://\S*ServicesAPI\S*', joined)
+            if m and u and calls_path(u.group(0)):
+                methods.add(m.group(1).upper())
+            continue
+        assigned = {}
+        for line in body:
+            if line.lstrip().startswith('#'):
+                continue
+            m = re.match(r'^\s*([A-Za-z_]\w*)\s*=\s*(.*ServicesAPI.*)$', line)
+            if m:
+                assigned[m.group(1)] = m.group(2)
+            for c in PY_CALL.finditer(line):
+                arg = c.group(2).strip()
+                raw = arg if 'ServicesAPI' in arg else assigned.get(arg)
+                if raw and calls_path(raw):
+                    methods.add(c.group(1).upper())
+    return methods.pop() if len(methods) == 1 else None
 
 
 def table_fields(text):
@@ -110,6 +157,10 @@ def read_version(root):
                 a, b = from_url.lower().split('/'), from_head.lower().split('/')
                 longer = from_head if len(b) > len(a) and b[:len(a)] == a else from_url
                 pairs = [(heads[0][0], longer)]
+            elif not heads and url:
+                path = display_path(url.group(1))
+                method = example_method(text, path)
+                pairs = [(method, path)] if method else []
             else:
                 pairs = [(method, display_path(p)) for method, p in heads]
             request, response = table_fields(text)

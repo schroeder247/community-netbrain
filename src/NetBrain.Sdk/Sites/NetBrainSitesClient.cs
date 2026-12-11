@@ -213,7 +213,7 @@ public class NetBrainSitesClient
     /// <exception cref="InvalidOperationException">This client has no open site transaction.</exception>
     /// <remarks>
     /// The page's heading and table give the site and the devices as query parameters and say there is no body, but its
-    /// full example and cURL call send them as a JSON body; this follows the examples (not yet in docs/upstream-defects.md).
+    /// full example and cURL call send them as a JSON body; this follows the examples (docs/upstream-defects.md, NB-API-034).
     /// </remarks>
     public virtual Task RemoveDevicesAsync(NetBrainSiteSelector site, IReadOnlyList<string> hostnames, CancellationToken cancellationToken = default) =>
         SendDevicesAsync(HttpMethod.Delete, site, hostnames, allowNone: false, cancellationToken);

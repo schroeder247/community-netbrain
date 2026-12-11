@@ -8,26 +8,26 @@ What each NetBrain release's REST API offers, read from NetBrain's own documenta
 
 | Version | Service family | Endpoints | Added | Removed | /V1 | /V2 | /V3 |
 |---|---|--:|--:|--:|--:|--:|--:|
-| V7.1a1 |  | 92 |  |  | 92 | 0 | 0 |
-| V7.1a3 |  | 101 | 10 | 1 | 101 | 0 | 0 |
-| V8.0 |  | 97 | 7 | 11 | 97 | 0 | 0 |
-| V8.01 |  | 111 | 15 | 1 | 111 | 0 | 0 |
-| V8.02 |  | 120 | 9 | 0 | 120 | 0 | 0 |
-| V8.03 | V8 | 132 | 12 | 0 | 132 | 0 | 0 |
-| R10 |  | 134 | 5 | 3 | 131 | 3 | 0 |
-| R10.0a |  | 142 | 8 | 0 | 139 | 3 | 0 |
-| R10.1 |  | 157 | 22 | 7 | 150 | 0 | 7 |
-| R11 |  | 157 | 0 | 0 | 150 | 0 | 7 |
-| R11.1 |  | 160 | 3 | 0 | 153 | 0 | 7 |
-| R11.1a |  | 166 | 6 | 0 | 159 | 0 | 7 |
-| R11.1b | R11 | 169 | 5 | 2 | 162 | 0 | 7 |
-| R12 |  | 182 | 13 | 0 | 167 | 0 | 15 |
-| R12.1 |  | 208 | 26 | 0 | 168 | 0 | 40 |
-| R12.3 |  | 225 | 18 | 1 | 180 | 0 | 45 |
-| R12.3a | R12 | 225 | 1 | 1 | 180 | 0 | 45 |
-| R13 | R13 | 242 | 17 | 0 | 197 | 0 | 45 |
+| V7.1a1 |  | 93 |  |  | 93 | 0 | 0 |
+| V7.1a3 |  | 102 | 10 | 1 | 102 | 0 | 0 |
+| V8.0 |  | 101 | 10 | 11 | 101 | 0 | 0 |
+| V8.01 |  | 115 | 15 | 1 | 115 | 0 | 0 |
+| V8.02 |  | 124 | 9 | 0 | 124 | 0 | 0 |
+| V8.03 | V8 | 136 | 12 | 0 | 136 | 0 | 0 |
+| R10 |  | 138 | 5 | 3 | 135 | 3 | 0 |
+| R10.0a |  | 146 | 8 | 0 | 143 | 3 | 0 |
+| R10.1 |  | 161 | 22 | 7 | 154 | 0 | 7 |
+| R11 |  | 161 | 0 | 0 | 154 | 0 | 7 |
+| R11.1 |  | 164 | 3 | 0 | 157 | 0 | 7 |
+| R11.1a |  | 170 | 6 | 0 | 163 | 0 | 7 |
+| R11.1b | R11 | 173 | 5 | 2 | 166 | 0 | 7 |
+| R12 |  | 185 | 12 | 0 | 170 | 0 | 15 |
+| R12.1 |  | 211 | 26 | 0 | 171 | 0 | 40 |
+| R12.3 |  | 228 | 18 | 1 | 183 | 0 | 45 |
+| R12.3a | R12 | 228 | 1 | 1 | 183 | 0 | 45 |
+| R13 | R13 | 245 | 17 | 0 | 200 | 0 | 45 |
 
-256 distinct endpoints appear across all versions. Most "removed" counts are endpoints that moved (below) or headings NetBrain corrected.
+259 distinct endpoints appear across all versions. Most "removed" counts are endpoints that moved (below) or headings NetBrain corrected.
 
 ## Service families
 
@@ -40,16 +40,16 @@ What each NetBrain release's REST API offers, read from NetBrain's own documenta
 
 ## The shared core
 
-- **124** endpoints are in all four service families: the core service.
-- **156** are in every release from R10.1 to R13.
+- **128** endpoints are in all four service families: the core service.
+- **160** are in every release from R10.1 to R13.
 
 | Service | Adds over the service it builds on | Total |
 |---|--:|--:|
-| Core | 124 | 124 |
-| V8 | 8 | 132 |
-| R11 | 45 | 169 |
-| R12 | 57 | 225 |
-| R13 | 17 | 242 |
+| Core | 128 | 128 |
+| V8 | 8 | 136 |
+| R11 | 45 | 173 |
+| R12 | 56 | 228 |
+| R13 | 17 | 245 |
 
 ## Endpoints that moved
 
@@ -141,6 +141,7 @@ Same path, but the page lists different request or response fields than the rele
 | Device Interfaces Management | 5 | 5 | 5 | 5 | 5 | 5 |
 | Devices Management | 10 | 12 | 12 | 11 | 12 | 12 |
 | Discovery Task Management | 8 | 11 | 11 | 11 | 11 | 11 |
+| Event Console Management |  | 3 | 3 | 3 | 3 | 3 |
 | Event Driven Trigger |  | 2 | 2 | 2 | 2 | 2 |
 | External Authentication |  |  |  |  | 4 | 4 |
 | File Download | 1 | 1 | 1 | 4 | 4 | 4 |
@@ -160,11 +161,11 @@ Same path, but the page lists different request or response fields than the rele
 | TAF (Triggered Automation Framework) |  |  |  | 10 | 10 | 10 |
 | TAF Lite (Triggered Automation Framework Lite) |  |  |  |  | 6 | 6 |
 | Tenants and Domains Management | 11 | 12 | 12 | 15 | 16 | 16 |
-| Topology Management | 4 | 4 | 4 | 4 | 5 | 5 |
+| Topology Management | 5 | 5 | 5 | 5 | 5 | 5 |
 | Trigger Diagnosis API | 1 | 1 | 1 | 1 | 1 | 1 |
 | Tune Devices Access API Design | 2 | 2 | 2 | 2 | 2 | 2 |
 | User Management | 6 | 6 | 6 | 7 | 7 | 7 |
 | User Roles Management | 4 | 4 | 4 | 4 | 4 | 4 |
-| **Total** | **92** | **132** | **142** | **169** | **225** | **242** |
+| **Total** | **93** | **136** | **146** | **173** | **228** | **245** |
 
 The Data Retrieve API repositories (`NetBrain-Data-Retrieve-API-*`) are not a REST API: they catalogue the Python helpers inside NetBrain's automation runtime, so they are out of scope.

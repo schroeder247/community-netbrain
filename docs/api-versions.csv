@@ -114,6 +114,9 @@ Discovery Task Management,Get Discovery Tasks Status,GET,/V1/CMDB/Discovery/Task
 Discovery Task Management,Delete Schedule Discovery,DELETE,/V1/CMDB/Discovery/Tasks/{task},V1,V8.0,R13,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Discovery Task Management,Get Discovery Task Live Access Log,GET,/V1/CMDB/Discovery/Tasks/{task}/LiveAccessLog,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Discovery Task Management,Get Discovery Tasks Result,GET,/V1/CMDB/Discovery/Tasks/{task}/Results,V1,V7.1a1,R13,V8.01 (response +1/-1),,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
+Event Console Management,Delete Event Alert,DELETE,/V1/CMDB/EventConsole,V1,V8.0,R13,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
+Event Console Management,Get Event console,GET,/V1/CMDB/EventConsole,V1,V8.0,R13,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
+Event Console Management,Acknowledge_close Event Alert,PUT,/V1/CMDB/EventConsole,V1,V8.0,R13,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Event Driven Trigger,Create triggered event,POST,/V1/CMDB/EventDriven/Events,V1,V8.02,R13,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Event Driven Trigger,Get Triggered Event Status,GET,/V1/CMDB/EventDriven/Events/{nbEventId},V1,V8.02,R13,,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 External Authentication,Delete External Authentication,DELETE,/V1/CMDB/ExternalAuthtication,V1,R12.3,R13,,,,,,,,,,,,,,,,,,x,x,x
@@ -238,7 +241,7 @@ Tenants and Domains Management,License Node Information,GET,/V3/System/nodeinfo,
 Topology Management,Get Device Neighbors by Topology Type,GET,/V1/CMDB/Topology/Devices/Neighbors,V1,V7.1a1,R13,"V8.01 (request +3/-0, response +6/-3); R12 (request +1/-0, response +9/-6); R12.3a (request +1/-0)",,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Topology Management,Get One IP Table,GET,/V1/CMDB/Topology/OneIPTable,V1,V7.1a1,R13,"V8.01 (request +5/-0); R11.1a (response +2/-0); R12.1 (request +2/-1, response +7/-2)",,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Topology Management,Build L2 Topology,POST,/V1/CMDB/Topology/Tasks/L2,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
-Topology Management,Build L3 Topology,POST,/V1/CMDB/Topology/Tasks/L3,V1,R12,R13,,,,,,,,,,,,,,,,x,x,x,x,x
+Topology Management,Build L3 Topology,POST,/V1/CMDB/Topology/Tasks/L3,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Topology Management,Get Topology Build Task Status,GET,/V1/CMDB/Topology/Tasks/{taskId}/Status,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Trigger Diagnosis API,Trigger Diagnosis,POST,/V1/Triggers/Run,V1,V7.1a1,R13,V8.0 (request +50/-44); V8.02 (request +15/-0); R10.1 (request +18/-0); R11.1b (request +10/-1),,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Tune Devices Access API Design,Get Tune Devices Access Task Result,GET,/V1/CMDB/TuneDevices,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x

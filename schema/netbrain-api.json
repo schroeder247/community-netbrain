@@ -359,6 +359,36 @@
   },
   {
    "method": "DELETE",
+   "path": "/V1/CMDB/EventConsole",
+   "area": "Event Console Management",
+   "name": "Delete Event Alert",
+   "families": [
+    "V8",
+    "R11",
+    "R12",
+    "R13"
+   ],
+   "versions": [
+    "V8.0",
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ]
+  },
+  {
+   "method": "DELETE",
    "path": "/V1/CMDB/ExternalAuthtication",
    "area": "External Authentication",
    "name": "Delete External Authentication",
@@ -1711,6 +1741,36 @@
     "R13"
    ],
    "versions": [
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/V1/CMDB/EventConsole",
+   "area": "Event Console Management",
+   "name": "Get Event console",
+   "families": [
+    "V8",
+    "R11",
+    "R12",
+    "R13"
+   ],
+   "versions": [
+    "V8.0",
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
     "R12",
     "R12.1",
     "R12.3",
@@ -4499,10 +4559,25 @@
    "area": "Topology Management",
    "name": "Build L3 Topology",
    "families": [
+    "V8",
+    "R11",
     "R12",
     "R13"
    ],
    "versions": [
+    "V7.1a1",
+    "V7.1a3",
+    "V8.0",
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
     "R12",
     "R12.1",
     "R12.3",
@@ -5560,6 +5635,36 @@
    "versions": [
     "V7.1a1",
     "V7.1a3",
+    "V8.0",
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/V1/CMDB/EventConsole",
+   "area": "Event Console Management",
+   "name": "Acknowledge_close Event Alert",
+   "families": [
+    "V8",
+    "R11",
+    "R12",
+    "R13"
+   ],
+   "versions": [
     "V8.0",
     "V8.01",
     "V8.02",

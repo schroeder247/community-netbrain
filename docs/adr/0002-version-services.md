@@ -10,7 +10,7 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
 NetBrain publishes one documentation repository per release (18 from V7.1a1 to R13). Read side by side
 ([api-versions.md](../api-versions.md)), they show one breaking release, R10.1 (tenant and domain creation moved to
 `/V3`; Calculate Path, Shared Device Settings and Trigger Run redesigned; group devices by query instead of path), and
-from then on only additions: R11.1b 169 endpoints, R12.3a 225, R13 242. 124 endpoints are common to all families.
+from then on only additions: R11.1b 173 endpoints, R12.3a 228, R13 245. 128 endpoints are common to all families.
 
 ## Decision
 
@@ -29,7 +29,7 @@ from then on only additions: R11.1b 169 endpoints, R12.3a 225, R13 242. 124 endp
 
 ## Rejected
 
-- **A full client per release**: the four families share 124 endpoints and each later one adds to the last, so copies
+- **A full client per release**: the four families share 128 endpoints and each later one adds to the last, so copies
   would differ in a handful of calls.
 - **One merged model with run-time gates on every member** (the Zabbix SDK's shape): NetBrain's changes are whole
   calls moving or redesigning, which a derived client says more plainly than a gate.

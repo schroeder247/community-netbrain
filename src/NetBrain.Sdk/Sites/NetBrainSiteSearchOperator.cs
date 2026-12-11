@@ -8,7 +8,7 @@ namespace Community.NetBrain.Sites;
 /// </summary>
 /// <remarks>
 /// The table lists codes 0, 1, 4 and 5 only, and gives code 1 for strings as "does not contain" but code 5 as "does not
-/// match", the reverse of what the names suggest; R11.1b to R13 agree on it (Create Dynamic Search API).
+/// match", the reverse of what the names suggest; R11.1a to R13 agree on it (Create Dynamic Search API; docs/upstream-defects.md, NB-API-039).
 /// </remarks>
 [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1027:Mark enums with FlagsAttribute", Justification = "NetBrain's operator codes, one per condition; they do not combine.")]
 public enum NetBrainSiteSearchOperator

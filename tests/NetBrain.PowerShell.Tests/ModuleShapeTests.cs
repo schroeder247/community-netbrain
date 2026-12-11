@@ -69,7 +69,7 @@ public sealed class ModuleShapeTests
         int count = shell.Invoke().Count;
 
         Assert.False(shell.HadErrors, string.Join("; ", shell.Streams.Error));
-        Assert.Equal(242, count);
+        Assert.Equal(245, count);
     }
 
     [Fact]

@@ -9,6 +9,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **25 more reviewed defects** in docs/upstream-defects.md (NB-API-034 to NB-API-058: sites, paths, triggers, device
+  attributes, users, roles and external authentication), 2,304 in all.
+
 - **Sites** (Site Management): `NetBrainService.Sites` reads the site tree and site devices and makes changes inside a `NetBrainSiteTransaction` that heartbeats while open and is always ended (committed, or discarded on dispose); R11 and later add site properties and dynamic search (`NetBrainR11SitesClient`); cmdlets `Get-NBSite`, `Get-NBSiteDevice`, `New-NBSite`, `Remove-NBSite`, `Add-NBSiteDevice`, `Remove-NBSiteDevice`, `Set-NBSiteDevice`, `Get-NBSiteProperty`, `Set-NBSiteProperty` and `Set-NBSiteDynamicSearch`, each making its changes in one transaction of its own.
 - **Device data**: device, interface and module attributes and their schema definitions, current-baseline device data
   (and its data tables on R12+), a device's front server, layer 2 and layer 3 topology builds with
@@ -20,6 +23,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   mode; and the cmdlets `Resolve-NBGateway`, `Start-`, `Get-` and `Stop-NBPathCalculation`, `Get-NBSavedPath`,
   `Export-NBMap`, `Remove-NBMap` and `Invoke-NBTrigger`.
 - **Users, roles, device access policies and external authentication**: `NetBrainService.Users` (accounts and usage reports; AD and LDAP sync from R11), `.Roles` and `.DeviceAccessPolicies` (policies and who holds them), and `NetBrainR12Service.ExternalAuthentication` on NetBrain's misspelled `ExternalAuthtication` path (sent once more under the corrected spelling on HTTP 404); 23 cmdlets from `Get-NBUser` to `Find-NBExternalGroup`, secrets taken only as `SecureString` or `PSCredential` and never printed.
+
+### Changed
+
+- **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
+  listed for every family and the three Event Console calls are listed at all, 259 endpoints (245 on R13).
 
 ## [0.1.0-alpha.1] - 2026-12-11
 

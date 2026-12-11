@@ -42,8 +42,8 @@ public class NetBrainTopologyClient
     /// <returns>The build task's id.</returns>
     /// <remarks>
     /// NetBrain documents the layer 3 build in every release, but its page has no method line before R12, only its address
-    /// line and examples, which agree (docs/upstream-defects.md, METHOD-LINE-722362); the endpoint catalog therefore lists
-    /// it from R12 on and <see cref="Services.NetBrainService.SendAsync"/> refuses it before, where this call does not.
+    /// line and examples, which agree (docs/upstream-defects.md, METHOD-LINE-722362); the endpoint catalog takes the method
+    /// from those examples, so it lists the build in every family.
     /// </remarks>
     public virtual async Task<string> StartBuildAsync(NetBrainTopologyType topology, CancellationToken cancellationToken = default)
     {

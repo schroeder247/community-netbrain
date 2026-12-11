@@ -1,0 +1,121 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0 -->
+# Community NetBrain
+
+A C# SDK and a PowerShell module for the NetBrain REST API, with one service per NetBrain release family (8.x, R11,
+R12, R13) built on a shared core.
+
+Use it to:
+
+- list and filter devices with LINQ that NetBrain itself evaluates, a page at a time;
+- read and set device attributes and configurations, and manage device groups;
+- run discovery and wait for the run you started, not the previous one;
+- read tenants, domains and topology (neighbors and the One-IP table on R12 and later);
+- call **every documented endpoint** of your server's release, typed or not, with a version check before it is sent.
+
+This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain is a trademark of
+NetBrain Technologies, Inc.
+
+> [!WARNING]
+> Provided "as is", without warranty of any kind: use at your own risk. Status: alpha (0.1.0-alpha.1).
+
+## Getting started
+
+### Prerequisites
+
+- .NET 10 or .NET 11 for the SDK; PowerShell 7.6 or later for the module.
+- A NetBrain server (7.1 through R13) and a NetBrain user, a Token User token (R12+) or OAuth client credentials (R12+).
+
+### Build
+
+```bash
+dotnet build NetBrain.slnx
+```
+
+The module is the build folder `src/NetBrain.PowerShell/bin/<configuration>/net10.0/`:
+
+```powershell
+Import-Module ./src/NetBrain.PowerShell/bin/Debug/net10.0/Community.NetBrain.psd1
+```
+
+## Key concepts
+
+**Service families.** NetBrain's REST API had one breaking release (R10.1); every release since only adds endpoints.
+The SDK has a service per family, each derived from the one before:
+
+| Service | NetBrain releases | Adds |
+|---|---|---|
+| `NetBrainService` (core) | all | devices, device groups, discovery, tenants and domains, topology |
+| `NetBrainV8Service` | 7.1 – R10.0a | the 8.x form of calls R10.1 changed |
+| `NetBrainR11Service` | R10.1 – R11.1b | base of the modern line |
+| `NetBrainR12Service` | R12 – R12.3a | OAuth and Token User sign-in, neighbors, One-IP table |
+| `NetBrainR13Service` | R13 | (plugins, GES, NBDownload via `SendAsync`) |
+
+The client asks the server which release it runs, or you pin a family. [docs/api-versions.md](docs/api-versions.md) shows
+what each release documents, endpoint by endpoint.
+
+**Sessions.** One sign-in per client however many calls run at once; the working tenant and domain are applied before
+any call uses a new token; an ended session is signed in again once. `DisposeAsync`, `Disconnect-NBServer`,
+`Remove-Module` and PowerShell's exit sign out. For unattended jobs, `Connect-NBServer -SessionPerCommand` signs in and
+out around each command, and OAuth client credentials (R12+) leave no session at all ([ADR 0005](docs/adr/0005-sessions.md)).
+
+**Everything else.** Endpoints without a typed method are reachable with `NetBrainService.SendAsync` and
+`Invoke-NBApi`, checked against the embedded endpoint catalog first.
+
+## Examples
+
+### C#
+
+```csharp
+await using NetBrainClient client = NetBrainClient.CreateBuilder()
+    .WithEndpoint("netbrain.example.com")
+    .WithLogin(userName, password)
+    .WithDomain("Initial Tenant", "Production")
+    .UseLogging(loggerFactory)
+    .Build();
+
+NetBrainService netbrain = await client.GetServiceAsync();
+
+// NetBrain filters; nothing is fetched to be thrown away. Paging stops when you stop reading.
+await foreach (NetBrainDevice device in netbrain.Devices.EnumerateAsync(d => d.Vendor == "Cisco" && d.Site == "My Network/HQ"))
+    Console.WriteLine($"{device.Hostname} {device.ManagementIp}");
+
+// Wait for the run you started.
+IReadOnlyList<NetBrainDiscoveryResult> found = await netbrain.Discovery.RunAndWaitAsync("Nightly core");
+
+// R12 and later only, checked by type.
+NetBrainR12Service r12 = await client.GetServiceAsync<NetBrainR12Service>();
+var neighbors = await r12.Topology.GetNeighborsAsync(["core1"]);
+```
+
+### PowerShell
+
+```powershell
+Connect-NBServer netbrain.example.com -Credential (Get-Credential) -Tenant 'Initial Tenant' -Domain Production
+Get-NBDevice -Filter @{ vendor = 'Cisco' } | Get-NBDeviceConnectedSwitchPort
+Get-NBDiscoveryTask 'Nightly*' | Start-NBDiscoveryTask -Wait
+Get-NBApiEndpoint -Area 'Site Management'
+Invoke-NBApi /V1/CMDB/Sites/ChildSites -Query @{ sitePath = 'My Network' }
+Disconnect-NBServer
+```
+
+Coming from the earlier `NetBrain.Api` module: [docs/MIGRATING.md](docs/MIGRATING.md).
+
+## Troubleshooting
+
+- `-Verbose` shows each sign-in and refusal; `-Debug` shows every call by endpoint. Tokens, passwords and request
+  bodies are never logged.
+- A refusal carries NetBrain's status code and its kind (`NotFound`, `Permission`, `InvalidToken`, …), even when NetBrain
+  answered HTTP 200, as it usually does.
+- NetBrain's own documentation has many defects; [docs/upstream-defects.md](docs/upstream-defects.md) lists them and
+  how the SDK works around each.
+
+## Next steps
+
+- [docs/adr](docs/adr/README.md): the decisions and why.
+- [CONTRIBUTING.md](CONTRIBUTING.md): build gates, and how to move to a new NetBrain release.
+
+## License
+
+[MPL-2.0](LICENSE). NetBrain's documentation is not part of this repository: it carries no licence, so the tooling
+fetches it at pinned commits and keeps only facts (methods, paths, field names). See [docs/LEGAL.md](docs/LEGAL.md).

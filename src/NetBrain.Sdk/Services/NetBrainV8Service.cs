@@ -1,0 +1,23 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Community.NetBrain.Devices;
+using Community.NetBrain.Http;
+
+namespace Community.NetBrain.Services;
+
+/// <summary>
+/// The service for NetBrain 7.1 to 8.03, R10 and R10.0a: the core, with the calls R10.1 later changed in their 8.x form.
+/// </summary>
+public class NetBrainV8Service : NetBrainService
+{
+    private readonly NetBrainV8DevicesClient _devices;
+
+    /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
+    protected NetBrainV8Service() => _devices = null!;
+
+    internal NetBrainV8Service(NetBrainTransport transport)
+        : base(transport, NetBrainServiceVersion.V8) => _devices = new NetBrainV8DevicesClient(transport);
+
+    /// <summary>Gets the device inventory calls, in their 8.x form.</summary>
+    public override NetBrainV8DevicesClient Devices => _devices;
+}

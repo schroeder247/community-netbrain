@@ -1,0 +1,13 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0 -->
+# Architecture decision records
+
+An accepted record is not rewritten: it gains dated amendments, or a later record supersedes it.
+
+| ADR | Title | Status |
+|---|---|---|
+| [0001](0001-repository-layout.md) | Repository layout and names | Accepted |
+| [0002](0002-version-services.md) | One service per release family, over a shared core | Accepted |
+| [0003](0003-upstream-pinning.md) | NetBrain's documentation pinned by commit, never vendored | Accepted |
+| [0004](0004-conventions.md) | Conventions | Accepted |
+| [0005](0005-sessions.md) | Session lifetime | Accepted |

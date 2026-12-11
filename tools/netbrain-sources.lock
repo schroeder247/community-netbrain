@@ -1,0 +1,29 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+#
+# The NetBrain REST API documentation each catalog build reads, pinned by commit. One repository per NetBrain
+# release: https://github.com/NetBrainAPI/NetBrain-REST-API-<doc-version>. NetBrain still edits these repositories in
+# place (R11.1b to R13 all changed on 2026-12-01), so a branch is never a pin: moving a pin is a reviewed change here,
+# a regeneration (tools/regenerate-catalog.sh) and the catalog diff, in one commit. The repositories carry no licence,
+# so they are fetched into the git-ignored .netbrain-sources/ and nothing from them is committed except facts
+# (methods, paths, field names) and our own words.
+#
+# <doc-version> <service family it pins, or -> <commit>
+V7.1a1 - c58851680ccc19492af88802f6d5ea2dffb4e48d
+V7.1a3 - 57dfc3ad8ae57e65f2325eef7949c10aa0de28f1
+V8.0 - 99d78f3c52a412512343257b36ca35dfc1f5a179
+V8.01 - 47272a9da5ceb044d060a624d89f7d525514327f
+V8.02 - 134e228fb78d4ce1e6d9a3a37a3098ddefe72af8
+V8.03 V8 0e9b38313117ff28e37ccb4ef5d81e9cd6e54e04
+R10 - 08085c1a442bbd89527cc8428414a6d32b7b9a48
+R10.0a - 4910196eb609d16eecb59d5d006509db9e2b9363
+R10.1 - 903b6754c0daf602635e71fd1036beeab78b3e14
+R11 - 79fa28494f19bc27d9a3ac3429a92525e1b21ff2
+R11.1 - 38e8df19617037fb8e1c0651618615eac475b924
+R11.1a - fa7c8eb475e0ec8948347b4cfce2c5e513081242
+R11.1b R11 ba8406c97208f14d08b9d6c4273a47815ff5eeba
+R12 - 25575f9624bd1d8ef3e6345538e7a20017f97855
+R12.1 - cd0b93ccffbc40de6626af3a3fc2bf1eae84992d
+R12.3 - 7be222183a8899b4364aab351ed4e58423858f8f
+R12.3a R12 e325e1e278b5da7714e1a92a1cfdde213221efd4
+R13 R13 89442b46229a11422c5d627c30670f9bc15bdd87

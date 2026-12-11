@@ -1,0 +1,40 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Text.Json.Serialization;
+
+namespace Community.NetBrain.Http.Wire;
+
+internal sealed record LoginRequest(
+    [property: JsonPropertyName("username")] string UserName,
+    [property: JsonPropertyName("password")] string Password,
+    [property: JsonPropertyName("authentication_id")] string? AuthenticationId);
+
+internal sealed class LoginEnvelope : NetBrainEnvelope
+{
+    public string? Token { get; set; }
+}
+
+internal sealed record CurrentDomainRequest(string TenantId, string? DomainId);
+
+internal sealed class OAuthTokenReply
+{
+    [JsonPropertyName("access_token")]
+    public string? AccessToken { get; set; }
+
+    [JsonPropertyName("token_type")]
+    public string? TokenType { get; set; }
+
+    [JsonPropertyName("expires_in")]
+    public int? ExpiresIn { get; set; }
+}
+
+internal sealed class ProductVersionEnvelope : NetBrainEnvelope
+{
+    public string? ProductVersion { get; set; }
+
+    public string? SoftwareVersion { get; set; }
+
+    public string? Date { get; set; }
+
+    public string? GitVersion { get; set; }
+}

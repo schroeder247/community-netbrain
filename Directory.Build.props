@@ -1,0 +1,64 @@
+<!--
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+
+Evaluated BEFORE each project body, so nothing here may depend on a property a project sets (OutputType,
+IsTestProject). Those conditions live in Directory.Build.targets.
+-->
+<Project>
+  <PropertyGroup>
+    <!-- The two .NET release lines the libraries build for: the latest LTS and the latest STS. The PowerShell module
+         and the tests of the module target the LTS alone (PowerShell 7.6 runs on .NET 10). Moving a line is these two
+         properties and Directory.Packages.props. -->
+    <NetBrainLts>net10.0</NetBrainLts>
+    <NetBrainSts>net11.0</NetBrainSts>
+    <TargetFrameworks>$(NetBrainLts);$(NetBrainSts)</TargetFrameworks>
+    <!-- Pre-1.0 alpha line: the tag is v$(VersionPrefix)-$(VersionSuffix); bump it here and in the module manifest's
+         Prerelease. -->
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionSuffix>alpha.1</VersionSuffix>
+    <Authors>Community NetBrain contributors</Authors>
+    <Copyright>Copyright (c) 2026 Community NetBrain contributors</Copyright>
+    <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/schroeder247/community-netbrain</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/schroeder247/community-netbrain</PackageProjectUrl>
+    <PackageTags>netbrain;network;automation;rest;powershell</PackageTags>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <!-- The words every package and the module carry about warranty and trademarks (docs/LEGAL.md). -->
+    <NetBrainWarrantyNotice>Provided "as is", without warranty of any kind: use at your own risk.</NetBrainWarrantyNotice>
+    <NetBrainTrademarkNotice>This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain is a trademark of NetBrain Technologies, Inc.</NetBrainTrademarkNotice>
+    <!-- The LTS's language, pinned, so an SDK that rolls forward cannot move it. -->
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <!-- The whole CA + IDE catalogue, every rule an error, pinned to the SDK's own version. -->
+    <AnalysisLevel>11.0-all</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
+    <!-- Compiler ids that default to warnings and must not: nullable flow, undocumented public members,
+         async-iterator cancellation, switch exhaustiveness, trim and AOT analysis. -->
+    <WarningsAsErrors>$(WarningsAsErrors);nullable;CS1591;CS8424;CS8425;CS8426;CS8509;CS8524;CS8846;CS8655;CS8847;IL2026;IL3050;IL2125</WarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnableConfigurationBindingGenerator>true</EnableConfigurationBindingGenerator>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <!-- Supply chain: every restore is recorded and audited; CI restores exactly what was recorded. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(GITHUB_ACTIONS)' == 'true'">true</RestoreLockedMode>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+  </PropertyGroup>
+  <!-- The clock and async rules as the compiler's own error (RS0030) in library code: a clock read, a delay or a
+       timeout goes through a TimeProvider, and nothing blocks on a task. Tests and samples are exempt. -->
+  <ItemGroup Condition="$(MSBuildProjectDirectory.Replace('\', '/').Contains('/src/'))">
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" />
+  </ItemGroup>
+</Project>

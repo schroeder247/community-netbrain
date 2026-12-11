@@ -1,0 +1,11 @@
+{
+  // The latest STS SDK, which builds both release lines the libraries target (Directory.Build.props: NetBrainLts,
+  // NetBrainSts). latestFeature takes any later band of the same major; `dotnet test` runs on Microsoft.Testing.Platform.
+  "sdk": {
+    "version": "11.0.101",
+    "rollForward": "latestFeature"
+  },
+  "test": {
+    "runner": "Microsoft.Testing.Platform"
+  }
+}

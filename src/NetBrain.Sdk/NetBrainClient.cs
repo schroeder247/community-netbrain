@@ -1,0 +1,169 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Community.NetBrain.Catalog;
+using Community.NetBrain.Http;
+using Community.NetBrain.Services;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Community.NetBrain;
+
+/// <summary>
+/// A client for one NetBrain server: build it with <see cref="CreateBuilder"/>, then ask it for the service of the
+/// server's release family (<see cref="GetServiceAsync(CancellationToken)"/>) or for a family's service by type
+/// (<see cref="GetServiceAsync{TService}(CancellationToken)"/>). One client is meant to live as long as its server is in
+/// use, and is safe to share between threads.
+/// </summary>
+/// <example>
+/// <code>
+/// await using NetBrainClient client = NetBrainClient.CreateBuilder()
+///     .WithEndpoint("https://netbrain.example.com")
+///     .WithLogin(userName, password)
+///     .WithDomain("Initial Tenant", "Production")
+///     .Build();
+/// NetBrainService netbrain = await client.GetServiceAsync();
+/// await foreach (NetBrainDevice device in netbrain.Devices.EnumerateAsync(d =&gt; d.Vendor == "Cisco"))
+///     Console.WriteLine(device.Hostname);
+/// </code>
+/// </example>
+public class NetBrainClient : IDisposable, IAsyncDisposable
+{
+    private readonly ServiceProvider? _provider;
+    private readonly NetBrainTransport? _transport;
+    private readonly NetBrainServiceVersion? _pinned;
+    private readonly Uri? _endpoint;
+    private readonly Lock _gate = new();
+    private Task<NetBrainService>? _service;
+    private bool _disposed;
+
+    /// <summary>Initializes a client for a mock, which overrides the members it uses.</summary>
+    protected NetBrainClient()
+    {
+    }
+
+    internal NetBrainClient(ServiceProvider provider, NetBrainTransport transport, NetBrainClientOptions options)
+    {
+        _provider = provider;
+        _transport = transport;
+        _pinned = options.ServiceVersion;
+        _endpoint = options.Endpoint;
+    }
+
+    /// <summary>Gets the server this client talks to.</summary>
+    public virtual Uri Endpoint => _endpoint ?? throw new InvalidOperationException("This client was made for a mock.");
+
+    /// <summary>Gets the catalog of every endpoint NetBrain documents, release by release.</summary>
+    public static NetBrainEndpointCatalog Catalog => NetBrainEndpointCatalog.Default;
+
+    private NetBrainTransport Transport => _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
+
+    /// <summary>Creates a builder for a client.</summary>
+    /// <returns>The builder.</returns>
+    public static NetBrainClientBuilder CreateBuilder() => new();
+
+    /// <summary>
+    /// Answers the service of the server's release family: the one the builder pinned, or the one the server reports
+    /// (asked once, on first need).
+    /// </summary>
+    /// <param name="cancellationToken">Cancels the wait.</param>
+    /// <returns>The service; its runtime type is the family's (<see cref="NetBrainR13Service"/> on an R13 server).</returns>
+    public virtual Task<NetBrainService> GetServiceAsync(CancellationToken cancellationToken = default)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        Task<NetBrainService> service;
+        lock (_gate)
+        {
+            if (_service is null || _service.IsFaulted || _service.IsCanceled) _service = ResolveAsync();
+            service = _service;
+        }
+        return service.WaitAsync(cancellationToken);
+    }
+
+    /// <summary>
+    /// Answers the service <typeparamref name="TService"/>, when the server's release family offers it: an R13 server
+    /// answers <see cref="NetBrainR12Service"/> too, since R13 documents every R12 endpoint.
+    /// </summary>
+    /// <typeparam name="TService">The service, such as <see cref="NetBrainR12Service"/>.</typeparam>
+    /// <param name="cancellationToken">Cancels the wait.</param>
+    /// <returns>The service.</returns>
+    /// <exception cref="NetBrainVersionException">The server's family is older than <typeparamref name="TService"/>'s.</exception>
+    public virtual async Task<TService> GetServiceAsync<TService>(CancellationToken cancellationToken = default)
+        where TService : NetBrainService
+    {
+        NetBrainService service = await GetServiceAsync(cancellationToken).ConfigureAwait(false);
+        return service as TService ?? throw new NetBrainVersionException(
+            Endpoint.GetLeftPart(UriPartial.Authority) + " is served by " + service.GetType().Name + " (the " + service.Version
+            + " family), which does not offer " + typeof(TService).Name + ".");
+    }
+
+    /// <summary>Answers the release the server reports.</summary>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The version.</returns>
+    public virtual Task<NetBrainProductVersion> GetProductVersionAsync(CancellationToken cancellationToken = default)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        return NetBrainService.ProductVersionAsync(Transport, cancellationToken);
+    }
+
+    /// <summary>
+    /// Changes the tenant and domain this client works in, now and after every later sign-in (NetBrain keeps the working
+    /// domain per session).
+    /// </summary>
+    /// <param name="tenantId">The tenant's id.</param>
+    /// <param name="domainId">The domain's id, or <see langword="null"/> for the tenant alone.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The call's completion.</returns>
+    public virtual Task SetWorkingDomainAsync(string tenantId, string? domainId = null, CancellationToken cancellationToken = default)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        return Transport.SetWorkingDomainAsync(tenantId, domainId, cancellationToken);
+    }
+
+    /// <summary>
+    /// Ends the NetBrain session of a login credential now (<c>DELETE /V1/Session</c>), so it does not wait for the
+    /// server's idle timeout. The client stays usable: its next call signs in again.
+    /// </summary>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The call's completion; a failure to sign out is logged, not thrown.</returns>
+    public virtual Task SignOutAsync(CancellationToken cancellationToken = default) =>
+        _transport is null || _disposed ? Task.CompletedTask : _transport.SignOutAsync(cancellationToken);
+
+    /// <summary>Signs out (see <see cref="SignOutAsync"/>) and releases the client.</summary>
+    /// <returns>The completion.</returns>
+    public async ValueTask DisposeAsync()
+    {
+        await DisposeAsyncCore().ConfigureAwait(false);
+        Dispose(disposing: true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>Releases the client without signing out; prefer <see cref="DisposeAsync"/>, which ends the server session.</summary>
+    public void Dispose()
+    {
+        Dispose(disposing: true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>Signs out, for <see cref="DisposeAsync"/>.</summary>
+    /// <returns>The completion.</returns>
+    protected virtual ValueTask DisposeAsyncCore() =>
+        !_disposed && _transport is not null ? new ValueTask(_transport.SignOutAsync(CancellationToken.None)) : ValueTask.CompletedTask;
+
+    /// <summary>Releases the client's HTTP resources.</summary>
+    /// <param name="disposing"><see langword="true"/> from <see cref="Dispose()"/>.</param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (_disposed) return;
+        _disposed = true;
+        if (disposing) _provider?.Dispose();
+    }
+
+    private async Task<NetBrainService> ResolveAsync()
+    {
+        if (_pinned is { } pinned) return NetBrainService.Create(Transport, pinned);
+        NetBrainProductVersion version = await NetBrainService.ProductVersionAsync(Transport, CancellationToken.None).ConfigureAwait(false);
+        NetBrainServiceVersion family = version.ServiceVersion ?? throw new InvalidDataException(
+            "NetBrain reported the product version '" + version.ProductVersion + "', which names no release this SDK knows; pin the family with WithServiceVersion.");
+        NetBrainLog.ServiceVersion(Transport.Logger, Transport.Server, version.ProductVersion, family);
+        return NetBrainService.Create(Transport, family);
+    }
+}

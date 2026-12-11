@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+  -->
+  <PropertyGroup>
+    <AssemblyName>Community.NetBrain.Sdk</AssemblyName>
+    <PackageId>Community.NetBrain.Sdk</PackageId>
+    <RootNamespace>Community.NetBrain</RootNamespace>
+    <Description>A client for the NetBrain REST API: one service per NetBrain release family (8.x, R11, R12, R13) over a shared core, a fluent builder, LINQ device queries, and every documented endpoint reachable with a version check.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The endpoint catalog (tools/regenerate-catalog.sh): which NetBrain release family documents which endpoint. -->
+    <EmbeddedResource Include="../../schema/netbrain-api.json" LogicalName="Community.NetBrain.netbrain-api.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Community.NetBrain.Tests" />
+  </ItemGroup>
+</Project>

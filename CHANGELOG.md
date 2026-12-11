@@ -1,0 +1,39 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0 -->
+# Changelog
+
+All notable changes are recorded here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format; versions
+follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0-alpha.1] - 2026-12-11
+
+### Added
+
+- **One service per NetBrain release family over a shared core** (ADR 0002): `NetBrainService`, then
+  `NetBrainV8Service`, `NetBrainR11Service`, `NetBrainR12Service` and `NetBrainR13Service`, each adding or overriding
+  only what its release changed; the client picks one from the server's reported release or a pinned family.
+- **Typed clients** for devices (LINQ filtering translated to NetBrain's own `filter`, streamed paging), device groups,
+  discovery (including `RunAndWaitAsync`), tenants and domains, and topology (neighbors and One-IP table on R12+).
+- **Every documented endpoint** through `NetBrainService.SendAsync` and `Invoke-NBApi`, checked against an embedded
+  catalog of 256 endpoints across 18 NetBrain releases (ADR 0003).
+- **Sign-in** with a user login (local or external authentication server), a Token User token or OAuth client
+  credentials; one sign-in per client, the working domain applied before first use, a single renewal when NetBrain ends
+  the session, sign-out on dispose (ADR 0005).
+- **The Community.NetBrain module**: 32 cmdlets, `-WhatIf` on every change, output and logs streamed on the pipeline
+  thread, Ctrl+C honoured, sign-out on `Disconnect-NBServer`, `Remove-Module` and PowerShell's exit, and
+  `-SessionPerCommand` for unattended jobs.
+- **`docs/api-versions.md`** and **`docs/upstream-defects.md`**, generated from NetBrain's documentation at pinned commits.
+
+### Changed from the earlier NetBrain.Api module
+
+- Removing discovery seeds removes them (the earlier module added them); the privilege user name is sent under the field
+  name NetBrain documents; `-CertValidation $false` is honoured; tokens, headers and bodies are no longer logged.
+
+### Known limitations
+
+- Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
+- Tenant and domain creation, sites, paths, change management and the R12+ areas (AAM, ADT, TAF Lite) are reachable
+  through `SendAsync`/`Invoke-NBApi` but not typed yet.
+- Tested against a fake server only; no NetBrain server has run these tests yet.

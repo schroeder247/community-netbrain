@@ -1,0 +1,135 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Community.NetBrain.Catalog;
+using Community.NetBrain.DeviceGroups;
+using Community.NetBrain.Devices;
+using Community.NetBrain.Discovery;
+using Community.NetBrain.Http;
+using Community.NetBrain.Tenants;
+using Community.NetBrain.Topology;
+
+namespace Community.NetBrain.Services;
+
+/// <summary>
+/// The core service: the calls every NetBrain release family shares, one client per documentation area. Each family's
+/// service derives from it (<see cref="NetBrainV8Service"/>; <see cref="NetBrainR11Service"/>, then
+/// <see cref="NetBrainR12Service"/>, then <see cref="NetBrainR13Service"/>) and adds or overrides only what its release
+/// changed. Every documented endpoint, typed here or not, is reachable through <see cref="SendAsync"/>.
+/// </summary>
+public class NetBrainService
+{
+    private readonly NetBrainTransport? _transport;
+    private readonly NetBrainDevicesClient _devices;
+    private readonly NetBrainDeviceGroupsClient _deviceGroups;
+    private readonly NetBrainDiscoveryClient _discovery;
+    private readonly NetBrainTenantsClient _tenants;
+    private readonly NetBrainTopologyClient _topology;
+
+    /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
+    protected NetBrainService()
+    {
+        _devices = null!;
+        _deviceGroups = null!;
+        _discovery = null!;
+        _tenants = null!;
+        _topology = null!;
+    }
+
+    private protected NetBrainService(NetBrainTransport transport, NetBrainServiceVersion version)
+    {
+        _transport = transport;
+        Version = version;
+        _devices = new NetBrainDevicesClient(transport);
+        _deviceGroups = new NetBrainDeviceGroupsClient(transport);
+        _discovery = new NetBrainDiscoveryClient(transport);
+        _tenants = new NetBrainTenantsClient(transport);
+        _topology = new NetBrainTopologyClient(transport);
+    }
+
+    /// <summary>Gets the release family this service talks to.</summary>
+    public virtual NetBrainServiceVersion Version { get; }
+
+    /// <summary>Gets the device inventory calls.</summary>
+    public virtual NetBrainDevicesClient Devices => _devices;
+
+    /// <summary>Gets the device group calls.</summary>
+    public virtual NetBrainDeviceGroupsClient DeviceGroups => _deviceGroups;
+
+    /// <summary>Gets the discovery task calls.</summary>
+    public virtual NetBrainDiscoveryClient Discovery => _discovery;
+
+    /// <summary>Gets the tenant and domain calls.</summary>
+    public virtual NetBrainTenantsClient Tenants => _tenants;
+
+    /// <summary>Gets the topology calls.</summary>
+    public virtual NetBrainTopologyClient Topology => _topology;
+
+    private protected NetBrainTransport Transport =>
+        _transport ?? throw new InvalidOperationException("This service was made for a mock; override the members the test uses.");
+
+    /// <summary>Answers the release the server reports.</summary>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The version.</returns>
+    public virtual Task<NetBrainProductVersion> GetProductVersionAsync(CancellationToken cancellationToken = default) =>
+        ProductVersionAsync(Transport, cancellationToken);
+
+    /// <summary>
+    /// Sends any NetBrain call and answers its reply's JSON, after NetBrain's status code is checked: the way to every
+    /// endpoint this SDK does not type yet. The call is checked against the endpoint catalog first, and refused when this
+    /// family's documentation does not have it.
+    /// </summary>
+    /// <param name="method">The HTTP method.</param>
+    /// <param name="path">The path under <c>/ServicesAPI/API</c>, with its values, such as <c>/V1/CMDB/Sites/Devices</c>.</param>
+    /// <param name="query">Query parameters; a name may repeat.</param>
+    /// <param name="body">The JSON body, or <see langword="null"/>.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The reply's JSON.</returns>
+    /// <exception cref="NetBrainVersionException">NetBrain documents the endpoint for other release families only.</exception>
+    public virtual Task<JsonElement> SendAsync(HttpMethod method, string path, IEnumerable<KeyValuePair<string, string>>? query = null, JsonNode? body = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(method);
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        NetBrainEndpoint? endpoint = NetBrainEndpointCatalog.Default.Find(method, path);
+        if (endpoint is null) NetBrainLog.Uncatalogued(Transport.Logger, method.Method, path);
+        else if (!endpoint.IsAvailableIn(Version))
+            throw new NetBrainVersionException("NetBrain documents " + endpoint.Method + " " + endpoint.Path + " ('" + endpoint.Name + "') for "
+                + (endpoint.ServiceVersions.Count == 0 ? "no pinned release family" : string.Join(", ", endpoint.ServiceVersions)) + ", not " + Version + ".");
+        int question = path.IndexOf('?', StringComparison.Ordinal);
+        NetBrainRequest request = new(method, question >= 0 ? path[..question] : path);
+        if (question >= 0)
+        {
+            foreach (string pair in path[(question + 1)..].Split('&', StringSplitOptions.RemoveEmptyEntries))
+            {
+                int equals = pair.IndexOf('=', StringComparison.Ordinal);
+                request.Query(Uri.UnescapeDataString(equals < 0 ? pair : pair[..equals]), equals < 0 ? string.Empty : Uri.UnescapeDataString(pair[(equals + 1)..]));
+            }
+        }
+        foreach (KeyValuePair<string, string> parameter in query ?? []) request.Query(parameter.Key, parameter.Value);
+        if (body is not null) request.Json(body.ToJsonString());
+        return Transport.SendRawAsync(request, cancellationToken);
+    }
+
+    /// <summary>Creates the service for a release family.</summary>
+    internal static NetBrainService Create(NetBrainTransport transport, NetBrainServiceVersion version) => version switch
+    {
+        NetBrainServiceVersion.V8 => new NetBrainV8Service(transport),
+        NetBrainServiceVersion.R11 => new NetBrainR11Service(transport),
+        NetBrainServiceVersion.R12 => new NetBrainR12Service(transport),
+        NetBrainServiceVersion.R13 => new NetBrainR13Service(transport),
+        _ => throw new ArgumentOutOfRangeException(nameof(version), version, "Not a NetBrain release family this SDK has a service for."),
+    };
+
+    /// <summary>Asks the server for its release (<c>GET /V1/System/ProductVersion</c>, documented by every family).</summary>
+    internal static Task<NetBrainProductVersion> ProductVersionAsync(NetBrainTransport transport, CancellationToken cancellationToken) =>
+        transport.SendAsync(NetBrainRequest.Get("/V1/System/ProductVersion"), NetBrainJsonContext.Default.ProductVersionEnvelope,
+            static reply => new NetBrainProductVersion
+            {
+                ProductVersion = reply.ProductVersion ?? string.Empty,
+                SoftwareVersion = reply.SoftwareVersion,
+                Date = reply.Date,
+                GitVersion = reply.GitVersion,
+                Extra = reply.Rest,
+            }, cancellationToken);
+}

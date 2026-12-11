@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+#
+# Brings each library's PublicAPI.Unshipped.txt in line with its public surface: builds, then adds every symbol RS0016
+# reports and removes every one RS0017 reports, sorted, so a change to the surface is a reviewed diff. Repeats until the
+# build reports neither.
+#
+#   tools/refresh-public-api.sh            every library under src/ that tracks its API
+#   tools/refresh-public-api.sh src/X/X.csproj
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+if [ $# -gt 0 ]; then projects=("$@"); else projects=("$root/src/NetBrain.Sdk/NetBrain.Sdk.csproj" "$root/src/NetBrain.PowerShell/NetBrain.PowerShell.csproj"); fi
+for project in "${projects[@]}"; do
+  dir="$(cd "$(dirname "$project")" && pwd)"
+  for pass in 1 2 3 4; do
+    log="$(mktemp)"
+    dotnet build "$project" -nologo -v q >"$log" 2>&1 || true
+    if ! grep -qE 'RS001[67]' "$log"; then rm -f "$log"; break; fi
+    python3 -I - "$dir/PublicAPI.Unshipped.txt" "$log" <<'PY'
+import re, sys
+path = sys.argv[1]
+log = open(sys.argv[2], encoding='utf-8', errors='replace').read()
+lines = [l for l in open(path, encoding='utf-8').read().splitlines() if l and l != '#nullable enable']
+add = set(re.findall(r"RS0016: Symbol '(.+?)' is not part of the declared public API", log))
+remove = set(re.findall(r"RS0017: Symbol '(.+?)' is part of the declared API", log))
+kept = sorted((set(lines) - remove) | add, key=lambda s: (s.lower(), s))
+open(path, 'w', encoding='utf-8', newline='\n').write('#nullable enable\n' + '\n'.join(kept) + '\n')
+print(f'+{len(add)} -{len(remove)}')
+PY
+    rm -f "$log"
+  done
+  echo "refreshed ${dir#$root/} ($(grep -vc '^#' "$dir/PublicAPI.Unshipped.txt") entries)"
+done

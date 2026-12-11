@@ -1,0 +1,23 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+.idea/
+artifacts/
+[Tt]est[Rr]esults/
+*.nupkg
+*.snupkg
+*.DotSettings.user
+stage/
+trx/
+# The upstream NetBrain API docs, fetched by tools/fetch-netbrain-sources.sh: never committed (no licence).
+/.netbrain-sources/
+# Python bytecode from the catalog extractor.
+__pycache__/
+*.pyc
+# Agent context stays local.
+CLAUDE.md
+.claude/
+PLAN-*.md
+HANDOFF.md

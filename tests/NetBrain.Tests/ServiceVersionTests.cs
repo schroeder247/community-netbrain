@@ -1,0 +1,121 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Community.NetBrain.Devices;
+using Community.NetBrain.Services;
+using Community.NetBrain.Topology;
+using Xunit;
+
+namespace Community.NetBrain.Tests;
+
+public sealed class ServiceVersionTests
+{
+    private static CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    [Theory]
+    [InlineData("8.01", NetBrainServiceVersion.V8)]
+    [InlineData("10.0a", NetBrainServiceVersion.V8)]
+    [InlineData("10.1.2", NetBrainServiceVersion.R11)]
+    [InlineData("11.1b", NetBrainServiceVersion.R11)]
+    [InlineData("12.3a", NetBrainServiceVersion.R12)]
+    [InlineData("R13", NetBrainServiceVersion.R13)]
+    [InlineData("14.0", NetBrainServiceVersion.R13)]
+    public void A_reported_version_maps_to_its_family(string reported, NetBrainServiceVersion expected) =>
+        Assert.Equal(expected, NetBrainProductVersion.FamilyOf(reported));
+
+    [Theory]
+    [InlineData("8.03", typeof(NetBrainV8Service))]
+    [InlineData("11.1", typeof(NetBrainR11Service))]
+    [InlineData("12.1", typeof(NetBrainR12Service))]
+    [InlineData("13.0", typeof(NetBrainR13Service))]
+    public async Task The_server_s_version_picks_its_service(string reported, Type expected)
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/System/ProductVersion", _ => FakeNetBrain.Ok("\"productVersion\":\"" + reported + "\""));
+        await using NetBrainClient client = fake.Builder().Build();
+
+        NetBrainService service = await client.GetServiceAsync(Ct);
+
+        Assert.IsType(expected, service);
+    }
+
+    [Fact]
+    public async Task A_newer_service_than_the_server_s_is_refused_and_an_older_one_is_answered()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/System/ProductVersion", _ => FakeNetBrain.Ok("\"productVersion\":\"11.1b\""));
+        await using NetBrainClient client = fake.Builder().Build();
+
+        await Assert.ThrowsAsync<NetBrainVersionException>(() => client.GetServiceAsync<NetBrainR12Service>(Ct));
+        Assert.IsType<NetBrainR11Service>(await client.GetServiceAsync<NetBrainR11Service>(Ct));
+    }
+
+    [Fact]
+    public async Task A_pinned_family_is_not_asked_of_the_server()
+    {
+        using FakeNetBrain fake = new();
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+
+        NetBrainR12Service service = await client.GetServiceAsync<NetBrainR12Service>(Ct);
+
+        Assert.IsType<NetBrainR12TopologyClient>(service.Topology);
+        Assert.Empty(fake.Requests);
+    }
+
+    [Fact]
+    public async Task Group_devices_are_named_in_the_path_on_8x_and_by_a_path_query_from_R10_1()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Devices/GroupDevices/Shared Device Groups/Core", _ => FakeNetBrain.Ok("\"devices\":[{\"id\":\"1\",\"hostname\":\"r1\"}]"));
+        fake.On("GET", "/V1/CMDB/Devices/GroupDevices", _ => FakeNetBrain.Ok("\"devices\":[{\"id\":\"1\",\"hostname\":\"r1\"}]"));
+        await using NetBrainClient v8 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
+        await using NetBrainClient r11 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
+
+        NetBrainService old = await v8.GetServiceAsync(Ct);
+        NetBrainService modern = await r11.GetServiceAsync(Ct);
+        IReadOnlyList<NetBrainDevice> a = await old.Devices.GetGroupDevicesAsync("Shared Device Groups/Core", Ct);
+        IReadOnlyList<NetBrainDevice> b = await modern.Devices.GetGroupDevicesAsync("Shared Device Groups/Core", Ct);
+
+        Assert.IsType<NetBrainV8DevicesClient>(old.Devices);
+        Assert.Equal("r1", a.Single().Hostname);
+        Assert.Equal("r1", b.Single().Hostname);
+        Assert.Equal(["Shared Device Groups/Core"], fake.Calls("GET", "/V1/CMDB/Devices/GroupDevices").Single().QueryValues("path"));
+    }
+
+    [Fact]
+    public async Task A_raw_call_to_an_endpoint_the_family_does_not_document_is_refused_before_sending()
+    {
+        using FakeNetBrain fake = new();
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
+        NetBrainService service = await client.GetServiceAsync(Ct);
+        string r13Only = NetBrainClient.Catalog.Endpoints.First(e => e.ServiceVersions.SequenceEqual([NetBrainServiceVersion.R13]) && !e.Path.Contains('{', StringComparison.Ordinal)).Path;
+        string method = NetBrainClient.Catalog.Endpoints.First(e => e.Path == r13Only).Method;
+
+        await Assert.ThrowsAsync<NetBrainVersionException>(() => service.SendAsync(new HttpMethod(method), r13Only, cancellationToken: Ct));
+        Assert.Empty(fake.Requests);
+    }
+
+    [Fact]
+    public async Task A_raw_call_answers_the_reply_s_json_after_its_status_is_checked()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Sites/ChildSites", _ => FakeNetBrain.Ok("\"sites\":[{\"sitePath\":\"My Network/HQ\"}]"));
+        fake.On("GET", "/V1/CMDB/Sites/SiteInfo", _ => FakeNetBrain.Refuse(791006, "Site does not exist."));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainService service = await client.GetServiceAsync(Ct);
+
+        System.Text.Json.JsonElement reply = await service.SendAsync(HttpMethod.Get, "/V1/CMDB/Sites/ChildSites?sitePath=My%20Network", cancellationToken: Ct);
+        NetBrainApiException refusal = await Assert.ThrowsAsync<NetBrainApiException>(() => service.SendAsync(HttpMethod.Get, "/V1/CMDB/Sites/SiteInfo", cancellationToken: Ct));
+
+        Assert.Equal("My Network/HQ", reply.GetProperty("sites")[0].GetProperty("sitePath").GetString());
+        Assert.Equal(["My Network"], fake.Calls("GET", "/V1/CMDB/Sites/ChildSites").Single().QueryValues("sitePath"));
+        Assert.Equal(NetBrainApiErrorKind.NotFound, refusal.Kind);
+    }
+
+    [Fact]
+    public void The_catalog_lists_every_documented_endpoint_by_family()
+    {
+        Assert.Equal(256, NetBrainClient.Catalog.Endpoints.Count);
+        Assert.Equal(242, NetBrainClient.Catalog.For(NetBrainServiceVersion.R13).Count());
+        Assert.Equal("/V1/CMDB/Discovery/Tasks/{taskId}/Run", NetBrainClient.Catalog.Find(HttpMethod.Post, "/V1/CMDB/Discovery/Tasks/core-scan/Run")?.Path);
+    }
+}

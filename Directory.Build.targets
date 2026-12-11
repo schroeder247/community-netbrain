@@ -1,0 +1,30 @@
+<!--
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+
+Evaluated AFTER each project body: the conditions here read what the project declared about itself.
+-->
+<Project>
+  <PropertyGroup Condition="'$(IsAotCompatible)' == '' and '$(TargetFramework)' != '' and $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0')) and '$(OutputType)' != 'Exe' and '$(IsTestProject)' != 'true'">
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(IsPackable)' != 'false' and '$(IsTestProject)' != 'true' and '$(OutputType)' != 'Exe'">
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <ApiCompatEnableRuleAttributesMustMatch>true</ApiCompatEnableRuleAttributesMustMatch>
+    <ApiCompatEnableRuleCannotChangeParameterName>true</ApiCompatEnableRuleCannotChangeParameterName>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>$(Description) $(NetBrainWarrantyNotice) $(NetBrainTrademarkNotice)</Description>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(EnablePackageValidation)' == 'true'">
+    <ApiCompatExcludeAttributesFile Include="$(MSBuildThisFileDirectory)ApiCompatExcludedAttributes.txt" />
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
+  <!-- The public surface is tracked in PublicAPI.Shipped.txt / PublicAPI.Unshipped.txt beside each library; a change to
+       it is a reviewed diff (tools/refresh-public-api.sh writes it). -->
+  <ItemGroup Condition="'$(IsPublicApiTracked)' != 'false' and '$(IsTestProject)' != 'true' and '$(OutputType)' != 'Exe' and $(MSBuildProjectDirectory.Replace('\', '/').Contains('/src/'))">
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,41 @@
+<Project>
+  <!--
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+
+  Every package's version, once (central package management). Packages .NET releases with its runtime are versioned
+  per framework by NetBrainRuntimeFamily: a build for the LTS uses the LTS's servicing release, a build for the STS
+  the STS's. The dotnet/extensions packages ship on their own cadence; one version serves both.
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <NetBrainRuntimeFamily Condition="'$(TargetFramework)' == '$(NetBrainSts)'">11.0.1</NetBrainRuntimeFamily>
+    <NetBrainRuntimeFamily Condition="'$(NetBrainRuntimeFamily)' == ''">10.0.16</NetBrainRuntimeFamily>
+  </PropertyGroup>
+  <ItemGroup Label="The runtime family: one version per framework">
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="$(NetBrainRuntimeFamily)" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="$(NetBrainRuntimeFamily)" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="$(NetBrainRuntimeFamily)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="$(NetBrainRuntimeFamily)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(NetBrainRuntimeFamily)" />
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="$(NetBrainRuntimeFamily)" />
+  </ItemGroup>
+  <ItemGroup Label="dotnet/extensions: one version, each framework's family underneath">
+    <PackageVersion Include="Microsoft.Extensions.Diagnostics.Testing" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
+  </ItemGroup>
+  <ItemGroup Label="PowerShell 7.6, the LTS on .NET 10: the module ships on the LTS">
+    <PackageVersion Include="Microsoft.PowerShell.SDK" Version="7.6.11" />
+    <PackageVersion Include="System.Management.Automation" Version="7.6.11" />
+  </ItemGroup>
+  <ItemGroup Label="Everything else: the latest stable release">
+    <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.HangDump" Version="2.5.3" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+</Project>

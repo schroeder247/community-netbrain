@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+  -->
+  <PropertyGroup>
+    <!-- The module runs in PowerShell 7.6 on the LTS; its tests host a real runspace there. -->
+    <TargetFramework>$(NetBrainLts)</TargetFramework>
+    <TargetFrameworks />
+    <AssemblyName>Community.NetBrain.PowerShell.Tests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/NetBrain.PowerShell/NetBrain.PowerShell.csproj" />
+    <PackageReference Include="Microsoft.PowerShell.SDK" />
+  </ItemGroup>
+</Project>

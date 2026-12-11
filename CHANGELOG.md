@@ -14,6 +14,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   (and its data tables on R12+), a device's front server, layer 2 and layer 3 topology builds with
   `RunBuildAndWaitAsync`, and benchmark tasks with `RunAndWaitAsync` that answers the run it started (run results on
   R10.1+, built-in live data and Analysis Plugins on R13); 18 cmdlets from `Get-NBInterface` to `Start-NBBenchmarkTask`.
+- **Paths, maps and triggered diagnoses**: `NetBrainService.Paths` resolves a source's gateway and calculates the path in the
+  body of the server's release (the 8.x flat body on `NetBrainV8Service`), with state, `RunAndWaitAsync` and Path Browser
+  on R10.1 and later; `Maps` exports and deletes maps; `Triggers` runs an API stub with one typed map per documented
+  mode; and the cmdlets `Resolve-NBGateway`, `Start-`, `Get-` and `Stop-NBPathCalculation`, `Get-NBSavedPath`,
+  `Export-NBMap`, `Remove-NBMap` and `Invoke-NBTrigger`.
 
 ## [0.1.0-alpha.1] - 2026-12-11
 

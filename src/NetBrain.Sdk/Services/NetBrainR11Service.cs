@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using Community.NetBrain.Benchmark;
 using Community.NetBrain.Http;
+using Community.NetBrain.Paths;
 using Community.NetBrain.Sites;
 
 namespace Community.NetBrain.Services;
@@ -15,12 +16,14 @@ public class NetBrainR11Service : NetBrainService
 {
     private readonly NetBrainR11SitesClient _sites;
     private readonly NetBrainR11BenchmarkClient _benchmark;
+    private readonly NetBrainR11PathsClient _paths;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainR11Service()
     {
         _sites = null!;
         _benchmark = null!;
+        _paths = null!;
     }
 
     internal NetBrainR11Service(NetBrainTransport transport)
@@ -33,6 +36,7 @@ public class NetBrainR11Service : NetBrainService
     {
         _sites = new NetBrainR11SitesClient(transport);
         _benchmark = new NetBrainR11BenchmarkClient(transport);
+        _paths = new NetBrainR11PathsClient(transport);
     }
 
     /// <summary>Gets the site calls, with site properties and dynamic search (R11.1a and later).</summary>
@@ -40,4 +44,7 @@ public class NetBrainR11Service : NetBrainService
 
     /// <summary>Gets the benchmark task calls, with the run results device by device.</summary>
     public override NetBrainR11BenchmarkClient Benchmark => _benchmark;
+
+    /// <summary>Gets the path calculation calls, with a calculation's state, waiting for it, and Path Browser.</summary>
+    public override NetBrainR11PathsClient Paths => _paths;
 }

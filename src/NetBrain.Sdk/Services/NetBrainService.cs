@@ -9,10 +9,13 @@ using Community.NetBrain.Devices;
 using Community.NetBrain.Discovery;
 using Community.NetBrain.Http;
 using Community.NetBrain.Interfaces;
+using Community.NetBrain.Maps;
 using Community.NetBrain.Modules;
+using Community.NetBrain.Paths;
 using Community.NetBrain.Sites;
 using Community.NetBrain.Tenants;
 using Community.NetBrain.Topology;
+using Community.NetBrain.Triggers;
 
 namespace Community.NetBrain.Services;
 
@@ -34,6 +37,9 @@ public class NetBrainService
     private readonly NetBrainInterfacesClient _interfaces;
     private readonly NetBrainModulesClient _modules;
     private readonly NetBrainBenchmarkClient _benchmark;
+    private readonly NetBrainPathsClient _paths;
+    private readonly NetBrainMapsClient _maps;
+    private readonly NetBrainTriggersClient _triggers;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainService()
@@ -47,6 +53,9 @@ public class NetBrainService
         _interfaces = null!;
         _modules = null!;
         _benchmark = null!;
+        _paths = null!;
+        _maps = null!;
+        _triggers = null!;
     }
 
     private protected NetBrainService(NetBrainTransport transport, NetBrainServiceVersion version)
@@ -62,6 +71,9 @@ public class NetBrainService
         _interfaces = new NetBrainInterfacesClient(transport);
         _modules = new NetBrainModulesClient(transport);
         _benchmark = new NetBrainBenchmarkClient(transport);
+        _paths = new NetBrainPathsClient(transport);
+        _maps = new NetBrainMapsClient(transport);
+        _triggers = new NetBrainTriggersClient(transport);
     }
 
     /// <summary>Gets the release family this service talks to.</summary>
@@ -93,6 +105,15 @@ public class NetBrainService
 
     /// <summary>Gets the benchmark task calls.</summary>
     public virtual NetBrainBenchmarkClient Benchmark => _benchmark;
+
+    /// <summary>Gets the path calculation calls.</summary>
+    public virtual NetBrainPathsClient Paths => _paths;
+
+    /// <summary>Gets the map export and delete calls.</summary>
+    public virtual NetBrainMapsClient Maps => _maps;
+
+    /// <summary>Gets the triggered diagnosis call.</summary>
+    public virtual NetBrainTriggersClient Triggers => _triggers;
 
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This service was made for a mock; override the members the test uses.");

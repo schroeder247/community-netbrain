@@ -73,6 +73,16 @@ Community.NetBrain.PowerShell.Commands.DisconnectNBServerCommand.All.set -> void
 Community.NetBrain.PowerShell.Commands.DisconnectNBServerCommand.Connection.get -> Community.NetBrain.PowerShell.NetBrainConnection?
 Community.NetBrain.PowerShell.Commands.DisconnectNBServerCommand.Connection.set -> void
 Community.NetBrain.PowerShell.Commands.DisconnectNBServerCommand.DisconnectNBServerCommand() -> void
+Community.NetBrain.PowerShell.Commands.ExportNBMapCommand
+Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.ExportNBMapCommand() -> void
+Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Format.get -> Community.NetBrain.Maps.NetBrainMapFormat
+Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Format.set -> void
+Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Page.get -> string![]?
+Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Page.set -> void
+Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Url.get -> System.Uri!
+Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Url.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand
 Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand.All.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand.All.set -> void
@@ -241,6 +251,20 @@ Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand.Mac.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand.Mac.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand.SwitchName.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand.SwitchName.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.GetNBPathCalculationCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.Hop.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.Hop.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.Status.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.Status.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.TaskId.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.TaskId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.TimeoutSec.get -> int
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.Wait.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.Wait.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBProductVersionCommand
 Community.NetBrain.PowerShell.Commands.GetNBProductVersionCommand.GetNBProductVersionCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBSiteCommand
@@ -263,6 +287,14 @@ Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.Path.get -> stri
 Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.Path.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.SiteId.get -> string!
 Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.SiteId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.AllAttributes.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.AllAttributes.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.Application.get -> string?
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.Application.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.GetNBSavedPathCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.PageSize.get -> int
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.PageSize.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand.GetNBTenantCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand.Name.get -> string?
@@ -342,6 +374,32 @@ Community.NetBrain.PowerShell.Commands.NewNBDeviceAttributeDefinitionCommand.Mod
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAttributeDefinitionCommand.Name.get -> string!
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAttributeDefinitionCommand.Name.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAttributeDefinitionCommand.NewNBDeviceAttributeDefinitionCommand() -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Device.get -> string?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Device.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.DomainId.get -> string!
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.DomainId.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Interface.get -> string?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Interface.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.InvokeNBTriggerCommand() -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Map.get -> Community.NetBrain.Triggers.NetBrainTriggerMap?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Map.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.MaxWaitingHours.get -> int?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.MaxWaitingHours.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Setting.get -> System.Collections.Hashtable?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Setting.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.StubMode.get -> Community.NetBrain.Triggers.NetBrainTriggerStubMode?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.StubMode.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.StubName.get -> string!
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.StubName.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.TenantId.get -> string!
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.TenantId.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.TriggeredBy.get -> string?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.TriggeredBy.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.User.get -> string!
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.User.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.UserId.get -> string?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.UserId.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBDeviceGroupCommand
 Community.NetBrain.PowerShell.Commands.NewNBDeviceGroupCommand.Description.get -> string?
 Community.NetBrain.PowerShell.Commands.NewNBDeviceGroupCommand.Description.set -> void
@@ -432,6 +490,14 @@ Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.NewName.set -> 
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.Schedule.get -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule?
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.Schedule.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.SetNBBenchmarkTaskCommand() -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand.RemoveNBMapCommand() -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand.Url.get -> System.Uri!
+Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand.Url.set -> void
+Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand
+Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.ResolveNBGatewayCommand() -> void
+Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.Source.get -> string!
+Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.Source.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAttributeCommand
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAttributeCommand.Hostname.get -> string!
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAttributeCommand.Hostname.set -> void
@@ -542,6 +608,40 @@ Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.Topology.get 
 Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.Topology.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.Wait.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.Wait.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Destination.get -> System.Net.IPAddress!
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Destination.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.DestinationPort.get -> int?
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.DestinationPort.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Gateway.get -> Community.NetBrain.Paths.NetBrainPathGateway?
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Gateway.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Group.get -> string?
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Group.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Live.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Live.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Option.get -> Community.NetBrain.Paths.NetBrainPathOptions?
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Option.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.PathType.get -> Community.NetBrain.Paths.NetBrainPathType?
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.PathType.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Protocol.get -> System.Net.Sockets.ProtocolType
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Protocol.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.RoutingScheme.get -> Community.NetBrain.Paths.NetBrainRoutingScheme?
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.RoutingScheme.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Source.get -> System.Net.IPAddress!
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Source.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.SourcePort.get -> int?
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.SourcePort.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.StartNBPathCalculationCommand() -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.TimeoutSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Wait.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Wait.set -> void
+Community.NetBrain.PowerShell.Commands.StopNBPathCalculationCommand
+Community.NetBrain.PowerShell.Commands.StopNBPathCalculationCommand.StopNBPathCalculationCommand() -> void
+Community.NetBrain.PowerShell.Commands.StopNBPathCalculationCommand.TaskId.get -> string!
+Community.NetBrain.PowerShell.Commands.StopNBPathCalculationCommand.TaskId.set -> void
 Community.NetBrain.PowerShell.NetBrainCmdlet
 Community.NetBrain.PowerShell.NetBrainConnection
 Community.NetBrain.PowerShell.NetBrainConnection.Client.get -> Community.NetBrain.NetBrainClient!

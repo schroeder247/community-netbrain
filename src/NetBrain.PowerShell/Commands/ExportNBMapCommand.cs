@@ -1,0 +1,45 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Management.Automation;
+using Community.NetBrain.Maps;
+
+namespace Community.NetBrain.PowerShell.Commands;
+
+/// <summary>
+/// <para type="synopsis">Exports a map to a file.</para>
+/// <para type="description">Writes the map in NetBrain's xmap format, or as a Visio drawing with -Format Visio (-Page picks its pages), and writes the file's FileInfo. Overwrites the file. Pipe a map from Invoke-NBTrigger: its MapUrl is taken as relative to the server.</para>
+/// </summary>
+[Cmdlet(VerbsData.Export, "NBMap", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Low)]
+[OutputType(typeof(FileInfo))]
+public sealed class ExportNBMapCommand : NetBrainServerCmdlet
+{
+    /// <summary><para type="description">The map's address, such as https://netbrain.example.com/map.html?t=…&amp;d=…&amp;id=….</para></summary>
+    [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
+    [Alias("MapUrl")]
+    public Uri Url { get; set; } = null!;
+
+    /// <summary><para type="description">The file to write.</para></summary>
+    [Parameter(Mandatory = true, Position = 1)]
+    public string Path { get; set; } = string.Empty;
+
+    /// <summary><para type="description">The file format; Xmap when left out.</para></summary>
+    [Parameter]
+    public NetBrainMapFormat Format { get; set; } = NetBrainMapFormat.Xmap;
+
+    /// <summary><para type="description">The map pages to export, for -Format Visio.</para></summary>
+    [Parameter]
+    public string[]? Page { get; set; }
+
+    /// <inheritdoc/>
+    protected override void ProcessRecord()
+    {
+        string file = GetUnresolvedProviderPathFromPSPath(Path);
+        if (!ShouldProcess(file, "Export map " + Url)) return;
+        _ = TryWrite(async ct =>
+        {
+            byte[] content = await Service.Maps.ExportAsync(Url, Format, Page, ct).ConfigureAwait(false);
+            await File.WriteAllBytesAsync(file, content, ct).ConfigureAwait(false);
+            return new FileInfo(file);
+        }, Url);
+    }
+}

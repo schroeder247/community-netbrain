@@ -259,6 +259,10 @@ Community.NetBrain.PowerShell.Commands.GetNBDomainCommand.Name.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBDomainCommand.Name.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDomainCommand.Tenant.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBDomainCommand.Tenant.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand
+Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand.GetNBExternalAuthenticationCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand.Name.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand
 Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand.Attribute.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand.Attribute.set -> void
@@ -271,10 +275,6 @@ Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand.NameOnly.get -> Sys
 Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand.NameOnly.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand.Type.get -> Community.NetBrain.Interfaces.NetBrainInterfaceType?
 Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand.Type.set -> void
-Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand
-Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand.GetNBExternalAuthenticationCommand() -> void
-Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand.Name.get -> string!
-Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand.Name.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.GetNBNeighborCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.Hostname.get -> string![]!
@@ -309,6 +309,18 @@ Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.Wait.get -> S
 Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.Wait.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBProductVersionCommand
 Community.NetBrain.PowerShell.Commands.GetNBProductVersionCommand.GetNBProductVersionCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBRoleCommand
+Community.NetBrain.PowerShell.Commands.GetNBRoleCommand.GetNBRoleCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBRoleCommand.Name.get -> string?
+Community.NetBrain.PowerShell.Commands.GetNBRoleCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.AllAttributes.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.AllAttributes.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.Application.get -> string?
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.Application.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.GetNBSavedPathCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.PageSize.get -> int
+Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.PageSize.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBSiteCommand
 Community.NetBrain.PowerShell.Commands.GetNBSiteCommand.GetNBSiteCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBSiteCommand.Path.get -> string!
@@ -329,18 +341,6 @@ Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.Path.get -> stri
 Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.Path.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.SiteId.get -> string!
 Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.SiteId.set -> void
-Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand
-Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.AllAttributes.get -> System.Management.Automation.SwitchParameter
-Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.AllAttributes.set -> void
-Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.Application.get -> string?
-Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.Application.set -> void
-Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.GetNBSavedPathCommand() -> void
-Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.PageSize.get -> int
-Community.NetBrain.PowerShell.Commands.GetNBSavedPathCommand.PageSize.set -> void
-Community.NetBrain.PowerShell.Commands.GetNBRoleCommand
-Community.NetBrain.PowerShell.Commands.GetNBRoleCommand.GetNBRoleCommand() -> void
-Community.NetBrain.PowerShell.Commands.GetNBRoleCommand.Name.get -> string?
-Community.NetBrain.PowerShell.Commands.GetNBRoleCommand.Name.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand.GetNBTenantCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand.Name.get -> string?
@@ -379,6 +379,32 @@ Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Path.get -> string!
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Path.set -> void
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Query.get -> System.Collections.Hashtable?
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Query.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Device.get -> string?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Device.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.DomainId.get -> string!
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.DomainId.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Interface.get -> string?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Interface.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.InvokeNBTriggerCommand() -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Map.get -> Community.NetBrain.Triggers.NetBrainTriggerMap?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Map.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.MaxWaitingHours.get -> int?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.MaxWaitingHours.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Setting.get -> System.Collections.Hashtable?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Setting.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.StubMode.get -> Community.NetBrain.Triggers.NetBrainTriggerStubMode?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.StubMode.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.StubName.get -> string!
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.StubName.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.TenantId.get -> string!
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.TenantId.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.TriggeredBy.get -> string?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.TriggeredBy.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.User.get -> string!
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.User.set -> void
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.UserId.get -> string?
+Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.UserId.set -> void
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.BuildDefaultDeviceDataView.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.BuildDefaultDeviceDataView.set -> void
@@ -420,6 +446,18 @@ Community.NetBrain.PowerShell.Commands.NewNBBenchmarkTaskCommand
 Community.NetBrain.PowerShell.Commands.NewNBBenchmarkTaskCommand.NewNBBenchmarkTaskCommand() -> void
 Community.NetBrain.PowerShell.Commands.NewNBBenchmarkTaskCommand.Schedule.get -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule?
 Community.NetBrain.PowerShell.Commands.NewNBBenchmarkTaskCommand.Schedule.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand
+Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Description.get -> string?
+Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Description.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.NewNBDeviceAccessPolicyCommand() -> void
+Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Privilege.get -> Community.NetBrain.Users.NetBrainDeviceAccessPrivilege[]!
+Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Privilege.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.SiteId.get -> string![]!
+Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.SiteId.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.SitePath.get -> string![]!
+Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.SitePath.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAttributeDefinitionCommand
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAttributeDefinitionCommand.Column.get -> Community.NetBrain.Devices.NetBrainAttributeColumn![]?
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAttributeDefinitionCommand.Column.set -> void
@@ -440,44 +478,6 @@ Community.NetBrain.PowerShell.Commands.NewNBDeviceAttributeDefinitionCommand.Mod
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAttributeDefinitionCommand.Name.get -> string!
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAttributeDefinitionCommand.Name.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAttributeDefinitionCommand.NewNBDeviceAttributeDefinitionCommand() -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Device.get -> string?
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Device.set -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.DomainId.get -> string!
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.DomainId.set -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Interface.get -> string?
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Interface.set -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.InvokeNBTriggerCommand() -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Map.get -> Community.NetBrain.Triggers.NetBrainTriggerMap?
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Map.set -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.MaxWaitingHours.get -> int?
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.MaxWaitingHours.set -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Setting.get -> System.Collections.Hashtable?
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.Setting.set -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.StubMode.get -> Community.NetBrain.Triggers.NetBrainTriggerStubMode?
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.StubMode.set -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.StubName.get -> string!
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.StubName.set -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.TenantId.get -> string!
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.TenantId.set -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.TriggeredBy.get -> string?
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.TriggeredBy.set -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.User.get -> string!
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.User.set -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.UserId.get -> string?
-Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.UserId.set -> void
-Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand
-Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Description.get -> string?
-Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Description.set -> void
-Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Name.get -> string!
-Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Name.set -> void
-Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.NewNBDeviceAccessPolicyCommand() -> void
-Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Privilege.get -> Community.NetBrain.Users.NetBrainDeviceAccessPrivilege[]!
-Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Privilege.set -> void
-Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.SiteId.get -> string![]!
-Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.SiteId.set -> void
-Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.SitePath.get -> string![]!
-Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.SitePath.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBDeviceGroupCommand
 Community.NetBrain.PowerShell.Commands.NewNBDeviceGroupCommand.Description.get -> string?
 Community.NetBrain.PowerShell.Commands.NewNBDeviceGroupCommand.Description.set -> void
@@ -502,24 +502,6 @@ Community.NetBrain.PowerShell.Commands.NewNBDiscoveryTaskCommand.Schedule.get ->
 Community.NetBrain.PowerShell.Commands.NewNBDiscoveryTaskCommand.Schedule.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBDiscoveryTaskCommand.StartDate.get -> System.DateTime?
 Community.NetBrain.PowerShell.Commands.NewNBDiscoveryTaskCommand.StartDate.set -> void
-Community.NetBrain.PowerShell.Commands.NewNBSiteCommand
-Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.Container.get -> System.Management.Automation.SwitchParameter
-Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.Container.set -> void
-Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.NewNBSiteCommand() -> void
-Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.Path.get -> string![]!
-Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.Path.set -> void
-Community.NetBrain.PowerShell.Commands.RemoveNBBenchmarkTaskCommand
-Community.NetBrain.PowerShell.Commands.RemoveNBBenchmarkTaskCommand.Name.get -> string!
-Community.NetBrain.PowerShell.Commands.RemoveNBBenchmarkTaskCommand.Name.set -> void
-Community.NetBrain.PowerShell.Commands.RemoveNBBenchmarkTaskCommand.RemoveNBBenchmarkTaskCommand() -> void
-Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand
-Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.InterfaceType.get -> Community.NetBrain.Interfaces.NetBrainInterfaceType
-Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.InterfaceType.set -> void
-Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.Module.get -> System.Management.Automation.SwitchParameter
-Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.Module.set -> void
-Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.Name.get -> string!
-Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.Name.set -> void
-Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.RemoveNBDeviceAttributeDefinitionCommand() -> void
 Community.NetBrain.PowerShell.Commands.NewNBExternalAuthenticationCommand
 Community.NetBrain.PowerShell.Commands.NewNBExternalAuthenticationCommand.Address.get -> string!
 Community.NetBrain.PowerShell.Commands.NewNBExternalAuthenticationCommand.Address.set -> void
@@ -556,6 +538,12 @@ Community.NetBrain.PowerShell.Commands.NewNBRoleCommand.Name.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBRoleCommand.NewNBRoleCommand() -> void
 Community.NetBrain.PowerShell.Commands.NewNBRoleCommand.Privilege.get -> Community.NetBrain.Users.NetBrainPrivilege[]?
 Community.NetBrain.PowerShell.Commands.NewNBRoleCommand.Privilege.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBSiteCommand
+Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.Container.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.Container.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.NewNBSiteCommand() -> void
+Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.Path.get -> string![]!
+Community.NetBrain.PowerShell.Commands.NewNBSiteCommand.Path.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.AllowCredentialChange.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.AllowCredentialChange.set -> void
@@ -586,10 +574,22 @@ Community.NetBrain.PowerShell.Commands.NewNBUserCommand.SystemAdmin.get -> Syste
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.SystemAdmin.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.Tenant.get -> Community.NetBrain.Users.NetBrainUserTenantAccess![]?
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.Tenant.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBBenchmarkTaskCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBBenchmarkTaskCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBBenchmarkTaskCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBBenchmarkTaskCommand.RemoveNBBenchmarkTaskCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAccessPolicyCommand
 Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAccessPolicyCommand.Name.get -> string!
 Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAccessPolicyCommand.Name.set -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAccessPolicyCommand.RemoveNBDeviceAccessPolicyCommand() -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.InterfaceType.get -> Community.NetBrain.Interfaces.NetBrainInterfaceType
+Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.InterfaceType.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.Module.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.Module.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBDeviceAttributeDefinitionCommand.RemoveNBDeviceAttributeDefinitionCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBDeviceCommand
 Community.NetBrain.PowerShell.Commands.RemoveNBDeviceCommand.Hostname.get -> string![]?
 Community.NetBrain.PowerShell.Commands.RemoveNBDeviceCommand.Hostname.set -> void
@@ -616,6 +616,18 @@ Community.NetBrain.PowerShell.Commands.RemoveNBDiscoveryTaskCommand
 Community.NetBrain.PowerShell.Commands.RemoveNBDiscoveryTaskCommand.RemoveNBDiscoveryTaskCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBDiscoveryTaskCommand.Task.get -> string!
 Community.NetBrain.PowerShell.Commands.RemoveNBDiscoveryTaskCommand.Task.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBExternalAuthenticationCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBExternalAuthenticationCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBExternalAuthenticationCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBExternalAuthenticationCommand.RemoveNBExternalAuthenticationCommand() -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand.RemoveNBMapCommand() -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand.Url.get -> System.Uri!
+Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand.Url.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBRoleCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBRoleCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBRoleCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBRoleCommand.RemoveNBRoleCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBSiteCommand
 Community.NetBrain.PowerShell.Commands.RemoveNBSiteCommand.Path.get -> string!
 Community.NetBrain.PowerShell.Commands.RemoveNBSiteCommand.Path.set -> void
@@ -630,30 +642,6 @@ Community.NetBrain.PowerShell.Commands.RemoveNBSiteDeviceCommand.Path.set -> voi
 Community.NetBrain.PowerShell.Commands.RemoveNBSiteDeviceCommand.RemoveNBSiteDeviceCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBSiteDeviceCommand.SiteId.get -> string!
 Community.NetBrain.PowerShell.Commands.RemoveNBSiteDeviceCommand.SiteId.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand
-Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.AllDevices.get -> System.Management.Automation.SwitchParameter
-Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.AllDevices.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.NewName.get -> string?
-Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.NewName.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.Schedule.get -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule?
-Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.Schedule.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.SetNBBenchmarkTaskCommand() -> void
-Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand
-Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand.RemoveNBMapCommand() -> void
-Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand.Url.get -> System.Uri!
-Community.NetBrain.PowerShell.Commands.RemoveNBMapCommand.Url.set -> void
-Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand
-Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.ResolveNBGatewayCommand() -> void
-Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.Source.get -> string!
-Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.Source.set -> void
-Community.NetBrain.PowerShell.Commands.RemoveNBExternalAuthenticationCommand
-Community.NetBrain.PowerShell.Commands.RemoveNBExternalAuthenticationCommand.Name.get -> string!
-Community.NetBrain.PowerShell.Commands.RemoveNBExternalAuthenticationCommand.Name.set -> void
-Community.NetBrain.PowerShell.Commands.RemoveNBExternalAuthenticationCommand.RemoveNBExternalAuthenticationCommand() -> void
-Community.NetBrain.PowerShell.Commands.RemoveNBRoleCommand
-Community.NetBrain.PowerShell.Commands.RemoveNBRoleCommand.Name.get -> string!
-Community.NetBrain.PowerShell.Commands.RemoveNBRoleCommand.Name.set -> void
-Community.NetBrain.PowerShell.Commands.RemoveNBRoleCommand.RemoveNBRoleCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBUserCommand
 Community.NetBrain.PowerShell.Commands.RemoveNBUserCommand.AuthenticationServer.get -> string?
 Community.NetBrain.PowerShell.Commands.RemoveNBUserCommand.AuthenticationServer.set -> void
@@ -666,6 +654,18 @@ Community.NetBrain.PowerShell.Commands.RemoveNBUserDeviceAccessPolicyCommand.Pol
 Community.NetBrain.PowerShell.Commands.RemoveNBUserDeviceAccessPolicyCommand.RemoveNBUserDeviceAccessPolicyCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBUserDeviceAccessPolicyCommand.UserName.get -> string!
 Community.NetBrain.PowerShell.Commands.RemoveNBUserDeviceAccessPolicyCommand.UserName.set -> void
+Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand
+Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.ResolveNBGatewayCommand() -> void
+Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.Source.get -> string!
+Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.Source.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand
+Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.AllDevices.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.AllDevices.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.NewName.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.NewName.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.Schedule.get -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule?
+Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.Schedule.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.SetNBBenchmarkTaskCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.AllDevices.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.AllDevices.set -> void
@@ -708,6 +708,52 @@ Community.NetBrain.PowerShell.Commands.SetNBDomainCommand.InputObject.set -> voi
 Community.NetBrain.PowerShell.Commands.SetNBDomainCommand.SetNBDomainCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBDomainCommand.Tenant.get -> string!
 Community.NetBrain.PowerShell.Commands.SetNBDomainCommand.Tenant.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Address.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Address.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.AttributeMapping.get -> Community.NetBrain.Users.NetBrainExternalAttributeMapping![]?
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.AttributeMapping.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.ConnectType.get -> Community.NetBrain.Users.NetBrainExternalConnectType?
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.ConnectType.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Credential.get -> System.Management.Automation.PSCredential?
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Credential.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Description.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Description.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Enabled.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Enabled.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Group.get -> Community.NetBrain.Users.NetBrainExternalGroup![]?
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Group.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.GroupRoot.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.GroupRoot.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Port.get -> int?
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Port.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.SetNBExternalAuthenticationCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.TestCredential.get -> System.Management.Automation.PSCredential?
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.TestCredential.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.UserRoot.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.UserRoot.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand
+Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Attribute.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Attribute.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Hostname.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Hostname.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Interface.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Interface.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.SetNBInterfaceAttributeCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Value.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Value.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBRoleCommand
+Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Description.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Description.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.NewName.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.NewName.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Privilege.get -> Community.NetBrain.Users.NetBrainPrivilege[]?
+Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Privilege.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.SetNBRoleCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBSiteDeviceCommand
 Community.NetBrain.PowerShell.Commands.SetNBSiteDeviceCommand.Hostname.get -> string![]!
 Community.NetBrain.PowerShell.Commands.SetNBSiteDeviceCommand.Hostname.set -> void
@@ -752,62 +798,6 @@ Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.SiteId.get -> st
 Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.SiteId.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.SiteType.get -> string?
 Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand.SiteType.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand
-Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Attribute.get -> string!
-Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Attribute.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Hostname.get -> string!
-Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Hostname.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Interface.get -> string!
-Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Interface.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.SetNBInterfaceAttributeCommand() -> void
-Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Value.get -> string!
-Community.NetBrain.PowerShell.Commands.SetNBInterfaceAttributeCommand.Value.set -> void
-Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand
-Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.Name.get -> string!
-Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.Name.set -> void
-Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.PollIntervalSec.get -> int
-Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.PollIntervalSec.set -> void
-Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.StartNBBenchmarkTaskCommand() -> void
-Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.TimeoutSec.get -> int
-Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.TimeoutSec.set -> void
-Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.Wait.get -> System.Management.Automation.SwitchParameter
-Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.Wait.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Address.get -> string?
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Address.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.AttributeMapping.get -> Community.NetBrain.Users.NetBrainExternalAttributeMapping![]?
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.AttributeMapping.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.ConnectType.get -> Community.NetBrain.Users.NetBrainExternalConnectType?
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.ConnectType.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Credential.get -> System.Management.Automation.PSCredential?
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Credential.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Description.get -> string?
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Description.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Enabled.get -> System.Management.Automation.SwitchParameter
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Enabled.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Group.get -> Community.NetBrain.Users.NetBrainExternalGroup![]?
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Group.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.GroupRoot.get -> string?
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.GroupRoot.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Name.get -> string!
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Name.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Port.get -> int?
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Port.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.SetNBExternalAuthenticationCommand() -> void
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.TestCredential.get -> System.Management.Automation.PSCredential?
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.TestCredential.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.UserRoot.get -> string?
-Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.UserRoot.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBRoleCommand
-Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Description.get -> string?
-Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Description.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Name.get -> string!
-Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Name.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.NewName.get -> string?
-Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.NewName.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Privilege.get -> Community.NetBrain.Users.NetBrainPrivilege[]?
-Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Privilege.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.SetNBRoleCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBUserCommand
 Community.NetBrain.PowerShell.Commands.SetNBUserCommand.AllowCredentialChange.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.SetNBUserCommand.AllowCredentialChange.set -> void
@@ -844,6 +834,16 @@ Community.NetBrain.PowerShell.Commands.SetNBUserDeviceAccessPolicyCommand.Policy
 Community.NetBrain.PowerShell.Commands.SetNBUserDeviceAccessPolicyCommand.SetNBUserDeviceAccessPolicyCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBUserDeviceAccessPolicyCommand.UserName.get -> string!
 Community.NetBrain.PowerShell.Commands.SetNBUserDeviceAccessPolicyCommand.UserName.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand
+Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.StartNBBenchmarkTaskCommand() -> void
+Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.TimeoutSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.Wait.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.Wait.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBDiscoveryTaskCommand
 Community.NetBrain.PowerShell.Commands.StartNBDiscoveryTaskCommand.PollIntervalSec.get -> int
 Community.NetBrain.PowerShell.Commands.StartNBDiscoveryTaskCommand.PollIntervalSec.set -> void
@@ -854,16 +854,6 @@ Community.NetBrain.PowerShell.Commands.StartNBDiscoveryTaskCommand.TimeoutSec.ge
 Community.NetBrain.PowerShell.Commands.StartNBDiscoveryTaskCommand.TimeoutSec.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBDiscoveryTaskCommand.Wait.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.StartNBDiscoveryTaskCommand.Wait.set -> void
-Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand
-Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.PollIntervalSec.get -> int
-Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.PollIntervalSec.set -> void
-Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.StartNBTopologyBuildCommand() -> void
-Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.TimeoutSec.get -> int
-Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.TimeoutSec.set -> void
-Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.Topology.get -> Community.NetBrain.Topology.NetBrainTopologyType
-Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.Topology.set -> void
-Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.Wait.get -> System.Management.Automation.SwitchParameter
-Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.Wait.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand
 Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Destination.get -> System.Net.IPAddress!
 Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Destination.set -> void
@@ -894,6 +884,16 @@ Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.TimeoutSec.
 Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.TimeoutSec.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Wait.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Wait.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand
+Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.StartNBTopologyBuildCommand() -> void
+Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.TimeoutSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.Topology.get -> Community.NetBrain.Topology.NetBrainTopologyType
+Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.Topology.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.Wait.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.Wait.set -> void
 Community.NetBrain.PowerShell.Commands.StopNBPathCalculationCommand
 Community.NetBrain.PowerShell.Commands.StopNBPathCalculationCommand.StopNBPathCalculationCommand() -> void
 Community.NetBrain.PowerShell.Commands.StopNBPathCalculationCommand.TaskId.get -> string!

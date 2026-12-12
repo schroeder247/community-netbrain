@@ -160,6 +160,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   domain's nodes. Reviewed defect NB-API-066 now records that R10's example answers the 8.03 tree and that a tenant's
   "used" nodes are those assigned to its domains.
 
+- **Help for every cmdlet**: `Get-Help` now shows a synopsis, description, parameter text, inputs, outputs, notes
+  and 271 examples for each of the 208 cmdlets, and `Get-Help about_Community.NetBrain` explains connecting, release
+  families, Invoke-NBApi, pipelines and waiting. The help is platyPS Markdown in `docs/reference`, kept in step with
+  the doc comments by `tools/update-help.ps1`; `Get-Help -Online` opens a command's page. `HelpTests` checks that every
+  example binds to the module's real commands and parameters ([ADR 0007](docs/adr/0007-cmdlet-help.md)).
+
 ### Changed
 
 - **Default PowerShell views for every record a command writes**: 81 views, up from 6, each choosing its columns for
@@ -225,5 +231,4 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Known limitations
 
-- Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

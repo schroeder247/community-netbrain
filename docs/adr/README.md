@@ -12,3 +12,4 @@ An accepted record is not rewritten: it gains dated amendments, or a later recor
 | [0004](0004-conventions.md) | Conventions | Accepted |
 | [0005](0005-sessions.md) | Session lifetime | Accepted |
 | [0006](0006-powershell-views.md) | PowerShell default views | Accepted |
+| [0007](0007-cmdlet-help.md) | Cmdlet help | Accepted |

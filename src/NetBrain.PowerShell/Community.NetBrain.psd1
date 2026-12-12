@@ -7,7 +7,7 @@
     Author               = 'Community NetBrain contributors'
     CompanyName          = 'Community NetBrain contributors'
     Copyright            = 'Copyright (c) 2026 Community NetBrain contributors'
-    Description          = 'NetBrain from PowerShell: one service per NetBrain release family (8.x, R11, R12, R13), devices, groups, discovery, topology, and every documented endpoint through Invoke-NBApi. Provided "as is", without warranty of any kind: use at your own risk. This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain is a trademark of NetBrain Technologies, Inc.'
+    Description          = 'NetBrain from PowerShell, 7.1 to R13: a command for every area of the NetBrain REST API, from devices, sites and paths to tenants, automation and plugins, and every documented endpoint through Invoke-NBApi. Provided "as is", without warranty of any kind: use at your own risk. This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain is a trademark of NetBrain Technologies, Inc.'
     PowerShellVersion    = '7.6'
     CompatiblePSEditions = @('Core')
     CmdletsToExport      = @(

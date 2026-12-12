@@ -123,6 +123,10 @@ Invoke-NBApi /V1/CMDB/Sites/ChildSites -Query @{ sitePath = 'My Network' }
 Disconnect-NBServer
 ```
 
+Every command has help with examples, `Get-Help Get-NBDevice -Examples`, and `Get-Help about_Community.NetBrain`
+explains connecting, release families and Invoke-NBApi; the same pages are the
+[command reference](docs/reference/Community.NetBrain/Community.NetBrain.md).
+
 Coming from the earlier `NetBrain.Api` module: [docs/MIGRATING.md](docs/MIGRATING.md).
 
 ## Troubleshooting

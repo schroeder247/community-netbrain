@@ -155,7 +155,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Known limitations
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
-- The 8.x family's License Node Information (another shape in each release),
-  change analysis and the R12+ areas AAM and ADT are reachable through
-  `SendAsync`/`Invoke-NBApi` but not typed yet.
+- Reachable through `SendAsync`/`Invoke-NBApi` but not typed yet: the 8.x family's License Node Information (another
+  shape in each release), Change Analysis Report, File Download, Audit Logs, API Server Management (R10+), Search (R12+),
+  Data Center Operation (R12+), Network Definition (R12.3+), AAM and ADT (R12.1+), and R13's Plugin, GES Assessment
+  Library and NetBrain Download.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

@@ -1,4 +1,16 @@
 #nullable enable
+Community.NetBrain.PowerShell.Commands.AddNBAdtColumnCommand
+Community.NetBrain.PowerShell.Commands.AddNBAdtColumnCommand.AddNBAdtColumnCommand() -> void
+Community.NetBrain.PowerShell.Commands.AddNBAdtColumnCommand.Column.get -> object![]!
+Community.NetBrain.PowerShell.Commands.AddNBAdtColumnCommand.Column.set -> void
+Community.NetBrain.PowerShell.Commands.AddNBAdtColumnCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.AddNBAdtColumnCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.AddNBAdtRowCommand
+Community.NetBrain.PowerShell.Commands.AddNBAdtRowCommand.AddNBAdtRowCommand() -> void
+Community.NetBrain.PowerShell.Commands.AddNBAdtRowCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.AddNBAdtRowCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.AddNBAdtRowCommand.Row.get -> System.Collections.IDictionary![]!
+Community.NetBrain.PowerShell.Commands.AddNBAdtRowCommand.Row.set -> void
 Community.NetBrain.PowerShell.Commands.AddNBDeviceGroupMemberCommand
 Community.NetBrain.PowerShell.Commands.AddNBDeviceGroupMemberCommand.AddNBDeviceGroupMemberCommand() -> void
 Community.NetBrain.PowerShell.Commands.AddNBDeviceGroupMemberCommand.Group.get -> string!
@@ -189,6 +201,18 @@ Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.Raw.get -> System.Man
 Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.Raw.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.RowFilter.get -> System.Collections.IDictionary?
 Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.RowFilter.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtRowCommand
+Community.NetBrain.PowerShell.Commands.GetNBAdtRowCommand.GetNBAdtRowCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtRowCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBAdtRowCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtRowCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBAdtRowCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtTableCommand
+Community.NetBrain.PowerShell.Commands.GetNBAdtTableCommand.GetNBAdtTableCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtTableCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBAdtTableCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtTableCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBAdtTableCommand.Path.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand
 Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand.All.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand.All.set -> void
@@ -607,6 +631,14 @@ Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.User.get -> string
 Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.User.set -> void
 Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.UserId.get -> string?
 Community.NetBrain.PowerShell.Commands.InvokeNBTriggerCommand.UserId.set -> void
+Community.NetBrain.PowerShell.Commands.LockNBAdtTableCommand
+Community.NetBrain.PowerShell.Commands.LockNBAdtTableCommand.Annotation.get -> string?
+Community.NetBrain.PowerShell.Commands.LockNBAdtTableCommand.Annotation.set -> void
+Community.NetBrain.PowerShell.Commands.LockNBAdtTableCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.LockNBAdtTableCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.LockNBAdtTableCommand.LockNBAdtTableCommand() -> void
+Community.NetBrain.PowerShell.Commands.LockNBAdtTableCommand.Password.get -> System.Security.SecureString?
+Community.NetBrain.PowerShell.Commands.LockNBAdtTableCommand.Password.set -> void
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.BuildDefaultDeviceDataView.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.BuildDefaultDeviceDataView.set -> void
@@ -644,6 +676,16 @@ Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.StartDate.get
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.StartDate.set -> void
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.TimeLimitMinutes.get -> int?
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.TimeLimitMinutes.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBAdtTableCommand
+Community.NetBrain.PowerShell.Commands.NewNBAdtTableCommand.Column.get -> object![]!
+Community.NetBrain.PowerShell.Commands.NewNBAdtTableCommand.Column.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBAdtTableCommand.Description.get -> string?
+Community.NetBrain.PowerShell.Commands.NewNBAdtTableCommand.Description.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBAdtTableCommand.Location.get -> string!
+Community.NetBrain.PowerShell.Commands.NewNBAdtTableCommand.Location.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBAdtTableCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.NewNBAdtTableCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBAdtTableCommand.NewNBAdtTableCommand() -> void
 Community.NetBrain.PowerShell.Commands.NewNBBenchmarkTaskCommand
 Community.NetBrain.PowerShell.Commands.NewNBBenchmarkTaskCommand.NewNBBenchmarkTaskCommand() -> void
 Community.NetBrain.PowerShell.Commands.NewNBBenchmarkTaskCommand.Schedule.get -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule?
@@ -854,6 +896,24 @@ Community.NetBrain.PowerShell.Commands.NewNBUserCommand.SystemAdmin.get -> Syste
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.SystemAdmin.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.Tenant.get -> Community.NetBrain.Users.NetBrainUserTenantAccess![]?
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.Tenant.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtColumnCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtColumnCommand.ColumnName.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtColumnCommand.ColumnName.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtColumnCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtColumnCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtColumnCommand.RemoveNBAdtColumnCommand() -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtRowCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtRowCommand.Condition.get -> System.Collections.IDictionary!
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtRowCommand.Condition.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtRowCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtRowCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtRowCommand.RemoveNBAdtRowCommand() -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtTableCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtTableCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtTableCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtTableCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtTableCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAdtTableCommand.RemoveNBAdtTableCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBBenchmarkTaskCommand
 Community.NetBrain.PowerShell.Commands.RemoveNBBenchmarkTaskCommand.Name.get -> string!
 Community.NetBrain.PowerShell.Commands.RemoveNBBenchmarkTaskCommand.Name.set -> void
@@ -988,6 +1048,16 @@ Community.NetBrain.PowerShell.Commands.SaveNBFileCommand.Id.set -> void
 Community.NetBrain.PowerShell.Commands.SaveNBFileCommand.Path.get -> string!
 Community.NetBrain.PowerShell.Commands.SaveNBFileCommand.Path.set -> void
 Community.NetBrain.PowerShell.Commands.SaveNBFileCommand.SaveNBFileCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBAdtRowCommand
+Community.NetBrain.PowerShell.Commands.SetNBAdtRowCommand.Condition.get -> System.Collections.IDictionary!
+Community.NetBrain.PowerShell.Commands.SetNBAdtRowCommand.Condition.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBAdtRowCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBAdtRowCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBAdtRowCommand.InsertIfNotMatched.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBAdtRowCommand.InsertIfNotMatched.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBAdtRowCommand.SetNBAdtRowCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBAdtRowCommand.Value.get -> System.Collections.IDictionary!
+Community.NetBrain.PowerShell.Commands.SetNBAdtRowCommand.Value.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.AllDevices.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.AllDevices.set -> void
@@ -1456,6 +1526,12 @@ Community.NetBrain.PowerShell.Commands.TestNBPermissionCommand.Permission.set ->
 Community.NetBrain.PowerShell.Commands.TestNBPermissionCommand.TenantId.get -> string?
 Community.NetBrain.PowerShell.Commands.TestNBPermissionCommand.TenantId.set -> void
 Community.NetBrain.PowerShell.Commands.TestNBPermissionCommand.TestNBPermissionCommand() -> void
+Community.NetBrain.PowerShell.Commands.UnlockNBAdtTableCommand
+Community.NetBrain.PowerShell.Commands.UnlockNBAdtTableCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.UnlockNBAdtTableCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.UnlockNBAdtTableCommand.Password.get -> System.Security.SecureString?
+Community.NetBrain.PowerShell.Commands.UnlockNBAdtTableCommand.Password.set -> void
+Community.NetBrain.PowerShell.Commands.UnlockNBAdtTableCommand.UnlockNBAdtTableCommand() -> void
 Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand
 Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.Category.get -> string?
 Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.Category.set -> void
@@ -1468,6 +1544,7 @@ Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.Source.set -> voi
 Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.TaskId.get -> string?
 Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.TaskId.set -> void
 Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.UpdateNBIncidentCommand() -> void
+Community.NetBrain.PowerShell.NetBrainAdtCmdlet
 Community.NetBrain.PowerShell.NetBrainChangeScheduleCmdlet
 Community.NetBrain.PowerShell.NetBrainChangeScheduleCmdlet.RunbookId.get -> string!
 Community.NetBrain.PowerShell.NetBrainChangeScheduleCmdlet.RunbookId.set -> void

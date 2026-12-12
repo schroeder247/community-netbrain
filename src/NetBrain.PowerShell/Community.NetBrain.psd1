@@ -11,6 +11,8 @@
     PowerShellVersion    = '7.6'
     CompatiblePSEditions = @('Core')
     CmdletsToExport      = @(
+        'Add-NBAdtColumn',
+        'Add-NBAdtRow',
         'Add-NBDeviceGroupMember',
         'Add-NBDiscoverySeed',
         'Add-NBDomainUser',
@@ -26,6 +28,8 @@
         'Find-NBDevice',
         'Find-NBExternalGroup',
         'Get-NBAdtData',
+        'Get-NBAdtRow',
+        'Get-NBAdtTable',
         'Get-NBApiEndpoint',
         'Get-NBAuditLog',
         'Get-NBBenchmarkResult',
@@ -85,6 +89,8 @@
         'Get-NBUserUsageReport',
         'Invoke-NBApi',
         'Invoke-NBTrigger',
+        'Lock-NBAdtTable',
+        'New-NBAdtTable',
         'New-NBBenchmarkTask',
         'New-NBChangeSchedule',
         'New-NBChangeTask',
@@ -100,6 +106,9 @@
         'New-NBTenant',
         'New-NBTriggeredEvent',
         'New-NBUser',
+        'Remove-NBAdtColumn',
+        'Remove-NBAdtRow',
+        'Remove-NBAdtTable',
         'Remove-NBBenchmarkTask',
         'Remove-NBChangeSchedule',
         'Remove-NBChangeTask',
@@ -126,6 +135,7 @@
         'Resolve-NBGateway',
         'Save-NBDownload',
         'Save-NBFile',
+        'Set-NBAdtRow',
         'Set-NBBenchmarkTask',
         'Set-NBChangeApproval',
         'Set-NBChangeSchedule',
@@ -162,6 +172,7 @@
         'Stop-NBPathCalculation',
         'Sync-NBExternalUser',
         'Test-NBPermission',
+        'Unlock-NBAdtTable',
         'Update-NBIncident'
     )
     AliasesToExport      = @(

@@ -2010,6 +2010,39 @@
    ],
    "impact": "A client built from the Change Analysis example sends fields no table names; one built from the Download Files table asks for no file; one that pages audit logs by more than 100 is refused, and a typed client fails on the user names.",
    "sdkHandling": "Send Change Analysis fields camelCase with data types as a list of codes; put the file id in the path; send `From` and `To` as the examples do, page audit logs 100 at a time, and read `userName` as text whatever its JSON type."
+  },
+  {
+   "id": "NB-API-080",
+   "category": "Parameters",
+   "severity": "medium",
+   "versions": [
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "/V3/CMDB/ADT/Manual/Tables*",
+   "summary": "The manual ADT pages disagree with their examples. Create's table types `description` as an array and `columns` as an object, where the example sends text and a list; every table and reply table lists the table's fields at the top, while every example answers them under `tableInfo`. The Get and Delete Columns Python examples send the table id (and column name) as query parameters against a URL that keeps the literal `{id}`, while the URL lines and cURL examples put them in the path. Delete Rows says it takes no body, and its parameter table lists `Condition`, while both examples send `condition` in a JSON body. Update Rows' table names the values to set `condition.column1` under `updateData`.",
+   "evidence": [
+    "R13/ADT (Automation Data Table)/Create New ADT Table.md:32",
+    "R13/ADT (Automation Data Table)/Create New ADT Table.md:33",
+    "R13/ADT (Automation Data Table)/Create New ADT Table.md:45",
+    "R13/ADT (Automation Data Table)/Create New ADT Table.md:88",
+    "R13/ADT (Automation Data Table)/Create New ADT Table.md:142",
+    "R13/ADT (Automation Data Table)/Get ADT Table.md:79",
+    "R13/ADT (Automation Data Table)/Get ADT Table.md:84",
+    "R13/ADT (Automation Data Table)/Get ADT Table.md:173",
+    "R13/ADT (Automation Data Table)/Delete Columns of ADT Table.md:62",
+    "R13/ADT (Automation Data Table)/Delete Columns of ADT Table.md:67",
+    "R13/ADT (Automation Data Table)/Delete Columns of ADT Table.md:91",
+    "R13/ADT (Automation Data Table)/Delete Rows of ADT Table.md:26",
+    "R13/ADT (Automation Data Table)/Delete Rows of ADT Table.md:33",
+    "R13/ADT (Automation Data Table)/Delete Rows of ADT Table.md:72",
+    "R13/ADT (Automation Data Table)/Delete Rows of ADT Table.md:102",
+    "R13/ADT (Automation Data Table)/Update Rows of ADT Table.md:33"
+   ],
+   "impact": "A client built from the tables reads no table from the replies and may send the wrong types; one that copies the Python examples asks for a table named {id}; one that trusts Delete Rows' table sends no condition.",
+   "sdkHandling": "Send `description` as text and `columns` as a list; read the table from `tableInfo`; put ids and column names in the path; send Delete Rows' `condition` in a JSON body, refusing an empty one."
   }
  ]
 }

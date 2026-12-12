@@ -13,7 +13,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Path spelling | 3 | 24 | 18 | high 2, low 1 |
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
 | Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
-| Reviewed: Parameters | 26 | 224 | 18 | high 1, medium 23, low 2 |
+| Reviewed: Parameters | 27 | 240 | 18 | high 1, medium 24, low 2 |
 | Reviewed: Response schema | 13 | 91 | 18 | medium 11, low 2 |
 | Reviewed: Page structure | 4 | 17 | 18 | medium 1, low 3 |
 | Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2324** | **24438** | | |
+| **Total** | **2325** | **24454** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -756,6 +756,15 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A client built from the Change Analysis example sends fields no table names; one built from the Download Files table asks for no file; one that pages audit logs by more than 100 is refused, and a typed client fails on the user names.
 - **SDK handling:** Send Change Analysis fields camelCase with data types as a list of codes; put the file id in the path; send `From` and `To` as the examples do, page audit logs 100 at a time, and read `userName` as text whatever its JSON type.
 - **Evidence:** `R13/Change Analysis Report/Create Export Task For Change Analysis Report API.md:27`, `R13/Change Analysis Report/Create Export Task For Change Analysis Report API.md:44`, `R13/Change Analysis Report/Create Export Task For Change Analysis Report API.md:92`, `R13/Change Analysis Report/Create Export Task For Change Analysis Report API.md:102`, `R13/Change Analysis Report/Change Analysis Report Sample Code/Change Analysis Report API's Sample Code.md:109`, `R13/Change Analysis Report/Change Analysis Report Sample Code/Change Analysis Report API's Sample Code.md:112`, `R13/File Download/Download Files.md:26`, `R13/File Download/Download Files.md:30`, `R13/File Download/Download Files.md:67`, `R13/Audit Logs/Audit Logs REST API Design.md:39`, `R13/Audit Logs/Audit Logs REST API Design.md:41`, `R13/Audit Logs/Audit Logs REST API Design.md:42`, `R13/Audit Logs/Audit Logs REST API Design.md:73`, `R13/Audit Logs/Audit Logs REST API Design.md:90`, `R13/Audit Logs/Audit Logs REST API Design.md:135`
+
+### NB-API-080: /V3/CMDB/ADT/Manual/Tables*
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** R12.1–R13
+- **Summary:** The manual ADT pages disagree with their examples. Create's table types `description` as an array and `columns` as an object, where the example sends text and a list; every table and reply table lists the table's fields at the top, while every example answers them under `tableInfo`. The Get and Delete Columns Python examples send the table id (and column name) as query parameters against a URL that keeps the literal `{id}`, while the URL lines and cURL examples put them in the path. Delete Rows says it takes no body, and its parameter table lists `Condition`, while both examples send `condition` in a JSON body. Update Rows' table names the values to set `condition.column1` under `updateData`.
+- **Impact:** A client built from the tables reads no table from the replies and may send the wrong types; one that copies the Python examples asks for a table named {id}; one that trusts Delete Rows' table sends no condition.
+- **SDK handling:** Send `description` as text and `columns` as a list; read the table from `tableInfo`; put ids and column names in the path; send Delete Rows' `condition` in a JSON body, refusing an empty one.
+- **Evidence:** `R13/ADT (Automation Data Table)/Create New ADT Table.md:32`, `R13/ADT (Automation Data Table)/Create New ADT Table.md:33`, `R13/ADT (Automation Data Table)/Create New ADT Table.md:45`, `R13/ADT (Automation Data Table)/Create New ADT Table.md:88`, `R13/ADT (Automation Data Table)/Create New ADT Table.md:142`, `R13/ADT (Automation Data Table)/Get ADT Table.md:79`, `R13/ADT (Automation Data Table)/Get ADT Table.md:84`, `R13/ADT (Automation Data Table)/Get ADT Table.md:173`, `R13/ADT (Automation Data Table)/Delete Columns of ADT Table.md:62`, `R13/ADT (Automation Data Table)/Delete Columns of ADT Table.md:67`, `R13/ADT (Automation Data Table)/Delete Columns of ADT Table.md:91`, `R13/ADT (Automation Data Table)/Delete Rows of ADT Table.md:26`, `R13/ADT (Automation Data Table)/Delete Rows of ADT Table.md:33`, `R13/ADT (Automation Data Table)/Delete Rows of ADT Table.md:72`, `R13/ADT (Automation Data Table)/Delete Rows of ADT Table.md:102`, `R13/ADT (Automation Data Table)/Update Rows of ADT Table.md:33`
 
 ## Mechanical findings
 

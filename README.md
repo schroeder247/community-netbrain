@@ -19,6 +19,7 @@ Use it to:
 - trigger diagnoses from third-party events with TAF (R10.1+), follow them to their results and AI summary, and read
   the incidents they made;
 - run ADT views' Network Intents through TAF Lite (R12+), read their results and rows, and save zipped results;
+- create and fill manual ADTs (R12.1+): columns, rows matched and updated by condition, locks;
 - browse and download NetBrain's files, export Change Analysis reports, read the audit log and search devices by name;
 - tie Change Management runbooks to ITSM tickets, pass on approvals and schedule them; on R12.3 and later, create a
   change task with its scripts and template variables, run it and wait for each node's outcome;

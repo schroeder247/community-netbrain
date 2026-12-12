@@ -1,6 +1,75 @@
 #nullable enable
 abstract Community.NetBrain.Triggers.NetBrainTriggerMap.<Clone>$() -> Community.NetBrain.Triggers.NetBrainTriggerMap!
 abstract Community.NetBrain.Triggers.NetBrainTriggerMap.Mode.get -> Community.NetBrain.Triggers.NetBrainTriggerMapMode
+Community.NetBrain.Adt.NetBrainAdtClient
+Community.NetBrain.Adt.NetBrainAdtClient.NetBrainAdtClient() -> void
+Community.NetBrain.Adt.NetBrainAdtLock
+Community.NetBrain.Adt.NetBrainAdtLock.<Clone>$() -> Community.NetBrain.Adt.NetBrainAdtLock!
+Community.NetBrain.Adt.NetBrainAdtLock.Annotation.get -> string?
+Community.NetBrain.Adt.NetBrainAdtLock.Annotation.init -> void
+Community.NetBrain.Adt.NetBrainAdtLock.Equals(Community.NetBrain.Adt.NetBrainAdtLock? other) -> bool
+Community.NetBrain.Adt.NetBrainAdtLock.NetBrainAdtLock() -> void
+Community.NetBrain.Adt.NetBrainAdtLock.Password.get -> string?
+Community.NetBrain.Adt.NetBrainAdtLock.Password.init -> void
+Community.NetBrain.Adt.NetBrainAdtNewTable
+Community.NetBrain.Adt.NetBrainAdtNewTable.<Clone>$() -> Community.NetBrain.Adt.NetBrainAdtNewTable!
+Community.NetBrain.Adt.NetBrainAdtNewTable.Columns.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Adt.NetBrainAdtTableColumn!>!
+Community.NetBrain.Adt.NetBrainAdtNewTable.Columns.init -> void
+Community.NetBrain.Adt.NetBrainAdtNewTable.Deconstruct(out string! Name, out string! Location) -> void
+Community.NetBrain.Adt.NetBrainAdtNewTable.Description.get -> string?
+Community.NetBrain.Adt.NetBrainAdtNewTable.Description.init -> void
+Community.NetBrain.Adt.NetBrainAdtNewTable.Equals(Community.NetBrain.Adt.NetBrainAdtNewTable? other) -> bool
+Community.NetBrain.Adt.NetBrainAdtNewTable.Location.get -> string!
+Community.NetBrain.Adt.NetBrainAdtNewTable.Location.init -> void
+Community.NetBrain.Adt.NetBrainAdtNewTable.Name.get -> string!
+Community.NetBrain.Adt.NetBrainAdtNewTable.Name.init -> void
+Community.NetBrain.Adt.NetBrainAdtNewTable.NetBrainAdtNewTable(string! Name, string! Location) -> void
+Community.NetBrain.Adt.NetBrainAdtRowUpdate
+Community.NetBrain.Adt.NetBrainAdtRowUpdate.<Clone>$() -> Community.NetBrain.Adt.NetBrainAdtRowUpdate!
+Community.NetBrain.Adt.NetBrainAdtRowUpdate.Count.get -> int
+Community.NetBrain.Adt.NetBrainAdtRowUpdate.Count.init -> void
+Community.NetBrain.Adt.NetBrainAdtRowUpdate.Deconstruct(out Community.NetBrain.Adt.NetBrainAdtUpdateOutcome? Outcome, out int Count) -> void
+Community.NetBrain.Adt.NetBrainAdtRowUpdate.Equals(Community.NetBrain.Adt.NetBrainAdtRowUpdate? other) -> bool
+Community.NetBrain.Adt.NetBrainAdtRowUpdate.NetBrainAdtRowUpdate(Community.NetBrain.Adt.NetBrainAdtUpdateOutcome? Outcome, int Count) -> void
+Community.NetBrain.Adt.NetBrainAdtRowUpdate.Outcome.get -> Community.NetBrain.Adt.NetBrainAdtUpdateOutcome?
+Community.NetBrain.Adt.NetBrainAdtRowUpdate.Outcome.init -> void
+Community.NetBrain.Adt.NetBrainAdtTable
+Community.NetBrain.Adt.NetBrainAdtTable.<Clone>$() -> Community.NetBrain.Adt.NetBrainAdtTable!
+Community.NetBrain.Adt.NetBrainAdtTable.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Adt.NetBrainAdtTable.Columns.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Adt.NetBrainAdtTableColumn!>!
+Community.NetBrain.Adt.NetBrainAdtTable.Columns.init -> void
+Community.NetBrain.Adt.NetBrainAdtTable.Description.get -> string?
+Community.NetBrain.Adt.NetBrainAdtTable.Description.init -> void
+Community.NetBrain.Adt.NetBrainAdtTable.Equals(Community.NetBrain.Adt.NetBrainAdtTable? other) -> bool
+Community.NetBrain.Adt.NetBrainAdtTable.Id.get -> string?
+Community.NetBrain.Adt.NetBrainAdtTable.Id.init -> void
+Community.NetBrain.Adt.NetBrainAdtTable.Location.get -> string?
+Community.NetBrain.Adt.NetBrainAdtTable.Location.init -> void
+Community.NetBrain.Adt.NetBrainAdtTable.Name.get -> string?
+Community.NetBrain.Adt.NetBrainAdtTable.Name.init -> void
+Community.NetBrain.Adt.NetBrainAdtTable.NetBrainAdtTable() -> void
+Community.NetBrain.Adt.NetBrainAdtTable.Rows.get -> System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>!
+Community.NetBrain.Adt.NetBrainAdtTable.Rows.init -> void
+Community.NetBrain.Adt.NetBrainAdtTableColumn
+Community.NetBrain.Adt.NetBrainAdtTableColumn.<Clone>$() -> Community.NetBrain.Adt.NetBrainAdtTableColumn!
+Community.NetBrain.Adt.NetBrainAdtTableColumn.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Adt.NetBrainAdtTableColumn.CandidateValues.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.Adt.NetBrainAdtTableColumn.CandidateValues.init -> void
+Community.NetBrain.Adt.NetBrainAdtTableColumn.ColumnName.get -> string!
+Community.NetBrain.Adt.NetBrainAdtTableColumn.ColumnName.init -> void
+Community.NetBrain.Adt.NetBrainAdtTableColumn.DataType.get -> string!
+Community.NetBrain.Adt.NetBrainAdtTableColumn.DataType.init -> void
+Community.NetBrain.Adt.NetBrainAdtTableColumn.Deconstruct(out string! ColumnName, out string! DisplayName, out string! DataType) -> void
+Community.NetBrain.Adt.NetBrainAdtTableColumn.Description.get -> string?
+Community.NetBrain.Adt.NetBrainAdtTableColumn.Description.init -> void
+Community.NetBrain.Adt.NetBrainAdtTableColumn.DisplayName.get -> string!
+Community.NetBrain.Adt.NetBrainAdtTableColumn.DisplayName.init -> void
+Community.NetBrain.Adt.NetBrainAdtTableColumn.Equals(Community.NetBrain.Adt.NetBrainAdtTableColumn? other) -> bool
+Community.NetBrain.Adt.NetBrainAdtTableColumn.NetBrainAdtTableColumn(string! ColumnName, string! DisplayName, string! DataType) -> void
+Community.NetBrain.Adt.NetBrainAdtUpdateOutcome
+Community.NetBrain.Adt.NetBrainAdtUpdateOutcome.Inserted = 2 -> Community.NetBrain.Adt.NetBrainAdtUpdateOutcome
+Community.NetBrain.Adt.NetBrainAdtUpdateOutcome.NotMatched = 1 -> Community.NetBrain.Adt.NetBrainAdtUpdateOutcome
+Community.NetBrain.Adt.NetBrainAdtUpdateOutcome.Updated = 0 -> Community.NetBrain.Adt.NetBrainAdtUpdateOutcome
 Community.NetBrain.AuditLogs.NetBrainAuditLog
 Community.NetBrain.AuditLogs.NetBrainAuditLog.<Clone>$() -> Community.NetBrain.AuditLogs.NetBrainAuditLog!
 Community.NetBrain.AuditLogs.NetBrainAuditLog.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -3333,6 +3402,21 @@ const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.MacTable
 const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.NdpTable = "sysTable/cdpTable" -> string!
 const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.RouteTable = "sysTable/routeTable" -> string!
 const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.StpTable = "sysTable/stpTable" -> string!
+override Community.NetBrain.Adt.NetBrainAdtLock.Equals(object? obj) -> bool
+override Community.NetBrain.Adt.NetBrainAdtLock.GetHashCode() -> int
+override Community.NetBrain.Adt.NetBrainAdtLock.ToString() -> string!
+override Community.NetBrain.Adt.NetBrainAdtNewTable.Equals(object? obj) -> bool
+override Community.NetBrain.Adt.NetBrainAdtNewTable.GetHashCode() -> int
+override Community.NetBrain.Adt.NetBrainAdtNewTable.ToString() -> string!
+override Community.NetBrain.Adt.NetBrainAdtRowUpdate.Equals(object? obj) -> bool
+override Community.NetBrain.Adt.NetBrainAdtRowUpdate.GetHashCode() -> int
+override Community.NetBrain.Adt.NetBrainAdtRowUpdate.ToString() -> string!
+override Community.NetBrain.Adt.NetBrainAdtTable.Equals(object? obj) -> bool
+override Community.NetBrain.Adt.NetBrainAdtTable.GetHashCode() -> int
+override Community.NetBrain.Adt.NetBrainAdtTable.ToString() -> string!
+override Community.NetBrain.Adt.NetBrainAdtTableColumn.Equals(object? obj) -> bool
+override Community.NetBrain.Adt.NetBrainAdtTableColumn.GetHashCode() -> int
+override Community.NetBrain.Adt.NetBrainAdtTableColumn.ToString() -> string!
 override Community.NetBrain.AuditLogs.NetBrainAuditLog.Equals(object? obj) -> bool
 override Community.NetBrain.AuditLogs.NetBrainAuditLog.GetHashCode() -> int
 override Community.NetBrain.AuditLogs.NetBrainAuditLog.ToString() -> string!
@@ -3921,6 +4005,16 @@ override sealed Community.NetBrain.Triggers.NetBrainTriggerLegacyContextMap.Equa
 override sealed Community.NetBrain.Triggers.NetBrainTriggerPathMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerMap? other) -> bool
 override sealed Community.NetBrain.Triggers.NetBrainTriggerQappMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerMap? other) -> bool
 override sealed Community.NetBrain.Triggers.NetBrainTriggerSiteMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerMap? other) -> bool
+static Community.NetBrain.Adt.NetBrainAdtLock.operator !=(Community.NetBrain.Adt.NetBrainAdtLock? left, Community.NetBrain.Adt.NetBrainAdtLock? right) -> bool
+static Community.NetBrain.Adt.NetBrainAdtLock.operator ==(Community.NetBrain.Adt.NetBrainAdtLock? left, Community.NetBrain.Adt.NetBrainAdtLock? right) -> bool
+static Community.NetBrain.Adt.NetBrainAdtNewTable.operator !=(Community.NetBrain.Adt.NetBrainAdtNewTable? left, Community.NetBrain.Adt.NetBrainAdtNewTable? right) -> bool
+static Community.NetBrain.Adt.NetBrainAdtNewTable.operator ==(Community.NetBrain.Adt.NetBrainAdtNewTable? left, Community.NetBrain.Adt.NetBrainAdtNewTable? right) -> bool
+static Community.NetBrain.Adt.NetBrainAdtRowUpdate.operator !=(Community.NetBrain.Adt.NetBrainAdtRowUpdate? left, Community.NetBrain.Adt.NetBrainAdtRowUpdate? right) -> bool
+static Community.NetBrain.Adt.NetBrainAdtRowUpdate.operator ==(Community.NetBrain.Adt.NetBrainAdtRowUpdate? left, Community.NetBrain.Adt.NetBrainAdtRowUpdate? right) -> bool
+static Community.NetBrain.Adt.NetBrainAdtTable.operator !=(Community.NetBrain.Adt.NetBrainAdtTable? left, Community.NetBrain.Adt.NetBrainAdtTable? right) -> bool
+static Community.NetBrain.Adt.NetBrainAdtTable.operator ==(Community.NetBrain.Adt.NetBrainAdtTable? left, Community.NetBrain.Adt.NetBrainAdtTable? right) -> bool
+static Community.NetBrain.Adt.NetBrainAdtTableColumn.operator !=(Community.NetBrain.Adt.NetBrainAdtTableColumn? left, Community.NetBrain.Adt.NetBrainAdtTableColumn? right) -> bool
+static Community.NetBrain.Adt.NetBrainAdtTableColumn.operator ==(Community.NetBrain.Adt.NetBrainAdtTableColumn? left, Community.NetBrain.Adt.NetBrainAdtTableColumn? right) -> bool
 static Community.NetBrain.AuditLogs.NetBrainAuditLog.operator !=(Community.NetBrain.AuditLogs.NetBrainAuditLog? left, Community.NetBrain.AuditLogs.NetBrainAuditLog? right) -> bool
 static Community.NetBrain.AuditLogs.NetBrainAuditLog.operator ==(Community.NetBrain.AuditLogs.NetBrainAuditLog? left, Community.NetBrain.AuditLogs.NetBrainAuditLog? right) -> bool
 static Community.NetBrain.AuditLogs.NetBrainAuditLogQuery.operator !=(Community.NetBrain.AuditLogs.NetBrainAuditLogQuery? left, Community.NetBrain.AuditLogs.NetBrainAuditLogQuery? right) -> bool
@@ -4303,6 +4397,18 @@ static Community.NetBrain.Users.NetBrainUserTenantAccess.operator !=(Community.N
 static Community.NetBrain.Users.NetBrainUserTenantAccess.operator ==(Community.NetBrain.Users.NetBrainUserTenantAccess? left, Community.NetBrain.Users.NetBrainUserTenantAccess? right) -> bool
 static Community.NetBrain.Users.NetBrainUserUsage.operator !=(Community.NetBrain.Users.NetBrainUserUsage? left, Community.NetBrain.Users.NetBrainUserUsage? right) -> bool
 static Community.NetBrain.Users.NetBrainUserUsage.operator ==(Community.NetBrain.Users.NetBrainUserUsage? left, Community.NetBrain.Users.NetBrainUserUsage? right) -> bool
+virtual Community.NetBrain.Adt.NetBrainAdtClient.AddColumnsAsync(string! id, System.Collections.Generic.IEnumerable<Community.NetBrain.Adt.NetBrainAdtTableColumn!>! columns, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
+virtual Community.NetBrain.Adt.NetBrainAdtClient.AddRowsAsync(string! id, System.Collections.Generic.IEnumerable<System.Collections.Generic.IReadOnlyDictionary<string!, object?>!>! rows, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
+virtual Community.NetBrain.Adt.NetBrainAdtClient.CreateTableAsync(Community.NetBrain.Adt.NetBrainAdtNewTable! table, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Adt.NetBrainAdtTable!>!
+virtual Community.NetBrain.Adt.NetBrainAdtClient.DeleteColumnAsync(string! id, string! columnName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Adt.NetBrainAdtClient.DeleteRowsAsync(string! id, System.Collections.Generic.IReadOnlyDictionary<string!, object?>! condition, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
+virtual Community.NetBrain.Adt.NetBrainAdtClient.DeleteTableAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Adt.NetBrainAdtClient.DeleteTableByPathAsync(string! path, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Adt.NetBrainAdtClient.GetTableAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Adt.NetBrainAdtTable!>!
+virtual Community.NetBrain.Adt.NetBrainAdtClient.GetTableByPathAsync(string! path, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Adt.NetBrainAdtTable!>!
+virtual Community.NetBrain.Adt.NetBrainAdtClient.LockAsync(string! id, Community.NetBrain.Adt.NetBrainAdtLock! lockSettings, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Adt.NetBrainAdtClient.UnlockAsync(string! id, string? password = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Adt.NetBrainAdtClient.UpdateRowsAsync(string! id, System.Collections.Generic.IReadOnlyDictionary<string!, object?>! condition, System.Collections.Generic.IReadOnlyDictionary<string!, object?>! values, bool insertIfNotMatched = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Adt.NetBrainAdtRowUpdate!>!
 virtual Community.NetBrain.AuditLogs.NetBrainAuditLogsClient.GetAuditLogsAsync(Community.NetBrain.AuditLogs.NetBrainAuditLogQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.AuditLogs.NetBrainAuditLog!>!
 virtual Community.NetBrain.Benchmark.NetBrainBenchmarkClient.CreateAsync(Community.NetBrain.Benchmark.NetBrainBenchmarkTaskDefinition! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Benchmark.NetBrainBenchmarkClient.DeleteAsync(string! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
@@ -4417,6 +4523,7 @@ virtual Community.NetBrain.Paths.NetBrainR11PathsClient.RunAndWaitAsync(Communit
 virtual Community.NetBrain.Paths.NetBrainR11PathsClient.WaitAsync(string! taskId, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Paths.NetBrainPathCalculation!>!
 virtual Community.NetBrain.Search.NetBrainSearchClient.SearchDevicesAsync(string! keyword, int? limit = null, int? index = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<string!>!>!
 virtual Community.NetBrain.Services.NetBrainR11Service.TriggeredAutomation.get -> Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient!
+virtual Community.NetBrain.Services.NetBrainR12Service.Adt.get -> Community.NetBrain.Adt.NetBrainAdtClient!
 virtual Community.NetBrain.Services.NetBrainR12Service.ExternalAuthentication.get -> Community.NetBrain.Users.NetBrainExternalAuthenticationClient!
 virtual Community.NetBrain.Services.NetBrainR12Service.Search.get -> Community.NetBrain.Search.NetBrainSearchClient!
 virtual Community.NetBrain.Services.NetBrainR12Service.TafLite.get -> Community.NetBrain.TafLite.NetBrainTafLiteClient!

@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Community.NetBrain.Adt;
 using Community.NetBrain.ChangeManagement;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Http;
@@ -24,6 +25,7 @@ public class NetBrainR12Service : NetBrainR11Service
     private readonly NetBrainExternalAuthenticationClient _externalAuthentication;
     private readonly NetBrainTafLiteClient _tafLite;
     private readonly NetBrainSearchClient _search;
+    private readonly NetBrainAdtClient _adt;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainR12Service()
@@ -33,6 +35,7 @@ public class NetBrainR12Service : NetBrainR11Service
         _externalAuthentication = null!;
         _tafLite = null!;
         _search = null!;
+        _adt = null!;
     }
 
     internal NetBrainR12Service(NetBrainTransport transport)
@@ -48,6 +51,7 @@ public class NetBrainR12Service : NetBrainR11Service
         _externalAuthentication = new NetBrainExternalAuthenticationClient(transport);
         _tafLite = new NetBrainTafLiteClient(transport);
         _search = new NetBrainSearchClient(transport);
+        _adt = new NetBrainAdtClient(transport);
     }
 
     /// <summary>Gets the topology calls, with neighbors and the One-IP table.</summary>
@@ -64,6 +68,9 @@ public class NetBrainR12Service : NetBrainR11Service
 
     /// <summary>Gets the search calls: device names matching a keyword.</summary>
     public virtual NetBrainSearchClient Search => _search;
+
+    /// <summary>Gets the manual ADT calls (R12.1 and later): tables filled by hand, their columns and rows.</summary>
+    public virtual NetBrainAdtClient Adt => _adt;
 
     /// <summary>Gets the tenant and domain calls, with the licence usage of domains.</summary>
     public override NetBrainR12TenantsClient Tenants => (NetBrainR12TenantsClient)base.Tenants;

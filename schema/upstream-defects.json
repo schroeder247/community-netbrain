@@ -1875,6 +1875,68 @@
    ],
    "impact": "A client built from the table wraps the ticket in a field no example sends; one built from the heading asks for no event; a typed client fails on the number in `mapType`.",
    "sdkHandling": "Send the ticket as the body itself, as the examples do; put the event id in the path; read `mapType` as text whatever its JSON type, field names case-insensitively."
+  },
+  {
+   "id": "NB-API-076",
+   "category": "Parameters",
+   "severity": "medium",
+   "versions": [
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "POST /V1/TAF/{Result,ResultV2,ManuallyDiagnosis,Manually,Updated}; POST /V1/portal-auth-ticket; POST /V1/CMDB/Users/checkPermission",
+   "summary": "The TAF tables put the working domain and task under `options` (Get Trigger Result, Result V2, Get Trigger Diagnosis Definition; Manually Trigger up to R12.3a; Update Incident Message's `category`), while every example, and Auto Trigger's and Run Diagnosis's tables, write `option`. The Incident Portal token and Verify User Permission examples answer status code 0 where their tables promise a status code and the other TAF calls answer 790200. The incident URLs every trigger answers are relative to the server.",
+   "evidence": [
+    "R13/TAF (Triggered Automation Framework)/3 - Get Trigger Result API.md:30",
+    "R13/TAF (Triggered Automation Framework)/3 - Get Trigger Result API.md:125",
+    "R13/TAF (Triggered Automation Framework)/3b - Get Trigger Result V2 API.md:50",
+    "R13/TAF (Triggered Automation Framework)/3b - Get Trigger Result V2 API.md:174",
+    "R13/TAF (Triggered Automation Framework)/4 - Get Trigger Diagnosis Definition API.md:27",
+    "R13/TAF (Triggered Automation Framework)/4 - Get Trigger Diagnosis Definition API.md:123",
+    "R13/TAF (Triggered Automation Framework)/6 - Update Incident Message API.md:33",
+    "R13/TAF (Triggered Automation Framework)/6 - Update Incident Message API.md:119",
+    "R12.1/TAF (Triggered Automation Framework)/5 - Manually Trigger API.md:28",
+    "R13/TAF (Triggered Automation Framework)/5 - Manually Trigger API.md:129",
+    "R13/TAF (Triggered Automation Framework)/7 - Get Temporary Incident Portal Access Token API.md:117",
+    "R13/TAF (Triggered Automation Framework)/8 - Verify User Permission API.md:124",
+    "R13/TAF (Triggered Automation Framework)/2 - Auto Trigger API.md:194"
+   ],
+   "impact": "A client built from those tables sends the task id under a key no example uses; one that accepts only 790200 refuses the token and privilege replies; one that expects absolute URLs fails on the incident links.",
+   "sdkHandling": "Send `option`, singular, on every TAF call; read status code 0 as success on the token and privilege calls; keep incident URLs as relative URIs."
+  },
+  {
+   "id": "NB-API-077",
+   "category": "Response schema",
+   "severity": "medium",
+   "versions": [
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "POST /V1/CMDB/Incident/list",
+   "summary": "Export API Triggered Task Report's table lists the incidents' `id` and `name` beside a top-level `statusCode`, while its example answers `StatusCode` 200 (capitalized, no 790200) with the incidents under `result.incidents` and a second `statusCode` 0 inside `result`.",
+   "evidence": [
+    "R13/Incident Report/Export API Triggered Task Report.md:75",
+    "R13/Incident Report/Export API Triggered Task Report.md:78",
+    "R13/Incident Report/Export API Triggered Task Report.md:86",
+    "R13/Incident Report/Export API Triggered Task Report.md:88",
+    "R13/Incident Report/Export API Triggered Task Report.md:148"
+   ],
+   "impact": "A client that reads status codes case-insensitively refuses the reply as status 200; one built from the table finds no incidents.",
+   "sdkHandling": "Accept a reply without 790200, read only a lowercase `statusCode` as NetBrain's, and take the incidents from `result.incidents` or, failing that, a top-level `incidents`."
   }
  ]
 }

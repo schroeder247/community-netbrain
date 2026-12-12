@@ -1,0 +1,11 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Microsoft.Extensions.Logging;
+
+namespace Community.NetBrain.Http;
+
+internal static partial class NetBrainLog
+{
+    [LoggerMessage(1900, LogLevel.Debug, "TAF task {Task} is {Status}")]
+    public static partial void TafTaskPolled(ILogger logger, string task, string status);
+}

@@ -20,26 +20,14 @@ public sealed class NewNBTriggeredEventCommand : NetBrainServerCmdlet
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
-        string json = Ticket switch
-        {
-            string text => text,
-            PSObject { BaseObject: string text } => text,
-            var value => NetBrainPowerShellJson.ToJson(value),
-        };
         JsonElement ticket;
         try
         {
-            using JsonDocument document = JsonDocument.Parse(json);
-            ticket = document.RootElement.Clone();
+            ticket = NetBrainPowerShellJson.ToJsonObject(Ticket, nameof(Ticket));
         }
-        catch (JsonException e)
+        catch (PSArgumentException e)
         {
-            WriteError(new ErrorRecord(new PSArgumentException("-Ticket is not JSON: " + e.Message, e), "TicketNotJson", ErrorCategory.InvalidArgument, Ticket));
-            return;
-        }
-        if (ticket.ValueKind != JsonValueKind.Object)
-        {
-            WriteError(new ErrorRecord(new PSArgumentException("-Ticket must be one object, not " + ticket.ValueKind + "."), "TicketNotObject", ErrorCategory.InvalidArgument, Ticket));
+            WriteError(new ErrorRecord(e, "TicketNotObject", ErrorCategory.InvalidArgument, Ticket));
             return;
         }
         if (ShouldProcess("NetBrain", "Send a ticket as an event"))

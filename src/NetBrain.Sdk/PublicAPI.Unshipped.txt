@@ -2135,6 +2135,338 @@ Community.NetBrain.Topology.NetBrainTopologyType.Layer2Overlay = 5 -> Community.
 Community.NetBrain.Topology.NetBrainTopologyType.Layer3 = 1 -> Community.NetBrain.Topology.NetBrainTopologyType
 Community.NetBrain.Topology.NetBrainTopologyType.Layer3Vpn = 4 -> Community.NetBrain.Topology.NetBrainTopologyType
 Community.NetBrain.Topology.NetBrainTopologyType.None = 0 -> Community.NetBrain.Topology.NetBrainTopologyType
+Community.NetBrain.TriggeredAutomation.NetBrainIncident
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainIncident!
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Alias.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Alias.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Description.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Description.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.DeviceCount.get -> int?
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.DeviceCount.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.EnablePortal.get -> bool?
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.EnablePortal.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Equals(Community.NetBrain.TriggeredAutomation.NetBrainIncident? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.FindingCount.get -> int?
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.FindingCount.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Id.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Id.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.MapCount.get -> int?
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.MapCount.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.MessageCount.get -> int?
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.MessageCount.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Name.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Name.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.NetBrainIncident() -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Source.get -> Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource?
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Source.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Status.get -> int?
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Status.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Type.get -> int?
+Community.NetBrain.TriggeredAutomation.NetBrainIncident.Type.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource!
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.Equals(Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.Name.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.Name.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.NetBrainIncidentSource() -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.OccurredTime.get -> System.DateTimeOffset?
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.OccurredTime.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.TaskId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.TaskId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.TemplateId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.TemplateId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.TemplateName.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.TemplateName.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.TemplatePath.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.TemplatePath.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory!
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.Deconstruct(out string! Name) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.Equals(Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.Fields.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TriggeredAutomation.NetBrainItSystemField!>!
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.Fields.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.Name.get -> string!
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.Name.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.NetBrainItSystemCategory(string! Name) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemField
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainItSystemField!
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Deconstruct(out string! Name, out string! Label) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Equals(Community.NetBrain.TriggeredAutomation.NetBrainItSystemField? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Label.get -> string!
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Label.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Mappings.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping!>!
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Mappings.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Name.get -> string!
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Name.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.NetBrainItSystemField(string! Name, string! Label) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel!
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Categories.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory!>!
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Categories.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Deconstruct(out string! Name, out string! Source) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Description.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Description.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Equals(Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Name.get -> string!
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Name.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.NetBrainItSystemModel(string! Name, string! Source) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Source.get -> string!
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Source.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping!
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.Deconstruct(out int Value, out string! Label) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.Equals(Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.Label.get -> string!
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.Label.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.NetBrainItSystemValueMapping(int Value, string! Label) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.Value.get -> int
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.Value.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket
+Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket!
+Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.Deconstruct(out string! PortalId, out string! Ticket) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.Equals(Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.NetBrainPortalTicket(string! PortalId, string! Ticket) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.PortalId.get -> string!
+Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.PortalId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.Ticket.get -> string!
+Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.Ticket.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult
+Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult!
+Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.Logs.get -> System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.Logs.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.NetBrainTafChangeResult() -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.Runbooks.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook!>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.Runbooks.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint
+Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint!
+Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Deconstruct(out int? Step, out string? Description, out string? Result) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Description.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Description.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.NetBrainTafCheckpoint(int? Step, string? Description, string? Result) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Result.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Result.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Step.get -> int?
+Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Step.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis!
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.Id.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.Id.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.Name.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.Name.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.NetBrainTafDiagnosis() -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.Parameters.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter!>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.Parameters.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter!
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.AllowInput.get -> bool?
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.AllowInput.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.CanMultiChoice.get -> bool?
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.CanMultiChoice.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.DataScope.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.DataScope.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.Hint.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.Hint.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.IsMandatory.get -> bool?
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.IsMandatory.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.Name.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.Name.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.NetBrainTafDiagnosisParameter() -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.Prompt.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.Prompt.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisType
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisType.FollowUp = 1 -> Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisType
+Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisType.Primary = 0 -> Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisType
+Community.NetBrain.TriggeredAutomation.NetBrainTafDomain
+Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafDomain!
+Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.DomainId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.DomainId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafDomain? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.NetBrainTafDomain() -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.Scope.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.Scope.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.TenantId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.TenantId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafIncident!
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.DomainId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.DomainId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafIncident? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.IncidentId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.IncidentId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.IncidentPortalUrl.get -> System.Uri?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.IncidentPortalUrl.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.IncidentUrl.get -> System.Uri?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.IncidentUrl.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.NetBrainTafIncident() -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.TaskId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.TaskId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.TenantId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.TenantId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsight
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafInsight!
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.Checkpoints.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint!>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.Checkpoints.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.Conclusion.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.Conclusion.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafInsight? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.FullDiagnosisUrl.get -> System.Uri?
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.KeyFindings.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.KeyFindings.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.NetBrainTafInsight() -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap!
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.Deconstruct(out string? MapId, out string? MapName, out int? MapType) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.MapId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.MapId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.MapName.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.MapName.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.MapType.get -> int?
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.MapType.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.NetBrainTafInsightMap(string? MapId, string? MapName, int? MapType) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult!
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.ChangeResults.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult!>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.ChangeResults.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.DashboardId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.DashboardId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.DashboardName.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.DashboardName.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.DiagnosisId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.DiagnosisId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.DiagnosisName.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.DiagnosisName.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.DiagnosisType.get -> Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisType?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.DiagnosisType.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.Id.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.Id.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.IsHomeIntent.get -> bool?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.IsHomeIntent.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.IsRepeat.get -> bool?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.IsRepeat.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.MapId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.MapId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.MapName.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.MapName.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.Messages.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TriggeredAutomation.NetBrainTafMessage!>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.Messages.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.Name.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.Name.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.NetBrainTafIntentResult() -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.OutputMapId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.OutputMapId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.OutputMapName.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.OutputMapName.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.RepeatInterval.get -> int?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.RepeatInterval.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.ResultId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.ResultId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.ResultTime.get -> System.DateTimeOffset?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.ResultTime.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.RunCount.get -> int?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.RunCount.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafManualKind
+Community.NetBrain.TriggeredAutomation.NetBrainTafManualKind.Diagnosis = 2 -> Community.NetBrain.TriggeredAutomation.NetBrainTafManualKind
+Community.NetBrain.TriggeredAutomation.NetBrainTafManualKind.Map = 1 -> Community.NetBrain.TriggeredAutomation.NetBrainTafManualKind
+Community.NetBrain.TriggeredAutomation.NetBrainTafManualKind.None = 0 -> Community.NetBrain.TriggeredAutomation.NetBrainTafManualKind
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessage
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafMessage!
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.Deconstruct(out Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType? Type, out string? Message) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafMessage? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.Message.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.Message.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.NetBrainTafMessage(Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType? Type, string? Message) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.Type.get -> Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType?
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.Type.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType.Error = 2 -> Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType.Success = 1 -> Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType.Unknown = 0 -> Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafRequest!
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.AccessCode.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.AccessCode.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Category.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Category.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Deconstruct(out System.Text.Json.JsonElement SpecificData) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Domain.get -> Community.NetBrain.TriggeredAutomation.NetBrainTafDomain?
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Domain.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafRequest? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.IncidentId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.IncidentId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.NetBrainTafRequest(System.Text.Json.JsonElement SpecificData) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Source.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Source.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.SpecificData.get -> System.Text.Json.JsonElement
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.SpecificData.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.TaskId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.TaskId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.TicketId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.TicketId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafResult!
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.CurrentTaskIds.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.CurrentTaskIds.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.DomainId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.DomainId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.EndTime.get -> System.DateTimeOffset?
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.EndTime.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafResult? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.Insight.get -> Community.NetBrain.TriggeredAutomation.NetBrainTafInsight?
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.Insight.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.InsightMap.get -> Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap?
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.InsightMap.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.IntentResults.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult!>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.IntentResults.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.IsAITriggered.get -> bool?
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.IsAITriggered.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.NetBrainTafResult() -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.StartTime.get -> System.DateTimeOffset?
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.StartTime.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.Status.get -> Community.NetBrain.TriggeredAutomation.NetBrainTafTaskStatus?
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.Status.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.StatusText.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.StatusText.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.TaskId.get -> string!
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.TaskId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.TenantId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafResult.TenantId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook!
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.DeviceNames.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.DeviceNames.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook? other) -> bool
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.IsPreApproved.get -> bool?
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.IsPreApproved.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.NetBrainTafRunbook() -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.RunbookId.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.RunbookId.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.RunbookName.get -> string?
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.RunbookName.init -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.RunbookUrl.get -> System.Uri?
+Community.NetBrain.TriggeredAutomation.NetBrainTafTaskStatus
+Community.NetBrain.TriggeredAutomation.NetBrainTafTaskStatus.Aborted = 4 -> Community.NetBrain.TriggeredAutomation.NetBrainTafTaskStatus
+Community.NetBrain.TriggeredAutomation.NetBrainTafTaskStatus.Failed = 3 -> Community.NetBrain.TriggeredAutomation.NetBrainTafTaskStatus
+Community.NetBrain.TriggeredAutomation.NetBrainTafTaskStatus.Finished = 2 -> Community.NetBrain.TriggeredAutomation.NetBrainTafTaskStatus
+Community.NetBrain.TriggeredAutomation.NetBrainTafTaskStatus.Pending = 0 -> Community.NetBrain.TriggeredAutomation.NetBrainTafTaskStatus
+Community.NetBrain.TriggeredAutomation.NetBrainTafTaskStatus.Running = 1 -> Community.NetBrain.TriggeredAutomation.NetBrainTafTaskStatus
+Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient
+Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.NetBrainTriggeredAutomationClient() -> void
 Community.NetBrain.Triggers.NetBrainQappParameter
 Community.NetBrain.Triggers.NetBrainQappParameter.<Clone>$() -> Community.NetBrain.Triggers.NetBrainQappParameter!
 Community.NetBrain.Triggers.NetBrainQappParameter.Deconstruct(out string! Name) -> void
@@ -3094,6 +3426,66 @@ override Community.NetBrain.Topology.NetBrainOneIpEntry.ToString() -> string!
 override Community.NetBrain.Topology.NetBrainOneIpQuery.Equals(object? obj) -> bool
 override Community.NetBrain.Topology.NetBrainOneIpQuery.GetHashCode() -> int
 override Community.NetBrain.Topology.NetBrainOneIpQuery.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainIncident.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainIncident.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainIncident.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainTafResult.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainTafResult.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainTafResult.ToString() -> string!
+override Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.Equals(object? obj) -> bool
+override Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.GetHashCode() -> int
+override Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.ToString() -> string!
 override Community.NetBrain.Triggers.NetBrainQappParameter.Equals(object? obj) -> bool
 override Community.NetBrain.Triggers.NetBrainQappParameter.GetHashCode() -> int
 override Community.NetBrain.Triggers.NetBrainQappParameter.ToString() -> string!
@@ -3462,6 +3854,46 @@ static Community.NetBrain.Topology.NetBrainOneIpEntry.operator !=(Community.NetB
 static Community.NetBrain.Topology.NetBrainOneIpEntry.operator ==(Community.NetBrain.Topology.NetBrainOneIpEntry? left, Community.NetBrain.Topology.NetBrainOneIpEntry? right) -> bool
 static Community.NetBrain.Topology.NetBrainOneIpQuery.operator !=(Community.NetBrain.Topology.NetBrainOneIpQuery? left, Community.NetBrain.Topology.NetBrainOneIpQuery? right) -> bool
 static Community.NetBrain.Topology.NetBrainOneIpQuery.operator ==(Community.NetBrain.Topology.NetBrainOneIpQuery? left, Community.NetBrain.Topology.NetBrainOneIpQuery? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainIncident.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainIncident? left, Community.NetBrain.TriggeredAutomation.NetBrainIncident? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainIncident.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainIncident? left, Community.NetBrain.TriggeredAutomation.NetBrainIncident? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource? left, Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource? left, Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory? left, Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory? left, Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainItSystemField? left, Community.NetBrain.TriggeredAutomation.NetBrainItSystemField? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainItSystemField? left, Community.NetBrain.TriggeredAutomation.NetBrainItSystemField? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel? left, Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel? left, Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping? left, Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping? left, Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket? left, Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket? left, Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult? left, Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult? left, Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint? left, Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint? left, Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis? left, Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis? left, Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter? left, Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter? left, Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosisParameter? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainTafDomain? left, Community.NetBrain.TriggeredAutomation.NetBrainTafDomain? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafDomain.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainTafDomain? left, Community.NetBrain.TriggeredAutomation.NetBrainTafDomain? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainTafIncident? left, Community.NetBrain.TriggeredAutomation.NetBrainTafIncident? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafIncident.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainTafIncident? left, Community.NetBrain.TriggeredAutomation.NetBrainTafIncident? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainTafInsight? left, Community.NetBrain.TriggeredAutomation.NetBrainTafInsight? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainTafInsight? left, Community.NetBrain.TriggeredAutomation.NetBrainTafInsight? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap? left, Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap? left, Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult? left, Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult? left, Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainTafMessage? left, Community.NetBrain.TriggeredAutomation.NetBrainTafMessage? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainTafMessage? left, Community.NetBrain.TriggeredAutomation.NetBrainTafMessage? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainTafRequest? left, Community.NetBrain.TriggeredAutomation.NetBrainTafRequest? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainTafRequest? left, Community.NetBrain.TriggeredAutomation.NetBrainTafRequest? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafResult.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainTafResult? left, Community.NetBrain.TriggeredAutomation.NetBrainTafResult? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafResult.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainTafResult? left, Community.NetBrain.TriggeredAutomation.NetBrainTafResult? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook? left, Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook? right) -> bool
+static Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook? left, Community.NetBrain.TriggeredAutomation.NetBrainTafRunbook? right) -> bool
 static Community.NetBrain.Triggers.NetBrainQappParameter.operator !=(Community.NetBrain.Triggers.NetBrainQappParameter? left, Community.NetBrain.Triggers.NetBrainQappParameter? right) -> bool
 static Community.NetBrain.Triggers.NetBrainQappParameter.operator ==(Community.NetBrain.Triggers.NetBrainQappParameter? left, Community.NetBrain.Triggers.NetBrainQappParameter? right) -> bool
 static Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.operator !=(Community.NetBrain.Triggers.NetBrainTriggerAciContextMap? left, Community.NetBrain.Triggers.NetBrainTriggerAciContextMap? right) -> bool
@@ -3637,6 +4069,7 @@ virtual Community.NetBrain.Paths.NetBrainR11PathsClient.EnumerateSavedPathsAsync
 virtual Community.NetBrain.Paths.NetBrainR11PathsClient.GetStatusAsync(string! taskId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Paths.NetBrainPathCalculationStatus>!
 virtual Community.NetBrain.Paths.NetBrainR11PathsClient.RunAndWaitAsync(Community.NetBrain.Paths.NetBrainPathRequest! request, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Paths.NetBrainPathCalculation!>!
 virtual Community.NetBrain.Paths.NetBrainR11PathsClient.WaitAsync(string! taskId, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Paths.NetBrainPathCalculation!>!
+virtual Community.NetBrain.Services.NetBrainR11Service.TriggeredAutomation.get -> Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient!
 virtual Community.NetBrain.Services.NetBrainR12Service.ExternalAuthentication.get -> Community.NetBrain.Users.NetBrainExternalAuthenticationClient!
 virtual Community.NetBrain.Services.NetBrainService.Benchmark.get -> Community.NetBrain.Benchmark.NetBrainBenchmarkClient!
 virtual Community.NetBrain.Services.NetBrainService.ChangeManagement.get -> Community.NetBrain.ChangeManagement.NetBrainChangeManagementClient!
@@ -3704,6 +4137,18 @@ virtual Community.NetBrain.Topology.NetBrainTopologyClient.GetBuildStatusAsync(s
 virtual Community.NetBrain.Topology.NetBrainTopologyClient.GetConnectedSwitchPortAsync(string! ip, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Topology.NetBrainConnectedSwitchPort!>!
 virtual Community.NetBrain.Topology.NetBrainTopologyClient.RunBuildAndWaitAsync(Community.NetBrain.Topology.NetBrainTopologyType topology, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.Topology.NetBrainTopologyClient.StartBuildAsync(Community.NetBrain.Topology.NetBrainTopologyType topology, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+virtual Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.CheckPermissionsAsync(System.Collections.Generic.IEnumerable<string!>! permissions, string? tenantId = null, string? domainId = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<string!, bool>!>!
+virtual Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.GetDiagnosesAsync(Community.NetBrain.TriggeredAutomation.NetBrainTafManualKind kind, Community.NetBrain.TriggeredAutomation.NetBrainTafDomain? domain = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.TriggeredAutomation.NetBrainTafDiagnosis!>!>!
+virtual Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.GetIncidentReportAsync(System.DateTimeOffset? earliest = null, System.DateTimeOffset? latest = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.TriggeredAutomation.NetBrainIncident!>!>!
+virtual Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.GetPortalTicketAsync(string! portalId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket!>!
+virtual Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.GetResultAsync(string! taskId, Community.NetBrain.TriggeredAutomation.NetBrainTafDomain? domain = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.TriggeredAutomation.NetBrainTafResult!>!
+virtual Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.GetResultV2Async(string! taskId, System.Collections.Generic.IEnumerable<string!>? excludeTaskIds = null, Community.NetBrain.TriggeredAutomation.NetBrainTafDomain? domain = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.TriggeredAutomation.NetBrainTafResult!>!
+virtual Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.RunDiagnosisAsync(Community.NetBrain.TriggeredAutomation.NetBrainTafRequest! request, string! incidentTypeName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.TriggeredAutomation.NetBrainTafIncident!>!
+virtual Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.SetDataModelAsync(Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel! model, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.TriggerAsync(Community.NetBrain.TriggeredAutomation.NetBrainTafRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.TriggeredAutomation.NetBrainTafIncident!>!
+virtual Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.TriggerManuallyAsync(Community.NetBrain.TriggeredAutomation.NetBrainTafRequest! request, string! diagnosisId, System.Collections.Generic.IReadOnlyDictionary<string!, string!>? parameters = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.TriggeredAutomation.NetBrainTafIncident!>!
+virtual Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.UpdateIncidentAsync(Community.NetBrain.TriggeredAutomation.NetBrainTafRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.WaitAsync(string! taskId, Community.NetBrain.TriggeredAutomation.NetBrainTafDomain? domain = null, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.TriggeredAutomation.NetBrainTafResult!>!
 virtual Community.NetBrain.Triggers.NetBrainTriggerMap.EqualityContract.get -> System.Type!
 virtual Community.NetBrain.Triggers.NetBrainTriggerMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerMap? other) -> bool
 virtual Community.NetBrain.Triggers.NetBrainTriggerMap.PrintMembers(System.Text.StringBuilder! builder) -> bool

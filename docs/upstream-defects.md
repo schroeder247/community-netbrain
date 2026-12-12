@@ -13,8 +13,8 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Path spelling | 3 | 24 | 18 | high 2, low 1 |
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
 | Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
-| Reviewed: Parameters | 24 | 196 | 18 | high 1, medium 21, low 2 |
-| Reviewed: Response schema | 11 | 72 | 18 | medium 9, low 2 |
+| Reviewed: Parameters | 25 | 209 | 18 | high 1, medium 22, low 2 |
+| Reviewed: Response schema | 12 | 77 | 18 | medium 10, low 2 |
 | Reviewed: Page structure | 4 | 17 | 18 | medium 1, low 3 |
 | Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
 | Reviewed: Repository | 1 | 8 | 18 | medium 1 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2320** | **24391** | | |
+| **Total** | **2322** | **24409** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -720,6 +720,24 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A client built from the table wraps the ticket in a field no example sends; one built from the heading asks for no event; a typed client fails on the number in `mapType`.
 - **SDK handling:** Send the ticket as the body itself, as the examples do; put the event id in the path; read `mapType` as text whatever its JSON type, field names case-insensitively.
 - **Evidence:** `R13/Event Driven Trigger/Create triggered event API.md:32`, `R13/Event Driven Trigger/Create triggered event API.md:122`, `R13/Event Driven Trigger/Create triggered event API.md:150`, `R13/Event Driven Trigger/Get Triggered Event Status API.md:4`, `R13/Event Driven Trigger/Get Triggered Event Status API.md:18`, `R13/Event Driven Trigger/Get Triggered Event Status API.md:67`, `R13/Event Driven Trigger/Get Triggered Event Status API.md:69`, `R13/Event Driven Trigger/Get Triggered Event Status API.md:132`
+
+### NB-API-076: POST /V1/TAF/{Result,ResultV2,ManuallyDiagnosis,Manually,Updated}; POST /V1/portal-auth-ticket; POST /V1/CMDB/Users/checkPermission
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** R10.1–R13
+- **Summary:** The TAF tables put the working domain and task under `options` (Get Trigger Result, Result V2, Get Trigger Diagnosis Definition; Manually Trigger up to R12.3a; Update Incident Message's `category`), while every example, and Auto Trigger's and Run Diagnosis's tables, write `option`. The Incident Portal token and Verify User Permission examples answer status code 0 where their tables promise a status code and the other TAF calls answer 790200. The incident URLs every trigger answers are relative to the server.
+- **Impact:** A client built from those tables sends the task id under a key no example uses; one that accepts only 790200 refuses the token and privilege replies; one that expects absolute URLs fails on the incident links.
+- **SDK handling:** Send `option`, singular, on every TAF call; read status code 0 as success on the token and privilege calls; keep incident URLs as relative URIs.
+- **Evidence:** `R13/TAF (Triggered Automation Framework)/3 - Get Trigger Result API.md:30`, `R13/TAF (Triggered Automation Framework)/3 - Get Trigger Result API.md:125`, `R13/TAF (Triggered Automation Framework)/3b - Get Trigger Result V2 API.md:50`, `R13/TAF (Triggered Automation Framework)/3b - Get Trigger Result V2 API.md:174`, `R13/TAF (Triggered Automation Framework)/4 - Get Trigger Diagnosis Definition API.md:27`, `R13/TAF (Triggered Automation Framework)/4 - Get Trigger Diagnosis Definition API.md:123`, `R13/TAF (Triggered Automation Framework)/6 - Update Incident Message API.md:33`, `R13/TAF (Triggered Automation Framework)/6 - Update Incident Message API.md:119`, `R12.1/TAF (Triggered Automation Framework)/5 - Manually Trigger API.md:28`, `R13/TAF (Triggered Automation Framework)/5 - Manually Trigger API.md:129`, `R13/TAF (Triggered Automation Framework)/7 - Get Temporary Incident Portal Access Token API.md:117`, `R13/TAF (Triggered Automation Framework)/8 - Verify User Permission API.md:124`, `R13/TAF (Triggered Automation Framework)/2 - Auto Trigger API.md:194`
+
+### NB-API-077: POST /V1/CMDB/Incident/list
+
+- **Severity:** medium. **Category:** Response schema.
+- **Releases:** R11.1–R13
+- **Summary:** Export API Triggered Task Report's table lists the incidents' `id` and `name` beside a top-level `statusCode`, while its example answers `StatusCode` 200 (capitalized, no 790200) with the incidents under `result.incidents` and a second `statusCode` 0 inside `result`.
+- **Impact:** A client that reads status codes case-insensitively refuses the reply as status 200; one built from the table finds no incidents.
+- **SDK handling:** Accept a reply without 790200, read only a lowercase `statusCode` as NetBrain's, and take the incidents from `result.incidents` or, failing that, a top-level `incidents`.
+- **Evidence:** `R13/Incident Report/Export API Triggered Task Report.md:75`, `R13/Incident Report/Export API Triggered Task Report.md:78`, `R13/Incident Report/Export API Triggered Task Report.md:86`, `R13/Incident Report/Export API Triggered Task Report.md:88`, `R13/Incident Report/Export API Triggered Task Report.md:148`
 
 ## Mechanical findings
 

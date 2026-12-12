@@ -6,6 +6,7 @@ using Community.NetBrain.NetworkSettings;
 using Community.NetBrain.Paths;
 using Community.NetBrain.Sites;
 using Community.NetBrain.Tenants;
+using Community.NetBrain.TriggeredAutomation;
 using Community.NetBrain.Users;
 
 namespace Community.NetBrain.Services;
@@ -24,6 +25,7 @@ public class NetBrainR11Service : NetBrainService
     private readonly NetBrainR11UsersClient _users;
     private readonly NetBrainR11TenantsClient _tenants;
     private readonly NetBrainR11NetworkSettingsClient _networkSettings;
+    private readonly NetBrainTriggeredAutomationClient _triggeredAutomation;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainR11Service()
@@ -34,6 +36,7 @@ public class NetBrainR11Service : NetBrainService
         _users = null!;
         _tenants = null!;
         _networkSettings = null!;
+        _triggeredAutomation = null!;
     }
 
     internal NetBrainR11Service(NetBrainTransport transport)
@@ -50,6 +53,7 @@ public class NetBrainR11Service : NetBrainService
         _users = new NetBrainR11UsersClient(transport);
         _tenants = version >= NetBrainServiceVersion.R12 ? new NetBrainR12TenantsClient(transport) : new NetBrainR11TenantsClient(transport);
         _networkSettings = version >= NetBrainServiceVersion.R12 ? new NetBrainR12NetworkSettingsClient(transport) : new NetBrainR11NetworkSettingsClient(transport);
+        _triggeredAutomation = new NetBrainTriggeredAutomationClient(transport);
     }
 
     /// <summary>Gets the site calls, with site properties and dynamic search (R11.1a and later).</summary>
@@ -69,4 +73,7 @@ public class NetBrainR11Service : NetBrainService
 
     /// <summary>Gets the network setting calls, with the Telnet/SSH logins listed and the devices that use them (R11.1 and later).</summary>
     public override NetBrainR11NetworkSettingsClient NetworkSettings => _networkSettings;
+
+    /// <summary>Gets the Triggered Automation Framework (TAF) calls: diagnoses triggered from third-party events, their results and incidents.</summary>
+    public virtual NetBrainTriggeredAutomationClient TriggeredAutomation => _triggeredAutomation;
 }

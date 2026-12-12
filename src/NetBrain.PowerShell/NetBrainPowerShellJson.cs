@@ -31,6 +31,28 @@ internal static class NetBrainPowerShellJson
     private static PSObject Object(JsonElement value) =>
         Object(value.EnumerateObject().Select(p => new KeyValuePair<string, JsonElement>(p.Name, p.Value)));
 
+    /// <summary>Reads a hashtable, an object or JSON text as one JSON object; throws <see cref="PSArgumentException"/> naming <paramref name="parameter"/> when it is not one.</summary>
+    public static JsonElement ToJsonObject(object? value, string parameter)
+    {
+        string json = value switch
+        {
+            string text => text,
+            PSObject { BaseObject: string text } => text,
+            var other => ToJson(other),
+        };
+        JsonElement element;
+        try
+        {
+            using JsonDocument document = JsonDocument.Parse(json);
+            element = document.RootElement.Clone();
+        }
+        catch (JsonException e)
+        {
+            throw new PSArgumentException("-" + parameter + " is not JSON: " + e.Message, e);
+        }
+        return element.ValueKind == JsonValueKind.Object ? element : throw new PSArgumentException("-" + parameter + " must be one object, not " + element.ValueKind + ".");
+    }
+
     /// <summary>Writes a PowerShell value (a hashtable, an object, an array) as JSON text for a request body.</summary>
     public static string ToJson(object? value)
     {

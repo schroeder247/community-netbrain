@@ -79,6 +79,17 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   warning), `Remove-NBEvent`, `New-NBTriggeredEvent` (a hashtable, object or JSON ticket) and `Get-NBTriggeredEvent`.
   Reviewed defects NB-API-074 and NB-API-075, 75 in all.
 
+- **Triggered Automation Framework and the API Triggered Task Report** (R10.1 and later):
+  `NetBrainR11Service.TriggeredAutomation` triggers diagnoses from third-party events by incident type, by hand with a
+  Triggered Diagnosis definition's parameters, or by running an incident type's diagnosis directly; reads a task's first
+  results, and from R11.1b its full results (repeat runs, follow-ups, Change Management runbooks, NetBrain's AI summary)
+  a page of new tasks at a time; `WaitAsync` follows a task to the end; posts messages to incidents, creates IT System data
+  models, checks the user's privileges, answers Incident Portal tokens (left out of `ToString`) and, from R11.1, the
+  incidents API triggers made. Cmdlets `Start-NBTriggeredDiagnosis` (`-Wait`), `Get-NBTriggeredDiagnosisResult`,
+  `Get-NBTriggeredDiagnosisDefinition`, `Update-NBIncident`, `Set-NBItSystemDataModel`, `Test-NBPermission`,
+  `Get-NBIncidentPortalTicket` and `Get-NBIncidentReport`. Reviewed defects NB-API-076 (`options` against `option`,
+  status code 0) and NB-API-077 (the report's reply), 77 in all.
+
 ### Changed
 
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
@@ -136,6 +147,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
 - The 8.x family's License Node Information (another shape in each release),
-  change analysis, TAF and the R12+ areas (AAM, ADT, TAF Lite) are reachable through
+  change analysis and the R12+ areas (AAM, ADT, TAF Lite) are reachable through
   `SendAsync`/`Invoke-NBApi` but not typed yet.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

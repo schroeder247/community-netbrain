@@ -53,6 +53,8 @@
         'Get-NBDomainLicenseUsage',
         'Get-NBEvent',
         'Get-NBExternalAuthentication',
+        'Get-NBIncidentPortalTicket',
+        'Get-NBIncidentReport',
         'Get-NBInterface',
         'Get-NBLicenseTemplate',
         'Get-NBNeighbor',
@@ -69,6 +71,8 @@
         'Get-NBSystemLicense',
         'Get-NBTenant',
         'Get-NBTopologyBuildStatus',
+        'Get-NBTriggeredDiagnosisDefinition',
+        'Get-NBTriggeredDiagnosisResult',
         'Get-NBTriggeredEvent',
         'Get-NBUser',
         'Get-NBUserUsageReport',
@@ -128,6 +132,7 @@
         'Set-NBEvent',
         'Set-NBExternalAuthentication',
         'Set-NBInterfaceAttribute',
+        'Set-NBItSystemDataModel',
         'Set-NBNetworkSetting',
         'Set-NBRole',
         'Set-NBSiteDevice',
@@ -142,8 +147,11 @@
         'Start-NBDiscoveryTask',
         'Start-NBPathCalculation',
         'Start-NBTopologyBuild',
+        'Start-NBTriggeredDiagnosis',
         'Stop-NBPathCalculation',
-        'Sync-NBExternalUser'
+        'Sync-NBExternalUser',
+        'Test-NBPermission',
+        'Update-NBIncident'
     )
     AliasesToExport      = @(
         'Get-NBConnectedSwitchPort',

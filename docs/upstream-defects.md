@@ -10,15 +10,15 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 |---|--:|--:|--:|---|
 | Reviewed: Error model | 1 | 6 | 18 | high 1 |
 | Reviewed: Authentication | 2 | 11 | 18 | high 1, medium 1 |
-| Reviewed: Path spelling | 2 | 9 | 18 | high 1, low 1 |
+| Reviewed: Path spelling | 3 | 24 | 18 | high 2, low 1 |
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
 | Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
 | Reviewed: Parameters | 23 | 188 | 18 | high 1, medium 20, low 2 |
-| Reviewed: Response schema | 9 | 57 | 18 | medium 7, low 2 |
+| Reviewed: Response schema | 10 | 64 | 18 | medium 8, low 2 |
 | Reviewed: Page structure | 4 | 17 | 18 | medium 1, low 3 |
 | Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
 | Reviewed: Repository | 1 | 8 | 18 | medium 1 |
-| Reviewed: Examples | 6 | 45 | 18 | medium 4, low 2 |
+| Reviewed: Examples | 7 | 48 | 18 | medium 4, low 3 |
 | HEADING-URL | 24 | 281 | 18 | medium 24 |
 | PATH-TYPO | 6 | 44 | 18 | high 5, low 1 |
 | URL-MALFORMED | 84 | 660 | 18 | medium 14, low 70 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2315** | **24350** | | |
+| **Total** | **2318** | **24375** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -675,6 +675,33 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A client built from the tables reads no tune state from the example reply and types the task id wrongly; the cURL example's strings may or may not be taken as Booleans.
 - **SDK handling:** Send the checks camelCase as JSON Booleans and `begin`/`count` lowercase; read `TuneState` as one object, field names case-insensitively.
 - **Evidence:** `R13/Tune Devices Access API Design/Create Tune Devices Access Task ID API.md:30`, `R13/Tune Devices Access API Design/Create Tune Devices Access Task ID API.md:41`, `R13/Tune Devices Access API Design/Create Tune Devices Access Task ID API.md:149`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:30`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:31`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:59`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:68`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:86`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:87`, `R13/Tune Devices Access API Design/Get Tune Devices Access Task Result API.md:160`
+
+### NB-API-071: POST/GET/PUT/DELETE /V1/CM/Tasks/ScheduleTask
+
+- **Severity:** high. **Category:** Path spelling.
+- **Releases:** V8.02–R13
+- **Summary:** Each scheduled task page spells its path up to three ways: the heading, URL line and cURL example mix `/V1/CMDB/CM/Tasks/ScheduledTask`, `/V1/CM/Tasks/ScheduledTask` and `/V1/CM/Tasks/ScheduleTask`, while every Python example calls `/V1/CM/Tasks/ScheduleTask`. The runbook key is `Runbook_id` in the tables and request bodies, `runbook_Id` in the Get and Delete examples' query, and the Get cURL example and Update URL line put it in the path instead. The table asks for UTC times such as `2020-01-17T20:06:00.000Z`; the cURL example sends `2020/01/15`, and the Get example answers dates in that form.
+- **Impact:** A client built from the headings or URL lines may call a path the server does not answer; the key's case and place and the time format each have two documented forms.
+- **SDK handling:** Call `/V1/CM/Tasks/ScheduleTask`, as every Python example does, and on HTTP 404 retry once at `/V1/CMDB/CM/Tasks/ScheduledTask` (event 1800); send `Runbook_id` in bodies and `runbook_Id` in queries, times as UTC `yyyy-MM-ddTHH:mm:ss.fffZ`, and keep the reply's times as the strings the server sends.
+- **Evidence:** `R13/Change Management/CM Scheduling/Create Change Management Scheduled Task REST API.md:4`, `R13/Change Management/CM Scheduling/Create Change Management Scheduled Task REST API.md:48`, `R13/Change Management/CM Scheduling/Create Change Management Scheduled Task REST API.md:120`, `R13/Change Management/CM Scheduling/Create Change Management Scheduled Task REST API.md:125`, `R13/Change Management/CM Scheduling/Create Change Management Scheduled Task REST API.md:169`, `R13/Change Management/CM Scheduling/Get Change Management Scheduled Task REST API.md:4`, `R13/Change Management/CM Scheduling/Get Change Management Scheduled Task REST API.md:24`, `R13/Change Management/CM Scheduling/Get Change Management Scheduled Task REST API.md:100`, `R13/Change Management/CM Scheduling/Get Change Management Scheduled Task REST API.md:126`, `R13/Change Management/CM Scheduling/Get Change Management Scheduled Task REST API.md:128`, `R13/Change Management/CM Scheduling/Get Change Management Scheduled Task REST API.md:154`, `R13/Change Management/CM Scheduling/Update Change Management Scheduled Task API.md:27`, `R13/Change Management/CM Scheduling/Delete Change Management Scheduled Task API.md:4`, `R13/Change Management/CM Scheduling/Delete Change Management Scheduled Task API.md:26`, `R13/Change Management/CM Scheduling/Delete Change Management Scheduled Task API.md:143`
+
+### NB-API-072: POST /V1/CM/Binding
+
+- **Severity:** low. **Category:** Examples.
+- **Releases:** all
+- **Summary:** The Binding Runbook page's reply example answers status code 0, where its table and Python example answer 790200 for success.
+- **Impact:** A client that accepts only 790200 may report a successful binding as failed.
+- **SDK handling:** Read 0 and 790200 alike as success on Binding and Change State.
+- **Evidence:** `R13/Change Management/_CM Approval Process - Binding Runbook.md:64`, `R13/Change Management/_CM Approval Process - Binding Runbook.md:71`, `R13/Change Management/_CM Approval Process - Binding Runbook.md:115`
+
+### NB-API-073: POST /V3/CM; GET /V3/CM/Status/{taskId}
+
+- **Severity:** medium. **Category:** Response schema.
+- **Releases:** R12.3–R13
+- **Summary:** Create Change Management Task's table types `configlet`, `configletTemplate`, `rollback` and `rollbackTemplate` as arrays (and writes one as `defineChangeNodesconfigletTemplate`), while both examples send each as one string. The execution status table calls `executionSummary` a list of objects, while the example answers one object whose counts are numbers.
+- **Impact:** A client built from the tables sends scripts in a shape the examples never show and reads no summary from the example reply.
+- **SDK handling:** Send each script as one string, as the examples do; read `executionSummary` as an object or a one-item list, its counts as Booleans (non-zero is true).
+- **Evidence:** `R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:34`, `R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:35`, `R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:37`, `R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:165`, `R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:211`, `R13/Change Management/CM On-Demand Execution/Get Change Management Task Execution Status.md:58`, `R13/Change Management/CM On-Demand Execution/Get Change Management Task Execution Status.md:90`
 
 ## Mechanical findings
 

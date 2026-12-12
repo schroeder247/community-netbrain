@@ -34,7 +34,7 @@ public class NetBrainR12TenantsClient : NetBrainR11TenantsClient
     public virtual async Task<IReadOnlyList<NetBrainDomainLicenseUsage>> GetDomainLicenseUsageAsync(string? tenantId = null, string? domainId = null, CancellationToken cancellationToken = default)
     {
         NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/Domains/LicenseUsageSummary").Query("tenantId", tenantId).Query("domainId", domainId);
-        DomainLicenseUsageEnvelope reply = await SendLenientAsync(request, TenantsJsonContext.Default.DomainLicenseUsageEnvelope, cancellationToken).ConfigureAwait(false);
+        DomainLicenseUsageEnvelope reply = await Transport.SendLenientAsync(request, TenantsJsonContext.Default.DomainLicenseUsageEnvelope, cancellationToken).ConfigureAwait(false);
         return reply.Data ?? [];
     }
 }

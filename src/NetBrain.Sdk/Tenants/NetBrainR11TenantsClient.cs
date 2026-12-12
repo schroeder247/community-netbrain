@@ -1,7 +1,5 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
-using System.Text.Json;
-using System.Text.Json.Serialization.Metadata;
 using Community.NetBrain.Http;
 using Community.NetBrain.Http.Wire;
 
@@ -80,17 +78,6 @@ public class NetBrainR11TenantsClient : NetBrainTenantsClient
             TenantsJsonContext.Default.SharedResourcesEnvelope, static reply => (IReadOnlyList<NetBrainSharedAutomationResource>)(reply.Resources ?? []), cancellationToken);
     }
 
-    /// <summary>
-    /// Sends a call whose reply NetBrain's example gives with status code 0 or 790200 and reads it as
-    /// <typeparamref name="TEnvelope"/>; any other status code is a refusal (docs/upstream-defects.md, NB-API-063).
-    /// </summary>
-    private protected async Task<TEnvelope> SendLenientAsync<TEnvelope>(NetBrainRequest request, JsonTypeInfo<TEnvelope> envelope, CancellationToken cancellationToken)
-        where TEnvelope : NetBrainEnvelope
-    {
-        JsonElement reply = await Transport.SendRawAsync(request, cancellationToken).ConfigureAwait(false);
-        return reply.Deserialize(envelope) ?? throw new InvalidDataException("NetBrain answered " + request.Method.Method + " " + request.Template + " with an empty body.");
-    }
-
     private async Task<NetBrainLicenseInfo> GetLicenseAsync(NetBrainRequest request, CancellationToken cancellationToken) =>
-        (await SendLenientAsync(request, TenantsJsonContext.Default.LicenseInfoEnvelope, cancellationToken).ConfigureAwait(false)).LicenseInfo ?? new NetBrainLicenseInfo();
+        (await Transport.SendLenientAsync(request, TenantsJsonContext.Default.LicenseInfoEnvelope, cancellationToken).ConfigureAwait(false)).LicenseInfo ?? new NetBrainLicenseInfo();
 }

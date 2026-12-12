@@ -1723,6 +1723,86 @@
    ],
    "impact": "A client built from the tables reads no tune state from the example reply and types the task id wrongly; the cURL example's strings may or may not be taken as Booleans.",
    "sdkHandling": "Send the checks camelCase as JSON Booleans and `begin`/`count` lowercase; read `TuneState` as one object, field names case-insensitively."
+  },
+  {
+   "id": "NB-API-071",
+   "category": "Path spelling",
+   "severity": "high",
+   "versions": [
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "POST/GET/PUT/DELETE /V1/CM/Tasks/ScheduleTask",
+   "summary": "Each scheduled task page spells its path up to three ways: the heading, URL line and cURL example mix `/V1/CMDB/CM/Tasks/ScheduledTask`, `/V1/CM/Tasks/ScheduledTask` and `/V1/CM/Tasks/ScheduleTask`, while every Python example calls `/V1/CM/Tasks/ScheduleTask`. The runbook key is `Runbook_id` in the tables and request bodies, `runbook_Id` in the Get and Delete examples' query, and the Get cURL example and Update URL line put it in the path instead. The table asks for UTC times such as `2020-01-17T20:06:00.000Z`; the cURL example sends `2020/01/15`, and the Get example answers dates in that form.",
+   "evidence": [
+    "R13/Change Management/CM Scheduling/Create Change Management Scheduled Task REST API.md:4",
+    "R13/Change Management/CM Scheduling/Create Change Management Scheduled Task REST API.md:48",
+    "R13/Change Management/CM Scheduling/Create Change Management Scheduled Task REST API.md:120",
+    "R13/Change Management/CM Scheduling/Create Change Management Scheduled Task REST API.md:125",
+    "R13/Change Management/CM Scheduling/Create Change Management Scheduled Task REST API.md:169",
+    "R13/Change Management/CM Scheduling/Get Change Management Scheduled Task REST API.md:4",
+    "R13/Change Management/CM Scheduling/Get Change Management Scheduled Task REST API.md:24",
+    "R13/Change Management/CM Scheduling/Get Change Management Scheduled Task REST API.md:100",
+    "R13/Change Management/CM Scheduling/Get Change Management Scheduled Task REST API.md:126",
+    "R13/Change Management/CM Scheduling/Get Change Management Scheduled Task REST API.md:128",
+    "R13/Change Management/CM Scheduling/Get Change Management Scheduled Task REST API.md:154",
+    "R13/Change Management/CM Scheduling/Update Change Management Scheduled Task API.md:27",
+    "R13/Change Management/CM Scheduling/Delete Change Management Scheduled Task API.md:4",
+    "R13/Change Management/CM Scheduling/Delete Change Management Scheduled Task API.md:26",
+    "R13/Change Management/CM Scheduling/Delete Change Management Scheduled Task API.md:143"
+   ],
+   "impact": "A client built from the headings or URL lines may call a path the server does not answer; the key's case and place and the time format each have two documented forms.",
+   "sdkHandling": "Call `/V1/CM/Tasks/ScheduleTask`, as every Python example does, and on HTTP 404 retry once at `/V1/CMDB/CM/Tasks/ScheduledTask` (event 1800); send `Runbook_id` in bodies and `runbook_Id` in queries, times as UTC `yyyy-MM-ddTHH:mm:ss.fffZ`, and keep the reply's times as the strings the server sends."
+  },
+  {
+   "id": "NB-API-072",
+   "category": "Examples",
+   "severity": "low",
+   "versions": "all",
+   "endpoint": "POST /V1/CM/Binding",
+   "summary": "The Binding Runbook page's reply example answers status code 0, where its table and Python example answer 790200 for success.",
+   "evidence": [
+    "R13/Change Management/_CM Approval Process - Binding Runbook.md:64",
+    "R13/Change Management/_CM Approval Process - Binding Runbook.md:71",
+    "R13/Change Management/_CM Approval Process - Binding Runbook.md:115"
+   ],
+   "impact": "A client that accepts only 790200 may report a successful binding as failed.",
+   "sdkHandling": "Read 0 and 790200 alike as success on Binding and Change State."
+  },
+  {
+   "id": "NB-API-073",
+   "category": "Response schema",
+   "severity": "medium",
+   "versions": [
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "POST /V3/CM; GET /V3/CM/Status/{taskId}",
+   "summary": "Create Change Management Task's table types `configlet`, `configletTemplate`, `rollback` and `rollbackTemplate` as arrays (and writes one as `defineChangeNodesconfigletTemplate`), while both examples send each as one string. The execution status table calls `executionSummary` a list of objects, while the example answers one object whose counts are numbers.",
+   "evidence": [
+    "R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:34",
+    "R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:35",
+    "R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:37",
+    "R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:165",
+    "R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:211",
+    "R13/Change Management/CM On-Demand Execution/Get Change Management Task Execution Status.md:58",
+    "R13/Change Management/CM On-Demand Execution/Get Change Management Task Execution Status.md:90"
+   ],
+   "impact": "A client built from the tables sends scripts in a shape the examples never show and reads no summary from the example reply.",
+   "sdkHandling": "Send each script as one string, as the examples do; read `executionSummary` as an object or a one-item list, its counts as Booleans (non-zero is true)."
   }
  ]
 }

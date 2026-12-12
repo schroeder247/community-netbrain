@@ -100,6 +100,17 @@ internal sealed class NetBrainTransport
     public Task<JsonElement> SendRawAsync(NetBrainRequest request, CancellationToken cancellationToken) =>
         SendAuthenticatedAsync(request, SendRawOnceAsync, cancellationToken);
 
+    /// <summary>
+    /// Sends a call whose reply NetBrain's examples give with status code 0 as well as 790200, and reads it as
+    /// <typeparamref name="TEnvelope"/>; any other status code is still a refusal (docs/upstream-defects.md, NB-API-063).
+    /// </summary>
+    public async Task<TEnvelope> SendLenientAsync<TEnvelope>(NetBrainRequest request, JsonTypeInfo<TEnvelope> envelope, CancellationToken cancellationToken)
+        where TEnvelope : NetBrainEnvelope
+    {
+        JsonElement reply = await SendRawAsync(request, cancellationToken).ConfigureAwait(false);
+        return reply.Deserialize(envelope) ?? throw new InvalidDataException("NetBrain answered " + request.Method.Method + " " + request.Template + " with an empty body.");
+    }
+
     /// <summary>Changes the working tenant and domain: on the current session now, and on every later sign-in.</summary>
     public async Task SetWorkingDomainAsync(string tenantId, string? domainId, CancellationToken cancellationToken)
     {

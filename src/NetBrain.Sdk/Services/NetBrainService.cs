@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Community.NetBrain.Benchmark;
 using Community.NetBrain.Catalog;
+using Community.NetBrain.ChangeManagement;
 using Community.NetBrain.DeviceGroups;
 using Community.NetBrain.DeviceSettings;
 using Community.NetBrain.DeviceTuning;
@@ -50,6 +51,7 @@ public class NetBrainService
     private readonly NetBrainSharedDeviceSettingsClient _sharedDeviceSettings;
     private readonly NetBrainNetworkSettingsClient _networkSettings;
     private readonly NetBrainDeviceTuningClient _deviceTuning;
+    private readonly NetBrainChangeManagementClient _changeManagement;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainService()
@@ -72,6 +74,7 @@ public class NetBrainService
         _sharedDeviceSettings = null!;
         _networkSettings = null!;
         _deviceTuning = null!;
+        _changeManagement = null!;
     }
 
     private protected NetBrainService(NetBrainTransport transport, NetBrainServiceVersion version)
@@ -96,6 +99,7 @@ public class NetBrainService
         _sharedDeviceSettings = new NetBrainSharedDeviceSettingsClient(transport);
         _networkSettings = new NetBrainNetworkSettingsClient(transport);
         _deviceTuning = new NetBrainDeviceTuningClient(transport);
+        _changeManagement = version >= NetBrainServiceVersion.R12 ? new NetBrainR12ChangeManagementClient(transport) : new NetBrainChangeManagementClient(transport);
     }
 
     /// <summary>Gets the release family this service talks to.</summary>
@@ -154,6 +158,9 @@ public class NetBrainService
 
     /// <summary>Gets the calls that tune devices' access: have NetBrain try reaching them, and answer how each went.</summary>
     public virtual NetBrainDeviceTuningClient DeviceTuning => _deviceTuning;
+
+    /// <summary>Gets the Change Management calls: tickets bound and approved, and scheduled tasks.</summary>
+    public virtual NetBrainChangeManagementClient ChangeManagement => _changeManagement;
 
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This service was made for a mock; override the members the test uses.");

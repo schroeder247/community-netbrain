@@ -62,6 +62,15 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   it to the end; the SNMP community string a result carries is left out of `ToString`. Cmdlets `Start-NBDeviceTune`
   (piped devices in one task, `-Check`, `-Wait`) and `Get-NBDeviceTuneResult`. Reviewed defect NB-API-070, 70 in all.
 
+- **Change Management**: `NetBrainService.ChangeManagement` binds a runbook to an ITSM ticket (answering the runbook's
+  URL), passes on the ticket's approval state, and from 8.02 schedules an approved runbook and reads, moves and deletes
+  its scheduled task, by runbook or by ticket, in UTC; `NetBrainR12Service.ChangeManagement` (R12.3 and later) creates a
+  change task from configlets or script templates with its template variables, executes it with an optional time to
+  live, reads the execution of each Define Change node, and `ExecuteAndWaitAsync` follows it to the end. Cmdlets
+  `Connect-NBChangeTicket`, `Set-NBChangeApproval`, `New-`, `Get-`, `Set-` and `Remove-NBChangeSchedule`, `New-`,
+  `Start-`, `Get-` and `Remove-NBChangeTask` and `Get-NBChangeTaskExecution`. Reviewed defects NB-API-071 (the
+  scheduled task path spelled three ways on each page), NB-API-072 and NB-API-073, 73 in all.
+
 ### Changed
 
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
@@ -119,6 +128,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
 - The 8.x family's License Node Information (another shape in each release),
-  change management, change analysis, TAF and the R12+ areas (AAM, ADT, TAF Lite) are reachable through
+  change analysis, TAF and the R12+ areas (AAM, ADT, TAF Lite) are reachable through
   `SendAsync`/`Invoke-NBApi` but not typed yet.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

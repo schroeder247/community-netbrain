@@ -1812,6 +1812,168 @@ Community.NetBrain.Sites.NetBrainSiteType
 Community.NetBrain.Sites.NetBrainSiteType.Container = 1 -> Community.NetBrain.Sites.NetBrainSiteType
 Community.NetBrain.Sites.NetBrainSiteType.Leaf = 2 -> Community.NetBrain.Sites.NetBrainSiteType
 Community.NetBrain.Sites.NetBrainSiteType.Root = 0 -> Community.NetBrain.Sites.NetBrainSiteType
+Community.NetBrain.TafLite.NetBrainAdtColumn
+Community.NetBrain.TafLite.NetBrainAdtColumn.<Clone>$() -> Community.NetBrain.TafLite.NetBrainAdtColumn!
+Community.NetBrain.TafLite.NetBrainAdtColumn.Deconstruct(out string? Name, out string? Type) -> void
+Community.NetBrain.TafLite.NetBrainAdtColumn.Equals(Community.NetBrain.TafLite.NetBrainAdtColumn? other) -> bool
+Community.NetBrain.TafLite.NetBrainAdtColumn.Name.get -> string?
+Community.NetBrain.TafLite.NetBrainAdtColumn.Name.init -> void
+Community.NetBrain.TafLite.NetBrainAdtColumn.NetBrainAdtColumn(string? Name, string? Type) -> void
+Community.NetBrain.TafLite.NetBrainAdtColumn.Type.get -> string?
+Community.NetBrain.TafLite.NetBrainAdtColumn.Type.init -> void
+Community.NetBrain.TafLite.NetBrainAdtData
+Community.NetBrain.TafLite.NetBrainAdtData.<Clone>$() -> Community.NetBrain.TafLite.NetBrainAdtData!
+Community.NetBrain.TafLite.NetBrainAdtData.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.TafLite.NetBrainAdtData.AdtName.get -> string?
+Community.NetBrain.TafLite.NetBrainAdtData.AdtName.init -> void
+Community.NetBrain.TafLite.NetBrainAdtData.Columns.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TafLite.NetBrainAdtColumn!>!
+Community.NetBrain.TafLite.NetBrainAdtData.Columns.init -> void
+Community.NetBrain.TafLite.NetBrainAdtData.Equals(Community.NetBrain.TafLite.NetBrainAdtData? other) -> bool
+Community.NetBrain.TafLite.NetBrainAdtData.GetRow(int index) -> System.Collections.Generic.IReadOnlyList<System.Collections.Generic.KeyValuePair<string!, System.Text.Json.JsonElement>>!
+Community.NetBrain.TafLite.NetBrainAdtData.NetBrainAdtData() -> void
+Community.NetBrain.TafLite.NetBrainAdtData.Rows.get -> System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>!>!
+Community.NetBrain.TafLite.NetBrainAdtData.Rows.init -> void
+Community.NetBrain.TafLite.NetBrainAdtData.Summary.get -> string?
+Community.NetBrain.TafLite.NetBrainAdtData.Summary.init -> void
+Community.NetBrain.TafLite.NetBrainAdtQuery
+Community.NetBrain.TafLite.NetBrainAdtQuery.<Clone>$() -> Community.NetBrain.TafLite.NetBrainAdtQuery!
+Community.NetBrain.TafLite.NetBrainAdtQuery.AutoRefresh.get -> bool?
+Community.NetBrain.TafLite.NetBrainAdtQuery.AutoRefresh.init -> void
+Community.NetBrain.TafLite.NetBrainAdtQuery.Columns.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.TafLite.NetBrainAdtQuery.Columns.init -> void
+Community.NetBrain.TafLite.NetBrainAdtQuery.Deconstruct(out string! Endpoint, out string! PassKey) -> void
+Community.NetBrain.TafLite.NetBrainAdtQuery.Endpoint.get -> string!
+Community.NetBrain.TafLite.NetBrainAdtQuery.Endpoint.init -> void
+Community.NetBrain.TafLite.NetBrainAdtQuery.Equals(Community.NetBrain.TafLite.NetBrainAdtQuery? other) -> bool
+Community.NetBrain.TafLite.NetBrainAdtQuery.FilterDevices.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.TafLite.NetBrainAdtQuery.FilterDevices.init -> void
+Community.NetBrain.TafLite.NetBrainAdtQuery.NetBrainAdtQuery(string! Endpoint, string! PassKey) -> void
+Community.NetBrain.TafLite.NetBrainAdtQuery.PageNumber.get -> int?
+Community.NetBrain.TafLite.NetBrainAdtQuery.PageNumber.init -> void
+Community.NetBrain.TafLite.NetBrainAdtQuery.PageSize.get -> int?
+Community.NetBrain.TafLite.NetBrainAdtQuery.PageSize.init -> void
+Community.NetBrain.TafLite.NetBrainAdtQuery.PassKey.get -> string!
+Community.NetBrain.TafLite.NetBrainAdtQuery.PassKey.init -> void
+Community.NetBrain.TafLite.NetBrainAdtQuery.RowFilter.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Community.NetBrain.TafLite.NetBrainAdtQuery.RowFilter.init -> void
+Community.NetBrain.TafLite.NetBrainIntentCsv
+Community.NetBrain.TafLite.NetBrainIntentCsv.<Clone>$() -> Community.NetBrain.TafLite.NetBrainIntentCsv!
+Community.NetBrain.TafLite.NetBrainIntentCsv.Csv.get -> string?
+Community.NetBrain.TafLite.NetBrainIntentCsv.Csv.init -> void
+Community.NetBrain.TafLite.NetBrainIntentCsv.Deconstruct(out string? FileName, out string? Csv) -> void
+Community.NetBrain.TafLite.NetBrainIntentCsv.Equals(Community.NetBrain.TafLite.NetBrainIntentCsv? other) -> bool
+Community.NetBrain.TafLite.NetBrainIntentCsv.FileName.get -> string?
+Community.NetBrain.TafLite.NetBrainIntentCsv.FileName.init -> void
+Community.NetBrain.TafLite.NetBrainIntentCsv.NetBrainIntentCsv(string? FileName, string? Csv) -> void
+Community.NetBrain.TafLite.NetBrainIntentMap
+Community.NetBrain.TafLite.NetBrainIntentMap.<Clone>$() -> Community.NetBrain.TafLite.NetBrainIntentMap!
+Community.NetBrain.TafLite.NetBrainIntentMap.Deconstruct(out string? Id, out string? Name, out System.Uri? Url, out string? Type) -> void
+Community.NetBrain.TafLite.NetBrainIntentMap.Equals(Community.NetBrain.TafLite.NetBrainIntentMap? other) -> bool
+Community.NetBrain.TafLite.NetBrainIntentMap.Id.get -> string?
+Community.NetBrain.TafLite.NetBrainIntentMap.Id.init -> void
+Community.NetBrain.TafLite.NetBrainIntentMap.Name.get -> string?
+Community.NetBrain.TafLite.NetBrainIntentMap.Name.init -> void
+Community.NetBrain.TafLite.NetBrainIntentMap.NetBrainIntentMap(string? Id, string? Name, System.Uri? Url, string? Type) -> void
+Community.NetBrain.TafLite.NetBrainIntentMap.Type.get -> string?
+Community.NetBrain.TafLite.NetBrainIntentMap.Type.init -> void
+Community.NetBrain.TafLite.NetBrainIntentMap.Url.get -> System.Uri?
+Community.NetBrain.TafLite.NetBrainIntentMap.Url.init -> void
+Community.NetBrain.TafLite.NetBrainIntentOutput
+Community.NetBrain.TafLite.NetBrainIntentOutput.All = 0 -> Community.NetBrain.TafLite.NetBrainIntentOutput
+Community.NetBrain.TafLite.NetBrainIntentOutput.Csv = 3 -> Community.NetBrain.TafLite.NetBrainIntentOutput
+Community.NetBrain.TafLite.NetBrainIntentOutput.Maps = 4 -> Community.NetBrain.TafLite.NetBrainIntentOutput
+Community.NetBrain.TafLite.NetBrainIntentOutput.RawData = 1 -> Community.NetBrain.TafLite.NetBrainIntentOutput
+Community.NetBrain.TafLite.NetBrainIntentOutput.StatusCodes = 2 -> Community.NetBrain.TafLite.NetBrainIntentOutput
+Community.NetBrain.TafLite.NetBrainIntentRawData
+Community.NetBrain.TafLite.NetBrainIntentRawData.<Clone>$() -> Community.NetBrain.TafLite.NetBrainIntentRawData!
+Community.NetBrain.TafLite.NetBrainIntentRawData.Command.get -> string?
+Community.NetBrain.TafLite.NetBrainIntentRawData.Command.init -> void
+Community.NetBrain.TafLite.NetBrainIntentRawData.Deconstruct(out string? DeviceName, out string? Command, out string? RawData) -> void
+Community.NetBrain.TafLite.NetBrainIntentRawData.DeviceName.get -> string?
+Community.NetBrain.TafLite.NetBrainIntentRawData.DeviceName.init -> void
+Community.NetBrain.TafLite.NetBrainIntentRawData.Equals(Community.NetBrain.TafLite.NetBrainIntentRawData? other) -> bool
+Community.NetBrain.TafLite.NetBrainIntentRawData.NetBrainIntentRawData(string? DeviceName, string? Command, string? RawData) -> void
+Community.NetBrain.TafLite.NetBrainIntentRawData.RawData.get -> string?
+Community.NetBrain.TafLite.NetBrainIntentRawData.RawData.init -> void
+Community.NetBrain.TafLite.NetBrainIntentResult
+Community.NetBrain.TafLite.NetBrainIntentResult.<Clone>$() -> Community.NetBrain.TafLite.NetBrainIntentResult!
+Community.NetBrain.TafLite.NetBrainIntentResult.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.TafLite.NetBrainIntentResult.Csvs.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TafLite.NetBrainIntentCsv!>!
+Community.NetBrain.TafLite.NetBrainIntentResult.Csvs.init -> void
+Community.NetBrain.TafLite.NetBrainIntentResult.DownloadTicketId.get -> string?
+Community.NetBrain.TafLite.NetBrainIntentResult.DownloadTicketId.init -> void
+Community.NetBrain.TafLite.NetBrainIntentResult.Equals(Community.NetBrain.TafLite.NetBrainIntentResult? other) -> bool
+Community.NetBrain.TafLite.NetBrainIntentResult.IntentId.get -> string?
+Community.NetBrain.TafLite.NetBrainIntentResult.IntentId.init -> void
+Community.NetBrain.TafLite.NetBrainIntentResult.IntentName.get -> string?
+Community.NetBrain.TafLite.NetBrainIntentResult.IntentName.init -> void
+Community.NetBrain.TafLite.NetBrainIntentResult.Maps.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TafLite.NetBrainIntentMap!>!
+Community.NetBrain.TafLite.NetBrainIntentResult.Maps.init -> void
+Community.NetBrain.TafLite.NetBrainIntentResult.NetBrainIntentResult() -> void
+Community.NetBrain.TafLite.NetBrainIntentResult.RawData.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TafLite.NetBrainIntentRawData!>!
+Community.NetBrain.TafLite.NetBrainIntentResult.RawData.init -> void
+Community.NetBrain.TafLite.NetBrainIntentResult.ResultId.get -> string?
+Community.NetBrain.TafLite.NetBrainIntentResult.ResultId.init -> void
+Community.NetBrain.TafLite.NetBrainIntentResult.StatusCodes.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.TafLite.NetBrainIntentResult.StatusCodes.init -> void
+Community.NetBrain.TafLite.NetBrainIntentResult.TimePoint.get -> System.DateTimeOffset?
+Community.NetBrain.TafLite.NetBrainIntentResult.TimePoint.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteClient
+Community.NetBrain.TafLite.NetBrainTafLiteClient.NetBrainTafLiteClient() -> void
+Community.NetBrain.TafLite.NetBrainTafLiteDataSource
+Community.NetBrain.TafLite.NetBrainTafLiteDataSource.Baseline = 1 -> Community.NetBrain.TafLite.NetBrainTafLiteDataSource
+Community.NetBrain.TafLite.NetBrainTafLiteDataSource.Live = 0 -> Community.NetBrain.TafLite.NetBrainTafLiteDataSource
+Community.NetBrain.TafLite.NetBrainTafLiteIntent
+Community.NetBrain.TafLite.NetBrainTafLiteIntent.<Clone>$() -> Community.NetBrain.TafLite.NetBrainTafLiteIntent!
+Community.NetBrain.TafLite.NetBrainTafLiteIntent.Deconstruct(out string? Id, out string? Name, out string? ResultId, out bool? HasAlert) -> void
+Community.NetBrain.TafLite.NetBrainTafLiteIntent.Equals(Community.NetBrain.TafLite.NetBrainTafLiteIntent? other) -> bool
+Community.NetBrain.TafLite.NetBrainTafLiteIntent.HasAlert.get -> bool?
+Community.NetBrain.TafLite.NetBrainTafLiteIntent.HasAlert.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteIntent.Id.get -> string?
+Community.NetBrain.TafLite.NetBrainTafLiteIntent.Id.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteIntent.Name.get -> string?
+Community.NetBrain.TafLite.NetBrainTafLiteIntent.Name.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteIntent.NetBrainTafLiteIntent(string? Id, string? Name, string? ResultId, bool? HasAlert) -> void
+Community.NetBrain.TafLite.NetBrainTafLiteIntent.ResultId.get -> string?
+Community.NetBrain.TafLite.NetBrainTafLiteIntent.ResultId.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteRun
+Community.NetBrain.TafLite.NetBrainTafLiteRun.<Clone>$() -> Community.NetBrain.TafLite.NetBrainTafLiteRun!
+Community.NetBrain.TafLite.NetBrainTafLiteRun.DataSource.get -> Community.NetBrain.TafLite.NetBrainTafLiteDataSource?
+Community.NetBrain.TafLite.NetBrainTafLiteRun.DataSource.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteRun.Deconstruct(out string! Endpoint, out string! PassKey) -> void
+Community.NetBrain.TafLite.NetBrainTafLiteRun.Endpoint.get -> string!
+Community.NetBrain.TafLite.NetBrainTafLiteRun.Endpoint.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteRun.Equals(Community.NetBrain.TafLite.NetBrainTafLiteRun? other) -> bool
+Community.NetBrain.TafLite.NetBrainTafLiteRun.FilterDevices.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.TafLite.NetBrainTafLiteRun.FilterDevices.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteRun.IntentColumns.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.TafLite.NetBrainTafLiteRun.IntentColumns.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteRun.MaxIntentColumns.get -> int?
+Community.NetBrain.TafLite.NetBrainTafLiteRun.MaxIntentColumns.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteRun.NetBrainTafLiteRun(string! Endpoint, string! PassKey) -> void
+Community.NetBrain.TafLite.NetBrainTafLiteRun.PassKey.get -> string!
+Community.NetBrain.TafLite.NetBrainTafLiteRun.PassKey.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteRun.RawData.get -> bool?
+Community.NetBrain.TafLite.NetBrainTafLiteRun.RawData.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteRun.RowFilter.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Community.NetBrain.TafLite.NetBrainTafLiteRun.RowFilter.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteStatus
+Community.NetBrain.TafLite.NetBrainTafLiteStatus.<Clone>$() -> Community.NetBrain.TafLite.NetBrainTafLiteStatus!
+Community.NetBrain.TafLite.NetBrainTafLiteStatus.Deconstruct(out string! TaskId, out Community.NetBrain.TafLite.NetBrainTafLiteTaskStatus? Status, out string? StatusText, out System.Collections.Generic.IReadOnlyList<Community.NetBrain.TafLite.NetBrainTafLiteIntent!>! Intents) -> void
+Community.NetBrain.TafLite.NetBrainTafLiteStatus.Equals(Community.NetBrain.TafLite.NetBrainTafLiteStatus? other) -> bool
+Community.NetBrain.TafLite.NetBrainTafLiteStatus.Intents.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TafLite.NetBrainTafLiteIntent!>!
+Community.NetBrain.TafLite.NetBrainTafLiteStatus.Intents.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteStatus.NetBrainTafLiteStatus(string! TaskId, Community.NetBrain.TafLite.NetBrainTafLiteTaskStatus? Status, string? StatusText, System.Collections.Generic.IReadOnlyList<Community.NetBrain.TafLite.NetBrainTafLiteIntent!>! Intents) -> void
+Community.NetBrain.TafLite.NetBrainTafLiteStatus.Status.get -> Community.NetBrain.TafLite.NetBrainTafLiteTaskStatus?
+Community.NetBrain.TafLite.NetBrainTafLiteStatus.Status.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteStatus.StatusText.get -> string?
+Community.NetBrain.TafLite.NetBrainTafLiteStatus.StatusText.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteStatus.TaskId.get -> string!
+Community.NetBrain.TafLite.NetBrainTafLiteStatus.TaskId.init -> void
+Community.NetBrain.TafLite.NetBrainTafLiteTaskStatus
+Community.NetBrain.TafLite.NetBrainTafLiteTaskStatus.Finished = 2 -> Community.NetBrain.TafLite.NetBrainTafLiteTaskStatus
+Community.NetBrain.TafLite.NetBrainTafLiteTaskStatus.Pending = 0 -> Community.NetBrain.TafLite.NetBrainTafLiteTaskStatus
+Community.NetBrain.TafLite.NetBrainTafLiteTaskStatus.Running = 1 -> Community.NetBrain.TafLite.NetBrainTafLiteTaskStatus
 Community.NetBrain.Tenants.NetBrainAutomationResource
 Community.NetBrain.Tenants.NetBrainAutomationResource.<Clone>$() -> Community.NetBrain.Tenants.NetBrainAutomationResource!
 Community.NetBrain.Tenants.NetBrainAutomationResource.Deconstruct(out string! Type, out string! SourcePath) -> void
@@ -3356,6 +3518,36 @@ override Community.NetBrain.Sites.NetBrainSiteSearchCondition.ToString() -> stri
 override Community.NetBrain.Sites.NetBrainSiteSelector.Equals(object? obj) -> bool
 override Community.NetBrain.Sites.NetBrainSiteSelector.GetHashCode() -> int
 override Community.NetBrain.Sites.NetBrainSiteSelector.ToString() -> string!
+override Community.NetBrain.TafLite.NetBrainAdtColumn.Equals(object? obj) -> bool
+override Community.NetBrain.TafLite.NetBrainAdtColumn.GetHashCode() -> int
+override Community.NetBrain.TafLite.NetBrainAdtColumn.ToString() -> string!
+override Community.NetBrain.TafLite.NetBrainAdtData.Equals(object? obj) -> bool
+override Community.NetBrain.TafLite.NetBrainAdtData.GetHashCode() -> int
+override Community.NetBrain.TafLite.NetBrainAdtData.ToString() -> string!
+override Community.NetBrain.TafLite.NetBrainAdtQuery.Equals(object? obj) -> bool
+override Community.NetBrain.TafLite.NetBrainAdtQuery.GetHashCode() -> int
+override Community.NetBrain.TafLite.NetBrainAdtQuery.ToString() -> string!
+override Community.NetBrain.TafLite.NetBrainIntentCsv.Equals(object? obj) -> bool
+override Community.NetBrain.TafLite.NetBrainIntentCsv.GetHashCode() -> int
+override Community.NetBrain.TafLite.NetBrainIntentCsv.ToString() -> string!
+override Community.NetBrain.TafLite.NetBrainIntentMap.Equals(object? obj) -> bool
+override Community.NetBrain.TafLite.NetBrainIntentMap.GetHashCode() -> int
+override Community.NetBrain.TafLite.NetBrainIntentMap.ToString() -> string!
+override Community.NetBrain.TafLite.NetBrainIntentRawData.Equals(object? obj) -> bool
+override Community.NetBrain.TafLite.NetBrainIntentRawData.GetHashCode() -> int
+override Community.NetBrain.TafLite.NetBrainIntentRawData.ToString() -> string!
+override Community.NetBrain.TafLite.NetBrainIntentResult.Equals(object? obj) -> bool
+override Community.NetBrain.TafLite.NetBrainIntentResult.GetHashCode() -> int
+override Community.NetBrain.TafLite.NetBrainIntentResult.ToString() -> string!
+override Community.NetBrain.TafLite.NetBrainTafLiteIntent.Equals(object? obj) -> bool
+override Community.NetBrain.TafLite.NetBrainTafLiteIntent.GetHashCode() -> int
+override Community.NetBrain.TafLite.NetBrainTafLiteIntent.ToString() -> string!
+override Community.NetBrain.TafLite.NetBrainTafLiteRun.Equals(object? obj) -> bool
+override Community.NetBrain.TafLite.NetBrainTafLiteRun.GetHashCode() -> int
+override Community.NetBrain.TafLite.NetBrainTafLiteRun.ToString() -> string!
+override Community.NetBrain.TafLite.NetBrainTafLiteStatus.Equals(object? obj) -> bool
+override Community.NetBrain.TafLite.NetBrainTafLiteStatus.GetHashCode() -> int
+override Community.NetBrain.TafLite.NetBrainTafLiteStatus.ToString() -> string!
 override Community.NetBrain.Tenants.NetBrainAutomationResource.Equals(object? obj) -> bool
 override Community.NetBrain.Tenants.NetBrainAutomationResource.GetHashCode() -> int
 override Community.NetBrain.Tenants.NetBrainAutomationResource.ToString() -> string!
@@ -3810,6 +4002,26 @@ static Community.NetBrain.Sites.NetBrainSiteSelector.ById(string! id) -> Communi
 static Community.NetBrain.Sites.NetBrainSiteSelector.ByPath(string! path) -> Community.NetBrain.Sites.NetBrainSiteSelector!
 static Community.NetBrain.Sites.NetBrainSiteSelector.operator !=(Community.NetBrain.Sites.NetBrainSiteSelector? left, Community.NetBrain.Sites.NetBrainSiteSelector? right) -> bool
 static Community.NetBrain.Sites.NetBrainSiteSelector.operator ==(Community.NetBrain.Sites.NetBrainSiteSelector? left, Community.NetBrain.Sites.NetBrainSiteSelector? right) -> bool
+static Community.NetBrain.TafLite.NetBrainAdtColumn.operator !=(Community.NetBrain.TafLite.NetBrainAdtColumn? left, Community.NetBrain.TafLite.NetBrainAdtColumn? right) -> bool
+static Community.NetBrain.TafLite.NetBrainAdtColumn.operator ==(Community.NetBrain.TafLite.NetBrainAdtColumn? left, Community.NetBrain.TafLite.NetBrainAdtColumn? right) -> bool
+static Community.NetBrain.TafLite.NetBrainAdtData.operator !=(Community.NetBrain.TafLite.NetBrainAdtData? left, Community.NetBrain.TafLite.NetBrainAdtData? right) -> bool
+static Community.NetBrain.TafLite.NetBrainAdtData.operator ==(Community.NetBrain.TafLite.NetBrainAdtData? left, Community.NetBrain.TafLite.NetBrainAdtData? right) -> bool
+static Community.NetBrain.TafLite.NetBrainAdtQuery.operator !=(Community.NetBrain.TafLite.NetBrainAdtQuery? left, Community.NetBrain.TafLite.NetBrainAdtQuery? right) -> bool
+static Community.NetBrain.TafLite.NetBrainAdtQuery.operator ==(Community.NetBrain.TafLite.NetBrainAdtQuery? left, Community.NetBrain.TafLite.NetBrainAdtQuery? right) -> bool
+static Community.NetBrain.TafLite.NetBrainIntentCsv.operator !=(Community.NetBrain.TafLite.NetBrainIntentCsv? left, Community.NetBrain.TafLite.NetBrainIntentCsv? right) -> bool
+static Community.NetBrain.TafLite.NetBrainIntentCsv.operator ==(Community.NetBrain.TafLite.NetBrainIntentCsv? left, Community.NetBrain.TafLite.NetBrainIntentCsv? right) -> bool
+static Community.NetBrain.TafLite.NetBrainIntentMap.operator !=(Community.NetBrain.TafLite.NetBrainIntentMap? left, Community.NetBrain.TafLite.NetBrainIntentMap? right) -> bool
+static Community.NetBrain.TafLite.NetBrainIntentMap.operator ==(Community.NetBrain.TafLite.NetBrainIntentMap? left, Community.NetBrain.TafLite.NetBrainIntentMap? right) -> bool
+static Community.NetBrain.TafLite.NetBrainIntentRawData.operator !=(Community.NetBrain.TafLite.NetBrainIntentRawData? left, Community.NetBrain.TafLite.NetBrainIntentRawData? right) -> bool
+static Community.NetBrain.TafLite.NetBrainIntentRawData.operator ==(Community.NetBrain.TafLite.NetBrainIntentRawData? left, Community.NetBrain.TafLite.NetBrainIntentRawData? right) -> bool
+static Community.NetBrain.TafLite.NetBrainIntentResult.operator !=(Community.NetBrain.TafLite.NetBrainIntentResult? left, Community.NetBrain.TafLite.NetBrainIntentResult? right) -> bool
+static Community.NetBrain.TafLite.NetBrainIntentResult.operator ==(Community.NetBrain.TafLite.NetBrainIntentResult? left, Community.NetBrain.TafLite.NetBrainIntentResult? right) -> bool
+static Community.NetBrain.TafLite.NetBrainTafLiteIntent.operator !=(Community.NetBrain.TafLite.NetBrainTafLiteIntent? left, Community.NetBrain.TafLite.NetBrainTafLiteIntent? right) -> bool
+static Community.NetBrain.TafLite.NetBrainTafLiteIntent.operator ==(Community.NetBrain.TafLite.NetBrainTafLiteIntent? left, Community.NetBrain.TafLite.NetBrainTafLiteIntent? right) -> bool
+static Community.NetBrain.TafLite.NetBrainTafLiteRun.operator !=(Community.NetBrain.TafLite.NetBrainTafLiteRun? left, Community.NetBrain.TafLite.NetBrainTafLiteRun? right) -> bool
+static Community.NetBrain.TafLite.NetBrainTafLiteRun.operator ==(Community.NetBrain.TafLite.NetBrainTafLiteRun? left, Community.NetBrain.TafLite.NetBrainTafLiteRun? right) -> bool
+static Community.NetBrain.TafLite.NetBrainTafLiteStatus.operator !=(Community.NetBrain.TafLite.NetBrainTafLiteStatus? left, Community.NetBrain.TafLite.NetBrainTafLiteStatus? right) -> bool
+static Community.NetBrain.TafLite.NetBrainTafLiteStatus.operator ==(Community.NetBrain.TafLite.NetBrainTafLiteStatus? left, Community.NetBrain.TafLite.NetBrainTafLiteStatus? right) -> bool
 static Community.NetBrain.Tenants.NetBrainAutomationResource.operator !=(Community.NetBrain.Tenants.NetBrainAutomationResource? left, Community.NetBrain.Tenants.NetBrainAutomationResource? right) -> bool
 static Community.NetBrain.Tenants.NetBrainAutomationResource.operator ==(Community.NetBrain.Tenants.NetBrainAutomationResource? left, Community.NetBrain.Tenants.NetBrainAutomationResource? right) -> bool
 static Community.NetBrain.Tenants.NetBrainDatabaseConnection.operator !=(Community.NetBrain.Tenants.NetBrainDatabaseConnection? left, Community.NetBrain.Tenants.NetBrainDatabaseConnection? right) -> bool
@@ -4071,6 +4283,7 @@ virtual Community.NetBrain.Paths.NetBrainR11PathsClient.RunAndWaitAsync(Communit
 virtual Community.NetBrain.Paths.NetBrainR11PathsClient.WaitAsync(string! taskId, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Paths.NetBrainPathCalculation!>!
 virtual Community.NetBrain.Services.NetBrainR11Service.TriggeredAutomation.get -> Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient!
 virtual Community.NetBrain.Services.NetBrainR12Service.ExternalAuthentication.get -> Community.NetBrain.Users.NetBrainExternalAuthenticationClient!
+virtual Community.NetBrain.Services.NetBrainR12Service.TafLite.get -> Community.NetBrain.TafLite.NetBrainTafLiteClient!
 virtual Community.NetBrain.Services.NetBrainService.Benchmark.get -> Community.NetBrain.Benchmark.NetBrainBenchmarkClient!
 virtual Community.NetBrain.Services.NetBrainService.ChangeManagement.get -> Community.NetBrain.ChangeManagement.NetBrainChangeManagementClient!
 virtual Community.NetBrain.Services.NetBrainService.DeviceAccessPolicies.get -> Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient!
@@ -4115,6 +4328,13 @@ virtual Community.NetBrain.Sites.NetBrainSiteTransaction.HeartbeatAsync(System.T
 virtual Community.NetBrain.Sites.NetBrainSiteTransaction.IsCommitted.get -> bool
 virtual Community.NetBrain.Sites.NetBrainSiteTransaction.IsOpen.get -> bool
 virtual Community.NetBrain.Sites.NetBrainSiteTransaction.RollbackAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.TafLite.NetBrainTafLiteClient.DownloadAsync(string! downloadTicketId, System.IO.Stream! destination, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.TafLite.NetBrainTafLiteClient.GetAdtDataAsync(Community.NetBrain.TafLite.NetBrainAdtQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.TafLite.NetBrainAdtData!>!
+virtual Community.NetBrain.TafLite.NetBrainTafLiteClient.GetIntentResultsAsync(string! endpoint, string! resultId, System.Collections.Generic.IEnumerable<Community.NetBrain.TafLite.NetBrainIntentOutput>? outputs = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.TafLite.NetBrainIntentResult!>!>!
+virtual Community.NetBrain.TafLite.NetBrainTafLiteClient.GetLatestIntentResultsAsync(string! intentIdOrPath, System.DateTimeOffset? earliest = null, System.DateTimeOffset? latest = null, System.Collections.Generic.IEnumerable<Community.NetBrain.TafLite.NetBrainIntentOutput>? outputs = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.TafLite.NetBrainIntentResult!>!>!
+virtual Community.NetBrain.TafLite.NetBrainTafLiteClient.GetStatusAsync(string! endpoint, string! taskId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.TafLite.NetBrainTafLiteStatus!>!
+virtual Community.NetBrain.TafLite.NetBrainTafLiteClient.RunAndWaitAsync(Community.NetBrain.TafLite.NetBrainTafLiteRun! run, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.TafLite.NetBrainTafLiteStatus!>!
+virtual Community.NetBrain.TafLite.NetBrainTafLiteClient.RunAsync(Community.NetBrain.TafLite.NetBrainTafLiteRun! run, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.Tenants.NetBrainR11TenantsClient.GetDomainLicenseTemplateAsync(string! tenantId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainLicenseInfo!>!
 virtual Community.NetBrain.Tenants.NetBrainR11TenantsClient.GetLicenseTemplateAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainLicenseInfo!>!
 virtual Community.NetBrain.Tenants.NetBrainR11TenantsClient.GetSystemLicenseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainLicenseInfo!>!

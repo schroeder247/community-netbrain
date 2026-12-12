@@ -90,6 +90,15 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `Get-NBIncidentPortalTicket` and `Get-NBIncidentReport`. Reviewed defects NB-API-076 (`options` against `option`,
   status code 0) and NB-API-077 (the report's reply), 77 in all.
 
+- **TAF Lite** (R12 and later): `NetBrainR12Service.TafLite` runs the Network Intent columns of an ADT view added to TAF
+  Lite by its endpoint and pass key (left out of `ToString`), with row and column filters, data source and raw data;
+  `RunAndWaitAsync` follows the task to its intents' result ids; reads those results and a Network Intent's latest
+  results (status codes, CSV tables, raw data, maps) and a page of the view's rows, by column name with `GetRow`; and
+  downloads zipped results through `NetBrainTransport.DownloadAsync`, which streams a file and reads a JSON reply as a
+  refusal. Cmdlets `Start-NBTafLiteTask` (`-PassKey` as a `SecureString`, `-Wait`), `Get-NBTafLiteTask`,
+  `Get-NBIntentResult`, `Get-NBAdtData` (one object per row) and `Save-NBDownload` (no partial file on a refusal).
+  Reviewed defect NB-API-078, 78 in all.
+
 ### Changed
 
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
@@ -147,6 +156,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
 - The 8.x family's License Node Information (another shape in each release),
-  change analysis and the R12+ areas (AAM, ADT, TAF Lite) are reachable through
+  change analysis and the R12+ areas AAM and ADT are reachable through
   `SendAsync`/`Invoke-NBApi` but not typed yet.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

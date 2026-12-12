@@ -4,6 +4,7 @@ using Community.NetBrain.ChangeManagement;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Http;
 using Community.NetBrain.NetworkSettings;
+using Community.NetBrain.TafLite;
 using Community.NetBrain.Tenants;
 using Community.NetBrain.Topology;
 using Community.NetBrain.Users;
@@ -20,6 +21,7 @@ public class NetBrainR12Service : NetBrainR11Service
     private readonly NetBrainR12TopologyClient _topology;
     private readonly NetBrainR12DevicesClient _devices;
     private readonly NetBrainExternalAuthenticationClient _externalAuthentication;
+    private readonly NetBrainTafLiteClient _tafLite;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainR12Service()
@@ -27,6 +29,7 @@ public class NetBrainR12Service : NetBrainR11Service
         _topology = null!;
         _devices = null!;
         _externalAuthentication = null!;
+        _tafLite = null!;
     }
 
     internal NetBrainR12Service(NetBrainTransport transport)
@@ -40,6 +43,7 @@ public class NetBrainR12Service : NetBrainR11Service
         _topology = new NetBrainR12TopologyClient(transport);
         _devices = new NetBrainR12DevicesClient(transport);
         _externalAuthentication = new NetBrainExternalAuthenticationClient(transport);
+        _tafLite = new NetBrainTafLiteClient(transport);
     }
 
     /// <summary>Gets the topology calls, with neighbors and the One-IP table.</summary>
@@ -50,6 +54,9 @@ public class NetBrainR12Service : NetBrainR11Service
 
     /// <summary>Gets the external authentication calls (AD and LDAP servers; NetBrain documents them from R12.3).</summary>
     public virtual NetBrainExternalAuthenticationClient ExternalAuthentication => _externalAuthentication;
+
+    /// <summary>Gets the TAF Lite calls: an ADT view's Network Intent columns run by endpoint, their results, the view's rows and result downloads.</summary>
+    public virtual NetBrainTafLiteClient TafLite => _tafLite;
 
     /// <summary>Gets the tenant and domain calls, with the licence usage of domains.</summary>
     public override NetBrainR12TenantsClient Tenants => (NetBrainR12TenantsClient)base.Tenants;

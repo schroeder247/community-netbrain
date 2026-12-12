@@ -14,7 +14,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
 | Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
 | Reviewed: Parameters | 25 | 209 | 18 | high 1, medium 22, low 2 |
-| Reviewed: Response schema | 12 | 77 | 18 | medium 10, low 2 |
+| Reviewed: Response schema | 13 | 91 | 18 | medium 11, low 2 |
 | Reviewed: Page structure | 4 | 17 | 18 | medium 1, low 3 |
 | Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
 | Reviewed: Repository | 1 | 8 | 18 | medium 1 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2322** | **24409** | | |
+| **Total** | **2323** | **24423** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -738,6 +738,15 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A client that reads status codes case-insensitively refuses the reply as status 200; one built from the table finds no incidents.
 - **SDK handling:** Accept a reply without 790200, read only a lowercase `statusCode` as NetBrain's, and take the incidents from `result.incidents` or, failing that, a top-level `incidents`.
 - **Evidence:** `R13/Incident Report/Export API Triggered Task Report.md:75`, `R13/Incident Report/Export API Triggered Task Report.md:78`, `R13/Incident Report/Export API Triggered Task Report.md:86`, `R13/Incident Report/Export API Triggered Task Report.md:88`, `R13/Incident Report/Export API Triggered Task Report.md:148`
+
+### NB-API-078: POST /V3/TAF/Lite/{run,result,result/datas}; POST /V3/CMDB/NI/result; GET /V3/download
+
+- **Severity:** medium. **Category:** Response schema.
+- **Releases:** R12–R13
+- **Summary:** The TAF Lite pages disagree with their examples: Trigger Run Task's table writes `taskID`, the example `taskId`; the status call's table types `status` as a string, the examples answer a number (the first example is not JSON) with a `statusMessage` the table leaves out. Both result calls' examples send an `output` list no table names, and answer a list whose items carry the envelope's status code; one example writes `device` for the table's `deviceName`; the results page's cURL example sends `taskId` for `niResultId`. The Python examples read a `downloadTicketId` no table names, and the Download page's response table and example describe a Network Intent result while the call answers a zip file.
+- **Impact:** A client built from the tables types the status wrongly, misses the parts and download tickets the examples rely on, reads no device name from one example, and expects JSON from a call that answers a file.
+- **SDK handling:** Read `status` as a number from either JSON type and the task id case-insensitively; send `output` (every part by default) as the examples do; read the results as a list or one object, leaving the envelope's fields out, and `deviceName` or `device`; surface `downloadTicketId` and stream the download as a file, reading a JSON reply there as NetBrain's refusal.
+- **Evidence:** `R13/TAF Lite (Triggered Automation Framework Lite)/1 - Trigger Run Task.md:84`, `R13/TAF Lite (Triggered Automation Framework Lite)/1 - Trigger Run Task.md:92`, `R13/TAF Lite (Triggered Automation Framework Lite)/2 - Get Running Status of Trigger Task and Running ResultID of NI.md:67`, `R13/TAF Lite (Triggered Automation Framework Lite)/2 - Get Running Status of Trigger Task and Running ResultID of NI.md:80`, `R13/TAF Lite (Triggered Automation Framework Lite)/2 - Get Running Status of Trigger Task and Running ResultID of NI.md:102`, `R13/TAF Lite (Triggered Automation Framework Lite)/3 - Get NI running results of Trigger Task.md:37`, `R13/TAF Lite (Triggered Automation Framework Lite)/3 - Get NI running results of Trigger Task.md:75`, `R13/TAF Lite (Triggered Automation Framework Lite)/3 - Get NI running results of Trigger Task.md:98`, `R13/TAF Lite (Triggered Automation Framework Lite)/3 - Get NI running results of Trigger Task.md:201`, `R13/TAF Lite (Triggered Automation Framework Lite)/5 - Download.md:54`, `R13/TAF Lite (Triggered Automation Framework Lite)/5 - Download.md:64`, `R13/TAF Lite (Triggered Automation Framework Lite)/5 - Download.md:141`, `R13/TAF Lite (Triggered Automation Framework Lite)/6 - Get the Latest Execution Results from NI.md:37`, `R13/TAF Lite (Triggered Automation Framework Lite)/6 - Get the Latest Execution Results from NI.md:191`
 
 ## Mechanical findings
 

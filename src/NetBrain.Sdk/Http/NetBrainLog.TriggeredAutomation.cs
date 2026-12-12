@@ -8,4 +8,7 @@ internal static partial class NetBrainLog
 {
     [LoggerMessage(1900, LogLevel.Debug, "TAF task {Task} is {Status}")]
     public static partial void TafTaskPolled(ILogger logger, string task, string status);
+
+    [LoggerMessage(1901, LogLevel.Debug, "TAF Lite task {Task} is {Status}")]
+    public static partial void TafLiteTaskPolled(ILogger logger, string task, string status);
 }

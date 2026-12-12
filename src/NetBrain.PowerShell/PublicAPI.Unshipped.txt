@@ -145,6 +145,26 @@ Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand.Type.get -> Co
 Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand.Type.set -> void
 Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand.UserRoot.get -> string?
 Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand.UserRoot.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.AutoRefresh.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.AutoRefresh.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.Column.get -> string![]?
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.Column.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.Endpoint.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.Endpoint.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.FilterDevice.get -> string![]?
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.FilterDevice.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.GetNBAdtDataCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.PageNumber.get -> int?
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.PageNumber.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.PageSize.get -> int?
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.PageSize.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.PassKey.get -> System.Security.SecureString!
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.PassKey.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.Raw.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.Raw.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.RowFilter.get -> System.Collections.IDictionary?
+Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.RowFilter.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand
 Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand.All.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand.All.set -> void
@@ -349,6 +369,20 @@ Community.NetBrain.PowerShell.Commands.GetNBIncidentReportCommand.End.set -> voi
 Community.NetBrain.PowerShell.Commands.GetNBIncidentReportCommand.GetNBIncidentReportCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBIncidentReportCommand.Start.get -> System.DateTime?
 Community.NetBrain.PowerShell.Commands.GetNBIncidentReportCommand.Start.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand.End.get -> System.DateTime?
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand.End.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand.Endpoint.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand.Endpoint.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand.GetNBIntentResultCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand.Intent.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand.Intent.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand.Output.get -> Community.NetBrain.TafLite.NetBrainIntentOutput[]?
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand.Output.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand.ResultId.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand.ResultId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand.Start.get -> System.DateTime?
+Community.NetBrain.PowerShell.Commands.GetNBIntentResultCommand.Start.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand
 Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand.Attribute.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBInterfaceCommand.Attribute.set -> void
@@ -443,6 +477,12 @@ Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.SiteId.get -> st
 Community.NetBrain.PowerShell.Commands.GetNBSitePropertyCommand.SiteId.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBSystemLicenseCommand
 Community.NetBrain.PowerShell.Commands.GetNBSystemLicenseCommand.GetNBSystemLicenseCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBTafLiteTaskCommand
+Community.NetBrain.PowerShell.Commands.GetNBTafLiteTaskCommand.Endpoint.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBTafLiteTaskCommand.Endpoint.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBTafLiteTaskCommand.GetNBTafLiteTaskCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBTafLiteTaskCommand.TaskId.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBTafLiteTaskCommand.TaskId.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand.GetNBTenantCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBTenantCommand.Name.get -> string?
@@ -888,6 +928,12 @@ Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand
 Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.ResolveNBGatewayCommand() -> void
 Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.Source.get -> string!
 Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.Source.set -> void
+Community.NetBrain.PowerShell.Commands.SaveNBDownloadCommand
+Community.NetBrain.PowerShell.Commands.SaveNBDownloadCommand.DownloadTicketId.get -> string!
+Community.NetBrain.PowerShell.Commands.SaveNBDownloadCommand.DownloadTicketId.set -> void
+Community.NetBrain.PowerShell.Commands.SaveNBDownloadCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.SaveNBDownloadCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.SaveNBDownloadCommand.SaveNBDownloadCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.AllDevices.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.AllDevices.set -> void
@@ -1278,6 +1324,30 @@ Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.TimeoutSec.
 Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.TimeoutSec.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Wait.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Wait.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.DataSource.get -> Community.NetBrain.TafLite.NetBrainTafLiteDataSource?
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.DataSource.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.Endpoint.get -> string!
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.Endpoint.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.FilterDevice.get -> string![]?
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.FilterDevice.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.IntentColumn.get -> string![]?
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.IntentColumn.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.MaxIntentColumns.get -> int?
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.MaxIntentColumns.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.PassKey.get -> System.Security.SecureString!
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.PassKey.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.RawData.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.RawData.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.RowFilter.get -> System.Collections.IDictionary?
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.RowFilter.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.StartNBTafLiteTaskCommand() -> void
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.TimeoutSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.Wait.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.Wait.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand
 Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.PollIntervalSec.get -> int
 Community.NetBrain.PowerShell.Commands.StartNBTopologyBuildCommand.PollIntervalSec.set -> void
@@ -1451,6 +1521,7 @@ Community.NetBrain.PowerShell.NetBrainTafCmdlet.Scope.get -> string?
 Community.NetBrain.PowerShell.NetBrainTafCmdlet.Scope.set -> void
 Community.NetBrain.PowerShell.NetBrainTafCmdlet.TenantId.get -> string?
 Community.NetBrain.PowerShell.NetBrainTafCmdlet.TenantId.set -> void
+Community.NetBrain.PowerShell.NetBrainTafLiteCmdlet
 override Community.NetBrain.PowerShell.NetBrainConnection.ToString() -> string!
 override Community.NetBrain.PowerShell.NetBrainConnectionTransformationAttribute.Transform(System.Management.Automation.EngineIntrinsics! engineIntrinsics, object? inputData) -> object?
 override Community.NetBrain.PowerShell.NetBrainRecordTransformationAttribute.Transform(System.Management.Automation.EngineIntrinsics! engineIntrinsics, object? inputData) -> object?

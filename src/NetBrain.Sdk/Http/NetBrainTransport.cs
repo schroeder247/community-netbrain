@@ -121,6 +121,17 @@ internal sealed class NetBrainTransport
         return reply.Deserialize(envelope) ?? throw new InvalidDataException("NetBrain answered " + request.Method.Method + " " + request.Template + " with an empty body.");
     }
 
+    /// <summary>
+    /// Sends <paramref name="request"/> and copies the file NetBrain answers, as it arrives, to <paramref name="destination"/>.
+    /// A JSON reply carrying a status code other than 0 or 790200 is a refusal, and nothing is written.
+    /// </summary>
+    public Task DownloadAsync(NetBrainRequest request, Stream destination, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ArgumentNullException.ThrowIfNull(destination);
+        return SendAuthenticatedAsync(request, (r, token, ct) => DownloadOnceAsync(r, token, destination, ct), cancellationToken);
+    }
+
     /// <summary>Changes the working tenant and domain: on the current session now, and on every later sign-in.</summary>
     public async Task SetWorkingDomainAsync(string tenantId, string? domainId, CancellationToken cancellationToken)
     {
@@ -343,6 +354,39 @@ internal sealed class NetBrainTransport
         // A reply without a status code (a file, a bare list) is taken as it is.
         if (status != 0 && status != NetBrainEnvelope.Success && !accepted.Contains(status)) throw Refused(request, status, description, (int)response.StatusCode, activity);
         return reply;
+    }
+
+    private async Task<bool> DownloadOnceAsync(NetBrainRequest request, string token, Stream destination, CancellationToken cancellationToken)
+    {
+        using HttpRequestMessage message = Message(request, token);
+        using Activity? activity = Start(request);
+        long started = _time.GetTimestamp();
+        NetBrainLog.Sending(_logger, request.Method.Method, request.Template);
+        using HttpResponseMessage response = await _http.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, activity, cancellationToken).ConfigureAwait(false);
+        if (response.Content.Headers.ContentType?.MediaType is { } type && type.EndsWith("json", StringComparison.OrdinalIgnoreCase))
+        {
+            // A JSON reply is NetBrain's envelope (a refusal, or an expired ticket) more often than the file itself.
+            byte[] body = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+            int status = 0;
+            string? description = null;
+            try
+            {
+                using JsonDocument document = JsonDocument.Parse(body);
+                status = StatusOf(document.RootElement, out description);
+            }
+            catch (JsonException)
+            {
+                // Not JSON after all: the file is what it is.
+            }
+            Answered(request, (int)response.StatusCode, status, started, activity);
+            if (status != 0 && status != NetBrainEnvelope.Success) throw Refused(request, status, description, (int)response.StatusCode, activity);
+            await destination.WriteAsync(body, cancellationToken).ConfigureAwait(false);
+            return true;
+        }
+        Answered(request, (int)response.StatusCode, 0, started, activity);
+        await response.Content.CopyToAsync(destination, cancellationToken).ConfigureAwait(false);
+        return true;
     }
 
     private HttpRequestMessage Message(NetBrainRequest request, string? token)

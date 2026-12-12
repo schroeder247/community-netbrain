@@ -18,6 +18,7 @@ Use it to:
 - read, acknowledge, close and delete Event Console events, and hand NetBrain third-party tickets as events;
 - trigger diagnoses from third-party events with TAF (R10.1+), follow them to their results and AI summary, and read
   the incidents they made;
+- run ADT views' Network Intents through TAF Lite (R12+), read their results and rows, and save zipped results;
 - tie Change Management runbooks to ITSM tickets, pass on approvals and schedule them; on R12.3 and later, create a
   change task with its scripts and template variables, run it and wait for each node's outcome;
 - manage users, roles, device access policies and (R12+) external authentication;

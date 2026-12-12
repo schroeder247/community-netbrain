@@ -16,6 +16,7 @@ internal sealed class FakeNetBrain : HttpMessageHandler
 {
     public const string Token = "fake-token-1";
     private readonly ConcurrentDictionary<string, Func<Recorded, (HttpStatusCode, string)>> _routes = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ConcurrentDictionary<string, (byte[] Content, string MediaType)> _files = new(StringComparer.OrdinalIgnoreCase);
     private int _logins;
 
     public FakeNetBrain()
@@ -42,6 +43,13 @@ internal sealed class FakeNetBrain : HttpMessageHandler
         return this;
     }
 
+    /// <summary>Answers a call with a file of <paramref name="mediaType"/> rather than JSON.</summary>
+    public FakeNetBrain OnFile(string method, string path, byte[] content, string mediaType)
+    {
+        _files[method + " " + path] = (content, mediaType);
+        return this;
+    }
+
     public NetBrainClientBuilder Builder(ILoggerFactory? logging = null)
     {
         NetBrainClientBuilder builder = NetBrainClient.CreateBuilder()
@@ -65,6 +73,12 @@ internal sealed class FakeNetBrain : HttpMessageHandler
             request.Headers.TryGetValues("token", out IEnumerable<string>? token) ? token.Single() : null, body);
         Requests.Enqueue(recorded);
         if (recorded.Method == "POST" && recorded.Path == "/V1/Session") Interlocked.Increment(ref _logins);
+        if (_files.TryGetValue(recorded.Method + " " + recorded.Path, out (byte[] Content, string MediaType) file))
+        {
+            ByteArrayContent content = new(file.Content);
+            content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(file.MediaType);
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = content, RequestMessage = request };
+        }
         (HttpStatusCode status, string json) = _routes.TryGetValue(recorded.Method + " " + recorded.Path, out var answer)
             ? answer(recorded)
             : (HttpStatusCode.NotFound, "{\"statusCode\":793404,\"statusDescription\":\"Not found\"}");

@@ -116,6 +116,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `Remove-NBAdtRow`, `Lock-NBAdtTable` (`-Password` as a `SecureString`) and `Unlock-NBAdtTable`. Reviewed defect
   NB-API-080, 80 in all.
 
+- **AAM** (Application Assurance Module, R12.1 and later): `NetBrainR12Service.Aam` creates, reads (by id or name),
+  updates and deletes applications with the devices they run on and their weights; adds, reads (by id or by
+  application and path name), updates and deletes application paths with their advanced options; adds and deletes paths
+  in batches by application name; and answers the report of each path's last verification. Cmdlets
+  `Get-`/`New-`/`Set-`/`Remove-NBAamApplication`, `Get-`/`Add-`/`Set-`/`Remove-NBAamPath` (one by id, or an
+  application's paths by name), `Import-NBAamPath` (rows from `Import-Csv` in one batch) and `Get-NBAamReport`.
+  Reviewed defect NB-API-081, 81 in all.
+
 ### Changed
 
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
@@ -177,6 +185,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
 - Reachable through `SendAsync`/`Invoke-NBApi` but not typed yet: the 8.x family's License Node Information (another
-  shape in each release), API Server Management (R10+), Data Center Operation (R12+), Network Definition (R12.3+), AAM
-  (R12.1+), and R13's Plugin, GES Assessment Library and NetBrain Download.
+  shape in each release), API Server Management (R10+), Data Center Operation (R12+), Network Definition (R12.3+), and
+  R13's Plugin, GES Assessment Library and NetBrain Download.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

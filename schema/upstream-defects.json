@@ -2043,6 +2043,39 @@
    ],
    "impact": "A client built from the tables reads no table from the replies and may send the wrong types; one that copies the Python examples asks for a table named {id}; one that trusts Delete Rows' table sends no condition.",
    "sdkHandling": "Send `description` as text and `columns` as a list; read the table from `tableInfo`; put ids and column names in the path; send Delete Rows' `condition` in a JSON body, refusing an empty one."
+  },
+  {
+   "id": "NB-API-081",
+   "category": "Parameters",
+   "severity": "medium",
+   "versions": [
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "/V3/AAM/*",
+   "summary": "The AAM pages disagree with their examples. Up to R12.3 Get Application Information's heading and URL line name `/V3/AAM/Applications`, while every release's examples call `/V3/AAM/Application`. Create and Add Path send an `overwrite` (and the path examples an `isLiveUseBaseLineConfig`) the Create table leaves out; the path tables spell `useCommandWithArguments` where the examples send `useCommandsWithArguments`, and describe one `path` in the reply where Add Path answers a `paths` list. Update Application types its `id` as an object. Batch Add's reply table writes `aaName` for the examples' `aamName`. Batch Delete's and the report's tables list one object's fields, while their examples send a bare list (the report an empty one for every path); the report types `protocol` as a number it answers as `IPv4`.",
+   "evidence": [
+    "R12.1/AAM (Application Assurance Module)/Get Application Information.md:4",
+    "R12.1/AAM (Application Assurance Module)/Get Application Information.md:15",
+    "R12.1/AAM (Application Assurance Module)/Get Application Information.md:72",
+    "R13/AAM (Application Assurance Module)/Create New Application.md:95",
+    "R13/AAM (Application Assurance Module)/Add Path to Application.md:48",
+    "R13/AAM (Application Assurance Module)/Add Path to Application.md:78",
+    "R13/AAM (Application Assurance Module)/Add Path to Application.md:112",
+    "R13/AAM (Application Assurance Module)/Add Path to Application.md:119",
+    "R13/AAM (Application Assurance Module)/Add Path to Application.md:141",
+    "R13/AAM (Application Assurance Module)/Update Application.md:28",
+    "R13/AAM (Application Assurance Module)/Add Multiple Application Paths in Batches.md:76",
+    "R13/AAM (Application Assurance Module)/Add Multiple Application Paths in Batches.md:200",
+    "R13/AAM (Application Assurance Module)/Delete Batches of Application Paths.md:29",
+    "R13/AAM (Application Assurance Module)/Delete Batches of Application Paths.md:70",
+    "R13/AAM (Application Assurance Module)/Get AAM Report.md:83",
+    "R13/AAM (Application Assurance Module)/Get AAM Report.md:95"
+   ],
+   "impact": "A client built from the R12.1 to R12.3 headings asks for an application at a path the examples never call; one built from the tables drops an option the server reads, sends an object where a list is expected, and reads no paths or protocol from the replies.",
+   "sdkHandling": "Call `/V3/AAM/Application` in every release; send `overwrite` and `useCommandsWithArguments` as the examples do; read Add Path's `paths` (or a single `path`); send Batch Delete and the report a bare list; read ports and protocol as text whatever their JSON type."
   }
  ]
 }

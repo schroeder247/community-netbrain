@@ -13,7 +13,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Path spelling | 3 | 24 | 18 | high 2, low 1 |
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
 | Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
-| Reviewed: Parameters | 27 | 240 | 18 | high 1, medium 24, low 2 |
+| Reviewed: Parameters | 28 | 256 | 18 | high 1, medium 25, low 2 |
 | Reviewed: Response schema | 13 | 91 | 18 | medium 11, low 2 |
 | Reviewed: Page structure | 4 | 17 | 18 | medium 1, low 3 |
 | Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2325** | **24454** | | |
+| **Total** | **2326** | **24470** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -765,6 +765,15 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A client built from the tables reads no table from the replies and may send the wrong types; one that copies the Python examples asks for a table named {id}; one that trusts Delete Rows' table sends no condition.
 - **SDK handling:** Send `description` as text and `columns` as a list; read the table from `tableInfo`; put ids and column names in the path; send Delete Rows' `condition` in a JSON body, refusing an empty one.
 - **Evidence:** `R13/ADT (Automation Data Table)/Create New ADT Table.md:32`, `R13/ADT (Automation Data Table)/Create New ADT Table.md:33`, `R13/ADT (Automation Data Table)/Create New ADT Table.md:45`, `R13/ADT (Automation Data Table)/Create New ADT Table.md:88`, `R13/ADT (Automation Data Table)/Create New ADT Table.md:142`, `R13/ADT (Automation Data Table)/Get ADT Table.md:79`, `R13/ADT (Automation Data Table)/Get ADT Table.md:84`, `R13/ADT (Automation Data Table)/Get ADT Table.md:173`, `R13/ADT (Automation Data Table)/Delete Columns of ADT Table.md:62`, `R13/ADT (Automation Data Table)/Delete Columns of ADT Table.md:67`, `R13/ADT (Automation Data Table)/Delete Columns of ADT Table.md:91`, `R13/ADT (Automation Data Table)/Delete Rows of ADT Table.md:26`, `R13/ADT (Automation Data Table)/Delete Rows of ADT Table.md:33`, `R13/ADT (Automation Data Table)/Delete Rows of ADT Table.md:72`, `R13/ADT (Automation Data Table)/Delete Rows of ADT Table.md:102`, `R13/ADT (Automation Data Table)/Update Rows of ADT Table.md:33`
+
+### NB-API-081: /V3/AAM/*
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** R12.1–R13
+- **Summary:** The AAM pages disagree with their examples. Up to R12.3 Get Application Information's heading and URL line name `/V3/AAM/Applications`, while every release's examples call `/V3/AAM/Application`. Create and Add Path send an `overwrite` (and the path examples an `isLiveUseBaseLineConfig`) the Create table leaves out; the path tables spell `useCommandWithArguments` where the examples send `useCommandsWithArguments`, and describe one `path` in the reply where Add Path answers a `paths` list. Update Application types its `id` as an object. Batch Add's reply table writes `aaName` for the examples' `aamName`. Batch Delete's and the report's tables list one object's fields, while their examples send a bare list (the report an empty one for every path); the report types `protocol` as a number it answers as `IPv4`.
+- **Impact:** A client built from the R12.1 to R12.3 headings asks for an application at a path the examples never call; one built from the tables drops an option the server reads, sends an object where a list is expected, and reads no paths or protocol from the replies.
+- **SDK handling:** Call `/V3/AAM/Application` in every release; send `overwrite` and `useCommandsWithArguments` as the examples do; read Add Path's `paths` (or a single `path`); send Batch Delete and the report a bare list; read ports and protocol as text whatever their JSON type.
+- **Evidence:** `R12.1/AAM (Application Assurance Module)/Get Application Information.md:4`, `R12.1/AAM (Application Assurance Module)/Get Application Information.md:15`, `R12.1/AAM (Application Assurance Module)/Get Application Information.md:72`, `R13/AAM (Application Assurance Module)/Create New Application.md:95`, `R13/AAM (Application Assurance Module)/Add Path to Application.md:48`, `R13/AAM (Application Assurance Module)/Add Path to Application.md:78`, `R13/AAM (Application Assurance Module)/Add Path to Application.md:112`, `R13/AAM (Application Assurance Module)/Add Path to Application.md:119`, `R13/AAM (Application Assurance Module)/Add Path to Application.md:141`, `R13/AAM (Application Assurance Module)/Update Application.md:28`, `R13/AAM (Application Assurance Module)/Add Multiple Application Paths in Batches.md:76`, `R13/AAM (Application Assurance Module)/Add Multiple Application Paths in Batches.md:200`, `R13/AAM (Application Assurance Module)/Delete Batches of Application Paths.md:29`, `R13/AAM (Application Assurance Module)/Delete Batches of Application Paths.md:70`, `R13/AAM (Application Assurance Module)/Get AAM Report.md:83`, `R13/AAM (Application Assurance Module)/Get AAM Report.md:95`
 
 ## Mechanical findings
 

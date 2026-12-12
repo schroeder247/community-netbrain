@@ -1,4 +1,10 @@
 #nullable enable
+Community.NetBrain.PowerShell.Commands.AddNBAamPathCommand
+Community.NetBrain.PowerShell.Commands.AddNBAamPathCommand.AddNBAamPathCommand() -> void
+Community.NetBrain.PowerShell.Commands.AddNBAamPathCommand.ApplicationId.get -> string!
+Community.NetBrain.PowerShell.Commands.AddNBAamPathCommand.ApplicationId.set -> void
+Community.NetBrain.PowerShell.Commands.AddNBAamPathCommand.Overwrite.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.AddNBAamPathCommand.Overwrite.set -> void
 Community.NetBrain.PowerShell.Commands.AddNBAdtColumnCommand
 Community.NetBrain.PowerShell.Commands.AddNBAdtColumnCommand.AddNBAdtColumnCommand() -> void
 Community.NetBrain.PowerShell.Commands.AddNBAdtColumnCommand.Column.get -> object![]!
@@ -181,6 +187,26 @@ Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand.Type.get -> Co
 Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand.Type.set -> void
 Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand.UserRoot.get -> string?
 Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand.UserRoot.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAamApplicationCommand
+Community.NetBrain.PowerShell.Commands.GetNBAamApplicationCommand.GetNBAamApplicationCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBAamApplicationCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBAamApplicationCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAamApplicationCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBAamApplicationCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAamPathCommand
+Community.NetBrain.PowerShell.Commands.GetNBAamPathCommand.Application.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBAamPathCommand.Application.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAamPathCommand.GetNBAamPathCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBAamPathCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBAamPathCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAamPathCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBAamPathCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAamReportCommand
+Community.NetBrain.PowerShell.Commands.GetNBAamReportCommand.Application.get -> string![]?
+Community.NetBrain.PowerShell.Commands.GetNBAamReportCommand.Application.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAamReportCommand.GetNBAamReportCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBAamReportCommand.PathName.get -> string![]?
+Community.NetBrain.PowerShell.Commands.GetNBAamReportCommand.PathName.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand
 Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.AutoRefresh.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.GetNBAdtDataCommand.AutoRefresh.set -> void
@@ -595,6 +621,12 @@ Community.NetBrain.PowerShell.Commands.GetNBUserUsageReportCommand.Until.get -> 
 Community.NetBrain.PowerShell.Commands.GetNBUserUsageReportCommand.Until.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBUserUsageReportCommand.UserName.get -> string!
 Community.NetBrain.PowerShell.Commands.GetNBUserUsageReportCommand.UserName.set -> void
+Community.NetBrain.PowerShell.Commands.ImportNBAamPathCommand
+Community.NetBrain.PowerShell.Commands.ImportNBAamPathCommand.ImportNBAamPathCommand() -> void
+Community.NetBrain.PowerShell.Commands.ImportNBAamPathCommand.InputObject.get -> System.Management.Automation.PSObject!
+Community.NetBrain.PowerShell.Commands.ImportNBAamPathCommand.InputObject.set -> void
+Community.NetBrain.PowerShell.Commands.ImportNBAamPathCommand.Overwrite.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.ImportNBAamPathCommand.Overwrite.set -> void
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Body.get -> object?
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Body.set -> void
@@ -676,6 +708,16 @@ Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.StartDate.get
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.StartDate.set -> void
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.TimeLimitMinutes.get -> int?
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.TimeLimitMinutes.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBAamApplicationCommand
+Community.NetBrain.PowerShell.Commands.NewNBAamApplicationCommand.Description.get -> string?
+Community.NetBrain.PowerShell.Commands.NewNBAamApplicationCommand.Description.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBAamApplicationCommand.Device.get -> object![]?
+Community.NetBrain.PowerShell.Commands.NewNBAamApplicationCommand.Device.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBAamApplicationCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.NewNBAamApplicationCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBAamApplicationCommand.NewNBAamApplicationCommand() -> void
+Community.NetBrain.PowerShell.Commands.NewNBAamApplicationCommand.Overwrite.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.NewNBAamApplicationCommand.Overwrite.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBAdtTableCommand
 Community.NetBrain.PowerShell.Commands.NewNBAdtTableCommand.Column.get -> object![]!
 Community.NetBrain.PowerShell.Commands.NewNBAdtTableCommand.Column.set -> void
@@ -896,6 +938,18 @@ Community.NetBrain.PowerShell.Commands.NewNBUserCommand.SystemAdmin.get -> Syste
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.SystemAdmin.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.Tenant.get -> Community.NetBrain.Users.NetBrainUserTenantAccess![]?
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.Tenant.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAamApplicationCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBAamApplicationCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBAamApplicationCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAamApplicationCommand.RemoveNBAamApplicationCommand() -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAamPathCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBAamPathCommand.Application.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBAamPathCommand.Application.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAamPathCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.RemoveNBAamPathCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAamPathCommand.PathName.get -> string![]?
+Community.NetBrain.PowerShell.Commands.RemoveNBAamPathCommand.PathName.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBAamPathCommand.RemoveNBAamPathCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBAdtColumnCommand
 Community.NetBrain.PowerShell.Commands.RemoveNBAdtColumnCommand.ColumnName.get -> string!
 Community.NetBrain.PowerShell.Commands.RemoveNBAdtColumnCommand.ColumnName.set -> void
@@ -1048,6 +1102,20 @@ Community.NetBrain.PowerShell.Commands.SaveNBFileCommand.Id.set -> void
 Community.NetBrain.PowerShell.Commands.SaveNBFileCommand.Path.get -> string!
 Community.NetBrain.PowerShell.Commands.SaveNBFileCommand.Path.set -> void
 Community.NetBrain.PowerShell.Commands.SaveNBFileCommand.SaveNBFileCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBAamApplicationCommand
+Community.NetBrain.PowerShell.Commands.SetNBAamApplicationCommand.Description.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBAamApplicationCommand.Description.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBAamApplicationCommand.Device.get -> object![]?
+Community.NetBrain.PowerShell.Commands.SetNBAamApplicationCommand.Device.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBAamApplicationCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBAamApplicationCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBAamApplicationCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBAamApplicationCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBAamApplicationCommand.SetNBAamApplicationCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBAamPathCommand
+Community.NetBrain.PowerShell.Commands.SetNBAamPathCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBAamPathCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBAamPathCommand.SetNBAamPathCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBAdtRowCommand
 Community.NetBrain.PowerShell.Commands.SetNBAdtRowCommand.Condition.get -> System.Collections.IDictionary!
 Community.NetBrain.PowerShell.Commands.SetNBAdtRowCommand.Condition.set -> void
@@ -1544,6 +1612,24 @@ Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.Source.set -> voi
 Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.TaskId.get -> string?
 Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.TaskId.set -> void
 Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.UpdateNBIncidentCommand() -> void
+Community.NetBrain.PowerShell.NetBrainAamCmdlet
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Destination.get -> string!
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Destination.set -> void
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.DestinationPort.get -> string?
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.DestinationPort.set -> void
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Group.get -> string?
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Group.set -> void
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Name.get -> string!
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Name.set -> void
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Option.get -> System.Collections.IDictionary?
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Option.set -> void
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Protocol.get -> string?
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Protocol.set -> void
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Source.get -> string!
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Source.set -> void
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.SourcePort.get -> string?
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.SourcePort.set -> void
 Community.NetBrain.PowerShell.NetBrainAdtCmdlet
 Community.NetBrain.PowerShell.NetBrainChangeScheduleCmdlet
 Community.NetBrain.PowerShell.NetBrainChangeScheduleCmdlet.RunbookId.get -> string!

@@ -1,6 +1,208 @@
 #nullable enable
 abstract Community.NetBrain.Triggers.NetBrainTriggerMap.<Clone>$() -> Community.NetBrain.Triggers.NetBrainTriggerMap!
 abstract Community.NetBrain.Triggers.NetBrainTriggerMap.Mode.get -> Community.NetBrain.Triggers.NetBrainTriggerMapMode
+Community.NetBrain.Aam.NetBrainAamApplication
+Community.NetBrain.Aam.NetBrainAamApplication.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamApplication!
+Community.NetBrain.Aam.NetBrainAamApplication.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Aam.NetBrainAamApplication.Description.get -> string?
+Community.NetBrain.Aam.NetBrainAamApplication.Description.init -> void
+Community.NetBrain.Aam.NetBrainAamApplication.Equals(Community.NetBrain.Aam.NetBrainAamApplication? other) -> bool
+Community.NetBrain.Aam.NetBrainAamApplication.Id.get -> string?
+Community.NetBrain.Aam.NetBrainAamApplication.Id.init -> void
+Community.NetBrain.Aam.NetBrainAamApplication.Name.get -> string?
+Community.NetBrain.Aam.NetBrainAamApplication.Name.init -> void
+Community.NetBrain.Aam.NetBrainAamApplication.NetBrainAamApplication() -> void
+Community.NetBrain.Aam.NetBrainAamApplication.RelatedDevices.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Aam.NetBrainAamDevice!>!
+Community.NetBrain.Aam.NetBrainAamApplication.RelatedDevices.init -> void
+Community.NetBrain.Aam.NetBrainAamApplicationDefinition
+Community.NetBrain.Aam.NetBrainAamApplicationDefinition.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamApplicationDefinition!
+Community.NetBrain.Aam.NetBrainAamApplicationDefinition.Deconstruct(out string! Name) -> void
+Community.NetBrain.Aam.NetBrainAamApplicationDefinition.Description.get -> string?
+Community.NetBrain.Aam.NetBrainAamApplicationDefinition.Description.init -> void
+Community.NetBrain.Aam.NetBrainAamApplicationDefinition.Equals(Community.NetBrain.Aam.NetBrainAamApplicationDefinition? other) -> bool
+Community.NetBrain.Aam.NetBrainAamApplicationDefinition.Name.get -> string!
+Community.NetBrain.Aam.NetBrainAamApplicationDefinition.Name.init -> void
+Community.NetBrain.Aam.NetBrainAamApplicationDefinition.NetBrainAamApplicationDefinition(string! Name) -> void
+Community.NetBrain.Aam.NetBrainAamApplicationDefinition.RelatedDevices.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Aam.NetBrainAamDevice!>!
+Community.NetBrain.Aam.NetBrainAamApplicationDefinition.RelatedDevices.init -> void
+Community.NetBrain.Aam.NetBrainAamApplicationPaths
+Community.NetBrain.Aam.NetBrainAamApplicationPaths.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamApplicationPaths!
+Community.NetBrain.Aam.NetBrainAamApplicationPaths.ApplicationName.get -> string!
+Community.NetBrain.Aam.NetBrainAamApplicationPaths.ApplicationName.init -> void
+Community.NetBrain.Aam.NetBrainAamApplicationPaths.Deconstruct(out string! ApplicationName) -> void
+Community.NetBrain.Aam.NetBrainAamApplicationPaths.Equals(Community.NetBrain.Aam.NetBrainAamApplicationPaths? other) -> bool
+Community.NetBrain.Aam.NetBrainAamApplicationPaths.NetBrainAamApplicationPaths(string! ApplicationName) -> void
+Community.NetBrain.Aam.NetBrainAamApplicationPaths.Paths.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Aam.NetBrainAamPathDefinition!>!
+Community.NetBrain.Aam.NetBrainAamApplicationPaths.Paths.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath
+Community.NetBrain.Aam.NetBrainAamBatchPath.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamBatchPath!
+Community.NetBrain.Aam.NetBrainAamBatchPath.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Aam.NetBrainAamBatchPath.ApplicationId.get -> string?
+Community.NetBrain.Aam.NetBrainAamBatchPath.ApplicationId.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.ApplicationName.get -> string?
+Community.NetBrain.Aam.NetBrainAamBatchPath.ApplicationName.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.DestinationIp.get -> string?
+Community.NetBrain.Aam.NetBrainAamBatchPath.DestinationIp.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.DestinationName.get -> string?
+Community.NetBrain.Aam.NetBrainAamBatchPath.DestinationName.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.Equals(Community.NetBrain.Aam.NetBrainAamBatchPath? other) -> bool
+Community.NetBrain.Aam.NetBrainAamBatchPath.Group.get -> string?
+Community.NetBrain.Aam.NetBrainAamBatchPath.Group.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.Id.get -> string?
+Community.NetBrain.Aam.NetBrainAamBatchPath.Id.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.Name.get -> string?
+Community.NetBrain.Aam.NetBrainAamBatchPath.Name.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.NetBrainAamBatchPath() -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.ProtocolKeyword.get -> string?
+Community.NetBrain.Aam.NetBrainAamBatchPath.ProtocolKeyword.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.RoutingScheme.get -> Community.NetBrain.Aam.NetBrainAamRoutingScheme?
+Community.NetBrain.Aam.NetBrainAamBatchPath.RoutingScheme.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.SourceIp.get -> string?
+Community.NetBrain.Aam.NetBrainAamBatchPath.SourceIp.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.SourceName.get -> string?
+Community.NetBrain.Aam.NetBrainAamBatchPath.SourceName.init -> void
+Community.NetBrain.Aam.NetBrainAamClient
+Community.NetBrain.Aam.NetBrainAamClient.NetBrainAamClient() -> void
+Community.NetBrain.Aam.NetBrainAamDevice
+Community.NetBrain.Aam.NetBrainAamDevice.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamDevice!
+Community.NetBrain.Aam.NetBrainAamDevice.DeviceId.get -> string?
+Community.NetBrain.Aam.NetBrainAamDevice.DeviceId.init -> void
+Community.NetBrain.Aam.NetBrainAamDevice.DeviceName.get -> string?
+Community.NetBrain.Aam.NetBrainAamDevice.DeviceName.init -> void
+Community.NetBrain.Aam.NetBrainAamDevice.Equals(Community.NetBrain.Aam.NetBrainAamDevice? other) -> bool
+Community.NetBrain.Aam.NetBrainAamDevice.NetBrainAamDevice() -> void
+Community.NetBrain.Aam.NetBrainAamDevice.Weight.get -> int?
+Community.NetBrain.Aam.NetBrainAamDevice.Weight.init -> void
+Community.NetBrain.Aam.NetBrainAamPath
+Community.NetBrain.Aam.NetBrainAamPath.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamPath!
+Community.NetBrain.Aam.NetBrainAamPath.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Aam.NetBrainAamPath.ApplicationId.get -> string?
+Community.NetBrain.Aam.NetBrainAamPath.ApplicationId.init -> void
+Community.NetBrain.Aam.NetBrainAamPath.ApplicationName.get -> string?
+Community.NetBrain.Aam.NetBrainAamPath.ApplicationName.init -> void
+Community.NetBrain.Aam.NetBrainAamPath.Destination.get -> string?
+Community.NetBrain.Aam.NetBrainAamPath.Destination.init -> void
+Community.NetBrain.Aam.NetBrainAamPath.DestinationIp.get -> string?
+Community.NetBrain.Aam.NetBrainAamPath.DestinationIp.init -> void
+Community.NetBrain.Aam.NetBrainAamPath.Equals(Community.NetBrain.Aam.NetBrainAamPath? other) -> bool
+Community.NetBrain.Aam.NetBrainAamPath.Group.get -> string?
+Community.NetBrain.Aam.NetBrainAamPath.Group.init -> void
+Community.NetBrain.Aam.NetBrainAamPath.Id.get -> string?
+Community.NetBrain.Aam.NetBrainAamPath.Id.init -> void
+Community.NetBrain.Aam.NetBrainAamPath.Name.get -> string?
+Community.NetBrain.Aam.NetBrainAamPath.Name.init -> void
+Community.NetBrain.Aam.NetBrainAamPath.NetBrainAamPath() -> void
+Community.NetBrain.Aam.NetBrainAamPath.Options.get -> Community.NetBrain.Aam.NetBrainAamPathOptions?
+Community.NetBrain.Aam.NetBrainAamPath.Options.init -> void
+Community.NetBrain.Aam.NetBrainAamPath.Protocol.get -> int?
+Community.NetBrain.Aam.NetBrainAamPath.Protocol.init -> void
+Community.NetBrain.Aam.NetBrainAamPath.ProtocolKeyword.get -> string?
+Community.NetBrain.Aam.NetBrainAamPath.ProtocolKeyword.init -> void
+Community.NetBrain.Aam.NetBrainAamPath.RoutingScheme.get -> Community.NetBrain.Aam.NetBrainAamRoutingScheme?
+Community.NetBrain.Aam.NetBrainAamPath.RoutingScheme.init -> void
+Community.NetBrain.Aam.NetBrainAamPath.Source.get -> string?
+Community.NetBrain.Aam.NetBrainAamPath.Source.init -> void
+Community.NetBrain.Aam.NetBrainAamPath.SourceIp.get -> string?
+Community.NetBrain.Aam.NetBrainAamPath.SourceIp.init -> void
+Community.NetBrain.Aam.NetBrainAamPathDefinition
+Community.NetBrain.Aam.NetBrainAamPathDefinition.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamPathDefinition!
+Community.NetBrain.Aam.NetBrainAamPathDefinition.Deconstruct(out string! Name, out string! Source, out string! Destination) -> void
+Community.NetBrain.Aam.NetBrainAamPathDefinition.Destination.get -> string!
+Community.NetBrain.Aam.NetBrainAamPathDefinition.Destination.init -> void
+Community.NetBrain.Aam.NetBrainAamPathDefinition.DestinationPort.get -> string?
+Community.NetBrain.Aam.NetBrainAamPathDefinition.DestinationPort.init -> void
+Community.NetBrain.Aam.NetBrainAamPathDefinition.Equals(Community.NetBrain.Aam.NetBrainAamPathDefinition? other) -> bool
+Community.NetBrain.Aam.NetBrainAamPathDefinition.Group.get -> string?
+Community.NetBrain.Aam.NetBrainAamPathDefinition.Group.init -> void
+Community.NetBrain.Aam.NetBrainAamPathDefinition.LiveUsesBaselineConfig.get -> bool?
+Community.NetBrain.Aam.NetBrainAamPathDefinition.LiveUsesBaselineConfig.init -> void
+Community.NetBrain.Aam.NetBrainAamPathDefinition.Name.get -> string!
+Community.NetBrain.Aam.NetBrainAamPathDefinition.Name.init -> void
+Community.NetBrain.Aam.NetBrainAamPathDefinition.NetBrainAamPathDefinition(string! Name, string! Source, string! Destination) -> void
+Community.NetBrain.Aam.NetBrainAamPathDefinition.Options.get -> Community.NetBrain.Aam.NetBrainAamPathOptions?
+Community.NetBrain.Aam.NetBrainAamPathDefinition.Options.init -> void
+Community.NetBrain.Aam.NetBrainAamPathDefinition.ProtocolKeyword.get -> string?
+Community.NetBrain.Aam.NetBrainAamPathDefinition.ProtocolKeyword.init -> void
+Community.NetBrain.Aam.NetBrainAamPathDefinition.RoutingScheme.get -> Community.NetBrain.Aam.NetBrainAamRoutingScheme?
+Community.NetBrain.Aam.NetBrainAamPathDefinition.RoutingScheme.init -> void
+Community.NetBrain.Aam.NetBrainAamPathDefinition.Source.get -> string!
+Community.NetBrain.Aam.NetBrainAamPathDefinition.Source.init -> void
+Community.NetBrain.Aam.NetBrainAamPathDefinition.SourcePort.get -> string?
+Community.NetBrain.Aam.NetBrainAamPathDefinition.SourcePort.init -> void
+Community.NetBrain.Aam.NetBrainAamPathOptions
+Community.NetBrain.Aam.NetBrainAamPathOptions.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamPathOptions!
+Community.NetBrain.Aam.NetBrainAamPathOptions.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Aam.NetBrainAamPathOptions.CalcL3ActivePath.get -> bool?
+Community.NetBrain.Aam.NetBrainAamPathOptions.CalcL3ActivePath.init -> void
+Community.NetBrain.Aam.NetBrainAamPathOptions.CalcWhenDeniedByAcl.get -> bool?
+Community.NetBrain.Aam.NetBrainAamPathOptions.CalcWhenDeniedByAcl.init -> void
+Community.NetBrain.Aam.NetBrainAamPathOptions.CalcWhenDeniedByPolicy.get -> bool?
+Community.NetBrain.Aam.NetBrainAamPathOptions.CalcWhenDeniedByPolicy.init -> void
+Community.NetBrain.Aam.NetBrainAamPathOptions.DebugMode.get -> bool?
+Community.NetBrain.Aam.NetBrainAamPathOptions.DebugMode.init -> void
+Community.NetBrain.Aam.NetBrainAamPathOptions.EnablePathFixup.get -> bool?
+Community.NetBrain.Aam.NetBrainAamPathOptions.EnablePathFixup.init -> void
+Community.NetBrain.Aam.NetBrainAamPathOptions.Equals(Community.NetBrain.Aam.NetBrainAamPathOptions? other) -> bool
+Community.NetBrain.Aam.NetBrainAamPathOptions.ExpertSettings.get -> string?
+Community.NetBrain.Aam.NetBrainAamPathOptions.ExpertSettings.init -> void
+Community.NetBrain.Aam.NetBrainAamPathOptions.NetBrainAamPathOptions() -> void
+Community.NetBrain.Aam.NetBrainAamPathOptions.UseCommandsWithArguments.get -> bool?
+Community.NetBrain.Aam.NetBrainAamPathOptions.UseCommandsWithArguments.init -> void
+Community.NetBrain.Aam.NetBrainAamPathOptions.UseSettingType.get -> int?
+Community.NetBrain.Aam.NetBrainAamPathOptions.UseSettingType.init -> void
+Community.NetBrain.Aam.NetBrainAamPathSelection
+Community.NetBrain.Aam.NetBrainAamPathSelection.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamPathSelection!
+Community.NetBrain.Aam.NetBrainAamPathSelection.Application.get -> string!
+Community.NetBrain.Aam.NetBrainAamPathSelection.Application.init -> void
+Community.NetBrain.Aam.NetBrainAamPathSelection.Deconstruct(out string! Application) -> void
+Community.NetBrain.Aam.NetBrainAamPathSelection.Equals(Community.NetBrain.Aam.NetBrainAamPathSelection? other) -> bool
+Community.NetBrain.Aam.NetBrainAamPathSelection.NetBrainAamPathSelection(string! Application) -> void
+Community.NetBrain.Aam.NetBrainAamPathSelection.Paths.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Community.NetBrain.Aam.NetBrainAamPathSelection.Paths.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry
+Community.NetBrain.Aam.NetBrainAamReportEntry.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamReportEntry!
+Community.NetBrain.Aam.NetBrainAamReportEntry.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Aam.NetBrainAamReportEntry.ApplicationName.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.ApplicationName.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.DestinationDevice.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.DestinationDevice.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.DestinationIp.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.DestinationIp.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.DestinationPort.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.DestinationPort.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.Equals(Community.NetBrain.Aam.NetBrainAamReportEntry? other) -> bool
+Community.NetBrain.Aam.NetBrainAamReportEntry.Group.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.Group.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.LastVerifiedResult.get -> int?
+Community.NetBrain.Aam.NetBrainAamReportEntry.LastVerifiedResult.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.LastVerifiedTime.get -> System.DateTimeOffset?
+Community.NetBrain.Aam.NetBrainAamReportEntry.LastVerifiedTime.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.NetBrainAamReportEntry() -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.PathIntentStatusDetail.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.PathIntentStatusDetail.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.PathName.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.PathName.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.PreviousCompareResult.get -> bool?
+Community.NetBrain.Aam.NetBrainAamReportEntry.PreviousCompareResult.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.Protocol.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.Protocol.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.ProtocolKeyword.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.ProtocolKeyword.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.RoutingScheme.get -> Community.NetBrain.Aam.NetBrainAamRoutingScheme?
+Community.NetBrain.Aam.NetBrainAamReportEntry.RoutingScheme.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.SourceDevice.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.SourceDevice.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.SourceIp.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.SourceIp.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.SourcePort.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.SourcePort.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.TaskName.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.TaskName.init -> void
+Community.NetBrain.Aam.NetBrainAamReportEntry.TaskTypeDisplay.get -> string?
+Community.NetBrain.Aam.NetBrainAamReportEntry.TaskTypeDisplay.init -> void
+Community.NetBrain.Aam.NetBrainAamRoutingScheme
+Community.NetBrain.Aam.NetBrainAamRoutingScheme.Multicast = 1 -> Community.NetBrain.Aam.NetBrainAamRoutingScheme
+Community.NetBrain.Aam.NetBrainAamRoutingScheme.Unicast = 0 -> Community.NetBrain.Aam.NetBrainAamRoutingScheme
 Community.NetBrain.Adt.NetBrainAdtClient
 Community.NetBrain.Adt.NetBrainAdtClient.NetBrainAdtClient() -> void
 Community.NetBrain.Adt.NetBrainAdtLock
@@ -3402,6 +3604,36 @@ const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.MacTable
 const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.NdpTable = "sysTable/cdpTable" -> string!
 const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.RouteTable = "sysTable/routeTable" -> string!
 const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.StpTable = "sysTable/stpTable" -> string!
+override Community.NetBrain.Aam.NetBrainAamApplication.Equals(object? obj) -> bool
+override Community.NetBrain.Aam.NetBrainAamApplication.GetHashCode() -> int
+override Community.NetBrain.Aam.NetBrainAamApplication.ToString() -> string!
+override Community.NetBrain.Aam.NetBrainAamApplicationDefinition.Equals(object? obj) -> bool
+override Community.NetBrain.Aam.NetBrainAamApplicationDefinition.GetHashCode() -> int
+override Community.NetBrain.Aam.NetBrainAamApplicationDefinition.ToString() -> string!
+override Community.NetBrain.Aam.NetBrainAamApplicationPaths.Equals(object? obj) -> bool
+override Community.NetBrain.Aam.NetBrainAamApplicationPaths.GetHashCode() -> int
+override Community.NetBrain.Aam.NetBrainAamApplicationPaths.ToString() -> string!
+override Community.NetBrain.Aam.NetBrainAamBatchPath.Equals(object? obj) -> bool
+override Community.NetBrain.Aam.NetBrainAamBatchPath.GetHashCode() -> int
+override Community.NetBrain.Aam.NetBrainAamBatchPath.ToString() -> string!
+override Community.NetBrain.Aam.NetBrainAamDevice.Equals(object? obj) -> bool
+override Community.NetBrain.Aam.NetBrainAamDevice.GetHashCode() -> int
+override Community.NetBrain.Aam.NetBrainAamDevice.ToString() -> string!
+override Community.NetBrain.Aam.NetBrainAamPath.Equals(object? obj) -> bool
+override Community.NetBrain.Aam.NetBrainAamPath.GetHashCode() -> int
+override Community.NetBrain.Aam.NetBrainAamPath.ToString() -> string!
+override Community.NetBrain.Aam.NetBrainAamPathDefinition.Equals(object? obj) -> bool
+override Community.NetBrain.Aam.NetBrainAamPathDefinition.GetHashCode() -> int
+override Community.NetBrain.Aam.NetBrainAamPathDefinition.ToString() -> string!
+override Community.NetBrain.Aam.NetBrainAamPathOptions.Equals(object? obj) -> bool
+override Community.NetBrain.Aam.NetBrainAamPathOptions.GetHashCode() -> int
+override Community.NetBrain.Aam.NetBrainAamPathOptions.ToString() -> string!
+override Community.NetBrain.Aam.NetBrainAamPathSelection.Equals(object? obj) -> bool
+override Community.NetBrain.Aam.NetBrainAamPathSelection.GetHashCode() -> int
+override Community.NetBrain.Aam.NetBrainAamPathSelection.ToString() -> string!
+override Community.NetBrain.Aam.NetBrainAamReportEntry.Equals(object? obj) -> bool
+override Community.NetBrain.Aam.NetBrainAamReportEntry.GetHashCode() -> int
+override Community.NetBrain.Aam.NetBrainAamReportEntry.ToString() -> string!
 override Community.NetBrain.Adt.NetBrainAdtLock.Equals(object? obj) -> bool
 override Community.NetBrain.Adt.NetBrainAdtLock.GetHashCode() -> int
 override Community.NetBrain.Adt.NetBrainAdtLock.ToString() -> string!
@@ -4005,6 +4237,26 @@ override sealed Community.NetBrain.Triggers.NetBrainTriggerLegacyContextMap.Equa
 override sealed Community.NetBrain.Triggers.NetBrainTriggerPathMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerMap? other) -> bool
 override sealed Community.NetBrain.Triggers.NetBrainTriggerQappMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerMap? other) -> bool
 override sealed Community.NetBrain.Triggers.NetBrainTriggerSiteMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerMap? other) -> bool
+static Community.NetBrain.Aam.NetBrainAamApplication.operator !=(Community.NetBrain.Aam.NetBrainAamApplication? left, Community.NetBrain.Aam.NetBrainAamApplication? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamApplication.operator ==(Community.NetBrain.Aam.NetBrainAamApplication? left, Community.NetBrain.Aam.NetBrainAamApplication? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamApplicationDefinition.operator !=(Community.NetBrain.Aam.NetBrainAamApplicationDefinition? left, Community.NetBrain.Aam.NetBrainAamApplicationDefinition? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamApplicationDefinition.operator ==(Community.NetBrain.Aam.NetBrainAamApplicationDefinition? left, Community.NetBrain.Aam.NetBrainAamApplicationDefinition? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamApplicationPaths.operator !=(Community.NetBrain.Aam.NetBrainAamApplicationPaths? left, Community.NetBrain.Aam.NetBrainAamApplicationPaths? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamApplicationPaths.operator ==(Community.NetBrain.Aam.NetBrainAamApplicationPaths? left, Community.NetBrain.Aam.NetBrainAamApplicationPaths? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamBatchPath.operator !=(Community.NetBrain.Aam.NetBrainAamBatchPath? left, Community.NetBrain.Aam.NetBrainAamBatchPath? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamBatchPath.operator ==(Community.NetBrain.Aam.NetBrainAamBatchPath? left, Community.NetBrain.Aam.NetBrainAamBatchPath? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamDevice.operator !=(Community.NetBrain.Aam.NetBrainAamDevice? left, Community.NetBrain.Aam.NetBrainAamDevice? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamDevice.operator ==(Community.NetBrain.Aam.NetBrainAamDevice? left, Community.NetBrain.Aam.NetBrainAamDevice? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamPath.operator !=(Community.NetBrain.Aam.NetBrainAamPath? left, Community.NetBrain.Aam.NetBrainAamPath? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamPath.operator ==(Community.NetBrain.Aam.NetBrainAamPath? left, Community.NetBrain.Aam.NetBrainAamPath? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamPathDefinition.operator !=(Community.NetBrain.Aam.NetBrainAamPathDefinition? left, Community.NetBrain.Aam.NetBrainAamPathDefinition? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamPathDefinition.operator ==(Community.NetBrain.Aam.NetBrainAamPathDefinition? left, Community.NetBrain.Aam.NetBrainAamPathDefinition? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamPathOptions.operator !=(Community.NetBrain.Aam.NetBrainAamPathOptions? left, Community.NetBrain.Aam.NetBrainAamPathOptions? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamPathOptions.operator ==(Community.NetBrain.Aam.NetBrainAamPathOptions? left, Community.NetBrain.Aam.NetBrainAamPathOptions? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamPathSelection.operator !=(Community.NetBrain.Aam.NetBrainAamPathSelection? left, Community.NetBrain.Aam.NetBrainAamPathSelection? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamPathSelection.operator ==(Community.NetBrain.Aam.NetBrainAamPathSelection? left, Community.NetBrain.Aam.NetBrainAamPathSelection? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamReportEntry.operator !=(Community.NetBrain.Aam.NetBrainAamReportEntry? left, Community.NetBrain.Aam.NetBrainAamReportEntry? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamReportEntry.operator ==(Community.NetBrain.Aam.NetBrainAamReportEntry? left, Community.NetBrain.Aam.NetBrainAamReportEntry? right) -> bool
 static Community.NetBrain.Adt.NetBrainAdtLock.operator !=(Community.NetBrain.Adt.NetBrainAdtLock? left, Community.NetBrain.Adt.NetBrainAdtLock? right) -> bool
 static Community.NetBrain.Adt.NetBrainAdtLock.operator ==(Community.NetBrain.Adt.NetBrainAdtLock? left, Community.NetBrain.Adt.NetBrainAdtLock? right) -> bool
 static Community.NetBrain.Adt.NetBrainAdtNewTable.operator !=(Community.NetBrain.Adt.NetBrainAdtNewTable? left, Community.NetBrain.Adt.NetBrainAdtNewTable? right) -> bool
@@ -4397,6 +4649,19 @@ static Community.NetBrain.Users.NetBrainUserTenantAccess.operator !=(Community.N
 static Community.NetBrain.Users.NetBrainUserTenantAccess.operator ==(Community.NetBrain.Users.NetBrainUserTenantAccess? left, Community.NetBrain.Users.NetBrainUserTenantAccess? right) -> bool
 static Community.NetBrain.Users.NetBrainUserUsage.operator !=(Community.NetBrain.Users.NetBrainUserUsage? left, Community.NetBrain.Users.NetBrainUserUsage? right) -> bool
 static Community.NetBrain.Users.NetBrainUserUsage.operator ==(Community.NetBrain.Users.NetBrainUserUsage? left, Community.NetBrain.Users.NetBrainUserUsage? right) -> bool
+virtual Community.NetBrain.Aam.NetBrainAamClient.AddPathsAsync(string! applicationId, System.Collections.Generic.IEnumerable<Community.NetBrain.Aam.NetBrainAamPathDefinition!>! paths, bool overwrite = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Aam.NetBrainAamPath!>!>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.AddPathsInBatchAsync(System.Collections.Generic.IEnumerable<Community.NetBrain.Aam.NetBrainAamApplicationPaths!>! applications, bool overwrite = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Aam.NetBrainAamBatchPath!>!>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.CreateApplicationAsync(Community.NetBrain.Aam.NetBrainAamApplicationDefinition! application, bool overwrite = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamApplication!>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.DeleteApplicationAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Aam.NetBrainAamClient.DeletePathAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Aam.NetBrainAamClient.DeletePathsInBatchAsync(System.Collections.Generic.IEnumerable<Community.NetBrain.Aam.NetBrainAamPathSelection!>! selections, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Aam.NetBrainAamPathSelection!>!>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.GetApplicationAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamApplication!>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.GetApplicationByNameAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamApplication!>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.GetPathAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamPath!>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.GetPathByNameAsync(string! applicationName, string! pathName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamPath!>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.GetReportAsync(System.Collections.Generic.IEnumerable<Community.NetBrain.Aam.NetBrainAamPathSelection!>? selections = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Aam.NetBrainAamReportEntry!>!>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.UpdateApplicationAsync(string! id, Community.NetBrain.Aam.NetBrainAamApplicationDefinition! application, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamApplication!>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.UpdatePathAsync(string! id, Community.NetBrain.Aam.NetBrainAamPathDefinition! path, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamPath!>!
 virtual Community.NetBrain.Adt.NetBrainAdtClient.AddColumnsAsync(string! id, System.Collections.Generic.IEnumerable<Community.NetBrain.Adt.NetBrainAdtTableColumn!>! columns, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
 virtual Community.NetBrain.Adt.NetBrainAdtClient.AddRowsAsync(string! id, System.Collections.Generic.IEnumerable<System.Collections.Generic.IReadOnlyDictionary<string!, object?>!>! rows, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
 virtual Community.NetBrain.Adt.NetBrainAdtClient.CreateTableAsync(Community.NetBrain.Adt.NetBrainAdtNewTable! table, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Adt.NetBrainAdtTable!>!
@@ -4523,6 +4788,7 @@ virtual Community.NetBrain.Paths.NetBrainR11PathsClient.RunAndWaitAsync(Communit
 virtual Community.NetBrain.Paths.NetBrainR11PathsClient.WaitAsync(string! taskId, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Paths.NetBrainPathCalculation!>!
 virtual Community.NetBrain.Search.NetBrainSearchClient.SearchDevicesAsync(string! keyword, int? limit = null, int? index = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<string!>!>!
 virtual Community.NetBrain.Services.NetBrainR11Service.TriggeredAutomation.get -> Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient!
+virtual Community.NetBrain.Services.NetBrainR12Service.Aam.get -> Community.NetBrain.Aam.NetBrainAamClient!
 virtual Community.NetBrain.Services.NetBrainR12Service.Adt.get -> Community.NetBrain.Adt.NetBrainAdtClient!
 virtual Community.NetBrain.Services.NetBrainR12Service.ExternalAuthentication.get -> Community.NetBrain.Users.NetBrainExternalAuthenticationClient!
 virtual Community.NetBrain.Services.NetBrainR12Service.Search.get -> Community.NetBrain.Search.NetBrainSearchClient!

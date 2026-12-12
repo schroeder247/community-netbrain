@@ -1,0 +1,86 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Community.NetBrain.DataCenter;
+using Community.NetBrain.NetworkDefinitions;
+using Community.NetBrain.Services;
+using Xunit;
+
+namespace Community.NetBrain.Tests;
+
+public sealed class NetworkDefinitionsAndDataCenterTests
+{
+    private const string Definitions = "/V1/network-definition";
+
+    private static CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    private static async Task<NetBrainR12Service> R12Async(NetBrainClient client) => await client.GetServiceAsync<NetBrainR12Service>(Ct);
+
+    [Fact]
+    public async Task Network_definitions_are_paged_by_query_until_hasMore_ends_and_created_updated_and_deleted()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", Definitions, call => call.QueryValues("pageIndex").Single() == "1"
+            ? FakeNetBrain.Ok("\"networkDefinitions\":[{\"ID\":\"ae54\",\"devNameExp\":null,\"isRegx\":true,\"ipAddrRange\":\"192.168.0.40\",\"devSubType\":2009,\"devDriverName\":\"Cisco ASA Firewall\",\"devSubTypeName\":\"Cisco ASA Firewall\"}],\"hasMore\":true")
+            : FakeNetBrain.Ok("\"networkDefinitions\":[{\"ID\":\"bf94\",\"ipAddrRange\":\"172.24.31.0\",\"devSubType\":\"2\"}],\"hasMore\":false"));
+        fake.On("POST", Definitions, _ => FakeNetBrain.Ok("\"success\":true"));
+        fake.On("PUT", Definitions, _ => FakeNetBrain.Ok("\"success\":false"));
+        fake.On("DELETE", Definitions, _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainNetworkDefinitionsClient definitions = (await R12Async(client)).NetworkDefinitions;
+
+        List<NetBrainNetworkDefinition> all = [];
+        await foreach (NetBrainNetworkDefinition d in definitions.GetDefinitionsAsync(Ct)) all.Add(d);
+        bool created = await definitions.CreateAsync(new("Cisco Router", "Cisco Router", "172.24.31.0-172.24.32.0"), Ct);
+        bool updated = await definitions.UpdateAsync("bf94", new("APC UPS", "APC UPS", "172.24.31.0") { IsRegex = false }, Ct);
+        await definitions.DeleteAsync("bf94", Ct);
+
+        Assert.Equal([("ae54", "2009", true), ("bf94", "2", false)], all.Select(d => (d.Id!, d.DeviceType!, d.IsRegex ?? false)));
+        Assert.Equal(["1", "2"], fake.Calls("GET", Definitions).Select(c => c.QueryValues("pageIndex").Single()));
+        Assert.Equal((true, false), (created, updated));
+        Assert.Equal("{\"devSubTypeName\":\"Cisco Router\",\"devDriverName\":\"Cisco Router\",\"ipAddrRange\":\"172.24.31.0-172.24.32.0\"}", fake.Calls("POST", Definitions).Single().Body);
+        Assert.Equal("{\"ID\":\"bf94\",\"devSubTypeName\":\"APC UPS\",\"devDriverName\":\"APC UPS\",\"ipAddrRange\":\"172.24.31.0\",\"isRegx\":false}", fake.Calls("PUT", Definitions).Single().Body);
+        Assert.Equal("{\"ID\":\"bf94\"}", fake.Calls("DELETE", Definitions).Single().Body);
+    }
+
+    [Fact]
+    public async Task The_data_center_s_state_is_read_and_switched_and_tenants_moved_between_controllers()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/data-center/status", _ => FakeNetBrain.Ok("\"status\":1"));
+        fake.On("POST", "/V1/data-center/opr", _ => FakeNetBrain.Ok("\"success\":true"));
+        fake.On("POST", "/V1/CMDB/fsc/migrate-tenants", _ => FakeNetBrain.Ok("\"success\":true"));
+        fake.On("POST", "/V1/CMDB/fsc/transfer-tenants", _ => FakeNetBrain.Ok("\"success\":false"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+        NetBrainDataCenterClient center = (await R12Async(client)).DataCenter;
+
+        NetBrainDataCenterStatus? status = await center.GetStatusAsync(TimeSpan.FromSeconds(45), Ct);
+        bool switched = await center.SwitchAsync(activate: false, TimeSpan.FromSeconds(30), Ct);
+        bool migrated = await center.MigrateTenantsAsync(["QA Tenant", "PROD Tenant"], "FSC_East", Ct);
+        bool transferred = await center.TransferTenantsAsync("FSC_West", "FSC_East", Ct);
+
+        Assert.Equal((NetBrainDataCenterStatus.Active, true, true, false), (status, switched, migrated, transferred));
+        Assert.Equal("45", fake.Calls("GET", "/V1/data-center/status").Single().QueryValues("timeout").Single());
+        Assert.Equal("{\"operation\":0,\"timeout\":30}", fake.Calls("POST", "/V1/data-center/opr").Single().Body);
+        Assert.Equal("{\"tenantNames\":[\"QA Tenant\",\"PROD Tenant\"],\"targetFSC\":\"FSC_East\"}", fake.Calls("POST", "/V1/CMDB/fsc/migrate-tenants").Single().Body);
+        Assert.Equal("{\"sourceFSC\":\"FSC_West\",\"targetFSC\":\"FSC_East\"}", fake.Calls("POST", "/V1/CMDB/fsc/transfer-tenants").Single().Body);
+    }
+
+    [Fact]
+    public async Task Front_servers_and_controllers_are_listed_with_their_tenants_from_tenants_or_tenantInfo()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/fs/list", _ => FakeNetBrain.Ok("\"items\":[{\"id\":\"FS1\",\"ip\":\"10.99.98.12\",\"alias\":\"CAN-DTP-090\",\"registered\":true,\"registeredTime\":\"2025-10-10T18:11:20Z\","
+            + "\"tenantInfo\":{\"id\":\"5aaa\",\"name\":\"Tenant1\"},\"connected\":true}]"));
+        fake.On("GET", "/V1/CMDB/fsc/list", _ => FakeNetBrain.Ok("\"items\":[{\"name\":\"FSC\",\"groupName\":\"FSC\",\"ip\":\"10.99.98.1\",\"port\":9095,\"timeout\":5,\"tenants\":[{\"id\":\"5aaa\",\"name\":\"Tenant1\"}],\"desc\":\"rrrr\",\"connected\":true},"
+            + "{\"name\":\"FSC1\",\"tenantInfo\":{\"id\":\"2420\",\"name\":\"Tenant2\"},\"desc\":\"\",\"connected\":false}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainDataCenterClient center = (await R12Async(client)).DataCenter;
+
+        NetBrainFrontServer server = Assert.Single(await center.GetFrontServersAsync(Ct));
+        IReadOnlyList<NetBrainFrontServerController> controllers = await center.GetFrontServerControllersAsync(Ct);
+
+        Assert.Equal(("FS1", true, "Tenant1"), (server.Id, server.Connected!.Value, server.Tenant!.Name));
+        Assert.Equal(("FSC", 9095, "5", "rrrr", "Tenant1"), (controllers[0].Name, controllers[0].Port!.Value, controllers[0].Timeout, controllers[0].Description, controllers[0].Tenants.Single().Name));
+        Assert.Equal(("Tenant2", null), (controllers[1].Tenants.Single().Name, controllers[1].Description));
+    }
+}

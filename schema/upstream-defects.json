@@ -2114,6 +2114,38 @@
    ],
    "impact": "A client cannot tell which status codes the credential call refuses with, which technology names Delete Tech Instance takes, or where Get Azure Accounts puts its accounts; a typed client fails on the device count.",
    "sdkHandling": "Pass refusals through with NetBrain's own code; take the technology as free text (AWS, Azure as the page's examples name them); read Azure accounts from `accounts`, as AWS answers them, or `azureAccounts`; read the device count as a number from either JSON type; read AWS accounts from `account` and `accounts`; drop the always-null `password` field from what API servers carry."
+  },
+  {
+   "id": "NB-API-083",
+   "category": "Response schema",
+   "severity": "low",
+   "versions": [
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "/V1/network-definition; /V1/data-center/*; /V1/CMDB/fs/list; /V1/CMDB/fsc/*",
+   "summary": "Get Network Definition types `devSubType` as a string it answers as a number and leaves `devNameExp`, `isRegx` and `devSubType` undescribed; its cURL example sends the page as a body on a GET where the Python example sends a query; the create and update cURL examples send an `isRegx` the tables leave out. Get Data Center Status's example answers status -1 and then prints it as ACTIVE. Get Front Server Controller List types `timeout` as a time it answers as a number, and lists a `tenantInfo` object where the examples answer a `tenants` list, all under an `items` wrapper the table leaves out. Transfer Tenants describes `sourceFSC` as the tenant names to move.",
+   "evidence": [
+    "R13/Network Definition/Get Network Definition.md:57",
+    "R13/Network Definition/Get Network Definition.md:61",
+    "R13/Network Definition/Get Network Definition.md:81",
+    "R13/Network Definition/Get Network Definition.md:91",
+    "R13/Network Definition/Get Network Definition.md:100",
+    "R13/Network Definition/Create Network Definition.md:124",
+    "R13/Network Definition/Update Network Definition.md:100",
+    "R13/Data Center Operation/Get Data Center Status.md:104",
+    "R13/Data Center Operation/Get Data Center Status.md:105",
+    "R13/Data Center Operation/Get Front Server Controller List.md:60",
+    "R13/Data Center Operation/Get Front Server Controller List.md:62",
+    "R13/Data Center Operation/Get Front Server Controller List.md:74",
+    "R13/Data Center Operation/Get Front Server Controller List.md:81",
+    "R13/Data Center Operation/Transfer Tenants from One FSC to Another.md:30"
+   ],
+   "impact": "A typed client fails on `devSubType` and the controllers' `timeout`, reads no tenants from the controller list, and may send a body with a GET; the status example misreads its own value.",
+   "sdkHandling": "Read `devSubType` and `timeout` as text whatever their JSON type; page network definitions by query until `hasMore` ends; send `isRegx` only when asked; read controllers from `items` with their tenants from `tenants` or `tenantInfo`; map the data center status by the table's numbers."
   }
  ]
 }

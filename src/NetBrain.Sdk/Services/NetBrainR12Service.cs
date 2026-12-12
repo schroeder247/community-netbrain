@@ -3,8 +3,10 @@
 using Community.NetBrain.Aam;
 using Community.NetBrain.Adt;
 using Community.NetBrain.ChangeManagement;
+using Community.NetBrain.DataCenter;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Http;
+using Community.NetBrain.NetworkDefinitions;
 using Community.NetBrain.NetworkSettings;
 using Community.NetBrain.Search;
 using Community.NetBrain.TafLite;
@@ -28,6 +30,8 @@ public class NetBrainR12Service : NetBrainR11Service
     private readonly NetBrainSearchClient _search;
     private readonly NetBrainAdtClient _adt;
     private readonly NetBrainAamClient _aam;
+    private readonly NetBrainNetworkDefinitionsClient _networkDefinitions;
+    private readonly NetBrainDataCenterClient _dataCenter;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainR12Service()
@@ -39,6 +43,8 @@ public class NetBrainR12Service : NetBrainR11Service
         _search = null!;
         _adt = null!;
         _aam = null!;
+        _networkDefinitions = null!;
+        _dataCenter = null!;
     }
 
     internal NetBrainR12Service(NetBrainTransport transport)
@@ -56,6 +62,8 @@ public class NetBrainR12Service : NetBrainR11Service
         _search = new NetBrainSearchClient(transport);
         _adt = new NetBrainAdtClient(transport);
         _aam = new NetBrainAamClient(transport);
+        _networkDefinitions = new NetBrainNetworkDefinitionsClient(transport);
+        _dataCenter = new NetBrainDataCenterClient(transport);
     }
 
     /// <summary>Gets the topology calls, with neighbors and the One-IP table.</summary>
@@ -78,6 +86,12 @@ public class NetBrainR12Service : NetBrainR11Service
 
     /// <summary>Gets the AAM calls (R12.1 and later): applications, their paths and the report of their verification.</summary>
     public virtual NetBrainAamClient Aam => _aam;
+
+    /// <summary>Gets the Network Definition calls (R12.3 and later): device types and drivers by address range.</summary>
+    public virtual NetBrainNetworkDefinitionsClient NetworkDefinitions => _networkDefinitions;
+
+    /// <summary>Gets the Data Center Operation calls: data center state and switching, front servers and their controllers, tenants moved between controllers.</summary>
+    public virtual NetBrainDataCenterClient DataCenter => _dataCenter;
 
     /// <summary>Gets the tenant and domain calls, with the licence usage of domains.</summary>
     public override NetBrainR12TenantsClient Tenants => (NetBrainR12TenantsClient)base.Tenants;

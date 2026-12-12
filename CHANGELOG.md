@@ -132,6 +132,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `Get-`/`New-`/`Set-`/`Remove-NBAwsAccount` (`-SecretAccessKey` as a `SecureString`), `Get-`/`Set-NBAzureAccount` and
   `Remove-NBTechInstance`. Reviewed defect NB-API-082, 82 in all.
 
+- **Network Definitions and Data Center Operation** (R12 and later): `NetBrainR12Service.NetworkDefinitions` reads
+  (paged until `hasMore` ends), creates, updates and deletes Network Definitions (R12.3+); `.DataCenter` reads a data
+  center's state (R12.3+) and activates or deactivates it, lists Front Servers and Front Server Controllers with their
+  tenants (R12.3+), and moves named tenants, or every tenant of a controller, to another controller. Changes NetBrain
+  answers with `success: false` come back as `false`. Cmdlets `Get-`/`New-`/`Set-`/`Remove-NBNetworkDefinition`,
+  `Get-`/`Set-NBDataCenterStatus`, `Get-NBFrontServer`, `Get-NBFrontServerController` and `Move-NBTenant`, which write
+  `success: false` as an error. Reviewed defect NB-API-083, 83 in all.
+
 ### Changed
 
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
@@ -193,6 +201,5 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
 - Reachable through `SendAsync`/`Invoke-NBApi` but not typed yet: the 8.x family's License Node Information (another
-  shape in each release), Data Center Operation (R12+), Network Definition (R12.3+), and R13's Plugin, GES Assessment
-  Library and NetBrain Download.
+  shape in each release), and R13's Plugin, GES Assessment Library and NetBrain Download.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

@@ -14,7 +14,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
 | Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
 | Reviewed: Parameters | 28 | 256 | 18 | high 1, medium 25, low 2 |
-| Reviewed: Response schema | 13 | 91 | 18 | medium 11, low 2 |
+| Reviewed: Response schema | 14 | 105 | 18 | medium 11, low 3 |
 | Reviewed: Page structure | 5 | 30 | 18 | medium 1, low 4 |
 | Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
 | Reviewed: Repository | 1 | 8 | 18 | medium 1 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2327** | **24483** | | |
+| **Total** | **2328** | **24497** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -783,6 +783,15 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A client cannot tell which status codes the credential call refuses with, which technology names Delete Tech Instance takes, or where Get Azure Accounts puts its accounts; a typed client fails on the device count.
 - **SDK handling:** Pass refusals through with NetBrain's own code; take the technology as free text (AWS, Azure as the page's examples name them); read Azure accounts from `accounts`, as AWS answers them, or `azureAccounts`; read the device count as a number from either JSON type; read AWS accounts from `account` and `accounts`; drop the always-null `password` field from what API servers carry.
 - **Evidence:** `R13/API Server Management/Update API Server Credential.md:74`, `R13/API Server Management/Delete Tech Instance API.md:14`, `R13/API Server Management/Delete Tech Instance API.md:32`, `R13/API Server Management/Delete Tech Instance API.md:33`, `R13/API Server Management/Delete Tech Instance API.md:66`, `R13/API Server Management/Azure Account Management/Get Azure Accounts.md:58`, `R13/API Server Management/Get All API Servers Configured in Domain.md:57`, `R13/API Server Management/Get All API Servers Configured in Domain.md:58`, `R13/API Server Management/Get All API Servers Configured in Domain.md:74`, `R13/API Server Management/Get All API Servers Configured in Domain.md:76`, `R13/API Server Management/AWS Account Management/Get AWS Account.md:53`, `R13/API Server Management/AWS Account Management/Get AWS Account.md:69`, `R13/API Server Management/AWS Account Management/Get AWS Accounts.md:74`
+
+### NB-API-083: /V1/network-definition; /V1/data-center/*; /V1/CMDB/fs/list; /V1/CMDB/fsc/*
+
+- **Severity:** low. **Category:** Response schema.
+- **Releases:** R12–R13
+- **Summary:** Get Network Definition types `devSubType` as a string it answers as a number and leaves `devNameExp`, `isRegx` and `devSubType` undescribed; its cURL example sends the page as a body on a GET where the Python example sends a query; the create and update cURL examples send an `isRegx` the tables leave out. Get Data Center Status's example answers status -1 and then prints it as ACTIVE. Get Front Server Controller List types `timeout` as a time it answers as a number, and lists a `tenantInfo` object where the examples answer a `tenants` list, all under an `items` wrapper the table leaves out. Transfer Tenants describes `sourceFSC` as the tenant names to move.
+- **Impact:** A typed client fails on `devSubType` and the controllers' `timeout`, reads no tenants from the controller list, and may send a body with a GET; the status example misreads its own value.
+- **SDK handling:** Read `devSubType` and `timeout` as text whatever their JSON type; page network definitions by query until `hasMore` ends; send `isRegx` only when asked; read controllers from `items` with their tenants from `tenants` or `tenantInfo`; map the data center status by the table's numbers.
+- **Evidence:** `R13/Network Definition/Get Network Definition.md:57`, `R13/Network Definition/Get Network Definition.md:61`, `R13/Network Definition/Get Network Definition.md:81`, `R13/Network Definition/Get Network Definition.md:91`, `R13/Network Definition/Get Network Definition.md:100`, `R13/Network Definition/Create Network Definition.md:124`, `R13/Network Definition/Update Network Definition.md:100`, `R13/Data Center Operation/Get Data Center Status.md:104`, `R13/Data Center Operation/Get Data Center Status.md:105`, `R13/Data Center Operation/Get Front Server Controller List.md:60`, `R13/Data Center Operation/Get Front Server Controller List.md:62`, `R13/Data Center Operation/Get Front Server Controller List.md:74`, `R13/Data Center Operation/Get Front Server Controller List.md:81`, `R13/Data Center Operation/Transfer Tenants from One FSC to Another.md:30`
 
 ## Mechanical findings
 

@@ -14,7 +14,7 @@ internal static class NetBrainPowerShellJson
         JsonValueKind.Object => Object(value),
         JsonValueKind.Array => value.EnumerateArray().Select(ToPowerShell).ToArray(),
         JsonValueKind.String => value.GetString(),
-        JsonValueKind.Number => value.TryGetInt64(out long whole) ? whole : value.GetDouble(),
+        JsonValueKind.Number => value.TryGetInt64(out long whole) ? (object)whole : value.GetDouble(),
         JsonValueKind.True => true,
         JsonValueKind.False => false,
         _ => null,

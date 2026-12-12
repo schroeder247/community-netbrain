@@ -116,6 +116,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Whole numbers in replies come out as whole numbers in PowerShell.** The module's JSON reader picked `Int64` or
+  `Double` with a conditional expression whose type is `Double`, so `Invoke-NBApi` and every cmdlet that writes NetBrain's
+  JSON as objects turned `3` into `3.0`; they now write `Int64` for whole numbers.
+
 - **Servers of 7.1 to 8.01 connect without pinning the family**: the client picks the service from Get Product Version,
   which NetBrain documents from 8.02 on, so these servers failed with a bare refusal. A server that signs in but answers
   that call with HTTP 404 is now taken for the 8.x family, logged as event 1012.

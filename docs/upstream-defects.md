@@ -12,7 +12,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Authentication | 2 | 11 | 18 | high 1, medium 1 |
 | Reviewed: Path spelling | 3 | 24 | 18 | high 2, low 1 |
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
-| Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
+| Reviewed: Versioning | 9 | 74 | 18 | high 5, medium 3, low 1 |
 | Reviewed: Parameters | 29 | 264 | 18 | high 1, medium 25, low 3 |
 | Reviewed: Response schema | 14 | 105 | 18 | medium 11, low 3 |
 | Reviewed: Page structure | 5 | 30 | 18 | medium 1, low 4 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2329** | **24505** | | |
+| **Total** | **2329** | **24512** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -635,10 +635,10 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 
 - **Severity:** low. **Category:** Versioning.
 - **Releases:** V8.02–R10.0a
-- **Summary:** The 8.x family's License Node Information answers a different shape in each of its forms: V8.02 and V8.03 document `/V1` with node totals per tenant and domain (`totalMaximumNodes` and the like); R10 and R10.0a document `/V2` with `module` and `tech` lists and optional `tenantId` and `domainId` parameters, while their examples call `/V1`. R10.1 moved it to `/V3` with a third shape.
-- **Impact:** One typed answer cannot serve the 8.x family, and which shape an R10 server sends cannot be told from its documentation.
-- **SDK handling:** Type only the `/V3` form (R10.1 and later); the 8.x forms stay reachable through SendAsync and Invoke-NBApi.
-- **Evidence:** `V8.02/Tenants and Domains Management/License Node Information REST API.md:4`, `V8.03/Tenants and Domains Management/License Node Information REST API.md:4`, `V8.03/Tenants and Domains Management/License Node Information REST API.md:58`, `R10/Tenants and Domains Management/License Node Information REST API.md:4`, `R10/Tenants and Domains Management/License Node Information REST API.md:41`, `R10/Tenants and Domains Management/License Node Information REST API.md:65`, `R10/Tenants and Domains Management/License Node Information REST API.md:132`, `R10.1/Tenants and Domains Management/License Node Information REST API.md:4`
+- **Summary:** The 8.x family's License Node Information answers a different shape in each of its forms: V8.02 and V8.03 document `/V1` with node totals per tenant and domain (`totalMaximumNodes` and the like); R10 and R10.0a document `/V2` with `module` and `tech` lists and optional `tenantId` and `domainId` parameters, while their examples call `/V1`. R10.1 moved it to `/V3` with a third shape. R10's own example still answers the V8.03 node tree, not its table's lists. In that tree each level's `used` count reads, by the example's figures, as nodes assigned to the level below (the system's used nodes equal its tenant's maximum, the tenant's equal its domain's maximum); only a domain's counts nodes in use, though the tables describe all three alike.
+- **Impact:** A client typed from one release's table misreads another's reply, which shape an R10 server sends cannot be told from its documentation, and a reader of the tables takes a tenant's assigned nodes for nodes in use.
+- **SDK handling:** Send to `/V1`, which every example calls, and on HTTP 404 once more to `/V2`; read the node tree and R10's `module` and `tech` lists into one record (`NetBrainLicenseNodes`), describing each `used` count as the example's figures read; send no tenant or domain id, which the path has no place for. The `/V3` form is typed on its own.
+- **Evidence:** `V8.02/Tenants and Domains Management/License Node Information REST API.md:4`, `V8.03/Tenants and Domains Management/License Node Information REST API.md:4`, `V8.03/Tenants and Domains Management/License Node Information REST API.md:58`, `V8.03/Tenants and Domains Management/License Node Information REST API.md:60`, `V8.03/Tenants and Domains Management/License Node Information REST API.md:67`, `V8.03/Tenants and Domains Management/License Node Information REST API.md:94`, `V8.03/Tenants and Domains Management/License Node Information REST API.md:100`, `V8.03/Tenants and Domains Management/License Node Information REST API.md:102`, `V8.03/Tenants and Domains Management/License Node Information REST API.md:108`, `R10/Tenants and Domains Management/License Node Information REST API.md:4`, `R10/Tenants and Domains Management/License Node Information REST API.md:41`, `R10/Tenants and Domains Management/License Node Information REST API.md:65`, `R10/Tenants and Domains Management/License Node Information REST API.md:88`, `R10/Tenants and Domains Management/License Node Information REST API.md:132`, `R10.1/Tenants and Domains Management/License Node Information REST API.md:4`
 
 ### NB-API-067: PUT /V1/CMDB/SharedDeviceSettings/{CLISetting,SNMPSetting,APIServerSetting}
 

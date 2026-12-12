@@ -17,7 +17,7 @@ namespace Community.NetBrain.Tenants;
 /// error examples still require <c>maximumNodes</c>, which the <c>/V2</c> tables leave out (docs/upstream-defects.md,
 /// NB-API-014 and NB-API-062). So these are sent to <c>/V1</c>, documented through V8.03 and called by every 8.x
 /// example, with the node count; a server that answers HTTP 404 there is sent the same body once more on <c>/V2</c>
-/// (logged as event 1500). Update stayed on <c>/V1</c> until R10.1.
+/// (logged as event 1500). Update stayed on <c>/V1</c> until R10.1. License Node Information is read the same way.
 /// </remarks>
 public class NetBrainV8TenantsClient : NetBrainTenantsClient
 {
@@ -97,6 +97,32 @@ public class NetBrainV8TenantsClient : NetBrainTenantsClient
         V8DomainRequest body = new(domainId, null, domain.Name, domain.MaximumNodes, domain.Description);
         return Transport.SendAsync(NetBrainRequest.Put("/V1/CMDB/Domains").Body(body, TenantsJsonContext.Default.V8DomainRequest), cancellationToken);
     }
+
+    /// <summary>
+    /// Answers the system's licence nodes and each tenant's and domain's share of them (License Node Information,
+    /// <c>GET /V1/System/nodeinfo</c>, or <c>/V2</c> on R10 and R10.0a), documented from 8.02.
+    /// </summary>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The licence nodes.</returns>
+    /// <remarks>
+    /// Sent to <c>/V1</c>, which 8.02 and 8.03 document and every example of the page calls, R10's included; a server
+    /// that answers HTTP 404 there is asked once more on <c>/V2</c> (logged as event 1500). R10's page lists a tenant id
+    /// and a domain id as path parameters, but its path has no place for them and no example sends them, so none are
+    /// sent (docs/upstream-defects.md, NB-API-066). R10.1 and later answer a licence per module:
+    /// <see cref="NetBrainR11TenantsClient.GetSystemLicenseAsync"/>.
+    /// </remarks>
+    public virtual Task<NetBrainLicenseNodes> GetSystemLicenseAsync(CancellationToken cancellationToken = default) =>
+        SendMovedAsync(version => NetBrainRequest.Get("/" + version + "/System/nodeinfo"), TenantsJsonContext.Default.LicenseNodesEnvelope,
+            static reply => new NetBrainLicenseNodes
+            {
+                TotalMaximumNodes = reply.TotalMaximumNodes,
+                TotalFreeNodes = reply.TotalFreeNodes,
+                TotalUsedNodes = reply.TotalUsedNodes,
+                Tenants = reply.Tenants ?? [],
+                Modules = reply.Module ?? [],
+                NetworkTechnologies = reply.Tech ?? [],
+                Extra = reply.Rest,
+            }, cancellationToken);
 
     /// <summary>Sends a call on <c>/V1</c> and, on HTTP 404, once more on <c>/V2</c>, where R10 and R10.0a document it.</summary>
     private async Task<TResult> SendMovedAsync<TEnvelope, TResult>(Func<string, NetBrainRequest> request, JsonTypeInfo<TEnvelope> envelope, Func<TEnvelope, TResult> select, CancellationToken cancellationToken)

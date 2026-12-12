@@ -50,8 +50,8 @@ public class NetBrainR11TenantsClient : NetBrainTenantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The licence.</returns>
     /// <remarks>
-    /// The 8.x family's License Node Information has another shape in each of its releases and stays reachable through
-    /// <see cref="Services.NetBrainService.SendAsync"/> (docs/upstream-defects.md, NB-API-066).
+    /// The 8.x family answers licence nodes per tenant and domain instead:
+    /// <see cref="NetBrainV8TenantsClient.GetSystemLicenseAsync"/> (docs/upstream-defects.md, NB-API-066).
     /// </remarks>
     public virtual Task<NetBrainLicenseInfo> GetSystemLicenseAsync(CancellationToken cancellationToken = default) =>
         GetLicenseAsync(NetBrainRequest.Get("/V3/System/nodeinfo"), cancellationToken);

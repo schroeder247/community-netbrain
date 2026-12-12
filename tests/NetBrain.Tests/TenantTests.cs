@@ -200,6 +200,71 @@ public sealed class TenantTests
     }
 
     [Fact]
+    public async Task The_8x_licence_nodes_are_read_from_V1_with_each_tenant_s_and_domain_s_share()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/System/nodeinfo", _ => FakeNetBrain.Ok("""
+            "totalMaximumNodes":5000,"totalFreeNodes":1000,"totalUsedNodes":4000,
+            "tenants":[{"tenantId":"t-1","tenantName":"Lab","description":"Test lab","tenantMaximumNodes":4000,"tenantFreeNodes":3000,"tenantUsedNodes":1000,
+                        "domains":[{"domainId":"d-1","domainName":"Core","description":"","domainMaximumNodes":1000,"domainFreeNodes":919,"domainUsedNodes":81,"region":"EU"}]}]
+            """));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
+
+        NetBrainLicenseNodes nodes = await (await client.GetServiceAsync<NetBrainV8Service>(Ct)).Tenants.GetSystemLicenseAsync(Ct);
+
+        Assert.Equal((5000, 1000, 4000), (nodes.TotalMaximumNodes, nodes.TotalFreeNodes, nodes.TotalUsedNodes));
+        NetBrainTenantLicenseNodes lab = Assert.Single(nodes.Tenants);
+        Assert.Equal(("t-1", "Lab", "Test lab", 4000, 3000, 1000), (lab.Id, lab.Name, lab.Description, lab.MaximumNodes, lab.FreeNodes, lab.UsedNodes));
+        NetBrainDomainLicenseNodes core = Assert.Single(lab.Domains);
+        Assert.Equal(("d-1", "Core", 1000, 919, 81), (core.Id, core.Name, core.MaximumNodes, core.FreeNodes, core.UsedNodes));
+        Assert.Equal("EU", core.AdditionalProperties["region"].GetString());
+        Assert.Empty(nodes.Modules);
+        Assert.Empty(nodes.NetworkTechnologies);
+        Assert.Empty(nodes.AdditionalProperties);
+        Assert.Empty(fake.Calls("GET", "/V2/System/nodeinfo"));
+    }
+
+    [Fact]
+    public async Task A_404_on_V1_asks_for_the_8x_licence_nodes_on_V2_and_reads_R10_s_module_and_technology_lists()
+    {
+        FakeLogCollector collector = new();
+        using ILoggerFactory logging = LoggerFactory.Create(b => b.SetMinimumLevel(LogLevel.Trace).AddProvider(new FakeLoggerProvider(collector)));
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/System/nodeinfo", NotServed);
+        fake.On("GET", "/V2/System/nodeinfo", _ => FakeNetBrain.Ok("""
+            "module":[{"name":"Foundation","nodes":500,"enabled":true},{"name":"Change Management","nodes":0,"enabled":false}],
+            "tech":[{"name":"Cisco ACI","total":200,"used":20}],"edition":"Enterprise"
+            """));
+        await using NetBrainClient client = fake.Builder(logging).WithServiceVersion(NetBrainServiceVersion.V8).Build();
+
+        NetBrainLicenseNodes nodes = await (await client.GetServiceAsync<NetBrainV8Service>(Ct)).Tenants.GetSystemLicenseAsync(Ct);
+
+        Assert.Equal(["Foundation", "Change Management"], nodes.Modules.Select(m => m.Name));
+        Assert.Equal((500, true), (nodes.Modules[0].Nodes, nodes.Modules[0].Enabled));
+        Assert.False(nodes.Modules[1].Enabled);
+        NetBrainTechnologyLicenseNodes aci = Assert.Single(nodes.NetworkTechnologies);
+        Assert.Equal(("Cisco ACI", 200, 20), (aci.Name, aci.Total, aci.Used));
+        Assert.Null(nodes.TotalMaximumNodes);
+        Assert.Empty(nodes.Tenants);
+        Assert.Equal("Enterprise", nodes.AdditionalProperties["edition"].GetString());
+        Assert.Contains(collector.GetSnapshot(), r => r.Id.Id == 1500 && r.Message.Contains("/V2/System/nodeinfo", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task An_8x_licence_node_refusal_on_V1_is_not_sent_again_on_V2()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/System/nodeinfo", _ => FakeNetBrain.Refuse(795012, "License is expired."));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
+
+        NetBrainApiException refusal = await Assert.ThrowsAsync<NetBrainApiException>(async () =>
+            await (await client.GetServiceAsync<NetBrainV8Service>(Ct)).Tenants.GetSystemLicenseAsync(Ct));
+
+        Assert.Equal(795012, refusal.StatusCode);
+        Assert.Empty(fake.Calls("GET", "/V2/System/nodeinfo"));
+    }
+
+    [Fact]
     public async Task A_lenient_reply_with_any_other_status_code_is_still_a_refusal()
     {
         using FakeNetBrain fake = new();

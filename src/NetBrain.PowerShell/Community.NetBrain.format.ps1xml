@@ -742,9 +742,64 @@ docs/adr/0006-powershell-views.md). Ids, secrets and raw payloads stay on the ob
       <Name>NetBrainLicenseInfo</Name>
       <ViewSelectedBy><TypeName>Community.NetBrain.Tenants.NetBrainLicenseInfo</TypeName></ViewSelectedBy>
       <ListControl><ListEntries><ListEntry><ListItems>
-        <ListItem><Label>Modules</Label><ScriptBlock>($_.AllModules | ForEach-Object { if ($null -ne $_.AvailableAmount) { "$($_.Name) $($_.AvailableAmount)/$($_.Amount)" } else { "$($_.Name) $($_.Amount)" } }) -join ', '</ScriptBlock></ListItem>
-        <ListItem><Label>NetworkTechnologies</Label><ScriptBlock>($_.NetworkTechs | ForEach-Object { $_.Name }) -join ', '</ScriptBlock></ListItem>
+        <ListItem><Label>Modules</Label><ScriptBlock>($_.AllModules | ForEach-Object { if ($null -ne $_.AvailableAmount) { "$($_.Name) $($_.AvailableAmount) of $($_.MaximumAmount) free" } else { "$($_.Name) $($_.Amount)$(if ($_.Enable -eq $false) { ' (disabled)' })" } }) -join ', '</ScriptBlock></ListItem>
+        <ListItem><Label>NetworkTechnologies</Label><ScriptBlock>($_.NetworkTechs | ForEach-Object { if ($null -ne $_.AvailableAmount) { "$($_.Name) $($_.AvailableAmount) of $($_.MaximumAmount) free" } else { "$($_.Name) $($_.Amount)$(if ($_.Enable -eq $false) { ' (disabled)' })" } }) -join ', '</ScriptBlock></ListItem>
       </ListItems></ListEntry></ListEntries></ListControl>
+    </View>
+    <View>
+      <Name>NetBrainLicenseNodes</Name>
+      <ViewSelectedBy><TypeName>Community.NetBrain.Tenants.NetBrainLicenseNodes</TypeName></ViewSelectedBy>
+      <ListControl><ListEntries><ListEntry><ListItems>
+        <ListItem><Label>TotalMaximumNodes</Label><PropertyName>TotalMaximumNodes</PropertyName></ListItem>
+        <ListItem><Label>TotalUsedNodes</Label><PropertyName>TotalUsedNodes</PropertyName></ListItem>
+        <ListItem><Label>TotalFreeNodes</Label><PropertyName>TotalFreeNodes</PropertyName></ListItem>
+        <ListItem><Label>Tenants</Label><ScriptBlock>($_.Tenants | ForEach-Object { "$($_.Name) $($_.UsedNodes) of $($_.MaximumNodes)" }) -join ', '</ScriptBlock></ListItem>
+        <ListItem><Label>Domains</Label><ScriptBlock>($_.Tenants | ForEach-Object { $tenant = $_.Name; $_.Domains | ForEach-Object { "$tenant/$($_.Name) $($_.UsedNodes) of $($_.MaximumNodes)" } }) -join ', '</ScriptBlock></ListItem>
+        <ListItem><Label>Modules</Label><ScriptBlock>($_.Modules | ForEach-Object { "$($_.Name) $($_.Nodes)$(if ($_.Enabled -eq $false) { ' (disabled)' })" }) -join ', '</ScriptBlock></ListItem>
+        <ListItem><Label>NetworkTechnologies</Label><ScriptBlock>($_.NetworkTechnologies | ForEach-Object { "$($_.Name) $($_.Used) of $($_.Total)" }) -join ', '</ScriptBlock></ListItem>
+      </ListItems></ListEntry></ListEntries></ListControl>
+    </View>
+    <View>
+      <Name>NetBrainTenantLicenseNodes</Name>
+      <ViewSelectedBy><TypeName>Community.NetBrain.Tenants.NetBrainTenantLicenseNodes</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Name</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Description</Label></TableColumnHeader>
+          <TableColumnHeader><Label>MaximumNodes</Label></TableColumnHeader>
+          <TableColumnHeader><Label>UsedNodes</Label></TableColumnHeader>
+          <TableColumnHeader><Label>FreeNodes</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Domains</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><PropertyName>Name</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Description</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>MaximumNodes</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>UsedNodes</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>FreeNodes</PropertyName></TableColumnItem>
+          <TableColumnItem><ScriptBlock>($_.Domains | ForEach-Object { $_.Name }) -join ', '</ScriptBlock></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>NetBrainDomainLicenseNodes</Name>
+      <ViewSelectedBy><TypeName>Community.NetBrain.Tenants.NetBrainDomainLicenseNodes</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Name</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Description</Label></TableColumnHeader>
+          <TableColumnHeader><Label>MaximumNodes</Label></TableColumnHeader>
+          <TableColumnHeader><Label>UsedNodes</Label></TableColumnHeader>
+          <TableColumnHeader><Label>FreeNodes</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><PropertyName>Name</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Description</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>MaximumNodes</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>UsedNodes</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>FreeNodes</PropertyName></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
     </View>
     <View>
       <Name>NetBrainSharedAutomationResource</Name>

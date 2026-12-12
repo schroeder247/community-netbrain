@@ -146,6 +146,32 @@ public sealed class TenantCommandTests
     }
 
     [Fact]
+    public async Task On_8x_the_system_licence_is_the_licence_nodes_shown_per_tenant_and_domain()
+    {
+        using ModuleServer server = new();
+        server.Answer("GET", "/V1/System/nodeinfo", """
+            "totalMaximumNodes":5000,"totalFreeNodes":1000,"totalUsedNodes":4000,
+            "tenants":[{"tenantId":"t-1","tenantName":"Lab","tenantMaximumNodes":4000,"tenantFreeNodes":3000,"tenantUsedNodes":1000,
+                        "domains":[{"domainId":"d-1","domainName":"Core","domainMaximumNodes":1000,"domainFreeNodes":919,"domainUsedNodes":81}]}]
+            """);
+        await using NetBrainClient client = Client(server, NetBrainServiceVersion.V8);
+        NetBrainConnection connection = await ConnectAsync(client);
+        using SmaPowerShell shell = Command("Get-NBSystemLicense", connection);
+        using SmaPowerShell shown = Command("Get-NBSystemLicense", connection);
+        shown.AddCommand("Out-String");
+
+        PSObject[] output = await InvokeAsync(shell);
+        string text = string.Concat((await InvokeAsync(shown)).Select(o => o.ToString()));
+
+        Assert.False(shell.HadErrors || shown.HadErrors, string.Join("; ", shell.Streams.Error.Concat(shown.Streams.Error)));
+        NetBrainLicenseNodes nodes = Assert.IsType<NetBrainLicenseNodes>(Assert.Single(output).BaseObject);
+        Assert.Equal(4000, nodes.TotalUsedNodes);
+        Assert.Contains("Lab 1000 of 4000", text, StringComparison.Ordinal);
+        Assert.Contains("Lab/Core 81 of 1000", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("d-1", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Licence_usage_before_R12_is_one_version_error_and_nothing_is_sent()
     {
         using ModuleServer server = new();

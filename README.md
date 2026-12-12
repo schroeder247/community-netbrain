@@ -66,7 +66,7 @@ The SDK has a service per family, each derived from the one before:
 | Service | NetBrain releases | Adds |
 |---|---|---|
 | `NetBrainService` (core) | all | devices, interfaces, modules, device groups, shared device settings, network settings (add, change, delete), device access tuning, sites, discovery, topology builds, benchmarks, paths, maps, triggers, users, roles, device access, tenants and domains, Change Management, the Event Console and event-driven triggers, file downloads, Change Analysis, audit logs, API servers |
-| `NetBrainV8Service` | 7.1 – R10.0a | the 8.x form of what R10.1 changed: group devices, Calculate Path's flat body, benchmark and attribute shapes, tenants and domains licensed by node count |
+| `NetBrainV8Service` | 7.1 – R10.0a | the 8.x form of what R10.1 changed: group devices, Calculate Path's flat body, benchmark and attribute shapes, tenants and domains licensed by node count, the system's licence nodes per tenant and domain |
 | `NetBrainR11Service` | R10.1 – R11.1b | base of the modern line: site properties and dynamic search, path state and Path Browser, benchmark results, AD/LDAP user sync, network settings listed with their devices, licence templates, the system licence, automation resource sharing, Triggered Automation (TAF) and incident reports |
 | `NetBrainR12Service` | R12 – R12.3a | OAuth and Token User sign-in, neighbors, One-IP table, device data tables, external authentication, domain licence usage, TAF Lite, search, ADT manual tables, AAM, network definitions, data center operation |
 | `NetBrainR13Service` | R13 | NetBrain Download libraries, the GES Assessment Library, plugins and their schedules |

@@ -153,14 +153,21 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `Start-NBAssessmentAnalysis`, `Start-NBAssessmentGeneration`, `Uninstall-NBAssessmentAsset`, `Get-`/`Set-NBPlugin`
   (source files read from this machine), `Start-NBPlugin`, `Get-NBPluginRun`, `Get-NBPluginLog` and
   `Get-`/`Set-NBPluginSchedule`, the long-running ones with `-Wait`. Reviewed defect NB-API-084, 84 in all.
+- **The 8.x family's licence nodes** (License Node Information, 8.02 to R10.0a): `NetBrainV8TenantsClient.GetSystemLicenseAsync`
+  reads the system's licence nodes and each tenant's and domain's share on `/V1`, which every example of the page calls,
+  and asks once more on `/V2`, R10's heading, when a server answers HTTP 404; R10's table shape (module and network
+  technology lists) is read too. `Get-NBSystemLicense` now answers on these releases as well, showing each tenant's and
+  domain's nodes. Reviewed defect NB-API-066 now records that R10's example answers the 8.03 tree and that a tenant's
+  "used" nodes are those assigned to its domains.
 
 ### Changed
 
-- **Default PowerShell views for every record a command writes**: 78 views, up from 6, each choosing its columns for
+- **Default PowerShell views for every record a command writes**: 81 views, up from 6, each choosing its columns for
   the admin reading them: the record's name first, then its description and the state, time and count fields that
   tell rows apart. GUIDs, secrets and raw payloads stay on the object (`Format-List *` shows them); the tenant and domain
-  views no longer lead with GUIDs, and the device view adds the description
-  ([ADR 0006](docs/adr/0006-powershell-views.md)). `ViewTests` keeps every output type covered and its columns valid.
+  views no longer lead with GUIDs, the device view adds the description, and the system licence shows each item's free
+  amount of its most ([ADR 0006](docs/adr/0006-powershell-views.md)). `ViewTests` keeps every output type covered and
+  its columns valid.
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
   listed for every family and the three Event Console calls are listed at all; and 8.x Get Device Group is read as the
   list call its examples make, not the name its heading adds: 258 endpoints (245 on R13), 129 in every family.
@@ -219,6 +226,4 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Known limitations
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
-- Reachable through `SendAsync`/`Invoke-NBApi` but not typed yet: the 8.x family's License Node Information (another
-  shape in each release).
 - Tested against a fake server only; no NetBrain server has run these tests yet.

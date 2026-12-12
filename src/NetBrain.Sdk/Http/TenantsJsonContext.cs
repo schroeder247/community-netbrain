@@ -25,6 +25,7 @@ namespace Community.NetBrain.Http;
 [JsonSerializable(typeof(DomainUsersRequest))]
 [JsonSerializable(typeof(DomainUserNamesRequest))]
 [JsonSerializable(typeof(LicenseInfoEnvelope))]
+[JsonSerializable(typeof(LicenseNodesEnvelope))]
 [JsonSerializable(typeof(ShareResourcesRequest))]
 [JsonSerializable(typeof(SharedResourcesEnvelope))]
 [JsonSerializable(typeof(DomainLicenseUsageEnvelope))]

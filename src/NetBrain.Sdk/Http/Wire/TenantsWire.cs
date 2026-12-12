@@ -88,6 +88,23 @@ internal sealed class LicenseInfoEnvelope : NetBrainEnvelope
     public NetBrainLicenseInfo? LicenseInfo { get; set; }
 }
 
+internal sealed class LicenseNodesEnvelope : NetBrainEnvelope
+{
+    public int? TotalMaximumNodes { get; set; }
+
+    public int? TotalFreeNodes { get; set; }
+
+    public int? TotalUsedNodes { get; set; }
+
+    public IReadOnlyList<NetBrainTenantLicenseNodes>? Tenants { get; set; }
+
+    [JsonPropertyName("module")]
+    public IReadOnlyList<NetBrainModuleLicenseNodes>? Module { get; set; }
+
+    [JsonPropertyName("tech")]
+    public IReadOnlyList<NetBrainTechnologyLicenseNodes>? Tech { get; set; }
+}
+
 internal sealed record ShareResourcesRequest(IReadOnlyList<NetBrainAutomationResource> Resources, IReadOnlyList<string>? Tenants);
 
 internal sealed class SharedResourcesEnvelope : NetBrainEnvelope

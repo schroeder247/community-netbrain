@@ -1589,19 +1589,26 @@
     "R10.0a"
    ],
    "endpoint": "GET /V1/System/nodeinfo; GET /V2/System/nodeinfo",
-   "summary": "The 8.x family's License Node Information answers a different shape in each of its forms: V8.02 and V8.03 document `/V1` with node totals per tenant and domain (`totalMaximumNodes` and the like); R10 and R10.0a document `/V2` with `module` and `tech` lists and optional `tenantId` and `domainId` parameters, while their examples call `/V1`. R10.1 moved it to `/V3` with a third shape.",
+   "summary": "The 8.x family's License Node Information answers a different shape in each of its forms: V8.02 and V8.03 document `/V1` with node totals per tenant and domain (`totalMaximumNodes` and the like); R10 and R10.0a document `/V2` with `module` and `tech` lists and optional `tenantId` and `domainId` parameters, while their examples call `/V1`. R10.1 moved it to `/V3` with a third shape. R10's own example still answers the V8.03 node tree, not its table's lists. In that tree each level's `used` count reads, by the example's figures, as nodes assigned to the level below (the system's used nodes equal its tenant's maximum, the tenant's equal its domain's maximum); only a domain's counts nodes in use, though the tables describe all three alike.",
    "evidence": [
     "V8.02/Tenants and Domains Management/License Node Information REST API.md:4",
     "V8.03/Tenants and Domains Management/License Node Information REST API.md:4",
     "V8.03/Tenants and Domains Management/License Node Information REST API.md:58",
+    "V8.03/Tenants and Domains Management/License Node Information REST API.md:60",
+    "V8.03/Tenants and Domains Management/License Node Information REST API.md:67",
+    "V8.03/Tenants and Domains Management/License Node Information REST API.md:94",
+    "V8.03/Tenants and Domains Management/License Node Information REST API.md:100",
+    "V8.03/Tenants and Domains Management/License Node Information REST API.md:102",
+    "V8.03/Tenants and Domains Management/License Node Information REST API.md:108",
     "R10/Tenants and Domains Management/License Node Information REST API.md:4",
     "R10/Tenants and Domains Management/License Node Information REST API.md:41",
     "R10/Tenants and Domains Management/License Node Information REST API.md:65",
+    "R10/Tenants and Domains Management/License Node Information REST API.md:88",
     "R10/Tenants and Domains Management/License Node Information REST API.md:132",
     "R10.1/Tenants and Domains Management/License Node Information REST API.md:4"
    ],
-   "impact": "One typed answer cannot serve the 8.x family, and which shape an R10 server sends cannot be told from its documentation.",
-   "sdkHandling": "Type only the `/V3` form (R10.1 and later); the 8.x forms stay reachable through SendAsync and Invoke-NBApi."
+   "impact": "A client typed from one release's table misreads another's reply, which shape an R10 server sends cannot be told from its documentation, and a reader of the tables takes a tenant's assigned nodes for nodes in use.",
+   "sdkHandling": "Send to `/V1`, which every example calls, and on HTTP 404 once more to `/V2`; read the node tree and R10's `module` and `tech` lists into one record (`NetBrainLicenseNodes`), describing each `used` count as the example's figures read; send no tenant or domain id, which the path has no place for. The `/V3` form is typed on its own."
   },
   {
    "id": "NB-API-067",

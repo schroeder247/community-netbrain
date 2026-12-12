@@ -253,6 +253,16 @@ Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand.ServiceVersion.ge
 Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand.ServiceVersion.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBApiServerCommand
 Community.NetBrain.PowerShell.Commands.GetNBApiServerCommand.GetNBApiServerCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBAssessmentAssetCommand
+Community.NetBrain.PowerShell.Commands.GetNBAssessmentAssetCommand.AfId.get -> string![]?
+Community.NetBrain.PowerShell.Commands.GetNBAssessmentAssetCommand.AfId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAssessmentAssetCommand.GetNBAssessmentAssetCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBAssessmentAssetCommand.LibraryVersion.get -> string![]?
+Community.NetBrain.PowerShell.Commands.GetNBAssessmentAssetCommand.LibraryVersion.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAssessmentTaskCommand
+Community.NetBrain.PowerShell.Commands.GetNBAssessmentTaskCommand.GetNBAssessmentTaskCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBAssessmentTaskCommand.TaskId.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBAssessmentTaskCommand.TaskId.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand
 Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand.Domain.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand.Domain.set -> void
@@ -451,6 +461,18 @@ Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand.Domain.set
 Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand.GetNBDomainLicenseUsageCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand.Tenant.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand.Tenant.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDownloadLibraryCommand
+Community.NetBrain.PowerShell.Commands.GetNBDownloadLibraryCommand.GetNBDownloadLibraryCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBDownloadLibraryCommand.Name.get -> string?
+Community.NetBrain.PowerShell.Commands.GetNBDownloadLibraryCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDownloadLibraryStatusCommand
+Community.NetBrain.PowerShell.Commands.GetNBDownloadLibraryStatusCommand.GetNBDownloadLibraryStatusCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBDownloadLibraryStatusCommand.LibraryId.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBDownloadLibraryStatusCommand.LibraryId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDownloadLibraryTaskCommand
+Community.NetBrain.PowerShell.Commands.GetNBDownloadLibraryTaskCommand.GetNBDownloadLibraryTaskCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBDownloadLibraryTaskCommand.LibraryId.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBDownloadLibraryTaskCommand.LibraryId.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBEventCommand
 Community.NetBrain.PowerShell.Commands.GetNBEventCommand.End.get -> System.DateTime?
 Community.NetBrain.PowerShell.Commands.GetNBEventCommand.End.set -> void
@@ -561,6 +583,24 @@ Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.TimeoutSec.ge
 Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.TimeoutSec.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.Wait.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.GetNBPathCalculationCommand.Wait.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBPluginCommand
+Community.NetBrain.PowerShell.Commands.GetNBPluginCommand.GetNBPluginCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBPluginCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBPluginCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBPluginCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBPluginCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBPluginLogCommand
+Community.NetBrain.PowerShell.Commands.GetNBPluginLogCommand.ExecutionId.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBPluginLogCommand.ExecutionId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBPluginLogCommand.GetNBPluginLogCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBPluginRunCommand
+Community.NetBrain.PowerShell.Commands.GetNBPluginRunCommand.ExecutionId.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBPluginRunCommand.ExecutionId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBPluginRunCommand.GetNBPluginRunCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBPluginScheduleCommand
+Community.NetBrain.PowerShell.Commands.GetNBPluginScheduleCommand.GetNBPluginScheduleCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBPluginScheduleCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBPluginScheduleCommand.Id.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBProductVersionCommand
 Community.NetBrain.PowerShell.Commands.GetNBProductVersionCommand.GetNBProductVersionCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBRoleCommand
@@ -653,6 +693,18 @@ Community.NetBrain.PowerShell.Commands.ImportNBAamPathCommand.InputObject.get ->
 Community.NetBrain.PowerShell.Commands.ImportNBAamPathCommand.InputObject.set -> void
 Community.NetBrain.PowerShell.Commands.ImportNBAamPathCommand.Overwrite.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.ImportNBAamPathCommand.Overwrite.set -> void
+Community.NetBrain.PowerShell.Commands.InstallNBDownloadLibraryCommand
+Community.NetBrain.PowerShell.Commands.InstallNBDownloadLibraryCommand.InstallNBDownloadLibraryCommand() -> void
+Community.NetBrain.PowerShell.Commands.InstallNBDownloadLibraryCommand.LibraryId.get -> string!
+Community.NetBrain.PowerShell.Commands.InstallNBDownloadLibraryCommand.LibraryId.set -> void
+Community.NetBrain.PowerShell.Commands.InstallNBDownloadLibraryCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.InstallNBDownloadLibraryCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.InstallNBDownloadLibraryCommand.TaskId.get -> string![]?
+Community.NetBrain.PowerShell.Commands.InstallNBDownloadLibraryCommand.TaskId.set -> void
+Community.NetBrain.PowerShell.Commands.InstallNBDownloadLibraryCommand.TimeoutSec.get -> int
+Community.NetBrain.PowerShell.Commands.InstallNBDownloadLibraryCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.InstallNBDownloadLibraryCommand.Wait.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.InstallNBDownloadLibraryCommand.Wait.set -> void
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Body.get -> object?
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Body.set -> void
@@ -1454,6 +1506,56 @@ Community.NetBrain.PowerShell.Commands.SetNBNetworkDefinitionCommand.Regex.set -
 Community.NetBrain.PowerShell.Commands.SetNBNetworkDefinitionCommand.SetNBNetworkDefinitionCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBNetworkSettingCommand
 Community.NetBrain.PowerShell.Commands.SetNBNetworkSettingCommand.SetNBNetworkSettingCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.Description.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.Description.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.FilePath.get -> string![]!
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.FilePath.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.Id.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.InputSample.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.InputSample.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.ParentId.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.ParentId.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.ParentPath.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.ParentPath.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginCommand.SetNBPluginCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.At.get -> System.TimeSpan[]!
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.At.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.DayOfMonth.get -> int?
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.DayOfMonth.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.DayOfWeek.get -> System.DayOfWeek[]?
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.DayOfWeek.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Description.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Description.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Disabled.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Disabled.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.EndDate.get -> System.DateTime?
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.EndDate.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Every.get -> int
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Every.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Frequency.get -> Community.NetBrain.Plugins.NetBrainPluginFrequencyType
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Frequency.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Id.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Input.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Input.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Month.get -> int[]?
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Month.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Parallel.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.Parallel.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.PluginPath.get -> string![]!
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.PluginPath.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.SetNBPluginScheduleCommand() -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.StartDate.get -> System.DateTime
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.StartDate.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.TimeZone.get -> string!
+Community.NetBrain.PowerShell.Commands.SetNBPluginScheduleCommand.TimeZone.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBRoleCommand
 Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Description.get -> string?
 Community.NetBrain.PowerShell.Commands.SetNBRoleCommand.Description.set -> void
@@ -1560,6 +1662,40 @@ Community.NetBrain.PowerShell.Commands.SetNBUserDeviceAccessPolicyCommand.Policy
 Community.NetBrain.PowerShell.Commands.SetNBUserDeviceAccessPolicyCommand.SetNBUserDeviceAccessPolicyCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBUserDeviceAccessPolicyCommand.UserName.get -> string!
 Community.NetBrain.PowerShell.Commands.SetNBUserDeviceAccessPolicyCommand.UserName.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentAnalysisCommand
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentAnalysisCommand.AfId.get -> string![]?
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentAnalysisCommand.AfId.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentAnalysisCommand.LibraryVersion.get -> string![]?
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentAnalysisCommand.LibraryVersion.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentAnalysisCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentAnalysisCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentAnalysisCommand.StartNBAssessmentAnalysisCommand() -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentAnalysisCommand.TimeoutSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentAnalysisCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentAnalysisCommand.Wait.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentAnalysisCommand.Wait.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.AfId.get -> string![]?
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.AfId.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.IncludeIrrelevant.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.IncludeIrrelevant.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.LibraryVersion.get -> string![]?
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.LibraryVersion.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.OverwriteLocalModified.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.OverwriteLocalModified.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.SkipAIInsight.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.SkipAIInsight.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.SkipGoldenConfigVerification.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.SkipGoldenConfigVerification.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.SkipMemberIntent.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.SkipMemberIntent.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.StartNBAssessmentGenerationCommand() -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.TimeoutSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.Wait.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBAssessmentGenerationCommand.Wait.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand
 Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.Name.get -> string!
 Community.NetBrain.PowerShell.Commands.StartNBBenchmarkTaskCommand.Name.set -> void
@@ -1634,6 +1770,18 @@ Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.TimeoutSec.
 Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.TimeoutSec.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Wait.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.StartNBPathCalculationCommand.Wait.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPluginCommand
+Community.NetBrain.PowerShell.Commands.StartNBPluginCommand.Input.get -> string?
+Community.NetBrain.PowerShell.Commands.StartNBPluginCommand.Input.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPluginCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.StartNBPluginCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPluginCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBPluginCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPluginCommand.StartNBPluginCommand() -> void
+Community.NetBrain.PowerShell.Commands.StartNBPluginCommand.TimeoutSec.get -> int
+Community.NetBrain.PowerShell.Commands.StartNBPluginCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBPluginCommand.Wait.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.StartNBPluginCommand.Wait.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand
 Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.DataSource.get -> Community.NetBrain.TafLite.NetBrainTafLiteDataSource?
 Community.NetBrain.PowerShell.Commands.StartNBTafLiteTaskCommand.DataSource.set -> void
@@ -1712,6 +1860,32 @@ Community.NetBrain.PowerShell.Commands.TestNBPermissionCommand.Permission.set ->
 Community.NetBrain.PowerShell.Commands.TestNBPermissionCommand.TenantId.get -> string?
 Community.NetBrain.PowerShell.Commands.TestNBPermissionCommand.TenantId.set -> void
 Community.NetBrain.PowerShell.Commands.TestNBPermissionCommand.TestNBPermissionCommand() -> void
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand.AfId.get -> string![]?
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand.AfId.set -> void
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand.LibraryVersion.get -> string![]?
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand.LibraryVersion.set -> void
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand.LocalVersion.get -> string![]?
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand.LocalVersion.set -> void
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand.TimeoutSec.get -> int
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand.UninstallNBAssessmentAssetCommand() -> void
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand.Wait.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.UninstallNBAssessmentAssetCommand.Wait.set -> void
+Community.NetBrain.PowerShell.Commands.UninstallNBDownloadLibraryCommand
+Community.NetBrain.PowerShell.Commands.UninstallNBDownloadLibraryCommand.LibraryId.get -> string!
+Community.NetBrain.PowerShell.Commands.UninstallNBDownloadLibraryCommand.LibraryId.set -> void
+Community.NetBrain.PowerShell.Commands.UninstallNBDownloadLibraryCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.UninstallNBDownloadLibraryCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.UninstallNBDownloadLibraryCommand.TaskId.get -> string![]?
+Community.NetBrain.PowerShell.Commands.UninstallNBDownloadLibraryCommand.TaskId.set -> void
+Community.NetBrain.PowerShell.Commands.UninstallNBDownloadLibraryCommand.TimeoutSec.get -> int
+Community.NetBrain.PowerShell.Commands.UninstallNBDownloadLibraryCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.UninstallNBDownloadLibraryCommand.UninstallNBDownloadLibraryCommand() -> void
+Community.NetBrain.PowerShell.Commands.UninstallNBDownloadLibraryCommand.Wait.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.UninstallNBDownloadLibraryCommand.Wait.set -> void
 Community.NetBrain.PowerShell.Commands.UnlockNBAdtTableCommand
 Community.NetBrain.PowerShell.Commands.UnlockNBAdtTableCommand.Id.get -> string!
 Community.NetBrain.PowerShell.Commands.UnlockNBAdtTableCommand.Id.set -> void
@@ -1840,6 +2014,7 @@ Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3EncryptPassword.set
 Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3EncryptProtocol.get -> Community.NetBrain.NetworkSettings.NetBrainSnmpV3EncryptProtocol?
 Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.V3EncryptProtocol.set -> void
 Community.NetBrain.PowerShell.NetBrainR12Cmdlet
+Community.NetBrain.PowerShell.NetBrainR13Cmdlet
 Community.NetBrain.PowerShell.NetBrainRecordTransformationAttribute
 Community.NetBrain.PowerShell.NetBrainRecordTransformationAttribute.NetBrainRecordTransformationAttribute(System.Type! recordType) -> void
 Community.NetBrain.PowerShell.NetBrainRecordTransformationAttribute.RecordType.get -> System.Type!

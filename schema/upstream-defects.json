@@ -2146,6 +2146,28 @@
    ],
    "impact": "A typed client fails on `devSubType` and the controllers' `timeout`, reads no tenants from the controller list, and may send a body with a GET; the status example misreads its own value.",
    "sdkHandling": "Read `devSubType` and `timeout` as text whatever their JSON type; page network definitions by query until `hasMore` ends; send `isRegx` only when asked; read controllers from `items` with their tenants from `tenants` or `tenantInfo`; map the data center status by the table's numbers."
+  },
+  {
+   "id": "NB-API-084",
+   "category": "Parameters",
+   "severity": "low",
+   "versions": [
+    "R13"
+   ],
+   "endpoint": "GET/POST /V1/CMDB/Plugin; POST /V1/CMDB/SchedulePlugin; GET /V1/CMDB/Plugin/Status/{executionId}",
+   "summary": "The Plugin pages mark alternatives as all required: Get Plugin's `id` and `path`, and Add or Update Plugin's `parentId` and `parentPath`, each carry the required marker while the notes ask for one of them. Add or Update Schedule Plugin Task marks `id` required while its opening says an omitted id creates a task, and its notes say a call refused with 791001 may still save the task. Get Plugin Task Status answers an unknown execution id with status -1 and 790200, the same as a run not started yet.",
+   "evidence": [
+    "R13/Plugin/Get Plugin API.md:30",
+    "R13/Plugin/Get Plugin API.md:31",
+    "R13/Plugin/Add or Update Plugin API.md:34",
+    "R13/Plugin/Add or Update Plugin API.md:35",
+    "R13/Plugin/Add or Update Schedule Plugin Task API.md:6",
+    "R13/Plugin/Add or Update Schedule Plugin Task API.md:32",
+    "R13/Plugin/Add or Update Schedule Plugin Task API.md:154",
+    "R13/Plugin/Get Plugin Task Status API.md:9"
+   ],
+   "impact": "A client built from the required markers sends both alternatives; one that trusts a refusal may leave a saved task behind; one that polls a mistyped execution id waits forever.",
+   "sdkHandling": "Take one of id or path, and of parentId or parentPath; always send a scheduled task's id (a new GUID when creating) so a refused create can be found; bound every wait on a plugin run with a timeout."
   }
  ]
 }

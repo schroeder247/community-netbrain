@@ -23,6 +23,7 @@ Use it to:
 - manage AAM applications and their paths (R12.1+), import paths from CSV and read the verification report;
 - manage API servers: their credentials, AWS and Azure accounts, and cloud instances' discovered data;
 - manage Network Definitions, data center fail-over, front servers and their controllers (R12+);
+- install NetBrain Download libraries, generate golden assessment assets, and write, run and schedule plugins (R13);
 - browse and download NetBrain's files, export Change Analysis reports, read the audit log and search devices by name;
 - tie Change Management runbooks to ITSM tickets, pass on approvals and schedule them; on R12.3 and later, create a
   change task with its scripts and template variables, run it and wait for each node's outcome;

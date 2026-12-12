@@ -140,6 +140,20 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `Get-`/`Set-NBDataCenterStatus`, `Get-NBFrontServer`, `Get-NBFrontServerController` and `Move-NBTenant`, which write
   `success: false` as an error. Reviewed defect NB-API-083, 83 in all.
 
+- **R13's NetBrain Download, GES Assessment Library and Plugin**: `NetBrainR13Service.DownloadLibraries` lists NetBrain
+  Download libraries and their tasks, installs and uninstalls them or some of their tasks, and `WaitAsync` follows an
+  install to its tasks' states (R13.0.1+); `.AssessmentLibrary` lists the Golden Assessment Library's assets and starts
+  analyze, generate and uninstall tasks (an uninstall needs a selector, so nothing is removed by accident), and
+  `WaitAsync` reads 791006 as "not visible yet" for a task's first seconds (R13.0.1+); `.Plugins` reads, creates and
+  updates private plugins with their source files, runs one once and follows it (`RunAndWaitAsync`) to its state and log,
+  and reads, creates and updates scheduled plugin tasks with a typed frequency (`NetBrainPluginFrequency.Once`,
+  `Hourly`, `Daily`, `Weekly`, `Monthly`) and a schedule whose UTC midnights `NetBrainPluginSchedule.Starting` works out
+  from a time zone. Cmdlets `Get-NBDownloadLibrary`, `Get-NBDownloadLibraryTask`, `Get-NBDownloadLibraryStatus`,
+  `Install-`/`Uninstall-NBDownloadLibrary`, `Get-NBAssessmentAsset`, `Get-NBAssessmentTask`,
+  `Start-NBAssessmentAnalysis`, `Start-NBAssessmentGeneration`, `Uninstall-NBAssessmentAsset`, `Get-`/`Set-NBPlugin`
+  (source files read from this machine), `Start-NBPlugin`, `Get-NBPluginRun`, `Get-NBPluginLog` and
+  `Get-`/`Set-NBPluginSchedule`, the long-running ones with `-Wait`. Reviewed defect NB-API-084, 84 in all.
+
 ### Changed
 
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
@@ -201,5 +215,5 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
 - Reachable through `SendAsync`/`Invoke-NBApi` but not typed yet: the 8.x family's License Node Information (another
-  shape in each release), and R13's Plugin, GES Assessment Library and NetBrain Download.
+  shape in each release).
 - Tested against a fake server only; no NetBrain server has run these tests yet.

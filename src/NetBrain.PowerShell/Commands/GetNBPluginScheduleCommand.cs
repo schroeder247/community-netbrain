@@ -1,0 +1,26 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Management.Automation;
+using Community.NetBrain.Plugins;
+
+namespace Community.NetBrain.PowerShell.Commands;
+
+/// <summary>
+/// <para type="synopsis">Gets a scheduled plugin task: the plugins it runs, when, and its last run's id (R13).</para>
+/// </summary>
+[Cmdlet(VerbsCommon.Get, "NBPluginSchedule")]
+[OutputType(typeof(NetBrainSchedulePluginTask))]
+public sealed class GetNBPluginScheduleCommand : NetBrainR13Cmdlet
+{
+    /// <summary><para type="description">The task's id.</para></summary>
+    [Parameter(Mandatory = true, Position = 0, ValueFromPipeline = true, ValueFromPipelineByPropertyName = true)]
+    public string Id { get; set; } = string.Empty;
+
+    /// <inheritdoc/>
+    protected override void ProcessRecord()
+    {
+        if (R13("Get-NBPluginSchedule") is not { } r13) return;
+        string id = Id;
+        _ = TryWrite(ct => r13.Plugins.GetScheduleTaskAsync(id, ct), id);
+    }
+}

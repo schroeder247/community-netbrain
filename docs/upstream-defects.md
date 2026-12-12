@@ -13,7 +13,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Path spelling | 3 | 24 | 18 | high 2, low 1 |
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
 | Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
-| Reviewed: Parameters | 28 | 256 | 18 | high 1, medium 25, low 2 |
+| Reviewed: Parameters | 29 | 264 | 18 | high 1, medium 25, low 3 |
 | Reviewed: Response schema | 14 | 105 | 18 | medium 11, low 3 |
 | Reviewed: Page structure | 5 | 30 | 18 | medium 1, low 4 |
 | Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2328** | **24497** | | |
+| **Total** | **2329** | **24505** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -792,6 +792,15 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A typed client fails on `devSubType` and the controllers' `timeout`, reads no tenants from the controller list, and may send a body with a GET; the status example misreads its own value.
 - **SDK handling:** Read `devSubType` and `timeout` as text whatever their JSON type; page network definitions by query until `hasMore` ends; send `isRegx` only when asked; read controllers from `items` with their tenants from `tenants` or `tenantInfo`; map the data center status by the table's numbers.
 - **Evidence:** `R13/Network Definition/Get Network Definition.md:57`, `R13/Network Definition/Get Network Definition.md:61`, `R13/Network Definition/Get Network Definition.md:81`, `R13/Network Definition/Get Network Definition.md:91`, `R13/Network Definition/Get Network Definition.md:100`, `R13/Network Definition/Create Network Definition.md:124`, `R13/Network Definition/Update Network Definition.md:100`, `R13/Data Center Operation/Get Data Center Status.md:104`, `R13/Data Center Operation/Get Data Center Status.md:105`, `R13/Data Center Operation/Get Front Server Controller List.md:60`, `R13/Data Center Operation/Get Front Server Controller List.md:62`, `R13/Data Center Operation/Get Front Server Controller List.md:74`, `R13/Data Center Operation/Get Front Server Controller List.md:81`, `R13/Data Center Operation/Transfer Tenants from One FSC to Another.md:30`
+
+### NB-API-084: GET/POST /V1/CMDB/Plugin; POST /V1/CMDB/SchedulePlugin; GET /V1/CMDB/Plugin/Status/{executionId}
+
+- **Severity:** low. **Category:** Parameters.
+- **Releases:** R13
+- **Summary:** The Plugin pages mark alternatives as all required: Get Plugin's `id` and `path`, and Add or Update Plugin's `parentId` and `parentPath`, each carry the required marker while the notes ask for one of them. Add or Update Schedule Plugin Task marks `id` required while its opening says an omitted id creates a task, and its notes say a call refused with 791001 may still save the task. Get Plugin Task Status answers an unknown execution id with status -1 and 790200, the same as a run not started yet.
+- **Impact:** A client built from the required markers sends both alternatives; one that trusts a refusal may leave a saved task behind; one that polls a mistyped execution id waits forever.
+- **SDK handling:** Take one of id or path, and of parentId or parentPath; always send a scheduled task's id (a new GUID when creating) so a refused create can be found; bound every wait on a plugin run with a timeout.
+- **Evidence:** `R13/Plugin/Get Plugin API.md:30`, `R13/Plugin/Get Plugin API.md:31`, `R13/Plugin/Add or Update Plugin API.md:34`, `R13/Plugin/Add or Update Plugin API.md:35`, `R13/Plugin/Add or Update Schedule Plugin Task API.md:6`, `R13/Plugin/Add or Update Schedule Plugin Task API.md:32`, `R13/Plugin/Add or Update Schedule Plugin Task API.md:154`, `R13/Plugin/Get Plugin Task Status API.md:9`
 
 ## Mechanical findings
 

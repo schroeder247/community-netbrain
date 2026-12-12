@@ -156,6 +156,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Default PowerShell views for every record a command writes**: 78 views, up from 6, each choosing its columns for
+  the admin reading them: the record's name first, then its description and the state, time and count fields that
+  tell rows apart. GUIDs, secrets and raw payloads stay on the object (`Format-List *` shows them); the tenant and domain
+  views no longer lead with GUIDs, and the device view adds the description
+  ([ADR 0006](docs/adr/0006-powershell-views.md)). `ViewTests` keeps every output type covered and its columns valid.
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
   listed for every family and the three Event Console calls are listed at all; and 8.x Get Device Group is read as the
   list call its examples make, not the name its heading adds: 258 endpoints (245 on R13), 129 in every family.

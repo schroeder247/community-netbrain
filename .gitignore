@@ -21,3 +21,7 @@ CLAUDE.md
 .claude/
 PLAN-*.md
 HANDOFF.md
+# The documentation site docfx builds, and the API pages its metadata step writes (api/index.md is kept).
+/_site/
+/api/*.yml
+/api/.manifest

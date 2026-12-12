@@ -63,10 +63,10 @@ Connect-NBServer netbrain.example.com -Credential (Get-Credential) -Tenant 'Init
 
 ### Example 2: Connect a scheduled job with OAuth client credentials
 
-On R12 and later, client credentials sign in without a password and leave no NetBrain session behind. The client id is the user name and the secret the password.
+On R12 and later, client credentials sign in without a password and leave no NetBrain session behind. The client id is the user name and the secret the password. Export-Clixml encrypts the saved credential only on Windows; on Linux and macOS keep it in a vault, such as Microsoft.PowerShell.SecretManagement's Get-Secret.
 
 ```powershell
-$client = Import-Clixml ./netbrain-client.xml   # a PSCredential saved with Export-Clixml
+$client = Import-Clixml ./netbrain-client.xml   # a PSCredential saved with Export-Clixml on Windows
 Connect-NBServer netbrain.example.com -ClientCredential $client -Tenant 'Initial Tenant' -Domain Production
 ```
 

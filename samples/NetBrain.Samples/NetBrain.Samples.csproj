@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+  -->
+  <PropertyGroup>
+    <AssemblyName>Community.NetBrain.Samples</AssemblyName>
+    <RootNamespace>Community.NetBrain.Samples</RootNamespace>
+    <Description>The C# the learning path shows: built with the solution, never run against a server.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/NetBrain.Sdk/NetBrain.Sdk.csproj" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+</Project>

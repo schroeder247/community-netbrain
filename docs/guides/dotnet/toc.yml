@@ -1,0 +1,12 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+- name: All guides
+  href: index.md
+- name: Change sites in a transaction
+  href: site-transactions.md
+- name: Support several NetBrain releases
+  href: several-releases.md
+- name: Test code that uses the SDK
+  href: testing.md
+- name: Log and diagnose
+  href: logging.md

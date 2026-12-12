@@ -3,6 +3,9 @@
     <Project Path="src/NetBrain.PowerShell/NetBrain.PowerShell.csproj" />
     <Project Path="src/NetBrain.Sdk/NetBrain.Sdk.csproj" />
   </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/NetBrain.Samples/NetBrain.Samples.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/NetBrain.PowerShell.Tests/NetBrain.PowerShell.Tests.csproj" />
     <Project Path="tests/NetBrain.Tests/NetBrain.Tests.csproj" />

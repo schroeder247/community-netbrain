@@ -58,6 +58,12 @@ The module is the build folder `src/NetBrain.PowerShell/bin/<configuration>/net1
 Import-Module ./src/NetBrain.PowerShell/bin/Debug/net10.0/Community.NetBrain.psd1
 ```
 
+## Documentation
+
+The documentation site has a learning path for PowerShell administrators and one for C# developers, how-to guides,
+the cmdlet and API references, and how it all works. Build it with `dotnet tool restore` and
+`dotnet docfx docfx.json --serve`; its pages are in `docs/`, starting from [index.md](index.md).
+
 ## Key concepts
 
 **Service families.** NetBrain's REST API had one breaking release (R10.1); every release since only adds endpoints.
@@ -131,8 +137,9 @@ Coming from the earlier `NetBrain.Api` module: [docs/MIGRATING.md](docs/MIGRATIN
 
 ## Troubleshooting
 
-- `-Verbose` shows each sign-in and refusal; `-Debug` shows every call by endpoint. Tokens, passwords and request
-  bodies are never logged.
+- `-Verbose` shows each sign-in; `-Debug` shows every call by endpoint; a refusal is a warning as well as an error.
+  Tokens, passwords and request bodies are never logged; [docs/reference/log-events.md](docs/reference/log-events.md)
+  lists every event by id.
 - A refusal carries NetBrain's status code and its kind (`NotFound`, `Permission`, `InvalidToken`, …), whether NetBrain
   answered with HTTP 200 or an HTTP error: its documentation never says which it will be.
 - NetBrain's own documentation has many defects; [docs/upstream-defects.md](docs/upstream-defects.md) lists them and

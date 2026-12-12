@@ -115,6 +115,46 @@ public sealed partial class HelpTests
         Assert.Empty(problems);
     }
 
+    [Fact]
+    public void Every_PowerShell_sample_in_the_documentation_names_only_real_commands_parameters_and_positions()
+    {
+        string root = Path.GetFullPath(Path.Combine(Pages, "..", "..", ".."));
+        string[] pages =
+        [
+            .. Directory.GetFiles(Path.Combine(root, "docs", "learn", "powershell"), "*.md"),
+            .. Directory.GetFiles(Path.Combine(root, "docs", "guides", "powershell"), "*.md"),
+            Path.Combine(root, "docs", "reference", "about_Community.NetBrain.md"),
+            Path.Combine(root, "README.md"),
+        ];
+        Dictionary<string, CmdletInfo> byName = s_cmdlets.Value.ToDictionary(c => c.Name, StringComparer.OrdinalIgnoreCase);
+        List<string> problems = [];
+        int samples = 0;
+        foreach (string page in pages)
+        {
+            foreach (Match fence in FenceRegex().Matches(File.ReadAllText(page)).Where(f => f.Value.StartsWith("```powershell", StringComparison.Ordinal)))
+            {
+                samples++;
+                ScriptBlockAst ast = Parser.ParseInput(fence.Groups[1].Value, out _, out ParseError[] errors);
+                string where = Path.GetRelativePath(root, page);
+                if (errors.Length > 0)
+                {
+                    problems.Add(where + ": " + errors[0].Message);
+                    continue;
+                }
+                foreach (CommandAst call in ast.FindAll(a => a is CommandAst, true).Cast<CommandAst>())
+                {
+                    string? name = call.GetCommandName();
+                    if (name is null || !NounRegex().IsMatch(name)) continue;
+                    if (byName.TryGetValue(name, out CmdletInfo? used)) problems.AddRange(CheckCall(used, call).Select(p => where + ": " + p));
+                    else problems.Add(where + ": no command " + name);
+                }
+            }
+        }
+
+        Assert.True(samples > 20, "only " + samples + " PowerShell samples found");
+        Assert.Empty(problems);
+    }
+
     private static IEnumerable<string> CheckCall(CmdletInfo cmdlet, CommandAst call)
     {
         Dictionary<string, ParameterMetadata> names = new(StringComparer.OrdinalIgnoreCase);

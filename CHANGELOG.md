@@ -166,8 +166,17 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   the doc comments by `tools/update-help.ps1`; `Get-Help -Online` opens a command's page. `HelpTests` checks that every
   example binds to the module's real commands and parameters ([ADR 0007](docs/adr/0007-cmdlet-help.md)).
 
+- **A documentation site** built by docfx (`docfx.json`): a five-lesson learning path for PowerShell administrators
+  and one for C# developers, each lesson with exercises and answers; how-to guides for each; a "How it works" page;
+  the cmdlet reference, the API reference from the doc comments, a log events page listing all 40 events by id, and
+  the endpoint and defect reports. Every C# sample is compiled from `samples/NetBrain.Samples`, and every PowerShell
+  sample on the site and in the README is checked against the module by `HelpTests`
+  ([ADR 0008](docs/adr/0008-documentation-site.md)).
+
 ### Changed
 
+- **The public API files are listed once**: the analyzer package adds `PublicAPI.Shipped.txt` and
+  `PublicAPI.Unshipped.txt` itself, and `Directory.Build.targets` listed them a second time.
 - **Default PowerShell views for every record a command writes**: 81 views, up from 6, each choosing its columns for
   the admin reading them: the record's name first, then its description and the state, time and count fields that
   tell rows apart. GUIDs, secrets and raw payloads stay on the object (`Format-List *` shows them); the tenant and domain

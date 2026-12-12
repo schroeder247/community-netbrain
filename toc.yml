@@ -1,0 +1,46 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+- name: Home
+  href: index.md
+- name: Learn
+  items:
+  - name: PowerShell, for administrators
+    href: docs/learn/powershell/toc.yml
+  - name: .NET, for developers
+    href: docs/learn/dotnet/toc.yml
+- name: Guides
+  items:
+  - name: PowerShell
+    href: docs/guides/powershell/toc.yml
+  - name: .NET
+    href: docs/guides/dotnet/toc.yml
+- name: Concepts
+  href: docs/concepts/index.md
+- name: Cmdlets
+  href: docs/reference/Community.NetBrain/toc.yml
+- name: API
+  href: api/
+- name: Reports
+  items:
+  - name: Endpoints by release
+    href: docs/api-versions.md
+  - name: Defects in NetBrain's documentation
+    href: docs/upstream-defects.md
+  - name: Log events
+    href: docs/reference/log-events.md
+- name: Project
+  items:
+  - name: Overview
+    href: README.md
+  - name: Changelog
+    href: CHANGELOG.md
+  - name: Migrating from NetBrain.Api
+    href: docs/MIGRATING.md
+  - name: Contributing
+    href: CONTRIBUTING.md
+  - name: Security
+    href: SECURITY.md
+  - name: Licence, trademarks and warranty
+    href: docs/LEGAL.md
+  - name: Decision records
+    href: docs/adr/README.md

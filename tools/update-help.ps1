@@ -190,6 +190,18 @@ $moduleHelp = Import-MarkdownModuleFile -Path $modulePage
 $moduleHelp.Metadata.Remove('ms.date')
 $moduleHelp | Export-MarkdownModuleFile -OutputFolder $docsRoot -Force | Out-Null
 
+# The documentation site's contents for the reference: the module page, then every command.
+$toc = @(
+    '# This Source Code Form is subject to the terms of the Mozilla Public'
+    '# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0'
+    '# Written by tools/update-help.ps1.'
+    '- name: Overview'
+    "  href: $moduleName.md"
+    "- name: about_$moduleName"
+    "  href: ../about_$moduleName.md"
+) + ($commands | ForEach-Object { "- name: $($_.Name)"; "  href: $($_.Name).md" })
+[IO.File]::WriteAllText((Join-Path $docs 'toc.yml'), ($toc -join "`n") + "`n")
+
 $maml = Join-Path ([IO.Path]::GetTempPath()) ("nb-maml-" + [guid]::NewGuid().ToString('n'))
 # Get-Help takes a related link's address for the online page, which must be absolute: the MAML keeps a relative
 # link's text alone, while the markdown keeps the address for the site and for GitHub.

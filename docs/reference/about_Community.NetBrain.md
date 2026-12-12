@@ -63,8 +63,9 @@ the columns an administrator scans for; `Format-List *` shows every property, id
 
 ### Troubleshooting
 
-`-Verbose` shows each sign-in and refusal, and `-Debug` every call by endpoint, without tokens, passwords or bodies.
-A refusal carries NetBrain's status code and its kind, such as `NotFound`, `Permission` or `InvalidToken`.
+`-Verbose` shows each sign-in, and `-Debug` every call by endpoint, without tokens, passwords or bodies. A refusal is
+written as a warning and an error, which carries NetBrain's status code and its kind, such as `NotFound`, `Permission`
+or `InvalidToken`.
 NetBrain's documentation has many defects; the project's upstream defects report lists them and how the module works
 around each.
 

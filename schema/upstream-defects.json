@@ -2076,6 +2076,44 @@
    ],
    "impact": "A client built from the R12.1 to R12.3 headings asks for an application at a path the examples never call; one built from the tables drops an option the server reads, sends an object where a list is expected, and reads no paths or protocol from the replies.",
    "sdkHandling": "Call `/V3/AAM/Application` in every release; send `overwrite` and `useCommandsWithArguments` as the examples do; read Add Path's `paths` (or a single `path`); send Batch Delete and the report a bare list; read ports and protocol as text whatever their JSON type."
+  },
+  {
+   "id": "NB-API-082",
+   "category": "Page structure",
+   "severity": "low",
+   "versions": [
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "/V1/CMDB/APIServers; /V1/CMDB/ApiServers*; DELETE /V1/CMDB/TechInstance/{techType}/{instance}",
+   "summary": "The API Server Management pages are unfinished in places. Update API Server Credential's error examples give their status codes as `790...`. Delete Tech Instance's table leaves the `techType` values to a named person to provide, cuts its list of instances off at NSX-V, titles the page Discovery Task API, and its example is `{ }`. Get Azure Accounts shows no reply at all. Get All API Servers types `deviceCounts` as a string it answers as a number and `password` as NULL, and answers `extraParams` and `frontServerAndGroupId` it does not list. The AWS account pages list their fields at the top of the reply, while the examples answer them under `account` and `accounts`.",
+   "evidence": [
+    "R13/API Server Management/Update API Server Credential.md:74",
+    "R13/API Server Management/Delete Tech Instance API.md:14",
+    "R13/API Server Management/Delete Tech Instance API.md:32",
+    "R13/API Server Management/Delete Tech Instance API.md:33",
+    "R13/API Server Management/Delete Tech Instance API.md:66",
+    "R13/API Server Management/Azure Account Management/Get Azure Accounts.md:58",
+    "R13/API Server Management/Get All API Servers Configured in Domain.md:57",
+    "R13/API Server Management/Get All API Servers Configured in Domain.md:58",
+    "R13/API Server Management/Get All API Servers Configured in Domain.md:74",
+    "R13/API Server Management/Get All API Servers Configured in Domain.md:76",
+    "R13/API Server Management/AWS Account Management/Get AWS Account.md:53",
+    "R13/API Server Management/AWS Account Management/Get AWS Account.md:69",
+    "R13/API Server Management/AWS Account Management/Get AWS Accounts.md:74"
+   ],
+   "impact": "A client cannot tell which status codes the credential call refuses with, which technology names Delete Tech Instance takes, or where Get Azure Accounts puts its accounts; a typed client fails on the device count.",
+   "sdkHandling": "Pass refusals through with NetBrain's own code; take the technology as free text (AWS, Azure as the page's examples name them); read Azure accounts from `accounts`, as AWS answers them, or `azureAccounts`; read the device count as a number from either JSON type; read AWS accounts from `account` and `accounts`; drop the always-null `password` field from what API servers carry."
   }
  ]
 }

@@ -15,7 +15,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
 | Reviewed: Parameters | 28 | 256 | 18 | high 1, medium 25, low 2 |
 | Reviewed: Response schema | 13 | 91 | 18 | medium 11, low 2 |
-| Reviewed: Page structure | 4 | 17 | 18 | medium 1, low 3 |
+| Reviewed: Page structure | 5 | 30 | 18 | medium 1, low 4 |
 | Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
 | Reviewed: Repository | 1 | 8 | 18 | medium 1 |
 | Reviewed: Examples | 7 | 48 | 18 | medium 4, low 3 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2326** | **24470** | | |
+| **Total** | **2327** | **24483** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -774,6 +774,15 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A client built from the R12.1 to R12.3 headings asks for an application at a path the examples never call; one built from the tables drops an option the server reads, sends an object where a list is expected, and reads no paths or protocol from the replies.
 - **SDK handling:** Call `/V3/AAM/Application` in every release; send `overwrite` and `useCommandsWithArguments` as the examples do; read Add Path's `paths` (or a single `path`); send Batch Delete and the report a bare list; read ports and protocol as text whatever their JSON type.
 - **Evidence:** `R12.1/AAM (Application Assurance Module)/Get Application Information.md:4`, `R12.1/AAM (Application Assurance Module)/Get Application Information.md:15`, `R12.1/AAM (Application Assurance Module)/Get Application Information.md:72`, `R13/AAM (Application Assurance Module)/Create New Application.md:95`, `R13/AAM (Application Assurance Module)/Add Path to Application.md:48`, `R13/AAM (Application Assurance Module)/Add Path to Application.md:78`, `R13/AAM (Application Assurance Module)/Add Path to Application.md:112`, `R13/AAM (Application Assurance Module)/Add Path to Application.md:119`, `R13/AAM (Application Assurance Module)/Add Path to Application.md:141`, `R13/AAM (Application Assurance Module)/Update Application.md:28`, `R13/AAM (Application Assurance Module)/Add Multiple Application Paths in Batches.md:76`, `R13/AAM (Application Assurance Module)/Add Multiple Application Paths in Batches.md:200`, `R13/AAM (Application Assurance Module)/Delete Batches of Application Paths.md:29`, `R13/AAM (Application Assurance Module)/Delete Batches of Application Paths.md:70`, `R13/AAM (Application Assurance Module)/Get AAM Report.md:83`, `R13/AAM (Application Assurance Module)/Get AAM Report.md:95`
+
+### NB-API-082: /V1/CMDB/APIServers; /V1/CMDB/ApiServers*; DELETE /V1/CMDB/TechInstance/{techType}/{instance}
+
+- **Severity:** low. **Category:** Page structure.
+- **Releases:** R10–R13
+- **Summary:** The API Server Management pages are unfinished in places. Update API Server Credential's error examples give their status codes as `790...`. Delete Tech Instance's table leaves the `techType` values to a named person to provide, cuts its list of instances off at NSX-V, titles the page Discovery Task API, and its example is `{ }`. Get Azure Accounts shows no reply at all. Get All API Servers types `deviceCounts` as a string it answers as a number and `password` as NULL, and answers `extraParams` and `frontServerAndGroupId` it does not list. The AWS account pages list their fields at the top of the reply, while the examples answer them under `account` and `accounts`.
+- **Impact:** A client cannot tell which status codes the credential call refuses with, which technology names Delete Tech Instance takes, or where Get Azure Accounts puts its accounts; a typed client fails on the device count.
+- **SDK handling:** Pass refusals through with NetBrain's own code; take the technology as free text (AWS, Azure as the page's examples name them); read Azure accounts from `accounts`, as AWS answers them, or `azureAccounts`; read the device count as a number from either JSON type; read AWS accounts from `account` and `accounts`; drop the always-null `password` field from what API servers carry.
+- **Evidence:** `R13/API Server Management/Update API Server Credential.md:74`, `R13/API Server Management/Delete Tech Instance API.md:14`, `R13/API Server Management/Delete Tech Instance API.md:32`, `R13/API Server Management/Delete Tech Instance API.md:33`, `R13/API Server Management/Delete Tech Instance API.md:66`, `R13/API Server Management/Azure Account Management/Get Azure Accounts.md:58`, `R13/API Server Management/Get All API Servers Configured in Domain.md:57`, `R13/API Server Management/Get All API Servers Configured in Domain.md:58`, `R13/API Server Management/Get All API Servers Configured in Domain.md:74`, `R13/API Server Management/Get All API Servers Configured in Domain.md:76`, `R13/API Server Management/AWS Account Management/Get AWS Account.md:53`, `R13/API Server Management/AWS Account Management/Get AWS Account.md:69`, `R13/API Server Management/AWS Account Management/Get AWS Accounts.md:74`
 
 ## Mechanical findings
 

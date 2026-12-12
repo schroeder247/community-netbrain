@@ -124,6 +124,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   application's paths by name), `Import-NBAamPath` (rows from `Import-Csv` in one batch) and `Get-NBAamReport`.
   Reviewed defect NB-API-081, 81 in all.
 
+- **API Server Management**: `NetBrainService.ApiServers` lists the domain's API servers (R10.0a+) and changes an API
+  server's user name and password (8.02+); adds (key-based or role-based), lists, reads, re-keys and deletes AWS
+  accounts (R10.0a+); lists Azure accounts and changes their included and excluded virtual networks (R10.1+); and
+  deletes a cloud or controller instance's discovered data (R10+). Secrets travel in request bodies only and are left
+  out of every record's `ToString`. Cmdlets `Get-NBApiServer`, `Set-NBApiServerCredential` (`PSCredential`),
+  `Get-`/`New-`/`Set-`/`Remove-NBAwsAccount` (`-SecretAccessKey` as a `SecureString`), `Get-`/`Set-NBAzureAccount` and
+  `Remove-NBTechInstance`. Reviewed defect NB-API-082, 82 in all.
+
 ### Changed
 
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now
@@ -185,6 +193,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Get-Help has the synopsis and parameter descriptions from the sources only; generated MAML help comes later.
 - Reachable through `SendAsync`/`Invoke-NBApi` but not typed yet: the 8.x family's License Node Information (another
-  shape in each release), API Server Management (R10+), Data Center Operation (R12+), Network Definition (R12.3+), and
-  R13's Plugin, GES Assessment Library and NetBrain Download.
+  shape in each release), Data Center Operation (R12+), Network Definition (R12.3+), and R13's Plugin, GES Assessment
+  Library and NetBrain Download.
 - Tested against a fake server only; no NetBrain server has run these tests yet.

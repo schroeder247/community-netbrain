@@ -272,6 +272,109 @@ Community.NetBrain.Adt.NetBrainAdtUpdateOutcome
 Community.NetBrain.Adt.NetBrainAdtUpdateOutcome.Inserted = 2 -> Community.NetBrain.Adt.NetBrainAdtUpdateOutcome
 Community.NetBrain.Adt.NetBrainAdtUpdateOutcome.NotMatched = 1 -> Community.NetBrain.Adt.NetBrainAdtUpdateOutcome
 Community.NetBrain.Adt.NetBrainAdtUpdateOutcome.Updated = 0 -> Community.NetBrain.Adt.NetBrainAdtUpdateOutcome
+Community.NetBrain.ApiServers.NetBrainApiServer
+Community.NetBrain.ApiServers.NetBrainApiServer.<Clone>$() -> Community.NetBrain.ApiServers.NetBrainApiServer!
+Community.NetBrain.ApiServers.NetBrainApiServer.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.ApiServers.NetBrainApiServer.ApiSourceType.get -> string?
+Community.NetBrain.ApiServers.NetBrainApiServer.ApiSourceType.init -> void
+Community.NetBrain.ApiServers.NetBrainApiServer.Description.get -> string?
+Community.NetBrain.ApiServers.NetBrainApiServer.Description.init -> void
+Community.NetBrain.ApiServers.NetBrainApiServer.DeviceCount.get -> int?
+Community.NetBrain.ApiServers.NetBrainApiServer.DeviceCount.init -> void
+Community.NetBrain.ApiServers.NetBrainApiServer.Endpoint.get -> string?
+Community.NetBrain.ApiServers.NetBrainApiServer.Endpoint.init -> void
+Community.NetBrain.ApiServers.NetBrainApiServer.Equals(Community.NetBrain.ApiServers.NetBrainApiServer? other) -> bool
+Community.NetBrain.ApiServers.NetBrainApiServer.FrontServerAndGroupId.get -> string?
+Community.NetBrain.ApiServers.NetBrainApiServer.FrontServerAndGroupId.init -> void
+Community.NetBrain.ApiServers.NetBrainApiServer.FrontServerAndGroupName.get -> string?
+Community.NetBrain.ApiServers.NetBrainApiServer.FrontServerAndGroupName.init -> void
+Community.NetBrain.ApiServers.NetBrainApiServer.FrontServerInfo.get -> string?
+Community.NetBrain.ApiServers.NetBrainApiServer.FrontServerInfo.init -> void
+Community.NetBrain.ApiServers.NetBrainApiServer.Id.get -> string?
+Community.NetBrain.ApiServers.NetBrainApiServer.Id.init -> void
+Community.NetBrain.ApiServers.NetBrainApiServer.NetBrainApiServer() -> void
+Community.NetBrain.ApiServers.NetBrainApiServer.ServerName.get -> string?
+Community.NetBrain.ApiServers.NetBrainApiServer.ServerName.init -> void
+Community.NetBrain.ApiServers.NetBrainApiServer.Username.get -> string?
+Community.NetBrain.ApiServers.NetBrainApiServer.Username.init -> void
+Community.NetBrain.ApiServers.NetBrainApiServersClient
+Community.NetBrain.ApiServers.NetBrainApiServersClient.NetBrainApiServersClient() -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccessMethod
+Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.KeyBased = 0 -> Community.NetBrain.ApiServers.NetBrainAwsAccessMethod
+Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.RoleBased = 1 -> Community.NetBrain.ApiServers.NetBrainAwsAccessMethod
+Community.NetBrain.ApiServers.NetBrainAwsAccount
+Community.NetBrain.ApiServers.NetBrainAwsAccount.<Clone>$() -> Community.NetBrain.ApiServers.NetBrainAwsAccount!
+Community.NetBrain.ApiServers.NetBrainAwsAccount.AccessKeyId.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccount.AccessKeyId.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccount.AccessMethod.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccount.AccessMethod.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccount.AccountId.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccount.AccountId.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccount.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.ApiServers.NetBrainAwsAccount.Description.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccount.Description.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccount.Equals(Community.NetBrain.ApiServers.NetBrainAwsAccount? other) -> bool
+Community.NetBrain.ApiServers.NetBrainAwsAccount.ExternalId.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccount.ExternalId.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccount.FrontServerAndGroupId.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccount.FrontServerAndGroupId.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccount.Id.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccount.Id.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccount.Name.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccount.Name.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccount.NetBrainAwsAccount() -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccount.RoleName.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccount.RoleName.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccount.SessionName.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccount.SessionName.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.<Clone>$() -> Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition!
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.AccessKeyId.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.AccessKeyId.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.AccessMethod.get -> Community.NetBrain.ApiServers.NetBrainAwsAccessMethod
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.AccessMethod.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.AccountId.get -> string!
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.AccountId.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.Deconstruct(out string! AccountId, out string! Name, out string! FrontServerAndGroupId, out Community.NetBrain.ApiServers.NetBrainAwsAccessMethod AccessMethod) -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.Description.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.Description.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.Equals(Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition? other) -> bool
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.ExternalId.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.ExternalId.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.FrontServerAndGroupId.get -> string!
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.FrontServerAndGroupId.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.Name.get -> string!
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.Name.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.NetBrainAwsAccountDefinition(string! AccountId, string! Name, string! FrontServerAndGroupId, Community.NetBrain.ApiServers.NetBrainAwsAccessMethod AccessMethod) -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.RoleName.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.RoleName.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.SecretAccessKey.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.SecretAccessKey.init -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.SessionName.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.SessionName.init -> void
+Community.NetBrain.ApiServers.NetBrainAzureAccount
+Community.NetBrain.ApiServers.NetBrainAzureAccount.<Clone>$() -> Community.NetBrain.ApiServers.NetBrainAzureAccount!
+Community.NetBrain.ApiServers.NetBrainAzureAccount.AccessMethod.get -> string?
+Community.NetBrain.ApiServers.NetBrainAzureAccount.AccessMethod.init -> void
+Community.NetBrain.ApiServers.NetBrainAzureAccount.AccountId.get -> string?
+Community.NetBrain.ApiServers.NetBrainAzureAccount.AccountId.init -> void
+Community.NetBrain.ApiServers.NetBrainAzureAccount.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.ApiServers.NetBrainAzureAccount.Description.get -> string?
+Community.NetBrain.ApiServers.NetBrainAzureAccount.Description.init -> void
+Community.NetBrain.ApiServers.NetBrainAzureAccount.Equals(Community.NetBrain.ApiServers.NetBrainAzureAccount? other) -> bool
+Community.NetBrain.ApiServers.NetBrainAzureAccount.ExcludedVirtualNetworks.get -> string?
+Community.NetBrain.ApiServers.NetBrainAzureAccount.ExcludedVirtualNetworks.init -> void
+Community.NetBrain.ApiServers.NetBrainAzureAccount.FrontServerAndGroupId.get -> string?
+Community.NetBrain.ApiServers.NetBrainAzureAccount.FrontServerAndGroupId.init -> void
+Community.NetBrain.ApiServers.NetBrainAzureAccount.Id.get -> string?
+Community.NetBrain.ApiServers.NetBrainAzureAccount.Id.init -> void
+Community.NetBrain.ApiServers.NetBrainAzureAccount.IncludedVirtualNetworks.get -> string?
+Community.NetBrain.ApiServers.NetBrainAzureAccount.IncludedVirtualNetworks.init -> void
+Community.NetBrain.ApiServers.NetBrainAzureAccount.Name.get -> string?
+Community.NetBrain.ApiServers.NetBrainAzureAccount.Name.init -> void
+Community.NetBrain.ApiServers.NetBrainAzureAccount.NetBrainAzureAccount() -> void
+Community.NetBrain.ApiServers.NetBrainAzureAccount.TenantId.get -> string?
+Community.NetBrain.ApiServers.NetBrainAzureAccount.TenantId.init -> void
 Community.NetBrain.AuditLogs.NetBrainAuditLog
 Community.NetBrain.AuditLogs.NetBrainAuditLog.<Clone>$() -> Community.NetBrain.AuditLogs.NetBrainAuditLog!
 Community.NetBrain.AuditLogs.NetBrainAuditLog.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -3649,6 +3752,18 @@ override Community.NetBrain.Adt.NetBrainAdtTable.ToString() -> string!
 override Community.NetBrain.Adt.NetBrainAdtTableColumn.Equals(object? obj) -> bool
 override Community.NetBrain.Adt.NetBrainAdtTableColumn.GetHashCode() -> int
 override Community.NetBrain.Adt.NetBrainAdtTableColumn.ToString() -> string!
+override Community.NetBrain.ApiServers.NetBrainApiServer.Equals(object? obj) -> bool
+override Community.NetBrain.ApiServers.NetBrainApiServer.GetHashCode() -> int
+override Community.NetBrain.ApiServers.NetBrainApiServer.ToString() -> string!
+override Community.NetBrain.ApiServers.NetBrainAwsAccount.Equals(object? obj) -> bool
+override Community.NetBrain.ApiServers.NetBrainAwsAccount.GetHashCode() -> int
+override Community.NetBrain.ApiServers.NetBrainAwsAccount.ToString() -> string!
+override Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.Equals(object? obj) -> bool
+override Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.GetHashCode() -> int
+override Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.ToString() -> string!
+override Community.NetBrain.ApiServers.NetBrainAzureAccount.Equals(object? obj) -> bool
+override Community.NetBrain.ApiServers.NetBrainAzureAccount.GetHashCode() -> int
+override Community.NetBrain.ApiServers.NetBrainAzureAccount.ToString() -> string!
 override Community.NetBrain.AuditLogs.NetBrainAuditLog.Equals(object? obj) -> bool
 override Community.NetBrain.AuditLogs.NetBrainAuditLog.GetHashCode() -> int
 override Community.NetBrain.AuditLogs.NetBrainAuditLog.ToString() -> string!
@@ -4267,6 +4382,14 @@ static Community.NetBrain.Adt.NetBrainAdtTable.operator !=(Community.NetBrain.Ad
 static Community.NetBrain.Adt.NetBrainAdtTable.operator ==(Community.NetBrain.Adt.NetBrainAdtTable? left, Community.NetBrain.Adt.NetBrainAdtTable? right) -> bool
 static Community.NetBrain.Adt.NetBrainAdtTableColumn.operator !=(Community.NetBrain.Adt.NetBrainAdtTableColumn? left, Community.NetBrain.Adt.NetBrainAdtTableColumn? right) -> bool
 static Community.NetBrain.Adt.NetBrainAdtTableColumn.operator ==(Community.NetBrain.Adt.NetBrainAdtTableColumn? left, Community.NetBrain.Adt.NetBrainAdtTableColumn? right) -> bool
+static Community.NetBrain.ApiServers.NetBrainApiServer.operator !=(Community.NetBrain.ApiServers.NetBrainApiServer? left, Community.NetBrain.ApiServers.NetBrainApiServer? right) -> bool
+static Community.NetBrain.ApiServers.NetBrainApiServer.operator ==(Community.NetBrain.ApiServers.NetBrainApiServer? left, Community.NetBrain.ApiServers.NetBrainApiServer? right) -> bool
+static Community.NetBrain.ApiServers.NetBrainAwsAccount.operator !=(Community.NetBrain.ApiServers.NetBrainAwsAccount? left, Community.NetBrain.ApiServers.NetBrainAwsAccount? right) -> bool
+static Community.NetBrain.ApiServers.NetBrainAwsAccount.operator ==(Community.NetBrain.ApiServers.NetBrainAwsAccount? left, Community.NetBrain.ApiServers.NetBrainAwsAccount? right) -> bool
+static Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.operator !=(Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition? left, Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition? right) -> bool
+static Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.operator ==(Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition? left, Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition? right) -> bool
+static Community.NetBrain.ApiServers.NetBrainAzureAccount.operator !=(Community.NetBrain.ApiServers.NetBrainAzureAccount? left, Community.NetBrain.ApiServers.NetBrainAzureAccount? right) -> bool
+static Community.NetBrain.ApiServers.NetBrainAzureAccount.operator ==(Community.NetBrain.ApiServers.NetBrainAzureAccount? left, Community.NetBrain.ApiServers.NetBrainAzureAccount? right) -> bool
 static Community.NetBrain.AuditLogs.NetBrainAuditLog.operator !=(Community.NetBrain.AuditLogs.NetBrainAuditLog? left, Community.NetBrain.AuditLogs.NetBrainAuditLog? right) -> bool
 static Community.NetBrain.AuditLogs.NetBrainAuditLog.operator ==(Community.NetBrain.AuditLogs.NetBrainAuditLog? left, Community.NetBrain.AuditLogs.NetBrainAuditLog? right) -> bool
 static Community.NetBrain.AuditLogs.NetBrainAuditLogQuery.operator !=(Community.NetBrain.AuditLogs.NetBrainAuditLogQuery? left, Community.NetBrain.AuditLogs.NetBrainAuditLogQuery? right) -> bool
@@ -4674,6 +4797,16 @@ virtual Community.NetBrain.Adt.NetBrainAdtClient.GetTableByPathAsync(string! pat
 virtual Community.NetBrain.Adt.NetBrainAdtClient.LockAsync(string! id, Community.NetBrain.Adt.NetBrainAdtLock! lockSettings, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Adt.NetBrainAdtClient.UnlockAsync(string! id, string? password = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Adt.NetBrainAdtClient.UpdateRowsAsync(string! id, System.Collections.Generic.IReadOnlyDictionary<string!, object?>! condition, System.Collections.Generic.IReadOnlyDictionary<string!, object?>! values, bool insertIfNotMatched = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Adt.NetBrainAdtRowUpdate!>!
+virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.AddAwsAccountAsync(Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition! account, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.DeleteAwsAccountAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.DeleteTechInstanceAsync(string! techType, string! instance, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.GetApiServersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.ApiServers.NetBrainApiServer!>!>!
+virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.GetAwsAccountAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.ApiServers.NetBrainAwsAccount!>!
+virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.GetAwsAccountsAsync(string? accountId = null, string? name = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.ApiServers.NetBrainAwsAccount!>!>!
+virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.GetAzureAccountsAsync(string? accountId = null, string? name = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.ApiServers.NetBrainAzureAccount!>!>!
+virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.SetCredentialAsync(string! serverName, string! username, string! password, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.UpdateAwsAccountKeysAsync(string! id, string? accessKeyId, string? secretAccessKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.UpdateAzureAccountAsync(string! id, string? excludedVirtualNetworks, string? includedVirtualNetworks, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.AuditLogs.NetBrainAuditLogsClient.GetAuditLogsAsync(Community.NetBrain.AuditLogs.NetBrainAuditLogQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.AuditLogs.NetBrainAuditLog!>!
 virtual Community.NetBrain.Benchmark.NetBrainBenchmarkClient.CreateAsync(Community.NetBrain.Benchmark.NetBrainBenchmarkTaskDefinition! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Benchmark.NetBrainBenchmarkClient.DeleteAsync(string! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
@@ -4793,6 +4926,7 @@ virtual Community.NetBrain.Services.NetBrainR12Service.Adt.get -> Community.NetB
 virtual Community.NetBrain.Services.NetBrainR12Service.ExternalAuthentication.get -> Community.NetBrain.Users.NetBrainExternalAuthenticationClient!
 virtual Community.NetBrain.Services.NetBrainR12Service.Search.get -> Community.NetBrain.Search.NetBrainSearchClient!
 virtual Community.NetBrain.Services.NetBrainR12Service.TafLite.get -> Community.NetBrain.TafLite.NetBrainTafLiteClient!
+virtual Community.NetBrain.Services.NetBrainService.ApiServers.get -> Community.NetBrain.ApiServers.NetBrainApiServersClient!
 virtual Community.NetBrain.Services.NetBrainService.AuditLogs.get -> Community.NetBrain.AuditLogs.NetBrainAuditLogsClient!
 virtual Community.NetBrain.Services.NetBrainService.Benchmark.get -> Community.NetBrain.Benchmark.NetBrainBenchmarkClient!
 virtual Community.NetBrain.Services.NetBrainService.ChangeAnalysis.get -> Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisClient!

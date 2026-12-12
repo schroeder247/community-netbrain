@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Community.NetBrain.Benchmark;
 using Community.NetBrain.Catalog;
+using Community.NetBrain.ApiServers;
 using Community.NetBrain.AuditLogs;
 using Community.NetBrain.ChangeAnalysis;
 using Community.NetBrain.ChangeManagement;
@@ -61,6 +62,7 @@ public class NetBrainService
     private readonly NetBrainFilesClient _files;
     private readonly NetBrainChangeAnalysisClient _changeAnalysis;
     private readonly NetBrainAuditLogsClient _auditLogs;
+    private readonly NetBrainApiServersClient _apiServers;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainService()
@@ -89,6 +91,7 @@ public class NetBrainService
         _files = null!;
         _changeAnalysis = null!;
         _auditLogs = null!;
+        _apiServers = null!;
     }
 
     private protected NetBrainService(NetBrainTransport transport, NetBrainServiceVersion version)
@@ -119,6 +122,7 @@ public class NetBrainService
         _files = new NetBrainFilesClient(transport);
         _changeAnalysis = new NetBrainChangeAnalysisClient(transport);
         _auditLogs = new NetBrainAuditLogsClient(transport);
+        _apiServers = new NetBrainApiServersClient(transport);
     }
 
     /// <summary>Gets the release family this service talks to.</summary>
@@ -195,6 +199,9 @@ public class NetBrainService
 
     /// <summary>Gets the audit log calls (8.03 and later).</summary>
     public virtual NetBrainAuditLogsClient AuditLogs => _auditLogs;
+
+    /// <summary>Gets the API Server Management calls: API servers and their credentials, AWS and Azure accounts, cloud instances' data.</summary>
+    public virtual NetBrainApiServersClient ApiServers => _apiServers;
 
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This service was made for a mock; override the members the test uses.");

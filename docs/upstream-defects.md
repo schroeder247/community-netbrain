@@ -13,7 +13,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Path spelling | 3 | 24 | 18 | high 2, low 1 |
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
 | Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
-| Reviewed: Parameters | 25 | 209 | 18 | high 1, medium 22, low 2 |
+| Reviewed: Parameters | 26 | 224 | 18 | high 1, medium 23, low 2 |
 | Reviewed: Response schema | 13 | 91 | 18 | medium 11, low 2 |
 | Reviewed: Page structure | 4 | 17 | 18 | medium 1, low 3 |
 | Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2323** | **24423** | | |
+| **Total** | **2324** | **24438** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -747,6 +747,15 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A client built from the tables types the status wrongly, misses the parts and download tickets the examples rely on, reads no device name from one example, and expects JSON from a call that answers a file.
 - **SDK handling:** Read `status` as a number from either JSON type and the task id case-insensitively; send `output` (every part by default) as the examples do; read the results as a list or one object, leaving the envelope's fields out, and `deviceName` or `device`; surface `downloadTicketId` and stream the download as a file, reading a JSON reply there as NetBrain's refusal.
 - **Evidence:** `R13/TAF Lite (Triggered Automation Framework Lite)/1 - Trigger Run Task.md:84`, `R13/TAF Lite (Triggered Automation Framework Lite)/1 - Trigger Run Task.md:92`, `R13/TAF Lite (Triggered Automation Framework Lite)/2 - Get Running Status of Trigger Task and Running ResultID of NI.md:67`, `R13/TAF Lite (Triggered Automation Framework Lite)/2 - Get Running Status of Trigger Task and Running ResultID of NI.md:80`, `R13/TAF Lite (Triggered Automation Framework Lite)/2 - Get Running Status of Trigger Task and Running ResultID of NI.md:102`, `R13/TAF Lite (Triggered Automation Framework Lite)/3 - Get NI running results of Trigger Task.md:37`, `R13/TAF Lite (Triggered Automation Framework Lite)/3 - Get NI running results of Trigger Task.md:75`, `R13/TAF Lite (Triggered Automation Framework Lite)/3 - Get NI running results of Trigger Task.md:98`, `R13/TAF Lite (Triggered Automation Framework Lite)/3 - Get NI running results of Trigger Task.md:201`, `R13/TAF Lite (Triggered Automation Framework Lite)/5 - Download.md:54`, `R13/TAF Lite (Triggered Automation Framework Lite)/5 - Download.md:64`, `R13/TAF Lite (Triggered Automation Framework Lite)/5 - Download.md:141`, `R13/TAF Lite (Triggered Automation Framework Lite)/6 - Get the Latest Execution Results from NI.md:37`, `R13/TAF Lite (Triggered Automation Framework Lite)/6 - Get the Latest Execution Results from NI.md:191`
+
+### NB-API-079: POST /V1/CMDB/ChangeAnalysis/Export/Tasks; GET /V1/CMDB/Files/BinaryFiles/download/{fileIdOrFolderId}; GET /V1/CMDB/AuditLogs
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** V8.03–R13
+- **Summary:** Create Export Task's example capitalizes its fields (`StartDate`) in typographic quotes, while its table and the sample code write `startDate`; the table types `dataTypeList` as a list of objects, where every example sends codes, gives one data type the code `11`, and types the reply's `statusCode` as a string. Download Files puts the file or folder id under its query parameters, while its URL line and examples put it in the path. The Audit Logs table writes `from` and `to`, which its examples send as `From` and `To`; it says `limit` has no upper bound and, a line later, that it must be 10 to 100; it types `userName` as an integer, which the examples answer as text.
+- **Impact:** A client built from the Change Analysis example sends fields no table names; one built from the Download Files table asks for no file; one that pages audit logs by more than 100 is refused, and a typed client fails on the user names.
+- **SDK handling:** Send Change Analysis fields camelCase with data types as a list of codes; put the file id in the path; send `From` and `To` as the examples do, page audit logs 100 at a time, and read `userName` as text whatever its JSON type.
+- **Evidence:** `R13/Change Analysis Report/Create Export Task For Change Analysis Report API.md:27`, `R13/Change Analysis Report/Create Export Task For Change Analysis Report API.md:44`, `R13/Change Analysis Report/Create Export Task For Change Analysis Report API.md:92`, `R13/Change Analysis Report/Create Export Task For Change Analysis Report API.md:102`, `R13/Change Analysis Report/Change Analysis Report Sample Code/Change Analysis Report API's Sample Code.md:109`, `R13/Change Analysis Report/Change Analysis Report Sample Code/Change Analysis Report API's Sample Code.md:112`, `R13/File Download/Download Files.md:26`, `R13/File Download/Download Files.md:30`, `R13/File Download/Download Files.md:67`, `R13/Audit Logs/Audit Logs REST API Design.md:39`, `R13/Audit Logs/Audit Logs REST API Design.md:41`, `R13/Audit Logs/Audit Logs REST API Design.md:42`, `R13/Audit Logs/Audit Logs REST API Design.md:73`, `R13/Audit Logs/Audit Logs REST API Design.md:90`, `R13/Audit Logs/Audit Logs REST API Design.md:135`
 
 ## Mechanical findings
 

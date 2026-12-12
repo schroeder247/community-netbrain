@@ -4,6 +4,7 @@ using Community.NetBrain.ChangeManagement;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Http;
 using Community.NetBrain.NetworkSettings;
+using Community.NetBrain.Search;
 using Community.NetBrain.TafLite;
 using Community.NetBrain.Tenants;
 using Community.NetBrain.Topology;
@@ -22,6 +23,7 @@ public class NetBrainR12Service : NetBrainR11Service
     private readonly NetBrainR12DevicesClient _devices;
     private readonly NetBrainExternalAuthenticationClient _externalAuthentication;
     private readonly NetBrainTafLiteClient _tafLite;
+    private readonly NetBrainSearchClient _search;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainR12Service()
@@ -30,6 +32,7 @@ public class NetBrainR12Service : NetBrainR11Service
         _devices = null!;
         _externalAuthentication = null!;
         _tafLite = null!;
+        _search = null!;
     }
 
     internal NetBrainR12Service(NetBrainTransport transport)
@@ -44,6 +47,7 @@ public class NetBrainR12Service : NetBrainR11Service
         _devices = new NetBrainR12DevicesClient(transport);
         _externalAuthentication = new NetBrainExternalAuthenticationClient(transport);
         _tafLite = new NetBrainTafLiteClient(transport);
+        _search = new NetBrainSearchClient(transport);
     }
 
     /// <summary>Gets the topology calls, with neighbors and the One-IP table.</summary>
@@ -57,6 +61,9 @@ public class NetBrainR12Service : NetBrainR11Service
 
     /// <summary>Gets the TAF Lite calls: an ADT view's Network Intent columns run by endpoint, their results, the view's rows and result downloads.</summary>
     public virtual NetBrainTafLiteClient TafLite => _tafLite;
+
+    /// <summary>Gets the search calls: device names matching a keyword.</summary>
+    public virtual NetBrainSearchClient Search => _search;
 
     /// <summary>Gets the tenant and domain calls, with the licence usage of domains.</summary>
     public override NetBrainR12TenantsClient Tenants => (NetBrainR12TenantsClient)base.Tenants;

@@ -137,8 +137,8 @@ public class NetBrainTafLiteClient
     /// <param name="downloadTicketId">The ticket a result answered.</param>
     /// <param name="destination">Where to write the file.</param>
     /// <param name="cancellationToken">Cancels the download.</param>
-    /// <returns>A task that completes when the file is written.</returns>
-    public virtual Task DownloadAsync(string downloadTicketId, Stream destination, CancellationToken cancellationToken = default)
+    /// <returns>The file name NetBrain gives, if any.</returns>
+    public virtual Task<string?> DownloadAsync(string downloadTicketId, Stream destination, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(downloadTicketId);
         return Transport.DownloadAsync(NetBrainRequest.Get("/V3/download").Query("dl_ticket", downloadTicketId), destination, cancellationToken);

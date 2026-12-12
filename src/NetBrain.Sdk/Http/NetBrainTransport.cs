@@ -125,7 +125,8 @@ internal sealed class NetBrainTransport
     /// Sends <paramref name="request"/> and copies the file NetBrain answers, as it arrives, to <paramref name="destination"/>.
     /// A JSON reply carrying a status code other than 0 or 790200 is a refusal, and nothing is written.
     /// </summary>
-    public Task DownloadAsync(NetBrainRequest request, Stream destination, CancellationToken cancellationToken)
+    /// <returns>The file name the reply's <c>Content-Disposition</c> gives, without any folder, or <see langword="null"/>.</returns>
+    public Task<string?> DownloadAsync(NetBrainRequest request, Stream destination, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(destination);
@@ -356,9 +357,11 @@ internal sealed class NetBrainTransport
         return reply;
     }
 
-    private async Task<bool> DownloadOnceAsync(NetBrainRequest request, string token, Stream destination, CancellationToken cancellationToken)
+    private async Task<string?> DownloadOnceAsync(NetBrainRequest request, string token, Stream destination, CancellationToken cancellationToken)
     {
         using HttpRequestMessage message = Message(request, token);
+        message.Headers.Accept.Clear();
+        message.Headers.Accept.ParseAdd("*/*");
         using Activity? activity = Start(request);
         long started = _time.GetTimestamp();
         NetBrainLog.Sending(_logger, request.Method.Method, request.Template);
@@ -382,11 +385,21 @@ internal sealed class NetBrainTransport
             Answered(request, (int)response.StatusCode, status, started, activity);
             if (status != 0 && status != NetBrainEnvelope.Success) throw Refused(request, status, description, (int)response.StatusCode, activity);
             await destination.WriteAsync(body, cancellationToken).ConfigureAwait(false);
-            return true;
+            return FileName(response);
         }
         Answered(request, (int)response.StatusCode, 0, started, activity);
         await response.Content.CopyToAsync(destination, cancellationToken).ConfigureAwait(false);
-        return true;
+        return FileName(response);
+    }
+
+    /// <summary>The file name a download's <c>Content-Disposition</c> gives, stripped of any folder so it cannot name a place to write.</summary>
+    private static string? FileName(HttpResponseMessage response)
+    {
+        string? name = response.Content.Headers.ContentDisposition is { } disposition ? disposition.FileNameStar ?? disposition.FileName : null;
+        name = name?.Trim().Trim('"');
+        if (string.IsNullOrEmpty(name)) return null;
+        name = name[(name.LastIndexOfAny(['/', '\\']) + 1)..];
+        return name.Length == 0 || name is "." or ".." || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ? null : name;
     }
 
     private HttpRequestMessage Message(NetBrainRequest request, string? token)

@@ -4,11 +4,14 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Community.NetBrain.Benchmark;
 using Community.NetBrain.Catalog;
+using Community.NetBrain.AuditLogs;
+using Community.NetBrain.ChangeAnalysis;
 using Community.NetBrain.ChangeManagement;
 using Community.NetBrain.DeviceGroups;
 using Community.NetBrain.DeviceSettings;
 using Community.NetBrain.DeviceTuning;
 using Community.NetBrain.Events;
+using Community.NetBrain.Files;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Discovery;
 using Community.NetBrain.Http;
@@ -55,6 +58,9 @@ public class NetBrainService
     private readonly NetBrainChangeManagementClient _changeManagement;
     private readonly NetBrainEventConsoleClient _eventConsole;
     private readonly NetBrainTriggeredEventsClient _triggeredEvents;
+    private readonly NetBrainFilesClient _files;
+    private readonly NetBrainChangeAnalysisClient _changeAnalysis;
+    private readonly NetBrainAuditLogsClient _auditLogs;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainService()
@@ -80,6 +86,9 @@ public class NetBrainService
         _changeManagement = null!;
         _eventConsole = null!;
         _triggeredEvents = null!;
+        _files = null!;
+        _changeAnalysis = null!;
+        _auditLogs = null!;
     }
 
     private protected NetBrainService(NetBrainTransport transport, NetBrainServiceVersion version)
@@ -107,6 +116,9 @@ public class NetBrainService
         _changeManagement = version >= NetBrainServiceVersion.R12 ? new NetBrainR12ChangeManagementClient(transport) : new NetBrainChangeManagementClient(transport);
         _eventConsole = new NetBrainEventConsoleClient(transport);
         _triggeredEvents = new NetBrainTriggeredEventsClient(transport);
+        _files = new NetBrainFilesClient(transport);
+        _changeAnalysis = new NetBrainChangeAnalysisClient(transport);
+        _auditLogs = new NetBrainAuditLogsClient(transport);
     }
 
     /// <summary>Gets the release family this service talks to.</summary>
@@ -174,6 +186,15 @@ public class NetBrainService
 
     /// <summary>Gets the Event Driven Trigger calls (8.02 and later): third-party tickets sent as events, and how NetBrain handled them.</summary>
     public virtual NetBrainTriggeredEventsClient TriggeredEvents => _triggeredEvents;
+
+    /// <summary>Gets the File Download calls: NetBrain's file tree listed, and files and folders downloaded.</summary>
+    public virtual NetBrainFilesClient Files => _files;
+
+    /// <summary>Gets the Change Analysis Report calls (8.03 and later): reports of what changed on devices, exported as files.</summary>
+    public virtual NetBrainChangeAnalysisClient ChangeAnalysis => _changeAnalysis;
+
+    /// <summary>Gets the audit log calls (8.03 and later).</summary>
+    public virtual NetBrainAuditLogsClient AuditLogs => _auditLogs;
 
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This service was made for a mock; override the members the test uses.");

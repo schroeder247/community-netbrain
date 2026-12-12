@@ -117,6 +117,22 @@ Community.NetBrain.PowerShell.Commands.DisconnectNBServerCommand.All.set -> void
 Community.NetBrain.PowerShell.Commands.DisconnectNBServerCommand.Connection.get -> Community.NetBrain.PowerShell.NetBrainConnection?
 Community.NetBrain.PowerShell.Commands.DisconnectNBServerCommand.Connection.set -> void
 Community.NetBrain.PowerShell.Commands.DisconnectNBServerCommand.DisconnectNBServerCommand() -> void
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.DataType.get -> string![]!
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.DataType.set -> void
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.DeviceId.get -> string![]?
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.DeviceId.set -> void
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.End.get -> System.DateTime
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.End.set -> void
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.ExportNBChangeAnalysisReportCommand() -> void
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.Start.get -> System.DateTime
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.Start.set -> void
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.TimeoutSec.get -> int
+Community.NetBrain.PowerShell.Commands.ExportNBChangeAnalysisReportCommand.TimeoutSec.set -> void
 Community.NetBrain.PowerShell.Commands.ExportNBMapCommand
 Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.ExportNBMapCommand() -> void
 Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Format.get -> Community.NetBrain.Maps.NetBrainMapFormat
@@ -127,6 +143,14 @@ Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Path.get -> string!
 Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Path.set -> void
 Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Url.get -> System.Uri!
 Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Url.set -> void
+Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand
+Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.FindNBDeviceCommand() -> void
+Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.Index.get -> int?
+Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.Index.set -> void
+Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.Keyword.get -> string!
+Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.Keyword.set -> void
+Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.Limit.get -> int?
+Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.Limit.set -> void
 Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand
 Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand.Address.get -> string!
 Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand.Address.set -> void
@@ -177,6 +201,18 @@ Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand.Path.get -> strin
 Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand.Path.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand.ServiceVersion.get -> Community.NetBrain.NetBrainServiceVersion?
 Community.NetBrain.PowerShell.Commands.GetNBApiEndpointCommand.ServiceVersion.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand
+Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand.Domain.get -> string?
+Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand.Domain.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand.End.get -> System.DateTime
+Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand.End.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand.GetNBAuditLogCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand.Module.get -> string![]?
+Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand.Module.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand.Start.get -> System.DateTime
+Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand.Start.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand.Tenant.get -> string?
+Community.NetBrain.PowerShell.Commands.GetNBAuditLogCommand.Tenant.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBBenchmarkResultCommand
 Community.NetBrain.PowerShell.Commands.GetNBBenchmarkResultCommand.ExcludeDeviceGroup.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBBenchmarkResultCommand.ExcludeDeviceGroup.set -> void
@@ -359,6 +395,14 @@ Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand
 Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand.GetNBExternalAuthenticationCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand.Name.get -> string!
 Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBFileCommand
+Community.NetBrain.PowerShell.Commands.GetNBFileCommand.FolderId.get -> string?
+Community.NetBrain.PowerShell.Commands.GetNBFileCommand.FolderId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBFileCommand.FolderPath.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBFileCommand.FolderPath.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBFileCommand.GetNBFileCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBFileCommand.Type.get -> Community.NetBrain.Files.NetBrainFileType[]?
+Community.NetBrain.PowerShell.Commands.GetNBFileCommand.Type.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBIncidentPortalTicketCommand
 Community.NetBrain.PowerShell.Commands.GetNBIncidentPortalTicketCommand.GetNBIncidentPortalTicketCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBIncidentPortalTicketCommand.PortalId.get -> string!
@@ -924,6 +968,10 @@ Community.NetBrain.PowerShell.Commands.RemoveNBUserDeviceAccessPolicyCommand.Pol
 Community.NetBrain.PowerShell.Commands.RemoveNBUserDeviceAccessPolicyCommand.RemoveNBUserDeviceAccessPolicyCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBUserDeviceAccessPolicyCommand.UserName.get -> string!
 Community.NetBrain.PowerShell.Commands.RemoveNBUserDeviceAccessPolicyCommand.UserName.set -> void
+Community.NetBrain.PowerShell.Commands.ResolveNBFolderCommand
+Community.NetBrain.PowerShell.Commands.ResolveNBFolderCommand.FolderPath.get -> string!
+Community.NetBrain.PowerShell.Commands.ResolveNBFolderCommand.FolderPath.set -> void
+Community.NetBrain.PowerShell.Commands.ResolveNBFolderCommand.ResolveNBFolderCommand() -> void
 Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand
 Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.ResolveNBGatewayCommand() -> void
 Community.NetBrain.PowerShell.Commands.ResolveNBGatewayCommand.Source.get -> string!
@@ -934,6 +982,12 @@ Community.NetBrain.PowerShell.Commands.SaveNBDownloadCommand.DownloadTicketId.se
 Community.NetBrain.PowerShell.Commands.SaveNBDownloadCommand.Path.get -> string!
 Community.NetBrain.PowerShell.Commands.SaveNBDownloadCommand.Path.set -> void
 Community.NetBrain.PowerShell.Commands.SaveNBDownloadCommand.SaveNBDownloadCommand() -> void
+Community.NetBrain.PowerShell.Commands.SaveNBFileCommand
+Community.NetBrain.PowerShell.Commands.SaveNBFileCommand.Id.get -> string!
+Community.NetBrain.PowerShell.Commands.SaveNBFileCommand.Id.set -> void
+Community.NetBrain.PowerShell.Commands.SaveNBFileCommand.Path.get -> string!
+Community.NetBrain.PowerShell.Commands.SaveNBFileCommand.Path.set -> void
+Community.NetBrain.PowerShell.Commands.SaveNBFileCommand.SaveNBFileCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.AllDevices.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.SetNBBenchmarkTaskCommand.AllDevices.set -> void

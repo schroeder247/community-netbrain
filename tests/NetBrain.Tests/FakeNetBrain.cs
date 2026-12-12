@@ -16,7 +16,7 @@ internal sealed class FakeNetBrain : HttpMessageHandler
 {
     public const string Token = "fake-token-1";
     private readonly ConcurrentDictionary<string, Func<Recorded, (HttpStatusCode, string)>> _routes = new(StringComparer.OrdinalIgnoreCase);
-    private readonly ConcurrentDictionary<string, (byte[] Content, string MediaType)> _files = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ConcurrentDictionary<string, (byte[] Content, string MediaType, string? FileName)> _files = new(StringComparer.OrdinalIgnoreCase);
     private int _logins;
 
     public FakeNetBrain()
@@ -44,9 +44,9 @@ internal sealed class FakeNetBrain : HttpMessageHandler
     }
 
     /// <summary>Answers a call with a file of <paramref name="mediaType"/> rather than JSON.</summary>
-    public FakeNetBrain OnFile(string method, string path, byte[] content, string mediaType)
+    public FakeNetBrain OnFile(string method, string path, byte[] content, string mediaType, string? fileName = null)
     {
-        _files[method + " " + path] = (content, mediaType);
+        _files[method + " " + path] = (content, mediaType, fileName);
         return this;
     }
 
@@ -73,10 +73,11 @@ internal sealed class FakeNetBrain : HttpMessageHandler
             request.Headers.TryGetValues("token", out IEnumerable<string>? token) ? token.Single() : null, body);
         Requests.Enqueue(recorded);
         if (recorded.Method == "POST" && recorded.Path == "/V1/Session") Interlocked.Increment(ref _logins);
-        if (_files.TryGetValue(recorded.Method + " " + recorded.Path, out (byte[] Content, string MediaType) file))
+        if (_files.TryGetValue(recorded.Method + " " + recorded.Path, out (byte[] Content, string MediaType, string? FileName) file))
         {
             ByteArrayContent content = new(file.Content);
             content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(file.MediaType);
+            if (file.FileName is not null) content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment") { FileName = file.FileName };
             return new HttpResponseMessage(HttpStatusCode.OK) { Content = content, RequestMessage = request };
         }
         (HttpStatusCode status, string json) = _routes.TryGetValue(recorded.Method + " " + recorded.Path, out var answer)

@@ -1,0 +1,110 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Community.NetBrain.AuditLogs;
+using Community.NetBrain.ChangeAnalysis;
+using Community.NetBrain.Files;
+using Community.NetBrain.Services;
+using Microsoft.Extensions.Time.Testing;
+using Xunit;
+
+namespace Community.NetBrain.Tests;
+
+public sealed class FilesAndReportsTests
+{
+    private static CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    [Fact]
+    public async Task The_file_tree_is_listed_by_folder_and_by_path_and_a_file_downloaded_with_NetBrain_s_name()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("POST", "/V1/CMDB/Files/", _ => FakeNetBrain.Ok("\"items\":[{\"id\":\"f-1\",\"name\":\"Public/OpenTopo\",\"type\":0},{\"originalId\":\"m-1\",\"id\":\"f-2\",\"name\":\"Public/test/Map3\",\"type\":11}]"));
+        fake.On("POST", "/V1/CMDB/Files/GetFolderIdByFolderPath", _ => FakeNetBrain.Ok("\"folderId\":\"3db7\""));
+        fake.On("POST", "/V1/CMDB/Files/BinaryFiles/GetAllFilesByFolderPath", _ => FakeNetBrain.Ok("\"items\":[{\"originalId\":\"697c\",\"id\":\"a562\",\"name\":\"Public/test/deviceinfo\",\"type\":999}]"));
+        fake.OnFile("GET", "/V1/CMDB/Files/BinaryFiles/download/a562", [1, 2, 3], "application/octet-stream", "../deviceinfo.txt");
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainFilesClient files = (await client.GetServiceAsync(Ct)).Files;
+
+        IReadOnlyList<NetBrainFileItem> root = await files.ListAsync(types: [NetBrainFileType.Folder, NetBrainFileType.Map], cancellationToken: Ct);
+        await files.ListAsync(cancellationToken: Ct);
+        string folderId = await files.GetFolderIdAsync("Public/test", Ct);
+        NetBrainFileItem file = Assert.Single(await files.ListByPathAsync("Public/test", Ct));
+        using MemoryStream content = new();
+        string? name = await files.DownloadAsync(file.Id!, content, Ct);
+
+        Assert.Equal([(NetBrainFileType.Folder, "Public/OpenTopo"), (NetBrainFileType.Map, "Public/test/Map3")], root.Select(i => (i.Type!.Value, i.Name!)));
+        Assert.Equal("{\"folderId\":\"\",\"fileTypes\":[0,11]}", fake.Calls("POST", "/V1/CMDB/Files/")[0].Body);
+        Assert.Equal("{\"folderId\":\"\",\"fileTypes\":[0,11,21,999]}", fake.Calls("POST", "/V1/CMDB/Files/")[1].Body);
+        Assert.Equal(("3db7", "{\"folderpath\":\"Public/test\"}"), (folderId, fake.Calls("POST", "/V1/CMDB/Files/GetFolderIdByFolderPath").Single().Body));
+        Assert.Equal((NetBrainFileType.WindowsFile, "697c"), (file.Type!.Value, file.OriginalId!));
+        Assert.Equal("deviceinfo.txt", name);
+        Assert.Equal([1, 2, 3], content.ToArray());
+    }
+
+    [Fact]
+    public async Task A_Change_Analysis_report_is_exported_waited_for_until_every_file_is_processed_and_downloaded()
+    {
+        FakeTimeProvider time = new();
+        using FakeNetBrain fake = new();
+        Queue<int> processed = new([0, 1, 2]);
+        fake.On("POST", "/V1/CMDB/ChangeAnalysis/Export/Tasks", _ => FakeNetBrain.Ok("\"taskID\":\"ca-1\""));
+        fake.On("GET", "/V1/CMDB/ChangeAnalysis/Export/Tasks/ca-1/Status", _ =>
+        {
+            // The client's pause for this poll is already running: moving the clock ends it, so no test waits for time.
+            time.Advance(TimeSpan.FromSeconds(3));
+            return FakeNetBrain.Ok("\"fileTotal\":2,\"fileProcessed\":" + processed.Dequeue());
+        });
+        fake.OnFile("GET", "/V1/CMDB/ChangeAnalysis/Export/Tasks/ca-1/Download", [0x50, 0x4B], "application/zip", "ChangeAnalysis.zip");
+        await using NetBrainClient client = fake.Builder().UseTimeProvider(time).WithServiceVersion(NetBrainServiceVersion.V8).Build();
+        NetBrainChangeAnalysisClient analysis = (await client.GetServiceAsync(Ct)).ChangeAnalysis;
+        NetBrainChangeAnalysisExport report = new(new DateTimeOffset(2020, 6, 1, 4, 0, 0, TimeSpan.Zero), new DateTimeOffset(2020, 6, 2, 4, 0, 0, TimeSpan.Zero))
+        {
+            DataTypes = [NetBrainChangeAnalysisDataTypes.Configuration, NetBrainChangeAnalysisDataTypes.Table("BGP Neighbors")],
+        };
+        using MemoryStream file = new();
+
+        string? name = await analysis.ExportAsync(report, file, cancellationToken: Ct);
+
+        Assert.Equal("{\"startDate\":\"2020-06-01T04:00:00.000Z\",\"endDate\":\"2020-06-02T04:00:00.000Z\",\"dataTypeList\":[\"config/config\",\"nctTable/BGP Neighbors\"],\"deviceIDList\":[]}",
+            fake.Calls("POST", "/V1/CMDB/ChangeAnalysis/Export/Tasks").Single().Body);
+        Assert.Equal(3, fake.Calls("GET", "/V1/CMDB/ChangeAnalysis/Export/Tasks/ca-1/Status").Count);
+        Assert.Equal(("ChangeAnalysis.zip", 2L), (name, file.Length));
+        await Assert.ThrowsAsync<ArgumentException>(() => analysis.StartExportAsync(report with { DataTypes = [] }, Ct));
+    }
+
+    [Fact]
+    public async Task Audit_logs_are_read_100_at_a_time_with_From_and_To_until_a_short_page()
+    {
+        using FakeNetBrain fake = new();
+        string Entry(int i) => "{\"time\":\"2025-08-28T14:19:57.476Z\",\"userName\":\"user" + i + "\",\"tenantName\":\"\",\"module\":\"Login\",\"message\":\"Log in\",\"status\":0}";
+        fake.On("GET", "/V1/CMDB/AuditLogs", call => FakeNetBrain.Ok("\"auditLogs\":[" + string.Join(",", Enumerable.Range(int.Parse(call.QueryValues("skip").Single(), System.Globalization.CultureInfo.InvariantCulture),
+            call.QueryValues("skip").Single() == "0" ? 100 : 30).Select(Entry)) + "]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
+        NetBrainAuditLogQuery query = new(new DateTimeOffset(2025, 8, 28, 16, 20, 0, TimeSpan.FromHours(2)), new DateTimeOffset(2025, 8, 28, 15, 37, 0, TimeSpan.Zero)) { Modules = ["Login", "Device Management"] };
+
+        List<NetBrainAuditLog> logs = [];
+        await foreach (NetBrainAuditLog log in (await client.GetServiceAsync(Ct)).AuditLogs.GetAuditLogsAsync(query, Ct)) logs.Add(log);
+
+        Assert.Equal(130, logs.Count);
+        Assert.Equal(("user0", null, "Login", new DateTimeOffset(2025, 8, 28, 14, 19, 57, 476, TimeSpan.Zero)), (logs[0].UserName, logs[0].TenantName, logs[0].Module, logs[0].Time!.Value));
+        FakeNetBrain.Recorded first = fake.Calls("GET", "/V1/CMDB/AuditLogs")[0];
+        Assert.Equal(("2025-08-28T14:20:00.000Z", "2025-08-28T15:37:00.000Z", "100"), (first.QueryValues("From").Single(), first.QueryValues("To").Single(), first.QueryValues("limit").Single()));
+        Assert.Equal(["Login", "Device Management"], first.QueryValues("modules"));
+        Assert.Equal(["0", "100"], fake.Calls("GET", "/V1/CMDB/AuditLogs").Select(c => c.QueryValues("skip").Single()));
+    }
+
+    [Fact]
+    public async Task Devices_are_searched_by_keyword_on_R12_and_a_limit_outside_10_to_100_is_refused()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V3/CMDB/Search", _ => FakeNetBrain.Ok("\"searchResult\":{\"devices\":[{\"deviceName\":\"BJ*POP\"},{\"deviceName\":\"BJ_core_3550\"}]}"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+        NetBrainR12Service r12 = await client.GetServiceAsync<NetBrainR12Service>(Ct);
+
+        IReadOnlyList<string> names = await r12.Search.SearchDevicesAsync("bj", 10, 0, Ct);
+
+        Assert.Equal(["BJ*POP", "BJ_core_3550"], names);
+        FakeNetBrain.Recorded call = fake.Calls("GET", "/V3/CMDB/Search").Single();
+        Assert.Equal(("bj", "10", "0"), (call.QueryValues("keyword").Single(), call.QueryValues("limit").Single(), call.QueryValues("index").Single()));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => r12.Search.SearchDevicesAsync("bj", 5, cancellationToken: Ct));
+    }
+}

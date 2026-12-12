@@ -58,11 +58,15 @@ internal static class ModuleHarness
 internal sealed class ModuleServer : HttpMessageHandler
 {
     private readonly ConcurrentDictionary<string, string> _answers = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ConcurrentDictionary<string, string> _replies = new(StringComparer.OrdinalIgnoreCase);
     private readonly ConcurrentDictionary<string, Func<ModuleCall, bool>> _refusals = new(StringComparer.OrdinalIgnoreCase);
 
     public ConcurrentQueue<ModuleCall> Requests { get; } = new();
 
     public void Answer(string method, string path, string fields) => _answers[method + " " + path] = fields;
+
+    /// <summary>Answers a call with <paramref name="json"/> as it is, status code included.</summary>
+    public void Reply(string method, string path, string json) => _replies[method + " " + path] = json;
 
     public void Refuse(string method, string path, Func<ModuleCall, bool> when) => _refusals[method + " " + path] = when;
 
@@ -85,6 +89,7 @@ internal sealed class ModuleServer : HttpMessageHandler
         if (key != "POST /V1/Session") Requests.Enqueue(call);
         string json = key == "POST /V1/Session"
             ? "{\"token\":\"t-1\",\"statusCode\":790200}"
+            : _replies.TryGetValue(key, out string? whole) ? whole
             : _refusals.TryGetValue(key, out Func<ModuleCall, bool>? when) && when(call)
                 ? "{\"statusCode\":791006,\"statusDescription\":\"site does not exist.\"}"
                 : "{" + (_answers.TryGetValue(key, out string? fields) ? fields + "," : string.Empty) + "\"statusCode\":790200,\"statusDescription\":\"Success.\"}";

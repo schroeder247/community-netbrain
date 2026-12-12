@@ -71,6 +71,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `Start-`, `Get-` and `Remove-NBChangeTask` and `Get-NBChangeTaskExecution`. Reviewed defects NB-API-071 (the
   scheduled task path spelled three ways on each page), NB-API-072 and NB-API-073, 73 in all.
 
+- **Event Console and Event Driven Trigger** (every family): `NetBrainService.EventConsole` reads events by scope,
+  level and time, and acknowledges, closes and deletes them, answering a partial success (status code 790210) with
+  NetBrain's words rather than throwing; `NetBrainService.TriggeredEvents` (8.02 and later) sends a third-party ticket
+  as an event and reads how NetBrain handled it. `NetBrainTransport.SendRawAsync` takes status codes to read as answers.
+  Cmdlets `Get-NBEvent`, `Set-NBEvent` (`-Acknowledge`, `-Close`; piped events in one call, a partial success as a
+  warning), `Remove-NBEvent`, `New-NBTriggeredEvent` (a hashtable, object or JSON ticket) and `Get-NBTriggeredEvent`.
+  Reviewed defects NB-API-074 and NB-API-075, 75 in all.
+
 ### Changed
 
 - **The endpoint catalog reads pages that have no method line** from their own examples: Build L3 Topology is now

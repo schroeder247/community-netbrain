@@ -13,8 +13,8 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Path spelling | 3 | 24 | 18 | high 2, low 1 |
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
 | Reviewed: Versioning | 9 | 67 | 18 | high 5, medium 3, low 1 |
-| Reviewed: Parameters | 23 | 188 | 18 | high 1, medium 20, low 2 |
-| Reviewed: Response schema | 10 | 64 | 18 | medium 8, low 2 |
+| Reviewed: Parameters | 24 | 196 | 18 | high 1, medium 21, low 2 |
+| Reviewed: Response schema | 11 | 72 | 18 | medium 9, low 2 |
 | Reviewed: Page structure | 4 | 17 | 18 | medium 1, low 3 |
 | Reviewed: Behaviour | 3 | 11 | 18 | high 1, medium 2 |
 | Reviewed: Repository | 1 | 8 | 18 | medium 1 |
@@ -38,7 +38,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2318** | **24375** | | |
+| **Total** | **2320** | **24391** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -702,6 +702,24 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A client built from the tables sends scripts in a shape the examples never show and reads no summary from the example reply.
 - **SDK handling:** Send each script as one string, as the examples do; read `executionSummary` as an object or a one-item list, its counts as Booleans (non-zero is true).
 - **Evidence:** `R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:34`, `R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:35`, `R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:37`, `R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:165`, `R13/Change Management/CM On-Demand Execution/Create Change Management Task.md:211`, `R13/Change Management/CM On-Demand Execution/Get Change Management Task Execution Status.md:58`, `R13/Change Management/CM On-Demand Execution/Get Change Management Task Execution Status.md:90`
+
+### NB-API-074: GET/PUT/DELETE /V1/CMDB/EventConsole
+
+- **Severity:** medium. **Category:** Response schema.
+- **Releases:** V8.0–R13
+- **Summary:** Get Event Console's table numbers two scopes 1 (Global Events should be 3, as the example's comment has it), spells the reply's field `acknowleged`, as the example reply does, while the reply schema writes `acknowledged`, and leaves out the `eventId` every example event carries, the id the acknowledge, close and delete calls take. Those calls answer a partial success with status code 790210 rather than 790200.
+- **Impact:** A client built from the table asks for the wrong scope, may read no acknowledgement and finds no id to act on; one that refuses every code but 790200 reports a partial change as a failure.
+- **SDK handling:** Send Global as 3; read `acknowledged` or `acknowleged` and the events' `eventId`; answer 790210 from acknowledge, close and delete as a partial success with NetBrain's words, not a refusal.
+- **Evidence:** `R13/Event Console Management/Get Event console.md:23`, `R13/Event Console Management/Get Event console.md:34`, `R13/Event Console Management/Get Event console.md:67`, `R13/Event Console Management/Get Event console.md:85`, `R13/Event Console Management/Get Event console.md:145`, `R13/Event Console Management/Get Event console.md:151`, `R13/Event Console Management/Acknowledge_close Event Alert API.md:97`, `R13/Event Console Management/Delete Event Alert API.md:69`
+
+### NB-API-075: POST /V1/CMDB/EventDriven/Events; GET /V1/CMDB/EventDriven/Events/{nbEventId}
+
+- **Severity:** medium. **Category:** Parameters.
+- **Releases:** V8.02–R13
+- **Summary:** Create Triggered Event's table names one field, `ticket_body`, while every example sends the ticket's own fields as the whole body. The status page's heading leaves out the `{nbEventId}` segment its URL line and examples add; its table types `mapType` as a string and writes `TaskId`, while the example answers `mapType` as a number and writes `taskId`.
+- **Impact:** A client built from the table wraps the ticket in a field no example sends; one built from the heading asks for no event; a typed client fails on the number in `mapType`.
+- **SDK handling:** Send the ticket as the body itself, as the examples do; put the event id in the path; read `mapType` as text whatever its JSON type, field names case-insensitively.
+- **Evidence:** `R13/Event Driven Trigger/Create triggered event API.md:32`, `R13/Event Driven Trigger/Create triggered event API.md:122`, `R13/Event Driven Trigger/Create triggered event API.md:150`, `R13/Event Driven Trigger/Get Triggered Event Status API.md:4`, `R13/Event Driven Trigger/Get Triggered Event Status API.md:18`, `R13/Event Driven Trigger/Get Triggered Event Status API.md:67`, `R13/Event Driven Trigger/Get Triggered Event Status API.md:69`, `R13/Event Driven Trigger/Get Triggered Event Status API.md:132`
 
 ## Mechanical findings
 

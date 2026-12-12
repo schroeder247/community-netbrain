@@ -325,6 +325,16 @@ Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand.Domain.set
 Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand.GetNBDomainLicenseUsageCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand.Tenant.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBDomainLicenseUsageCommand.Tenant.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBEventCommand
+Community.NetBrain.PowerShell.Commands.GetNBEventCommand.End.get -> System.DateTime?
+Community.NetBrain.PowerShell.Commands.GetNBEventCommand.End.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBEventCommand.GetNBEventCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBEventCommand.Level.get -> Community.NetBrain.Events.NetBrainEventLevel[]?
+Community.NetBrain.PowerShell.Commands.GetNBEventCommand.Level.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBEventCommand.Scope.get -> Community.NetBrain.Events.NetBrainEventScope[]?
+Community.NetBrain.PowerShell.Commands.GetNBEventCommand.Scope.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBEventCommand.Start.get -> System.DateTime?
+Community.NetBrain.PowerShell.Commands.GetNBEventCommand.Start.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand
 Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand.GetNBExternalAuthenticationCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBExternalAuthenticationCommand.Name.get -> string!
@@ -431,6 +441,10 @@ Community.NetBrain.PowerShell.Commands.GetNBTopologyBuildStatusCommand
 Community.NetBrain.PowerShell.Commands.GetNBTopologyBuildStatusCommand.GetNBTopologyBuildStatusCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBTopologyBuildStatusCommand.TaskId.get -> string!
 Community.NetBrain.PowerShell.Commands.GetNBTopologyBuildStatusCommand.TaskId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBTriggeredEventCommand
+Community.NetBrain.PowerShell.Commands.GetNBTriggeredEventCommand.EventId.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBTriggeredEventCommand.EventId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBTriggeredEventCommand.GetNBTriggeredEventCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBUserCommand
 Community.NetBrain.PowerShell.Commands.GetNBUserCommand.AuthenticationServer.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBUserCommand.AuthenticationServer.set -> void
@@ -700,6 +714,10 @@ Community.NetBrain.PowerShell.Commands.NewNBTenantCommand.TenantDataReplicaSet.g
 Community.NetBrain.PowerShell.Commands.NewNBTenantCommand.TenantDataReplicaSet.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBTenantCommand.TenantDataServer.get -> string![]?
 Community.NetBrain.PowerShell.Commands.NewNBTenantCommand.TenantDataServer.set -> void
+Community.NetBrain.PowerShell.Commands.NewNBTriggeredEventCommand
+Community.NetBrain.PowerShell.Commands.NewNBTriggeredEventCommand.NewNBTriggeredEventCommand() -> void
+Community.NetBrain.PowerShell.Commands.NewNBTriggeredEventCommand.Ticket.get -> object!
+Community.NetBrain.PowerShell.Commands.NewNBTriggeredEventCommand.Ticket.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.AllowCredentialChange.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.AllowCredentialChange.set -> void
@@ -792,6 +810,10 @@ Community.NetBrain.PowerShell.Commands.RemoveNBDomainUserCommand.Tenant.get -> s
 Community.NetBrain.PowerShell.Commands.RemoveNBDomainUserCommand.Tenant.set -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBDomainUserCommand.UserName.get -> string![]!
 Community.NetBrain.PowerShell.Commands.RemoveNBDomainUserCommand.UserName.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBEventCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBEventCommand.EventId.get -> string![]!
+Community.NetBrain.PowerShell.Commands.RemoveNBEventCommand.EventId.set -> void
+Community.NetBrain.PowerShell.Commands.RemoveNBEventCommand.RemoveNBEventCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBExternalAuthenticationCommand
 Community.NetBrain.PowerShell.Commands.RemoveNBExternalAuthenticationCommand.Name.get -> string!
 Community.NetBrain.PowerShell.Commands.RemoveNBExternalAuthenticationCommand.Name.set -> void
@@ -998,6 +1020,14 @@ Community.NetBrain.PowerShell.Commands.SetNBDomainPropertyCommand.NewName.set ->
 Community.NetBrain.PowerShell.Commands.SetNBDomainPropertyCommand.SetNBDomainPropertyCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBDomainPropertyCommand.Tenant.get -> string?
 Community.NetBrain.PowerShell.Commands.SetNBDomainPropertyCommand.Tenant.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBEventCommand
+Community.NetBrain.PowerShell.Commands.SetNBEventCommand.Acknowledge.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBEventCommand.Acknowledge.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBEventCommand.Close.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.SetNBEventCommand.Close.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBEventCommand.EventId.get -> string![]!
+Community.NetBrain.PowerShell.Commands.SetNBEventCommand.EventId.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBEventCommand.SetNBEventCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand
 Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Address.get -> string?
 Community.NetBrain.PowerShell.Commands.SetNBExternalAuthenticationCommand.Address.set -> void

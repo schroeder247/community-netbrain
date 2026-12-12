@@ -968,6 +968,115 @@ Community.NetBrain.Discovery.NetBrainDiscoveryTaskStatus.Running = 2 -> Communit
 Community.NetBrain.Discovery.NetBrainDiscoveryTaskStatus.Succeeded = 10 -> Community.NetBrain.Discovery.NetBrainDiscoveryTaskStatus
 Community.NetBrain.Discovery.NetBrainDiscoveryTaskStatus.SucceededWithWarnings = 11 -> Community.NetBrain.Discovery.NetBrainDiscoveryTaskStatus
 Community.NetBrain.Discovery.NetBrainDiscoveryTaskStatus.Unknown = -1 -> Community.NetBrain.Discovery.NetBrainDiscoveryTaskStatus
+Community.NetBrain.Events.NetBrainEvent
+Community.NetBrain.Events.NetBrainEvent.<Clone>$() -> Community.NetBrain.Events.NetBrainEvent!
+Community.NetBrain.Events.NetBrainEvent.Acknowledged.get -> bool?
+Community.NetBrain.Events.NetBrainEvent.Acknowledged.init -> void
+Community.NetBrain.Events.NetBrainEvent.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Events.NetBrainEvent.Count.get -> int?
+Community.NetBrain.Events.NetBrainEvent.Count.init -> void
+Community.NetBrain.Events.NetBrainEvent.Description.get -> string?
+Community.NetBrain.Events.NetBrainEvent.Description.init -> void
+Community.NetBrain.Events.NetBrainEvent.Device.get -> string?
+Community.NetBrain.Events.NetBrainEvent.Device.init -> void
+Community.NetBrain.Events.NetBrainEvent.Equals(Community.NetBrain.Events.NetBrainEvent? other) -> bool
+Community.NetBrain.Events.NetBrainEvent.EventId.get -> string!
+Community.NetBrain.Events.NetBrainEvent.EventId.init -> void
+Community.NetBrain.Events.NetBrainEvent.ExecutedBy.get -> string?
+Community.NetBrain.Events.NetBrainEvent.ExecutedBy.init -> void
+Community.NetBrain.Events.NetBrainEvent.FirstTime.get -> System.DateTimeOffset?
+Community.NetBrain.Events.NetBrainEvent.FirstTime.init -> void
+Community.NetBrain.Events.NetBrainEvent.FromTask.get -> string?
+Community.NetBrain.Events.NetBrainEvent.FromTask.init -> void
+Community.NetBrain.Events.NetBrainEvent.LastTime.get -> System.DateTimeOffset?
+Community.NetBrain.Events.NetBrainEvent.LastTime.init -> void
+Community.NetBrain.Events.NetBrainEvent.NetBrainEvent() -> void
+Community.NetBrain.Events.NetBrainEvent.Open.get -> bool?
+Community.NetBrain.Events.NetBrainEvent.Open.init -> void
+Community.NetBrain.Events.NetBrainEvent.TaskType.get -> Community.NetBrain.Events.NetBrainEventTaskType?
+Community.NetBrain.Events.NetBrainEvent.TaskType.init -> void
+Community.NetBrain.Events.NetBrainEventChange
+Community.NetBrain.Events.NetBrainEventChange.Acknowledge = 1 -> Community.NetBrain.Events.NetBrainEventChange
+Community.NetBrain.Events.NetBrainEventChange.Close = 2 -> Community.NetBrain.Events.NetBrainEventChange
+Community.NetBrain.Events.NetBrainEventChange.None = 0 -> Community.NetBrain.Events.NetBrainEventChange
+Community.NetBrain.Events.NetBrainEventChangeResult
+Community.NetBrain.Events.NetBrainEventChangeResult.<Clone>$() -> Community.NetBrain.Events.NetBrainEventChangeResult!
+Community.NetBrain.Events.NetBrainEventChangeResult.Complete.get -> bool
+Community.NetBrain.Events.NetBrainEventChangeResult.Complete.init -> void
+Community.NetBrain.Events.NetBrainEventChangeResult.Deconstruct(out bool Complete, out string? Warning) -> void
+Community.NetBrain.Events.NetBrainEventChangeResult.Equals(Community.NetBrain.Events.NetBrainEventChangeResult? other) -> bool
+Community.NetBrain.Events.NetBrainEventChangeResult.NetBrainEventChangeResult(bool Complete, string? Warning) -> void
+Community.NetBrain.Events.NetBrainEventChangeResult.Warning.get -> string?
+Community.NetBrain.Events.NetBrainEventChangeResult.Warning.init -> void
+Community.NetBrain.Events.NetBrainEventConsoleClient
+Community.NetBrain.Events.NetBrainEventConsoleClient.NetBrainEventConsoleClient() -> void
+Community.NetBrain.Events.NetBrainEventLevel
+Community.NetBrain.Events.NetBrainEventLevel.Error = 2 -> Community.NetBrain.Events.NetBrainEventLevel
+Community.NetBrain.Events.NetBrainEventLevel.Information = 0 -> Community.NetBrain.Events.NetBrainEventLevel
+Community.NetBrain.Events.NetBrainEventLevel.Warning = 1 -> Community.NetBrain.Events.NetBrainEventLevel
+Community.NetBrain.Events.NetBrainEventQuery
+Community.NetBrain.Events.NetBrainEventQuery.<Clone>$() -> Community.NetBrain.Events.NetBrainEventQuery!
+Community.NetBrain.Events.NetBrainEventQuery.End.get -> System.DateTimeOffset?
+Community.NetBrain.Events.NetBrainEventQuery.End.init -> void
+Community.NetBrain.Events.NetBrainEventQuery.Equals(Community.NetBrain.Events.NetBrainEventQuery? other) -> bool
+Community.NetBrain.Events.NetBrainEventQuery.Levels.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Events.NetBrainEventLevel>!
+Community.NetBrain.Events.NetBrainEventQuery.Levels.init -> void
+Community.NetBrain.Events.NetBrainEventQuery.NetBrainEventQuery() -> void
+Community.NetBrain.Events.NetBrainEventQuery.Scopes.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Events.NetBrainEventScope>!
+Community.NetBrain.Events.NetBrainEventQuery.Scopes.init -> void
+Community.NetBrain.Events.NetBrainEventQuery.Start.get -> System.DateTimeOffset?
+Community.NetBrain.Events.NetBrainEventQuery.Start.init -> void
+Community.NetBrain.Events.NetBrainEventScope
+Community.NetBrain.Events.NetBrainEventScope.Global = 3 -> Community.NetBrain.Events.NetBrainEventScope
+Community.NetBrain.Events.NetBrainEventScope.Mine = 1 -> Community.NetBrain.Events.NetBrainEventScope
+Community.NetBrain.Events.NetBrainEventScope.None = 0 -> Community.NetBrain.Events.NetBrainEventScope
+Community.NetBrain.Events.NetBrainEventScope.Shared = 2 -> Community.NetBrain.Events.NetBrainEventScope
+Community.NetBrain.Events.NetBrainEventTaskType
+Community.NetBrain.Events.NetBrainEventTaskType.ApiTriggeredDiagnosisVerified = 11 -> Community.NetBrain.Events.NetBrainEventTaskType
+Community.NetBrain.Events.NetBrainEventTaskType.BenchmarkVerified = 9 -> Community.NetBrain.Events.NetBrainEventTaskType
+Community.NetBrain.Events.NetBrainEventTaskType.Dashboard = 4 -> Community.NetBrain.Events.NetBrainEventTaskType
+Community.NetBrain.Events.NetBrainEventTaskType.InstantQapp = 2 -> Community.NetBrain.Events.NetBrainEventTaskType
+Community.NetBrain.Events.NetBrainEventTaskType.ManuallyVerified = 8 -> Community.NetBrain.Events.NetBrainEventTaskType
+Community.NetBrain.Events.NetBrainEventTaskType.Monitor = 3 -> Community.NetBrain.Events.NetBrainEventTaskType
+Community.NetBrain.Events.NetBrainEventTaskType.None = 0 -> Community.NetBrain.Events.NetBrainEventTaskType
+Community.NetBrain.Events.NetBrainEventTaskType.QappSchedulerPath = 7 -> Community.NetBrain.Events.NetBrainEventTaskType
+Community.NetBrain.Events.NetBrainEventTaskType.QappSchedulerQapp = 6 -> Community.NetBrain.Events.NetBrainEventTaskType
+Community.NetBrain.Events.NetBrainEventTaskType.RunbookVerified = 10 -> Community.NetBrain.Events.NetBrainEventTaskType
+Community.NetBrain.Events.NetBrainEventTaskType.RunQapp = 1 -> Community.NetBrain.Events.NetBrainEventTaskType
+Community.NetBrain.Events.NetBrainEventTaskType.ScheduledTask = 5 -> Community.NetBrain.Events.NetBrainEventTaskType
+Community.NetBrain.Events.NetBrainTriggeredEvent
+Community.NetBrain.Events.NetBrainTriggeredEvent.<Clone>$() -> Community.NetBrain.Events.NetBrainTriggeredEvent!
+Community.NetBrain.Events.NetBrainTriggeredEvent.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Community.NetBrain.Events.NetBrainTriggeredEvent.Equals(Community.NetBrain.Events.NetBrainTriggeredEvent? other) -> bool
+Community.NetBrain.Events.NetBrainTriggeredEvent.Error.get -> string?
+Community.NetBrain.Events.NetBrainTriggeredEvent.Error.init -> void
+Community.NetBrain.Events.NetBrainTriggeredEvent.EventId.get -> string!
+Community.NetBrain.Events.NetBrainTriggeredEvent.EventId.init -> void
+Community.NetBrain.Events.NetBrainTriggeredEvent.MapId.get -> string?
+Community.NetBrain.Events.NetBrainTriggeredEvent.MapId.init -> void
+Community.NetBrain.Events.NetBrainTriggeredEvent.MapName.get -> string?
+Community.NetBrain.Events.NetBrainTriggeredEvent.MapName.init -> void
+Community.NetBrain.Events.NetBrainTriggeredEvent.MapType.get -> string?
+Community.NetBrain.Events.NetBrainTriggeredEvent.MapType.init -> void
+Community.NetBrain.Events.NetBrainTriggeredEvent.MapUrl.get -> System.Uri?
+Community.NetBrain.Events.NetBrainTriggeredEvent.MapUrl.init -> void
+Community.NetBrain.Events.NetBrainTriggeredEvent.NetBrainTriggeredEvent() -> void
+Community.NetBrain.Events.NetBrainTriggeredEvent.PathAppId.get -> string?
+Community.NetBrain.Events.NetBrainTriggeredEvent.PathAppId.init -> void
+Community.NetBrain.Events.NetBrainTriggeredEvent.RunbookId.get -> string?
+Community.NetBrain.Events.NetBrainTriggeredEvent.RunbookId.init -> void
+Community.NetBrain.Events.NetBrainTriggeredEvent.TaskDescription.get -> string?
+Community.NetBrain.Events.NetBrainTriggeredEvent.TaskDescription.init -> void
+Community.NetBrain.Events.NetBrainTriggeredEvent.TaskId.get -> string?
+Community.NetBrain.Events.NetBrainTriggeredEvent.TaskId.init -> void
+Community.NetBrain.Events.NetBrainTriggeredEvent.TaskStatus.get -> int?
+Community.NetBrain.Events.NetBrainTriggeredEvent.TaskStatus.init -> void
+Community.NetBrain.Events.NetBrainTriggeredEvent.TranslationDescription.get -> string?
+Community.NetBrain.Events.NetBrainTriggeredEvent.TranslationDescription.init -> void
+Community.NetBrain.Events.NetBrainTriggeredEvent.TranslationStatus.get -> int?
+Community.NetBrain.Events.NetBrainTriggeredEvent.TranslationStatus.init -> void
+Community.NetBrain.Events.NetBrainTriggeredEventsClient
+Community.NetBrain.Events.NetBrainTriggeredEventsClient.NetBrainTriggeredEventsClient() -> void
 Community.NetBrain.Interfaces.NetBrainInterface
 Community.NetBrain.Interfaces.NetBrainInterface.<Clone>$() -> Community.NetBrain.Interfaces.NetBrainInterface!
 Community.NetBrain.Interfaces.NetBrainInterface.Attributes.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -2787,6 +2896,18 @@ override Community.NetBrain.Discovery.NetBrainDiscoveryTask.ToString() -> string
 override Community.NetBrain.Discovery.NetBrainDiscoveryTaskDefinition.Equals(object? obj) -> bool
 override Community.NetBrain.Discovery.NetBrainDiscoveryTaskDefinition.GetHashCode() -> int
 override Community.NetBrain.Discovery.NetBrainDiscoveryTaskDefinition.ToString() -> string!
+override Community.NetBrain.Events.NetBrainEvent.Equals(object? obj) -> bool
+override Community.NetBrain.Events.NetBrainEvent.GetHashCode() -> int
+override Community.NetBrain.Events.NetBrainEvent.ToString() -> string!
+override Community.NetBrain.Events.NetBrainEventChangeResult.Equals(object? obj) -> bool
+override Community.NetBrain.Events.NetBrainEventChangeResult.GetHashCode() -> int
+override Community.NetBrain.Events.NetBrainEventChangeResult.ToString() -> string!
+override Community.NetBrain.Events.NetBrainEventQuery.Equals(object? obj) -> bool
+override Community.NetBrain.Events.NetBrainEventQuery.GetHashCode() -> int
+override Community.NetBrain.Events.NetBrainEventQuery.ToString() -> string!
+override Community.NetBrain.Events.NetBrainTriggeredEvent.Equals(object? obj) -> bool
+override Community.NetBrain.Events.NetBrainTriggeredEvent.GetHashCode() -> int
+override Community.NetBrain.Events.NetBrainTriggeredEvent.ToString() -> string!
 override Community.NetBrain.Interfaces.NetBrainInterface.Equals(object? obj) -> bool
 override Community.NetBrain.Interfaces.NetBrainInterface.GetHashCode() -> int
 override Community.NetBrain.Interfaces.NetBrainInterface.ToString() -> string!
@@ -3215,6 +3336,14 @@ static Community.NetBrain.Discovery.NetBrainDiscoveryTask.operator !=(Community.
 static Community.NetBrain.Discovery.NetBrainDiscoveryTask.operator ==(Community.NetBrain.Discovery.NetBrainDiscoveryTask? left, Community.NetBrain.Discovery.NetBrainDiscoveryTask? right) -> bool
 static Community.NetBrain.Discovery.NetBrainDiscoveryTaskDefinition.operator !=(Community.NetBrain.Discovery.NetBrainDiscoveryTaskDefinition? left, Community.NetBrain.Discovery.NetBrainDiscoveryTaskDefinition? right) -> bool
 static Community.NetBrain.Discovery.NetBrainDiscoveryTaskDefinition.operator ==(Community.NetBrain.Discovery.NetBrainDiscoveryTaskDefinition? left, Community.NetBrain.Discovery.NetBrainDiscoveryTaskDefinition? right) -> bool
+static Community.NetBrain.Events.NetBrainEvent.operator !=(Community.NetBrain.Events.NetBrainEvent? left, Community.NetBrain.Events.NetBrainEvent? right) -> bool
+static Community.NetBrain.Events.NetBrainEvent.operator ==(Community.NetBrain.Events.NetBrainEvent? left, Community.NetBrain.Events.NetBrainEvent? right) -> bool
+static Community.NetBrain.Events.NetBrainEventChangeResult.operator !=(Community.NetBrain.Events.NetBrainEventChangeResult? left, Community.NetBrain.Events.NetBrainEventChangeResult? right) -> bool
+static Community.NetBrain.Events.NetBrainEventChangeResult.operator ==(Community.NetBrain.Events.NetBrainEventChangeResult? left, Community.NetBrain.Events.NetBrainEventChangeResult? right) -> bool
+static Community.NetBrain.Events.NetBrainEventQuery.operator !=(Community.NetBrain.Events.NetBrainEventQuery? left, Community.NetBrain.Events.NetBrainEventQuery? right) -> bool
+static Community.NetBrain.Events.NetBrainEventQuery.operator ==(Community.NetBrain.Events.NetBrainEventQuery? left, Community.NetBrain.Events.NetBrainEventQuery? right) -> bool
+static Community.NetBrain.Events.NetBrainTriggeredEvent.operator !=(Community.NetBrain.Events.NetBrainTriggeredEvent? left, Community.NetBrain.Events.NetBrainTriggeredEvent? right) -> bool
+static Community.NetBrain.Events.NetBrainTriggeredEvent.operator ==(Community.NetBrain.Events.NetBrainTriggeredEvent? left, Community.NetBrain.Events.NetBrainTriggeredEvent? right) -> bool
 static Community.NetBrain.Interfaces.NetBrainInterface.operator !=(Community.NetBrain.Interfaces.NetBrainInterface? left, Community.NetBrain.Interfaces.NetBrainInterface? right) -> bool
 static Community.NetBrain.Interfaces.NetBrainInterface.operator ==(Community.NetBrain.Interfaces.NetBrainInterface? left, Community.NetBrain.Interfaces.NetBrainInterface? right) -> bool
 static Community.NetBrain.Modules.NetBrainDeviceModule.operator !=(Community.NetBrain.Modules.NetBrainDeviceModule? left, Community.NetBrain.Modules.NetBrainDeviceModule? right) -> bool
@@ -3465,6 +3594,11 @@ virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.RemoveSeedsAsync(st
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.RunAndWaitAsync(string! task, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Discovery.NetBrainDiscoveryResult!>!>!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.StartAsync(string! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.UpdateAsync(Community.NetBrain.Discovery.NetBrainDiscoveryTaskDefinition! task, string? newName = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Events.NetBrainEventConsoleClient.DeleteAsync(System.Collections.Generic.IEnumerable<string!>! eventIds, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Events.NetBrainEventChangeResult!>!
+virtual Community.NetBrain.Events.NetBrainEventConsoleClient.GetEventsAsync(Community.NetBrain.Events.NetBrainEventQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Events.NetBrainEvent!>!>!
+virtual Community.NetBrain.Events.NetBrainEventConsoleClient.UpdateAsync(System.Collections.Generic.IEnumerable<string!>! eventIds, Community.NetBrain.Events.NetBrainEventChange change, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Events.NetBrainEventChangeResult!>!
+virtual Community.NetBrain.Events.NetBrainTriggeredEventsClient.CreateAsync(System.Text.Json.JsonElement ticket, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+virtual Community.NetBrain.Events.NetBrainTriggeredEventsClient.GetAsync(string! eventId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Events.NetBrainTriggeredEvent!>!
 virtual Community.NetBrain.Interfaces.NetBrainInterfacesClient.CreateAttributeAsync(Community.NetBrain.Interfaces.NetBrainInterfaceType type, Community.NetBrain.Devices.NetBrainAttributeDefinition! attribute, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Interfaces.NetBrainInterfacesClient.DeleteAttributeAsync(Community.NetBrain.Interfaces.NetBrainInterfaceType type, string! attributeName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Interfaces.NetBrainInterfacesClient.GetAttributesAsync(string! hostname, string? interfaceName = null, Community.NetBrain.Interfaces.NetBrainInterfaceType? type = null, string? attributeName = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Interfaces.NetBrainInterface!>!>!
@@ -3511,6 +3645,7 @@ virtual Community.NetBrain.Services.NetBrainService.DeviceGroups.get -> Communit
 virtual Community.NetBrain.Services.NetBrainService.Devices.get -> Community.NetBrain.Devices.NetBrainDevicesClient!
 virtual Community.NetBrain.Services.NetBrainService.DeviceTuning.get -> Community.NetBrain.DeviceTuning.NetBrainDeviceTuningClient!
 virtual Community.NetBrain.Services.NetBrainService.Discovery.get -> Community.NetBrain.Discovery.NetBrainDiscoveryClient!
+virtual Community.NetBrain.Services.NetBrainService.EventConsole.get -> Community.NetBrain.Events.NetBrainEventConsoleClient!
 virtual Community.NetBrain.Services.NetBrainService.GetProductVersionAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.NetBrainProductVersion!>!
 virtual Community.NetBrain.Services.NetBrainService.Interfaces.get -> Community.NetBrain.Interfaces.NetBrainInterfacesClient!
 virtual Community.NetBrain.Services.NetBrainService.Maps.get -> Community.NetBrain.Maps.NetBrainMapsClient!
@@ -3523,6 +3658,7 @@ virtual Community.NetBrain.Services.NetBrainService.SharedDeviceSettings.get -> 
 virtual Community.NetBrain.Services.NetBrainService.Sites.get -> Community.NetBrain.Sites.NetBrainSitesClient!
 virtual Community.NetBrain.Services.NetBrainService.Tenants.get -> Community.NetBrain.Tenants.NetBrainTenantsClient!
 virtual Community.NetBrain.Services.NetBrainService.Topology.get -> Community.NetBrain.Topology.NetBrainTopologyClient!
+virtual Community.NetBrain.Services.NetBrainService.TriggeredEvents.get -> Community.NetBrain.Events.NetBrainTriggeredEventsClient!
 virtual Community.NetBrain.Services.NetBrainService.Triggers.get -> Community.NetBrain.Triggers.NetBrainTriggersClient!
 virtual Community.NetBrain.Services.NetBrainService.Users.get -> Community.NetBrain.Users.NetBrainUsersClient!
 virtual Community.NetBrain.Services.NetBrainService.Version.get -> Community.NetBrain.NetBrainServiceVersion

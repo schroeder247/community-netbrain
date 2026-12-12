@@ -1803,6 +1803,78 @@
    ],
    "impact": "A client built from the tables sends scripts in a shape the examples never show and reads no summary from the example reply.",
    "sdkHandling": "Send each script as one string, as the examples do; read `executionSummary` as an object or a one-item list, its counts as Booleans (non-zero is true)."
+  },
+  {
+   "id": "NB-API-074",
+   "category": "Response schema",
+   "severity": "medium",
+   "versions": [
+    "V8.0",
+    "V8.01",
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "GET/PUT/DELETE /V1/CMDB/EventConsole",
+   "summary": "Get Event Console's table numbers two scopes 1 (Global Events should be 3, as the example's comment has it), spells the reply's field `acknowleged`, as the example reply does, while the reply schema writes `acknowledged`, and leaves out the `eventId` every example event carries, the id the acknowledge, close and delete calls take. Those calls answer a partial success with status code 790210 rather than 790200.",
+   "evidence": [
+    "R13/Event Console Management/Get Event console.md:23",
+    "R13/Event Console Management/Get Event console.md:34",
+    "R13/Event Console Management/Get Event console.md:67",
+    "R13/Event Console Management/Get Event console.md:85",
+    "R13/Event Console Management/Get Event console.md:145",
+    "R13/Event Console Management/Get Event console.md:151",
+    "R13/Event Console Management/Acknowledge_close Event Alert API.md:97",
+    "R13/Event Console Management/Delete Event Alert API.md:69"
+   ],
+   "impact": "A client built from the table asks for the wrong scope, may read no acknowledgement and finds no id to act on; one that refuses every code but 790200 reports a partial change as a failure.",
+   "sdkHandling": "Send Global as 3; read `acknowledged` or `acknowleged` and the events' `eventId`; answer 790210 from acknowledge, close and delete as a partial success with NetBrain's words, not a refusal."
+  },
+  {
+   "id": "NB-API-075",
+   "category": "Parameters",
+   "severity": "medium",
+   "versions": [
+    "V8.02",
+    "V8.03",
+    "R10",
+    "R10.0a",
+    "R10.1",
+    "R11",
+    "R11.1",
+    "R11.1a",
+    "R11.1b",
+    "R12",
+    "R12.1",
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "POST /V1/CMDB/EventDriven/Events; GET /V1/CMDB/EventDriven/Events/{nbEventId}",
+   "summary": "Create Triggered Event's table names one field, `ticket_body`, while every example sends the ticket's own fields as the whole body. The status page's heading leaves out the `{nbEventId}` segment its URL line and examples add; its table types `mapType` as a string and writes `TaskId`, while the example answers `mapType` as a number and writes `taskId`.",
+   "evidence": [
+    "R13/Event Driven Trigger/Create triggered event API.md:32",
+    "R13/Event Driven Trigger/Create triggered event API.md:122",
+    "R13/Event Driven Trigger/Create triggered event API.md:150",
+    "R13/Event Driven Trigger/Get Triggered Event Status API.md:4",
+    "R13/Event Driven Trigger/Get Triggered Event Status API.md:18",
+    "R13/Event Driven Trigger/Get Triggered Event Status API.md:67",
+    "R13/Event Driven Trigger/Get Triggered Event Status API.md:69",
+    "R13/Event Driven Trigger/Get Triggered Event Status API.md:132"
+   ],
+   "impact": "A client built from the table wraps the ticket in a field no example sends; one built from the heading asks for no event; a typed client fails on the number in `mapType`.",
+   "sdkHandling": "Send the ticket as the body itself, as the examples do; put the event id in the path; read `mapType` as text whatever its JSON type, field names case-insensitively."
   }
  ]
 }

@@ -8,6 +8,7 @@ using Community.NetBrain.ChangeManagement;
 using Community.NetBrain.DeviceGroups;
 using Community.NetBrain.DeviceSettings;
 using Community.NetBrain.DeviceTuning;
+using Community.NetBrain.Events;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Discovery;
 using Community.NetBrain.Http;
@@ -52,6 +53,8 @@ public class NetBrainService
     private readonly NetBrainNetworkSettingsClient _networkSettings;
     private readonly NetBrainDeviceTuningClient _deviceTuning;
     private readonly NetBrainChangeManagementClient _changeManagement;
+    private readonly NetBrainEventConsoleClient _eventConsole;
+    private readonly NetBrainTriggeredEventsClient _triggeredEvents;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainService()
@@ -75,6 +78,8 @@ public class NetBrainService
         _networkSettings = null!;
         _deviceTuning = null!;
         _changeManagement = null!;
+        _eventConsole = null!;
+        _triggeredEvents = null!;
     }
 
     private protected NetBrainService(NetBrainTransport transport, NetBrainServiceVersion version)
@@ -100,6 +105,8 @@ public class NetBrainService
         _networkSettings = new NetBrainNetworkSettingsClient(transport);
         _deviceTuning = new NetBrainDeviceTuningClient(transport);
         _changeManagement = version >= NetBrainServiceVersion.R12 ? new NetBrainR12ChangeManagementClient(transport) : new NetBrainChangeManagementClient(transport);
+        _eventConsole = new NetBrainEventConsoleClient(transport);
+        _triggeredEvents = new NetBrainTriggeredEventsClient(transport);
     }
 
     /// <summary>Gets the release family this service talks to.</summary>
@@ -161,6 +168,12 @@ public class NetBrainService
 
     /// <summary>Gets the Change Management calls: tickets bound and approved, and scheduled tasks.</summary>
     public virtual NetBrainChangeManagementClient ChangeManagement => _changeManagement;
+
+    /// <summary>Gets the Event Console calls: events read, acknowledged, closed and deleted.</summary>
+    public virtual NetBrainEventConsoleClient EventConsole => _eventConsole;
+
+    /// <summary>Gets the Event Driven Trigger calls (8.02 and later): third-party tickets sent as events, and how NetBrain handled them.</summary>
+    public virtual NetBrainTriggeredEventsClient TriggeredEvents => _triggeredEvents;
 
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This service was made for a mock; override the members the test uses.");

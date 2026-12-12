@@ -15,6 +15,7 @@ Use it to:
 - change sites inside a site transaction that is always committed or discarded;
 - run discovery, topology builds, benchmarks and path calculations, and wait for the run you started, not the previous one;
 - export and delete maps, and trigger diagnoses with a typed map per mode;
+- read, acknowledge, close and delete Event Console events, and hand NetBrain third-party tickets as events;
 - tie Change Management runbooks to ITSM tickets, pass on approvals and schedule them; on R12.3 and later, create a
   change task with its scripts and template variables, run it and wait for each node's outcome;
 - manage users, roles, device access policies and (R12+) external authentication;

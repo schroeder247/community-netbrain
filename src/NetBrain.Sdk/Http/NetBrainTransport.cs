@@ -98,7 +98,17 @@ internal sealed class NetBrainTransport
 
     /// <summary>Sends <paramref name="request"/> and answers the reply's whole JSON, after its status code is checked.</summary>
     public Task<JsonElement> SendRawAsync(NetBrainRequest request, CancellationToken cancellationToken) =>
-        SendAuthenticatedAsync(request, SendRawOnceAsync, cancellationToken);
+        SendAuthenticatedAsync(request, (r, token, ct) => SendRawOnceAsync(r, token, [], ct), cancellationToken);
+
+    /// <summary>
+    /// Sends <paramref name="request"/> and answers the reply's whole JSON, reading the status codes in
+    /// <paramref name="accepted"/> as answers too, such as a call's partial success; any other code is still a refusal.
+    /// </summary>
+    public Task<JsonElement> SendRawAsync(NetBrainRequest request, IReadOnlyCollection<int> accepted, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(accepted);
+        return SendAuthenticatedAsync(request, (r, token, ct) => SendRawOnceAsync(r, token, accepted, ct), cancellationToken);
+    }
 
     /// <summary>
     /// Sends a call whose reply NetBrain's examples give with status code 0 as well as 790200, and reads it as
@@ -319,7 +329,7 @@ internal sealed class NetBrainTransport
         return reply;
     }
 
-    private async Task<JsonElement> SendRawOnceAsync(NetBrainRequest request, string token, CancellationToken cancellationToken)
+    private async Task<JsonElement> SendRawOnceAsync(NetBrainRequest request, string token, IReadOnlyCollection<int> accepted, CancellationToken cancellationToken)
     {
         using HttpRequestMessage message = Message(request, token);
         using Activity? activity = Start(request);
@@ -331,7 +341,7 @@ internal sealed class NetBrainTransport
         int status = StatusOf(reply, out string? description);
         Answered(request, (int)response.StatusCode, status, started, activity);
         // A reply without a status code (a file, a bare list) is taken as it is.
-        if (status != 0 && status != NetBrainEnvelope.Success) throw Refused(request, status, description, (int)response.StatusCode, activity);
+        if (status != 0 && status != NetBrainEnvelope.Success && !accepted.Contains(status)) throw Refused(request, status, description, (int)response.StatusCode, activity);
         return reply;
     }
 

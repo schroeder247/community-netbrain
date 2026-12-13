@@ -7,6 +7,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Gets the Network Definitions: the device type and driver NetBrain gives the devices in each address range (R12.3 and later).</para>
+/// <para type="description">Writes every definition with its address range, device type and driver, reading NetBrain's pages to the end.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBNetworkDefinition")]
 [OutputType(typeof(NetBrainNetworkDefinition))]

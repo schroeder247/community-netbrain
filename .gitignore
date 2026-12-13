@@ -1,3 +1,5 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 # .NET
 bin/
 obj/
@@ -25,3 +27,5 @@ HANDOFF.md
 /_site/
 /api/*.yml
 /api/.manifest
+# Scratch files tools leave behind.
+*.tmp

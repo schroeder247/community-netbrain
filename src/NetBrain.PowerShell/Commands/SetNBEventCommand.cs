@@ -6,7 +6,7 @@ using Community.NetBrain.Events;
 namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
-/// <para type="synopsis">Acknowledges or closes Event Console events, or both.</para>
+/// <para type="synopsis">Acknowledges or closes Event Console events, or both (8.0 and later).</para>
 /// <para type="description">Names the events by id, or takes them from Get-NBEvent through the pipeline (together, in one call). Give -Acknowledge, -Close or both. When NetBrain changes only some of the events it says which in a warning.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Set, "NBEvent", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]

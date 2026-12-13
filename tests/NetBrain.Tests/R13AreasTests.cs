@@ -189,4 +189,16 @@ public sealed class R13AreasTests
         Assert.Equal(new DateTimeOffset(2026, 7, 1, 4, 0, 0, TimeSpan.Zero), schedule.End);
         Assert.Throws<ArgumentOutOfRangeException>(() => NetBrainPluginFrequency.Daily(0, TimeSpan.FromHours(8)));
     }
+
+    [Fact]
+    public async Task A_scheduled_plugin_task_without_its_own_id_is_refused_so_a_task_NetBrain_saves_anyway_can_be_found()
+    {
+        using FakeNetBrain fake = new();
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainPluginsClient plugins = (await R13Async(client)).Plugins;
+
+        await Assert.ThrowsAnyAsync<ArgumentException>(async () => await plugins.SetScheduleTaskAsync(new() { Name = "Daily Health Check" }, Ct));
+
+        Assert.Empty(fake.Calls("POST", "/V1/CMDB/SchedulePlugin"));
+    }
 }

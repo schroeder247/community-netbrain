@@ -55,7 +55,7 @@ Start-NBTriggeredDiagnosis @{ host = 'core1' } -DiagnosisId $diagnosis.Id -Sourc
 
 ### -AccessCode
 
-The access code a new incident gets (R11.1 and later); NetBrain makes one up when left out.
+The access code a new incident gets (R11.1b and later); NetBrain makes one up when left out.
 
 ```yaml
 Type: System.String

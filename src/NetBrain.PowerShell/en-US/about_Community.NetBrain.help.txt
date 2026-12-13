@@ -53,8 +53,8 @@ ENDPOINTS WITHOUT A COMMAND
 PIPELINES, PAGING AND WAITING
     Commands that list stream their results as NetBrain pages them, so
     Select-Object -First 10 stops after ten. Most commands take their subject
-    from the pipeline, by value or by property name: `Get-NBSite 'My Network/HQ'
-    -Recurse | Get-NBSiteDevice`. Commands that start long work (discovery,
+    from the pipeline, by value or by property name: Get-NBSite 'My Network/HQ'
+    -Recurse | Get-NBSiteDevice. Commands that start long work (discovery,
     benchmarks, path calculations, installs) return at once with the task, or
     follow it to the end with -Wait, bounded by -TimeoutSec.
 
@@ -74,5 +74,7 @@ TROUBLESHOOTING
     each.
 
 SEE ALSO
-    - Connect-NBServer - Get-NBApiEndpoint - Invoke-NBApi - The
-    Community.NetBrain command reference
+    - Connect-NBServer
+    - Get-NBApiEndpoint
+    - Invoke-NBApi
+    - The Community.NetBrain command reference

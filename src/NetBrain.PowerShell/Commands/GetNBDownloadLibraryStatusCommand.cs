@@ -7,6 +7,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Gets whether an install or uninstall of a NetBrain Download library is running: Idle, Installing or Uninstalling (R13.0.1 and later).</para>
+/// <para type="description">Takes a library from Get-NBDownloadLibrary through the pipeline (its Id). An install or uninstall is refused while another is running, so check for Idle first; Install-NBDownloadLibrary -Wait follows one to its end.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBDownloadLibraryStatus")]
 [OutputType(typeof(NetBrainDownloadActivity))]

@@ -77,4 +77,23 @@ public sealed class TopologyTests
         Assert.Equal(["core1"], neighbors.Select(n => n.Device));
         Assert.Equal(2, fake.Calls("GET", Neighbors).Count);
     }
+
+    [Fact]
+    public async Task The_One_IP_table_is_paged_by_index_when_the_server_answers_no_cursor_as_R12_0_does()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Topology/OneIPTable", call =>
+        {
+            int begin = call.QueryValues("beginIndex") is [string b] ? int.Parse(b, System.Globalization.CultureInfo.InvariantCulture) : 0;
+            string entries = string.Join(",", Enumerable.Range(begin, begin == 0 ? 10 : 3).Select(i => "{\"ip\":\"10.0.0." + i + "\"}"));
+            return FakeNetBrain.Ok("\"OneIPList\":[" + entries + "]");
+        });
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+        NetBrainR12Service r12 = await client.GetServiceAsync<NetBrainR12Service>(Ct);
+
+        List<NetBrainOneIpEntry> rows = await r12.Topology.EnumerateOneIpTableAsync(new NetBrainOneIpQuery { PageSize = 10 }, Ct).ToListAsync(Ct);
+
+        Assert.Equal(13, rows.Count);
+        Assert.Equal([[], ["10"]], fake.Calls("GET", "/V1/CMDB/Topology/OneIPTable").Select(c => c.QueryValues("beginIndex")));
+    }
 }

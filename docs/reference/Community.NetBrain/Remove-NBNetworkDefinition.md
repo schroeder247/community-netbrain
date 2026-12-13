@@ -29,7 +29,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-
+Takes definitions from Get-NBNetworkDefinition through the pipeline (their Id); asks for confirmation first.
 
 ## EXAMPLES
 

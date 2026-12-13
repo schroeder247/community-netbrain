@@ -6,7 +6,7 @@ using Community.NetBrain.Events;
 namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
-/// <para type="synopsis">Gets Event Console's events: the alerts Qapps, monitors, benchmarks and triggered diagnoses raise.</para>
+/// <para type="synopsis">Gets Event Console's events: the alerts Qapps, monitors, benchmarks and triggered diagnoses raise (8.0 and later).</para>
 /// <para type="description">Every scope (Mine, Shared, Global) and level (Information, Warning, Error) at any time unless narrowed. Times without a zone are local. Pipe the events to Set-NBEvent or Remove-NBEvent.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBEvent")]

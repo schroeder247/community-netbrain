@@ -6,6 +6,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Deletes an AAM application (R12.1 and later).</para>
+/// <para type="description">Takes applications from Get-NBAamApplication through the pipeline (their Id); asks for confirmation first. Remove-NBAamPath deletes paths alone.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Remove, "NBAamApplication", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
 [OutputType(typeof(void))]

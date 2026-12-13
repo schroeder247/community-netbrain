@@ -7,6 +7,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Gets an AAM application with the devices it runs on, by id or name (R12.1 and later).</para>
+/// <para type="description">By -Id, from the pipeline or as the first argument, or by -Name. Writes the application with its devices and their weights.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBAamApplication", DefaultParameterSetName = "ById")]
 [OutputType(typeof(NetBrainAamApplication))]

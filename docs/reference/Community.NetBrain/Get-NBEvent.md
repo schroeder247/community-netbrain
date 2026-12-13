@@ -12,7 +12,7 @@ title: Get-NBEvent
 
 ## SYNOPSIS
 
-Gets Event Console's events: the alerts Qapps, monitors, benchmarks and triggered diagnoses raise.
+Gets Event Console's events: the alerts Qapps, monitors, benchmarks and triggered diagnoses raise (8.0 and later).
 
 ## SYNTAX
 

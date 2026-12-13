@@ -1,10 +1,10 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Collections;
+using System.Collections.ObjectModel;
 using System.Management.Automation;
 using System.Reflection;
 using System.Security;
-using System.Collections.ObjectModel;
 using Xunit;
 using SmaPowerShell = System.Management.Automation.PowerShell;
 

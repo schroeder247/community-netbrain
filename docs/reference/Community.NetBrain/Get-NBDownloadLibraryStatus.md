@@ -29,7 +29,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-
+Takes a library from Get-NBDownloadLibrary through the pipeline (its Id). An install or uninstall is refused while another is running, so check for Idle first; Install-NBDownloadLibrary -Wait follows one to its end.
 
 ## EXAMPLES
 

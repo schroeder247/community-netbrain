@@ -54,7 +54,11 @@ public sealed partial class HelpTests
 
     private static IEnumerable<(string Title, string Code)> Examples(string page) =>
         Regex.Matches(Section(page, "EXAMPLES"), @"^### (?<title>.+?)\s*\n(?<body>.*?)(?=^### |\z)", RegexOptions.Multiline | RegexOptions.Singleline)
-            .Select(m => (m.Groups["title"].Value, string.Join('\n', FenceRegex().Matches(m.Groups["body"].Value).Select(f => f.Groups[1].Value))));
+            .Select(m => (m.Groups["title"].Value, string.Join('\n', FenceRegex().Matches(m.Groups["body"].Value).Select(f => f.Groups["code"].Value))));
+
+    private static IEnumerable<(string Title, string Body)> ExampleTexts(string page) =>
+        Regex.Matches(Section(page, "EXAMPLES"), @"^### (?<title>.+?)\s*\n(?<body>.*?)(?=^### |\z)", RegexOptions.Multiline | RegexOptions.Singleline)
+            .Select(m => (Normalize(m.Groups["title"].Value), Normalize(m.Groups["body"].Value)));
 
     private static XDocument Maml() => XDocument.Load(Path.Combine(s_folder, "en-US", "Community.NetBrain.PowerShell.dll-Help.xml"));
 
@@ -131,10 +135,10 @@ public sealed partial class HelpTests
         int samples = 0;
         foreach (string page in pages)
         {
-            foreach (Match fence in FenceRegex().Matches(File.ReadAllText(page)).Where(f => f.Value.StartsWith("```powershell", StringComparison.Ordinal)))
+            foreach (Match fence in FenceRegex().Matches(File.ReadAllText(page)).Where(f => f.Groups["lang"].Value == "powershell"))
             {
                 samples++;
-                ScriptBlockAst ast = Parser.ParseInput(fence.Groups[1].Value, out _, out ParseError[] errors);
+                ScriptBlockAst ast = Parser.ParseInput(fence.Groups["code"].Value, out _, out ParseError[] errors);
                 string where = Path.GetRelativePath(root, page);
                 if (errors.Length > 0)
                 {
@@ -222,12 +226,15 @@ public sealed partial class HelpTests
     [Fact]
     public void The_shipped_help_has_the_examples_the_reference_pages_have()
     {
-        Dictionary<string, string[]> shipped = Maml().Descendants(s_command + "command").ToDictionary(
+        // Each example's title and its whole text (description, code and remarks), as Get-Help shows them.
+        Dictionary<string, (string Title, string Body)[]> shipped = Maml().Descendants(s_command + "command").ToDictionary(
             c => c.Element(s_command + "details")!.Element(s_command + "name")!.Value,
-            c => c.Descendants(s_command + "example").Select(e => Normalize(e.Element(s_maml + "title")!.Value.Trim('-', ' '))).ToArray(),
+            c => c.Descendants(s_command + "example").Select(e => (
+                Normalize(e.Element(s_maml + "title")!.Value.Trim('-', ' ')),
+                Normalize(string.Join(' ', e.Descendants().Where(x => !x.HasElements && x.Name != s_maml + "title").Select(x => x.Value)).Replace('\u0080', ' ')))).ToArray(),
             StringComparer.Ordinal);
 
-        Assert.Empty(s_cmdlets.Value.Where(c => !Examples(Page(c.Name)).Select(e => Normalize(e.Title)).SequenceEqual(shipped.GetValueOrDefault(c.Name) ?? []))
+        Assert.Empty(s_cmdlets.Value.Where(c => !ExampleTexts(Page(c.Name)).SequenceEqual(shipped.GetValueOrDefault(c.Name) ?? []))
             .Select(c => c.Name + ": run tools/update-help.ps1"));
     }
 
@@ -249,7 +256,8 @@ public sealed partial class HelpTests
         Assert.Contains("Connect-NBServer", about, StringComparison.Ordinal);
     }
 
-    [GeneratedRegex(@"```(?:powershell)?\s*\n(.*?)```", RegexOptions.Singleline)]
+    // A fence opens and closes at the start of a line; matched from there, a closing fence never pairs with the next opener.
+    [GeneratedRegex(@"^```(?<lang>[\w-]*)[^\n]*\n(?<code>.*?)^```[ \t]*$", RegexOptions.Multiline | RegexOptions.Singleline)]
     private static partial Regex FenceRegex();
 
     [GeneratedRegex(@"\s+")]

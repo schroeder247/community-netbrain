@@ -12,8 +12,15 @@ EVENT = re.compile(r'\[LoggerMessage\((\d+), LogLevel\.(\w+), "((?:[^"\\]|\\.)*)
 
 def render() -> str:
     events = []
-    for source in sorted((ROOT / "src" / "NetBrain.Sdk" / "Http").glob("NetBrainLog*.cs")):
-        events += [(int(i), level, message.replace('\\"', '"'), name) for i, level, message, name in EVENT.findall(source.read_text(encoding="utf-8"))]
+    for source in sorted((ROOT / "src" / "NetBrain.Sdk").rglob("*.cs")):
+        if {"bin", "obj"} & set(source.relative_to(ROOT).parts):
+            continue
+        text = source.read_text(encoding="utf-8")
+        found = EVENT.findall(text)
+        # Every declaration must be one this reads: a form it cannot read would leave an event off the page.
+        if len(found) != text.count("[LoggerMessage("):
+            sys.exit(f"{source.relative_to(ROOT)} declares a [LoggerMessage] this script cannot read: use (id, LogLevel.X, \"message\")")
+        events += [(int(i), level, message.replace('\\"', '"'), name) for i, level, message, name in found]
     events.sort()
     ids = [e[0] for e in events]
     if len(ids) != len(set(ids)):

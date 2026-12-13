@@ -89,8 +89,9 @@ public class NetBrainR11NetworkSettingsClient : NetBrainNetworkSettingsClient
             count = reply.DeviceCount ?? count;
             List<NetBrainNetworkSettingDevice> page = reply.Devices ?? [];
             devices.AddRange(page);
-            if (page.Count < Page || reply.Index is not { } last || last + 1 <= (index ?? 0)) break;
-            index = last + 1;
+            // This page's index is the last record scanned, sent back as it is (the Devices call takes it plus one).
+            if (page.Count < Page || reply.Index is not { } last || (index is { } previous && last <= previous)) break;
+            index = last;
         }
         return new NetBrainTelnetLoginUsage { Alias = aliasName, DeviceCount = count, Devices = devices };
     }

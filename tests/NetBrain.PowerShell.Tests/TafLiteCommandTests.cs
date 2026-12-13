@@ -43,7 +43,7 @@ public sealed class TafLiteCommandTests
         Assert.Equal("{\"endpoint\":\"T100007\",\"passKey\":\"TAFLite!1234567890\",\"filterDevices\":[],\"intentColumns\":[\"NI2\"],\"option\":{\"rowFilter\":{\"Column1\":\"v1\"}}}", server.Body("POST", "/V3/TAF/Lite/run"));
         NetBrainIntentResult result = (NetBrainIntentResult)Assert.Single(read).BaseObject;
         Assert.Equal(("r-1", "ok"), (result.ResultId, result.StatusCodes.Single()));
-        Assert.Equal("{\"endpoint\":\"T100007\",\"niResultId\":\"r-1\",\"output\":[0]}", server.Body("POST", "/V3/TAF/Lite/result/datas"));
+        Assert.Equal("{\"endpoint\":\"T100007\",\"niResultId\":\"r-1\",\"output\":[0,1,2,3,4]}", server.Body("POST", "/V3/TAF/Lite/result/datas"));
     }
 
     [Fact]

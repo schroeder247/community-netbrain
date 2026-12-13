@@ -116,7 +116,7 @@ HelpMessage: ''
 
 ### -Hostname
 
-The devices; every device when left out.
+The devices; every device when left out and nothing is piped.
 
 ```yaml
 Type: System.String[]

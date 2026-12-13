@@ -40,6 +40,26 @@ public sealed class NetBrainConnection
     /// <summary>Gets the SDK client.</summary>
     public NetBrainClient Client { get; }
 
+    /// <summary>Signs out, waiting at most five seconds (docs/adr/0005-sessions.md), and releases the client.</summary>
+    internal async Task CloseAsync(CancellationToken cancellationToken)
+    {
+        using CancellationTokenSource limit = new(TimeSpan.FromSeconds(5), TimeProvider.System);
+        using CancellationTokenSource linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, limit.Token);
+        try
+        {
+            await Client.SignOutAsync(linked.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (limit.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
+        {
+            // The server did not answer in time; its idle timeout ends the session.
+        }
+        finally
+        {
+            // Signed out above, or given up on: the dispose has no session left to end.
+            await Client.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
     /// <summary>Gets the service of the server's release family.</summary>
     public NetBrainService Service { get; }
 

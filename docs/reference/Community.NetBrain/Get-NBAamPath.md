@@ -35,7 +35,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-
+By -Id, from the pipeline or as the first argument, or by -Application and -Name together. Writes the path with its source, destination, ports and options.
 
 ## EXAMPLES
 

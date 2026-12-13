@@ -36,19 +36,3 @@ public sealed record NetBrainPluginLogEntry
     [JsonInclude]
     internal IDictionary<string, JsonElement>? Extra { get; set; }
 }
-
-/// <summary>A plugin log entry's level.</summary>
-public enum NetBrainPluginLogLevel
-{
-    /// <summary>Debug.</summary>
-    Debug = 0,
-
-    /// <summary>Information.</summary>
-    Information = 1,
-
-    /// <summary>Warning.</summary>
-    Warning = 2,
-
-    /// <summary>Error.</summary>
-    Error = 3,
-}

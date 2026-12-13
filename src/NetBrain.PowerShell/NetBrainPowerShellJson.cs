@@ -66,7 +66,8 @@ internal static class NetBrainPowerShellJson
 
     private static void Write(Utf8JsonWriter writer, object? value)
     {
-        switch (value is PSObject wrapped && wrapped.BaseObject is not PSCustomObject ? wrapped.BaseObject : value)
+        object? raw = value is PSObject wrapped && wrapped.BaseObject is not PSCustomObject ? wrapped.BaseObject : value;
+        switch (raw)
         {
             case null:
                 writer.WriteNullValue();
@@ -77,11 +78,22 @@ internal static class NetBrainPowerShellJson
             case bool flag:
                 writer.WriteBooleanValue(flag);
                 break;
-            case int or long or short or byte:
-                writer.WriteNumberValue(Convert.ToInt64(value is PSObject p ? p.BaseObject : value, CultureInfo.InvariantCulture));
+            case int or long or short or sbyte or byte or ushort or uint:
+                writer.WriteNumberValue(Convert.ToInt64(raw, CultureInfo.InvariantCulture));
+                break;
+            case ulong large:
+                writer.WriteNumberValue(large);
                 break;
             case double or float or decimal:
-                writer.WriteNumberValue(Convert.ToDouble(value is PSObject q ? q.BaseObject : value, CultureInfo.InvariantCulture));
+                writer.WriteNumberValue(Convert.ToDouble(raw, CultureInfo.InvariantCulture));
+                break;
+            // ISO 8601, with the offset the value carries: PowerShell turns JSON's date strings into these, and they must
+            // go back as dates, not in this machine's culture.
+            case DateTime moment:
+                writer.WriteStringValue(moment);
+                break;
+            case DateTimeOffset moment:
+                writer.WriteStringValue(moment);
                 break;
             case System.Collections.IDictionary map:
                 writer.WriteStartObject();

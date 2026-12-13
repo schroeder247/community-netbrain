@@ -4183,6 +4183,8 @@ const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.MacTable
 const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.NdpTable = "sysTable/cdpTable" -> string!
 const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.RouteTable = "sysTable/routeTable" -> string!
 const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.StpTable = "sysTable/stpTable" -> string!
+const Community.NetBrain.Devices.NetBrainDeviceQuery.MaximumPageSize = 100 -> int
+const Community.NetBrain.Devices.NetBrainDeviceQuery.MinimumPageSize = 10 -> int
 override Community.NetBrain.Aam.NetBrainAamApplication.Equals(object? obj) -> bool
 override Community.NetBrain.Aam.NetBrainAamApplication.GetHashCode() -> int
 override Community.NetBrain.Aam.NetBrainAamApplication.ToString() -> string!
@@ -4380,6 +4382,7 @@ override Community.NetBrain.Devices.NetBrainDeviceTableQuery.GetHashCode() -> in
 override Community.NetBrain.Devices.NetBrainDeviceTableQuery.ToString() -> string!
 override Community.NetBrain.Devices.NetBrainR12DevicesClient.CreateAttributeAsync(Community.NetBrain.Devices.NetBrainAttributeDefinition! attribute, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 override Community.NetBrain.Devices.NetBrainV8DevicesClient.CreateAttributeAsync(Community.NetBrain.Devices.NetBrainAttributeDefinition! attribute, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+override Community.NetBrain.Devices.NetBrainV8DevicesClient.EnumerateAsync(Community.NetBrain.Devices.NetBrainDeviceQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.Devices.NetBrainDevice!>!
 override Community.NetBrain.Devices.NetBrainV8DevicesClient.GetGroupDevicesAsync(string! groupPath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Devices.NetBrainDevice!>!>!
 override Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.Equals(object? obj) -> bool
 override Community.NetBrain.DeviceSettings.NetBrainApiServerAssignment.GetHashCode() -> int
@@ -5508,7 +5511,8 @@ virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.GetResultsAsync(str
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.GetSeedsAsync(string! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<string!>!>!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.GetStatusAsync(string! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Discovery.NetBrainDiscoveryTaskStatus>!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Discovery.NetBrainDiscoveryTask!>!>!
-virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.RemoveSeedsAsync(string! task, System.Collections.Generic.IReadOnlyList<string!>? managementIps = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.RemoveAllSeedsAsync(string! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.RemoveSeedsAsync(string! task, System.Collections.Generic.IReadOnlyList<string!>! managementIps, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.RunAndWaitAsync(string! task, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Discovery.NetBrainDiscoveryResult!>!>!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.StartAsync(string! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.UpdateAsync(Community.NetBrain.Discovery.NetBrainDiscoveryTaskDefinition! task, string? newName = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!

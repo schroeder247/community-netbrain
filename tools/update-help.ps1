@@ -217,45 +217,62 @@ Remove-Item $maml -Recurse -Force
 # lines stay within 80 columns, in UTF-8 with a byte order mark (about_Writing_Help in docs/adr/0007-cmdlet-help.md).
 $aboutPage = Join-Path (Split-Path -Parent $committedDocs) "about_$moduleName.md"
 if (Test-Path $aboutPage) {
+    # The page's HTML comments (its licence header) are not the topic's text.
+    $markdown = [regex]::Replace((Get-Content -Raw $aboutPage), '<!--.*?-->', '', 'Singleline')
     $lines = [System.Collections.Generic.List[string]]::new()
-    $paragraph = [System.Collections.Generic.List[string]]::new()
+    $block = [System.Collections.Generic.List[string]]::new()
+    $listItem = $false
     $flush = {
-        if ($paragraph.Count) {
-            $line = '   '
-            foreach ($word in ($paragraph -join ' ') -split '\s+') {
-                if ($line.Length + 1 + $word.Length -gt 80) { $lines.Add($line); $line = '   ' }
-                $line += " $word"
+        if ($block.Count) {
+            # Inline markup is stripped once the block's lines are joined, so markup that wraps a line goes too.
+            $text = ($block -join ' ') -replace '\[([^\]]+)\]\([^)]+\)', '$1' -replace '\*\*([^*]+)\*\*', '$1' -replace '`([^`]+)`', '$1'
+            $prefix = if ($listItem) { '    - ' } else { '    ' }
+            $line = $prefix
+            $fresh = $true
+            foreach ($word in $text -split '\s+' | Where-Object { $_ }) {
+                if (-not $fresh -and $line.Length + 1 + $word.Length -gt 80) {
+                    $lines.Add($line)
+                    $line = if ($listItem) { '      ' } else { '    ' }
+                    $fresh = $true
+                }
+                $line += $(if ($fresh) { $word } else { " $word" })
+                $fresh = $false
             }
             $lines.Add($line)
-            $paragraph.Clear()
+            $block.Clear()
         }
     }
     $inCode = $false
-    foreach ($line in Get-Content $aboutPage) {
+    $afterHeading = $false
+    foreach ($line in $markdown -split '\r?\n') {
         if ($line -match '^```') {
             & $flush
-            if ($inCode -and $lines[-1] -ne '') { $lines.Add('') }
+            if ($inCode -and $lines.Count -and $lines[-1] -ne '') { $lines.Add('') }
             $inCode = -not $inCode
             continue
         }
         if ($inCode) { $lines.Add("        $line"); continue }
-        if ($line -match '^#\s+(.*)$') { $lines.Add('TOPIC'); $lines.Add("    $($Matches[1])"); continue }
+        if ($line -match '^#\s+(.*)$') { & $flush; $lines.Add('TOPIC'); $lines.Add("    $($Matches[1])"); $afterHeading = $false; continue }
         if ($line -match '^#+\s+(.*)$') {
             & $flush
             if ($lines.Count -and $lines[-1] -ne '') { $lines.Add('') }
             $lines.Add($Matches[1].ToUpperInvariant())
+            $afterHeading = $true
             continue
         }
         if ($line -match '^\s*$') {
             & $flush
-            # A heading's text follows it on the next line.
-            if ($lines.Count -and $lines[-1] -ne '' -and $lines[-1] -cne $lines[-1].ToUpperInvariant()) { $lines.Add('') }
+            # A heading's text follows it on the next line: Get-Help reads SYNOPSIS's on the fifth.
+            if (-not $afterHeading -and $lines.Count -and $lines[-1] -ne '') { $lines.Add('') }
             continue
         }
-        $paragraph.Add(($line -replace '\[([^\]]+)\]\([^)]+\)', '$1' -replace '\*\*([^*]+)\*\*', '$1' -replace '`([^`]+)`', '$1').Trim())
+        if ($line -match '^\s*[-*]\s+(.*)$') { & $flush; $listItem = $true; $block.Add($Matches[1]); $afterHeading = $false; continue }
+        if (-not $block.Count) { $listItem = $false }
+        $block.Add($line.Trim())
+        $afterHeading = $false
     }
     & $flush
-    [IO.File]::WriteAllText((Join-Path $help "about_$moduleName.help.txt"), (($lines -join "`n").TrimEnd() + "`n"), [Text.UTF8Encoding]::new($true))
+    [IO.File]::WriteAllText((Join-Path $help "about_$moduleName.help.txt"), (($lines -join "`n").Trim() + "`n"), [Text.UTF8Encoding]::new($true))
 }
 else {
     $problems.Add("no about topic: $aboutPage")

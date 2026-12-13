@@ -47,8 +47,3 @@ public sealed record NetBrainAssessmentAsset
     [JsonInclude]
     internal IDictionary<string, JsonElement>? Extra { get; set; }
 }
-
-/// <summary>Where an assessment asset's relevant devices come from.</summary>
-/// <param name="Type"><c>AllNetwork</c>, <c>FeatureDefinition</c> or <c>ReferenceCluster</c>.</param>
-/// <param name="Id">The feature definition's or reference cluster's id, if any.</param>
-public sealed record NetBrainAssessmentScope(string? Type, string? Id);

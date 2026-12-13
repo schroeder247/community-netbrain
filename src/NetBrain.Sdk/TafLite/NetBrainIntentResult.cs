@@ -44,21 +44,3 @@ public sealed record NetBrainIntentResult
     [JsonInclude]
     internal IDictionary<string, JsonElement>? Extra { get; set; }
 }
-
-/// <summary>A Network Intent result's CSV table.</summary>
-/// <param name="FileName">The table's file name.</param>
-/// <param name="Csv">The table, as CSV text.</param>
-public sealed record NetBrainIntentCsv(string? FileName, string? Csv);
-
-/// <summary>What a device answered a command a Network Intent ran.</summary>
-/// <param name="DeviceName">The device (<c>deviceName</c>, or <c>device</c> as one example writes it).</param>
-/// <param name="Command">The command.</param>
-/// <param name="RawData">The device's answer.</param>
-public sealed record NetBrainIntentRawData(string? DeviceName, string? Command, string? RawData);
-
-/// <summary>A map a Network Intent drew.</summary>
-/// <param name="Id">The map's id.</param>
-/// <param name="Name">The map's name.</param>
-/// <param name="Url">The map's URL, relative to the server as NetBrain sends it.</param>
-/// <param name="Type">The map's kind, such as <c>Intent Map</c> or <c>External Map</c>.</param>
-public sealed record NetBrainIntentMap(string? Id, string? Name, Uri? Url, string? Type);

@@ -131,9 +131,16 @@ public class NetBrainClient : IDisposable, IAsyncDisposable
     /// <returns>The completion.</returns>
     public async ValueTask DisposeAsync()
     {
-        await DisposeAsyncCore().ConfigureAwait(false);
-        Dispose(disposing: true);
-        GC.SuppressFinalize(this);
+        try
+        {
+            await DisposeAsyncCore().ConfigureAwait(false);
+        }
+        finally
+        {
+            // Whatever signing out did, the client's HTTP resources are released.
+            Dispose(disposing: true);
+            GC.SuppressFinalize(this);
+        }
     }
 
     /// <summary>Releases the client without signing out; prefer <see cref="DisposeAsync"/>, which ends the server session.</summary>

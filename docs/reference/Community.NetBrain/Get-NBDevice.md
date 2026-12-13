@@ -188,7 +188,7 @@ HelpMessage: ''
 
 ### -PageSize
 
-How many devices to ask for per page.
+How many devices to ask for per page, 10 to 100: the range NetBrain accepts.
 
 ```yaml
 Type: System.Int32

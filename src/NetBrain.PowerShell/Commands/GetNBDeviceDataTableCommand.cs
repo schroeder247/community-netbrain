@@ -8,7 +8,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Gets a device's data table from the current baseline, one object per row (R12.1 and later).</para>
-/// <para type="description">Each row's properties are the table's columns. Name the device by -Hostname or -ManagementIp.</para>
+/// <para type="description">Each row's properties are the table's columns. Name the device by -Hostname or -ManagementIp; with devices from the pipeline, name the table too (-Table arpTable), as a first unnamed value would be taken for the hostname.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBDeviceDataTable")]
 [OutputType(typeof(PSObject))]

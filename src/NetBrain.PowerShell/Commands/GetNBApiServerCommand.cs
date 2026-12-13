@@ -7,6 +7,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Gets the API servers configured in the domain: the third-party services NetBrain reads devices from, such as ServiceNow, AWS or Azure (R10.0a and later).</para>
+/// <para type="description">Lists every API server of the current domain with its type, endpoint, user name and front server; its password is never read or written. Set-NBApiServerCredential changes an API server's sign-in, and the AWS and Azure commands manage those accounts.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBApiServer")]
 [OutputType(typeof(NetBrainApiServer))]

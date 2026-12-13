@@ -28,7 +28,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-
+Lists every API server of the current domain with its type, endpoint, user name and front server; its password is never read or written. Set-NBApiServerCredential changes an API server's sign-in, and the AWS and Azure commands manage those accounts.
 
 ## EXAMPLES
 

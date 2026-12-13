@@ -29,7 +29,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-Each row's properties are the table's columns. Name the device by -Hostname or -ManagementIp.
+Each row's properties are the table's columns. Name the device by -Hostname or -ManagementIp; with devices from the pipeline, name the table too (-Table arpTable), as a first unnamed value would be taken for the hostname.
 
 ## EXAMPLES
 

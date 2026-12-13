@@ -28,7 +28,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-
+Writes every definition with its address range, device type and driver, reading NetBrain's pages to the end.
 
 ## EXAMPLES
 

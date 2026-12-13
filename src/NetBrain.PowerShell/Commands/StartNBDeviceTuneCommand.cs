@@ -15,7 +15,7 @@ public sealed class StartNBDeviceTuneCommand : NetBrainServerCmdlet
 {
     private readonly List<string> _hostnames = [];
 
-    /// <summary><para type="description">The devices; every device when left out.</para></summary>
+    /// <summary><para type="description">The devices; every device when left out and nothing is piped.</para></summary>
     [Parameter(Position = 0, ValueFromPipeline = true, ValueFromPipelineByPropertyName = true)]
     public string[]? Hostname { get; set; }
 
@@ -47,6 +47,13 @@ public sealed class StartNBDeviceTuneCommand : NetBrainServerCmdlet
     /// <inheritdoc/>
     protected override void EndProcessing()
     {
+        // Devices piped from a search that found none are no devices, not every device.
+        if (MyInvocation.ExpectingInput && _hostnames.Count == 0)
+        {
+            WriteVerbose("No device came through the pipeline: nothing to tune.");
+            base.EndProcessing();
+            return;
+        }
         string target = _hostnames.Count == 0 ? "every device" : string.Join(", ", _hostnames);
         if (ShouldProcess(target, "Tune device access"))
         {

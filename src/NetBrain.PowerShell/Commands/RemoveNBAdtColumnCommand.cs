@@ -6,6 +6,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Deletes a column of a manual ADT, with its values in every row (R12.1 and later).</para>
+/// <para type="description">Names the table by -Id (pipe it from Get-NBAdtTable) and the column by its name. Every row loses its value in that column; asks for confirmation first.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Remove, "NBAdtColumn", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
 [OutputType(typeof(void))]

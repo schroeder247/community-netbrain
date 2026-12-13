@@ -19,7 +19,7 @@ Removes seed addresses from a discovery task.
 ### __AllParameterSets
 
 ```
-Remove-NBDiscoverySeed [-Task] <string> [[-ManagementIp] <string[]>]
+Remove-NBDiscoverySeed [-Task] <string> [[-ManagementIp] <string[]>] [-Force]
  [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -29,7 +29,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-With no -ManagementIp, removes every seed; asks for confirmation then.
+With no -ManagementIp, removes every seed: -WhatIf shows it, and the command asks again before doing it unless -Force.
 
 ## EXAMPLES
 
@@ -73,6 +73,27 @@ DefaultValue: ''
 SupportsWildcards: false
 Aliases:
 - Session
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -Force
+
+Removes every seed without asking again, as a script needs.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
 ParameterSets:
 - Name: (All)
   Position: Named

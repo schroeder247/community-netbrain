@@ -5,7 +5,7 @@ using System.Management.Automation;
 namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
-/// <para type="synopsis">Deletes Event Console events.</para>
+/// <para type="synopsis">Deletes Event Console events (8.0 and later).</para>
 /// <para type="description">Names the events by id, or takes them from Get-NBEvent through the pipeline (together, in one call). When NetBrain deletes only some of the events it says which in a warning.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Remove, "NBEvent", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]

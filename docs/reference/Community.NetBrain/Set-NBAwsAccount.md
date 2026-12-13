@@ -29,7 +29,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-
+Takes the account from Get-NBAwsAccount through the pipeline (its Id). Sends only the keys given: -AccessKeyId alone, -SecretAccessKey alone, or both. The secret access key is a SecureString and is never written.
 
 ## EXAMPLES
 

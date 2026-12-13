@@ -29,7 +29,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-
+Names the table by -Id (pipe it from Get-NBAdtTable) and the column by its name. Every row loses its value in that column; asks for confirmation first.
 
 ## EXAMPLES
 

@@ -60,6 +60,7 @@ internal sealed class ModuleServer : HttpMessageHandler
     private readonly ConcurrentDictionary<string, string> _answers = new(StringComparer.OrdinalIgnoreCase);
     private readonly ConcurrentDictionary<string, string> _replies = new(StringComparer.OrdinalIgnoreCase);
     private readonly ConcurrentDictionary<string, Func<ModuleCall, bool>> _refusals = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ConcurrentDictionary<string, byte> _notServed = new(StringComparer.OrdinalIgnoreCase);
 
     public ConcurrentQueue<ModuleCall> Requests { get; } = new();
 
@@ -69,6 +70,9 @@ internal sealed class ModuleServer : HttpMessageHandler
     public void Reply(string method, string path, string json) => _replies[method + " " + path] = json;
 
     public void Refuse(string method, string path, Func<ModuleCall, bool> when) => _refusals[method + " " + path] = when;
+
+    /// <summary>Answers a call with HTTP 404 and a web server's page, as a release without the endpoint does.</summary>
+    public void NotServed(string method, string path) => _notServed[method + " " + path] = 0;
 
     public IReadOnlyList<ModuleCall> Calls(string method, string path) =>
         [.. Requests.Where(r => r.Method == method && string.Equals(r.Path, path, StringComparison.OrdinalIgnoreCase))];
@@ -87,6 +91,8 @@ internal sealed class ModuleServer : HttpMessageHandler
         ModuleCall call = new(request.Method.Method, path, request.RequestUri.Query, body);
         string key = call.Method + " " + call.Path;
         if (key != "POST /V1/Session") Requests.Enqueue(call);
+        if (_notServed.ContainsKey(key))
+            return new HttpResponseMessage(HttpStatusCode.NotFound) { Content = new StringContent("<html>Not Found</html>", Encoding.UTF8, "text/html"), RequestMessage = request };
         string json = key == "POST /V1/Session"
             ? "{\"token\":\"t-1\",\"statusCode\":790200}"
             : _replies.TryGetValue(key, out string? whole) ? whole

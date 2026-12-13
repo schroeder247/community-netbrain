@@ -91,15 +91,27 @@ public class NetBrainR12TopologyClient : NetBrainTopologyClient
     private async IAsyncEnumerable<NetBrainOneIpEntry> OneIpPagesAsync(NetBrainOneIpQuery query, [EnumeratorCancellation] CancellationToken cancellationToken)
     {
         string? after = null;
+        int? begin = null;
         while (true)
         {
             NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/Topology/OneIPTable")
                 .Query("ip", query.Ip).Query("lan", query.LanSegment).Query("mac", query.Mac).Query("switch_name", query.SwitchName)
-                .Query("dns", query.Dns).Query("source", query.Source).Query("count", query.PageSize).Query("afterId", after);
+                .Query("dns", query.Dns).Query("source", query.Source).Query("count", query.PageSize).Query("afterId", after).Query("beginIndex", begin);
             OneIpEnvelope page = await Transport.SendAsync(request, NetBrainJsonContext.Default.OneIpEnvelope, static reply => reply, cancellationToken).ConfigureAwait(false);
-            foreach (NetBrainOneIpEntry entry in page.Entries ?? []) yield return entry;
-            if (page.Paging is not { HasMore: true, NextAfterId: { Length: > 0 } next } || string.Equals(next, after, StringComparison.Ordinal)) yield break;
-            after = next;
+            List<NetBrainOneIpEntry> entries = page.Entries ?? [];
+            foreach (NetBrainOneIpEntry entry in entries) yield return entry;
+            if (page.Paging is { } paging)
+            {
+                // R12.1 and later page by cursor.
+                if (paging is not { HasMore: true, NextAfterId: { Length: > 0 } next } || string.Equals(next, after, StringComparison.Ordinal)) yield break;
+                after = next;
+            }
+            else
+            {
+                // R12.0 has no cursor and answers no paging block: a full page means more, from the next index.
+                if (entries.Count < query.PageSize) yield break;
+                begin = (begin ?? 0) + entries.Count;
+            }
         }
     }
 }

@@ -77,7 +77,7 @@ public sealed class TafLiteTests
         using MemoryStream file = new();
         await lite.DownloadAsync(result.DownloadTicketId!, file, Ct);
 
-        Assert.Equal("{\"niIdOrPath\":\"Public\\\\ni1\",\"startTime\":\"2024-06-01T00:00:00.000Z\",\"output\":[0]}", fake.Calls("POST", "/V3/CMDB/NI/result").Single().Body);
+        Assert.Equal("{\"niIdOrPath\":\"Public\\\\ni1\",\"startTime\":\"2024-06-01T00:00:00.000Z\",\"output\":[0,1,2,3,4]}", fake.Calls("POST", "/V3/CMDB/NI/result").Single().Body);
         Assert.Equal(zip, file.ToArray());
         Assert.Equal("ZTA2==", Assert.Single(fake.Calls("GET", "/V3/download").Single().QueryValues("dl_ticket")));
     }

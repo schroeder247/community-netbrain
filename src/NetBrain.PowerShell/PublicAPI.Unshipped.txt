@@ -1127,6 +1127,8 @@ Community.NetBrain.PowerShell.Commands.RemoveNBDeviceGroupMemberCommand.Hostname
 Community.NetBrain.PowerShell.Commands.RemoveNBDeviceGroupMemberCommand.Hostname.set -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBDeviceGroupMemberCommand.RemoveNBDeviceGroupMemberCommand() -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBDiscoverySeedCommand
+Community.NetBrain.PowerShell.Commands.RemoveNBDiscoverySeedCommand.Force.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.RemoveNBDiscoverySeedCommand.Force.set -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBDiscoverySeedCommand.ManagementIp.get -> string![]?
 Community.NetBrain.PowerShell.Commands.RemoveNBDiscoverySeedCommand.ManagementIp.set -> void
 Community.NetBrain.PowerShell.Commands.RemoveNBDiscoverySeedCommand.RemoveNBDiscoverySeedCommand() -> void

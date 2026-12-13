@@ -41,6 +41,8 @@ internal sealed class NetBrainRequest
     public NetBrainRequest Route(string name, string value)
     {
         ArgumentException.ThrowIfNullOrEmpty(value);
+        // Escaping leaves dots alone, and a URI resolves "." and ".." away: DELETE .../Columns/.. would reach the table.
+        if (value is "." or "..") throw new ArgumentException("'" + value + "' cannot name anything in NetBrain: it would change which endpoint is called.", nameof(value));
         _route[name] = value;
         return this;
     }

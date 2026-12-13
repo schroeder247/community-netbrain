@@ -408,7 +408,7 @@
     "V8.02/Change Management/Delete Change Management Scheduled Task API.md:26"
    ],
    "impact": "At most one of the three spellings is served; a client has a two-in-three chance of a 404 per operation. Our catalog, which cannot read the wrapped URL lines, records the headings and reports a move in R11.1b that is only a heading edit.",
-   "sdkHandling": "Use `/V1/CMDB/CM/Tasks/ScheduledTask` (heading, URL line and cURL agree for Create, Get and Update); on 404 fall back to `/V1/CM/Tasks/ScheduleTask`. Verify on a live server."
+   "sdkHandling": "Superseded by NB-API-071, which reviewed every page and example: call `/V1/CM/Tasks/ScheduleTask`, as every Python example does, and on HTTP 404 once more at `/V1/CMDB/CM/Tasks/ScheduledTask`."
   },
   {
    "id": "NB-API-018",
@@ -727,7 +727,7 @@
     "R13/Event Console Management/Get Event console.md:23"
    ],
    "impact": "A client cannot ask for global events with confidence.",
-   "sdkHandling": "Expose `eventType` as a raw integer with named constants for 1 (my) and 2 (shared) only, until the global value is verified on a server."
+   "sdkHandling": "Superseded by NB-API-074, whose example comment numbers Global 3: expose Mine (1), Shared (2) and Global (3), and send all three when no scope is given."
   },
   {
    "id": "NB-API-032",
@@ -1957,7 +1957,7 @@
     "R13"
    ],
    "endpoint": "POST /V3/TAF/Lite/{run,result,result/datas}; POST /V3/CMDB/NI/result; GET /V3/download",
-   "summary": "The TAF Lite pages disagree with their examples: Trigger Run Task's table writes `taskID`, the example `taskId`; the status call's table types `status` as a string, the examples answer a number (the first example is not JSON) with a `statusMessage` the table leaves out. Both result calls' examples send an `output` list no table names, and answer a list whose items carry the envelope's status code; one example writes `device` for the table's `deviceName`; the results page's cURL example sends `taskId` for `niResultId`. The Python examples read a `downloadTicketId` no table names, and the Download page's response table and example describe a Network Intent result while the call answers a zip file.",
+   "summary": "The TAF Lite pages disagree with their examples: Trigger Run Task's table writes `taskID`, the example `taskId`; the status call's table types `status` as a string, the examples answer a number (the first example is not JSON) with a `statusMessage` the table leaves out. Both result calls' examples send an `output` list no table names, and answer a list whose items carry the envelope's status code; one example writes `device` for the table's `deviceName`; the results page's cURL example sends `taskId` for `niResultId`. The Python examples read a `downloadTicketId` no table names, and the Download page's response table and example describe a Network Intent result while the call answers a zip file. The run-results page's table numbers raw data 2 and the status codes 1, while the latest-results page, and both pages' example comments, number raw data 1 and the status codes 2; 0 (\"all\") leaves the raw data out.",
    "evidence": [
     "R13/TAF Lite (Triggered Automation Framework Lite)/1 - Trigger Run Task.md:84",
     "R13/TAF Lite (Triggered Automation Framework Lite)/1 - Trigger Run Task.md:92",
@@ -1975,7 +1975,7 @@
     "R13/TAF Lite (Triggered Automation Framework Lite)/6 - Get the Latest Execution Results from NI.md:191"
    ],
    "impact": "A client built from the tables types the status wrongly, misses the parts and download tickets the examples rely on, reads no device name from one example, and expects JSON from a call that answers a file.",
-   "sdkHandling": "Read `status` as a number from either JSON type and the task id case-insensitively; send `output` (every part by default) as the examples do; read the results as a list or one object, leaving the envelope's fields out, and `deviceName` or `device`; surface `downloadTicketId` and stream the download as a file, reading a JSON reply there as NetBrain's refusal."
+   "sdkHandling": "Read `status` as a number from either JSON type and the task id case-insensitively; send `output` (every part by default) as the examples do; read the results as a list or one object, leaving the envelope's fields out, and `deviceName` or `device`; surface `downloadTicketId` and stream the download as a file, reading a JSON reply there as NetBrain's refusal; ask for every part by sending every value, 0 to 4, so the raw data comes whichever numbering a server follows."
   },
   {
    "id": "NB-API-079",

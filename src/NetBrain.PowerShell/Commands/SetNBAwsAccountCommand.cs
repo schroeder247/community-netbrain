@@ -8,6 +8,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Changes an AWS account's access key id, secret access key, or both (R10.0a and later).</para>
+/// <para type="description">Takes the account from Get-NBAwsAccount through the pipeline (its Id). Sends only the keys given: -AccessKeyId alone, -SecretAccessKey alone, or both. The secret access key is a SecureString and is never written.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Set, "NBAwsAccount", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
 [OutputType(typeof(void))]

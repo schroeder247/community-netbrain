@@ -38,24 +38,3 @@ public sealed record NetBrainSchedulePluginTask
     [JsonInclude]
     internal IDictionary<string, JsonElement>? Extra { get; set; }
 }
-
-/// <summary>The plugins a scheduled task runs.</summary>
-public sealed record NetBrainPluginGroup
-{
-    /// <summary>Gets whether they run in parallel (NetBrain's default: no).</summary>
-    public bool? IsParallel { get; init; }
-
-    /// <summary>Gets the plugins.</summary>
-    public IReadOnlyList<NetBrainScheduledPlugin> Plugins { get; init => field = value ?? []; } = [];
-}
-
-/// <summary>A plugin a scheduled task runs.</summary>
-/// <param name="Path">The plugin's full path, with its <c>?domainId=</c> suffix, as NetBrain answers it; NetBrain does not check it.</param>
-public sealed record NetBrainScheduledPlugin(string Path)
-{
-    /// <summary>Gets the input it is given.</summary>
-    public string? Input { get; init; }
-
-    /// <summary>Gets whether this entry is enabled.</summary>
-    public bool? Enabled { get; init; }
-}

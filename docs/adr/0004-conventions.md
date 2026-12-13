@@ -26,3 +26,7 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
   `{ get; init => field = value ?? <default>; } = <default>;`. On .NET 10 the JSON source generator sets every
   init-only property a reply leaves out to null, overwriting its initializer (.NET 11 leaves it alone), so a
   non-nullable `string` or list would otherwise read as null there. `ReplyDefaultTests` holds this on both targets.
+
+- **2026-12-12, to 3 (Logging).** The SDK's event ids run from 1000 to 2999: the file, report and R13 areas took 2000
+  onward once 1000 to 1999 were spoken for. `docs/reference/log-events.md` lists every one, and `LogEventTests` keeps
+  it complete.

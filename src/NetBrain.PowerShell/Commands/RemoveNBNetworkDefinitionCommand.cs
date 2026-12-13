@@ -6,6 +6,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Deletes a Network Definition (R12.3 and later).</para>
+/// <para type="description">Takes definitions from Get-NBNetworkDefinition through the pipeline (their Id); asks for confirmation first.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Remove, "NBNetworkDefinition", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
 [OutputType(typeof(void))]

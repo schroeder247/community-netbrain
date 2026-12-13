@@ -12,7 +12,7 @@ title: Remove-NBEvent
 
 ## SYNOPSIS
 
-Deletes Event Console events.
+Deletes Event Console events (8.0 and later).
 
 ## SYNTAX
 

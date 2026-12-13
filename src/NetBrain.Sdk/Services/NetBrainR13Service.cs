@@ -9,8 +9,8 @@ using Community.NetBrain.Plugins;
 namespace Community.NetBrain.Services;
 
 /// <summary>
-/// The service for R13: R12's, with what R13 added (plugins, the GES assessment library and NetBrain Download, through
-/// <see cref="NetBrainService.SendAsync"/> until they are typed).
+/// The service for R13: R12's, with what R13 added: private plugins and their schedules, the Golden Assessment Library,
+/// NetBrain Download libraries, and benchmark tasks that retrieve built-in live data and run Analysis Plugins.
 /// </summary>
 public class NetBrainR13Service : NetBrainR12Service
 {

@@ -12,7 +12,7 @@ title: Get-NBBenchmarkResult
 
 ## SYNOPSIS
 
-Gets how a benchmark run went, device by device (R10.0a and later).
+Gets how a benchmark run went, device by device (R10.1 and later).
 
 ## SYNTAX
 

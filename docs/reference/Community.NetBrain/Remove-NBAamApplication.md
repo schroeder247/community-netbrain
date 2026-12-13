@@ -29,7 +29,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-
+Takes applications from Get-NBAamApplication through the pipeline (their Id); asks for confirmation first. Remove-NBAamPath deletes paths alone.
 
 ## EXAMPLES
 

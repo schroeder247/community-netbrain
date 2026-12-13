@@ -16,25 +16,3 @@ public sealed record NetBrainItSystemModel(string Name, string Source)
     /// <summary>Gets the categories and their fields.</summary>
     public IReadOnlyList<NetBrainItSystemCategory> Categories { get; init => field = value ?? []; } = [];
 }
-
-/// <summary>A category of an Integrated IT System data model.</summary>
-/// <param name="Name">The category's name.</param>
-public sealed record NetBrainItSystemCategory(string Name)
-{
-    /// <summary>Gets the category's fields.</summary>
-    public IReadOnlyList<NetBrainItSystemField> Fields { get; init => field = value ?? []; } = [];
-}
-
-/// <summary>A field of an Integrated IT System data model category.</summary>
-/// <param name="Name">The field's name in the third-party system.</param>
-/// <param name="Label">The field's name in NetBrain.</param>
-public sealed record NetBrainItSystemField(string Name, string Label)
-{
-    /// <summary>Gets how the field's numbered values read in NetBrain, if they need translating.</summary>
-    public IReadOnlyList<NetBrainItSystemValueMapping> Mappings { get; init => field = value ?? []; } = [];
-}
-
-/// <summary>How one numbered value of an Integrated IT System field reads in NetBrain.</summary>
-/// <param name="Value">The value in the third-party system.</param>
-/// <param name="Label">How NetBrain shows it.</param>
-public sealed record NetBrainItSystemValueMapping(int Value, string Label);

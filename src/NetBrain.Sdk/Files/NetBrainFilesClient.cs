@@ -7,7 +7,8 @@ namespace Community.NetBrain.Files;
 
 /// <summary>
 /// Reads NetBrain's file tree (File Download): folders, maps, dashboards and uploaded files, and downloads files and
-/// folders (R11.1b and later; listing a folder works in every release).
+/// folders (R11.1b and later). Listing a folder works in every release, but releases before R11.1b document only
+/// folders, maps and dashboards: on those, ask for those kinds rather than every kind.
 /// </summary>
 public class NetBrainFilesClient
 {

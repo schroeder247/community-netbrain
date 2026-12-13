@@ -17,9 +17,10 @@ using Community.NetBrain.Users;
 namespace Community.NetBrain.Services;
 
 /// <summary>
-/// The service for R12 to R12.3a: R11's, with what R12 added (OAuth 2.0 and Token User sign-in, the neighbor and
-/// One-IP topology calls in their R12 shape, external authentication from R12.3, AAM, ADT and more through
-/// <see cref="NetBrainService.SendAsync"/>).
+/// The service for R12 to R12.3a: R11's, with what R12 added: OAuth 2.0 and Token User sign-in, the neighbor and
+/// One-IP topology calls, device data tables, external authentication (R12.3), TAF Lite, search, manual ADTs and AAM
+/// (R12.1), Network Definitions and data center operation (R12.3), and its own forms of network settings and Change
+/// Management.
 /// </summary>
 public class NetBrainR12Service : NetBrainR11Service
 {

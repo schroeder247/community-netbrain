@@ -10,7 +10,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - **25 more reviewed defects** in docs/upstream-defects.md (NB-API-034 to NB-API-058: sites, paths, triggers, device
-  attributes, users, roles and external authentication), 2,304 in all.
+  attributes, users, roles and external authentication), 58 in all.
 
 - **Sites** (Site Management): `NetBrainService.Sites` reads the site tree and site devices and makes changes inside a `NetBrainSiteTransaction` that heartbeats while open and is always ended (committed, or discarded on dispose); R11 and later add site properties and dynamic search (`NetBrainR11SitesClient`); cmdlets `Get-NBSite`, `Get-NBSiteDevice`, `New-NBSite`, `Remove-NBSite`, `Add-NBSiteDevice`, `Remove-NBSiteDevice`, `Set-NBSiteDevice`, `Get-NBSiteProperty`, `Set-NBSiteProperty` and `Set-NBSiteDynamicSearch`, each making its changes in one transaction of its own.
 - **Device data**: device, interface and module attributes and their schema definitions, current-baseline device data
@@ -160,8 +160,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   domain's nodes. Reviewed defect NB-API-066 now records that R10's example answers the 8.03 tree and that a tenant's
   "used" nodes are those assigned to its domains.
 
-- **Help for every cmdlet**: `Get-Help` now shows a synopsis, description, parameter text, inputs, outputs, notes
-  and 271 examples for each of the 208 cmdlets, and `Get-Help about_Community.NetBrain` explains connecting, release
+- **Help for every cmdlet**: `Get-Help` now shows a synopsis, description, parameter text, inputs and outputs, notes
+  where they apply, and 271 examples for each of the 208 cmdlets, and `Get-Help about_Community.NetBrain` explains connecting, release
   families, Invoke-NBApi, pipelines and waiting. The help is platyPS Markdown in `docs/reference`, kept in step with
   the doc comments by `tools/update-help.ps1`; `Get-Help -Online` opens a command's page. `HelpTests` checks that every
   example binds to the module's real commands and parameters ([ADR 0007](docs/adr/0007-cmdlet-help.md)).
@@ -188,6 +188,49 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   list call its examples make, not the name its heading adds: 258 endpoints (245 on R13), 129 in every family.
 
 ### Fixed
+
+- **Commands stop their work when a later command ends the pipeline.** `Get-NBDevice | Select-Object -First 3` went
+  on reading pages in the background, and with `-SessionPerCommand` signed in again after signing out; the work is now
+  cancelled and awaited however the pipeline ends.
+- **An empty pipeline is no longer "every device"**: `Get-NBDevice -Filter ... | Start-NBDeviceTune` with no match
+  tuned the whole network unasked, and `Get-NBDeviceSetting` read every device's settings.
+- **Removing seeds**: `RemoveSeedsAsync` sent an empty list as no list, which NetBrain answers by removing every seed;
+  it now needs at least one address, and `RemoveAllSeedsAsync` removes them all on purpose (NB-API-024).
+  `Remove-NBDiscoverySeed` without addresses honours `-WhatIf` and `-Confirm:$false`, and `-Force` skips its question.
+- **Timeouts are `TimeoutException`**, as documented, not Polly's `TimeoutRejectedException`, which the module turned
+  into terminating errors; retry delays and per-attempt timeouts run on the injected `TimeProvider`.
+- **No session is left behind**: a sign-in whose working tenant or domain cannot be applied ends the session it
+  opened (each call opened another); `DisposeAsync` releases the client even when signing out times out or answers
+  garbage; a timed-out heartbeat no longer ends a site transaction's keep-alive; `Disconnect-NBServer` waits at most
+  five seconds per connection; `Remove-Module` signs out its own runspace's connections and forgets them, instead of
+  disposing every runspace's and leaving them listed. `SetWorkingDomainAsync` signs in again once, as every call does.
+- **Paging**: `Devices.GetAsync` asked for one device, below the 10 to 100 every release accepts (page sizes, and
+  `Get-NBDevice -PageSize`, are now 10 to 100); Telnet login usage skipped one device a page (that call takes the last
+  index unchanged); R12.0's One-IP table, which has no cursor, is read by index past its first page.
+- **TAF Lite results include the raw data by default**: "every part" sent 0, which NetBrain defines as everything but
+  the raw data; every part number is sent now (NB-API-078 records the pages' two numberings).
+- **8.x**: a `DeviceType` filter, which 8.x cannot apply, is refused rather than sent; group devices accept a group's
+  full path and send its name, as the 8.x path takes.
+- **Untyped calls**: `SendAsync` and `Invoke-NBApi` reach endpoints only one release of a family documents (R10's
+  `/V2` tenant and licence calls, R12.1's `/V3/AAM/Applications`, R11.1a's `EnableAccount`), which no family allowed;
+  a status code sent as text is read on untyped calls and downloads; a path value of `.` or `..`, which would call
+  another endpoint, is refused.
+- **Refusals**: 795026 (API access control) is `Permission`, 795011 (licence out of range) `Validation`, and an
+  unknown code beside an HTTP error status takes that status's kind.
+- **`Connect-NBServer`** takes `-Tenant` and `-Domain` by name or id, as documented, and refuses `-Domain` without
+  `-Tenant`, which it ignored; `Get-NBNetworkSetting` on R12 and R12.1 lists the Telnet/SSH logins, as R12.3's list of
+  every setting is not there.
+- **JSON bodies** carry dates as ISO 8601 and unsigned numbers as numbers, not in this machine's culture or as text.
+- **Scheduled plugin tasks** need their own id (`SetScheduleTaskAsync`), so a task NetBrain saves despite refusing the
+  call can be found (NB-API-084). The `-WhatIf` text of change schedules shows UTC times.
+- **Documentation**: release notes corrected (Event Console from 8.0, `AccessCode` from R11.1b, `Get-NBBenchmarkResult`
+  from R10.1, external authentication from R12.3), the R12 and R13 service summaries and the README's service table
+  brought up to date, ten commands given descriptions, NB-API-017 and NB-API-031 marked superseded by 071 and 074.
+- **Tooling**: `tools/regenerate-catalog.sh --check` overwrote the generated files before comparing; it now checks in a
+  temporary folder. `tools/refresh-public-api.sh` fails when the build still fails and marks shipped removals.
+  `HelpTests` skipped six PowerShell samples after other code blocks and compared help examples by title only; the
+  README's C# is now the compiled `samples/NetBrain.Samples/Readme.cs`. The about topic keeps wrapped inline code and
+  lists intact. A committed `PublicAPI.Shipped.txt.tmp` is gone, and each public type is in a file of its own.
 
 - **Whole numbers in replies come out as whole numbers in PowerShell.** The module's JSON reader picked `Int64` or
   `Double` with a conditional expression whose type is `Double`, so `Invoke-NBApi` and every cmdlet that writes NetBrain's

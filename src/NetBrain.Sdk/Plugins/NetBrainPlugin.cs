@@ -41,8 +41,3 @@ public sealed record NetBrainPlugin
     [JsonInclude]
     internal IDictionary<string, JsonElement>? Extra { get; set; }
 }
-
-/// <summary>A plugin's source file: a Python script or a companion file.</summary>
-/// <param name="Name">The file's name, such as <c>main.py</c>.</param>
-/// <param name="Content">The file's text; NetBrain stores it as it is, without checking it.</param>
-public sealed record NetBrainPluginFile(string Name, string Content);

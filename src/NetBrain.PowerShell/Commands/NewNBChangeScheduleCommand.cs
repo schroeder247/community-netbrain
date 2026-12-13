@@ -25,7 +25,7 @@ public sealed class NewNBChangeScheduleCommand : NetBrainChangeScheduleCmdlet
     protected override void ProcessRecord()
     {
         NetBrainChangeRunbookKey runbook = Runbook;
-        if (!ShouldProcess(runbook.ToString(), "Schedule for " + ExecutionTime.ToString("u", System.Globalization.CultureInfo.InvariantCulture))) return;
+        if (!ShouldProcess(runbook.ToString(), "Schedule for " + new DateTimeOffset(ExecutionTime).UtcDateTime.ToString("u", System.Globalization.CultureInfo.InvariantCulture))) return;
         DateTimeOffset start = Moment(ExecutionTime), end = Moment(DoNotExecuteAfter);
         NetBrainChangeManagementClient cm = Service.ChangeManagement;
         _ = TryRun(async ct =>

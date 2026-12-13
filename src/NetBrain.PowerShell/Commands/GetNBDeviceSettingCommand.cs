@@ -36,6 +36,12 @@ public sealed class GetNBDeviceSettingCommand : NetBrainServerCmdlet
     /// <inheritdoc/>
     protected override void EndProcessing()
     {
+        // Devices piped from a search that found none are no devices, not every device.
+        if (MyInvocation.ExpectingInput && _hostnames.Count == 0 && ManagementIp is not { Length: > 0 })
+        {
+            base.EndProcessing();
+            return;
+        }
         // Piped devices are asked for together, 100 to a call, as NetBrain takes many names at once.
         NetBrainDeviceSettingsQuery query = new() { Section = Section, Hostnames = _hostnames, ManagementIps = ManagementIp };
         NetBrainSharedDeviceSettingsClient settings = Service.SharedDeviceSettings;

@@ -28,7 +28,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-
+Takes a task's id from the pipeline (pipe Set-NBPluginSchedule's output). Writes the task as NetBrain stores it: its schedule, plugins and enabled state, and LastExecId for Get-NBPluginRun and Get-NBPluginLog.
 
 ## EXAMPLES
 

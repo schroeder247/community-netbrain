@@ -139,7 +139,7 @@ Gets Azure accounts in API Server Manager, all or by endpoint or name (R10.1 and
 
 ### [Get-NBBenchmarkResult](Get-NBBenchmarkResult.md)
 
-Gets how a benchmark run went, device by device (R10.0a and later).
+Gets how a benchmark run went, device by device (R10.1 and later).
 
 ### [Get-NBBenchmarkTaskRun](Get-NBBenchmarkTaskRun.md)
 
@@ -263,7 +263,7 @@ Gets a NetBrain Download library's tasks with their install state and prerequisi
 
 ### [Get-NBEvent](Get-NBEvent.md)
 
-Gets Event Console's events: the alerts Qapps, monitors, benchmarks and triggered diagnoses raise.
+Gets Event Console's events: the alerts Qapps, monitors, benchmarks and triggered diagnoses raise (8.0 and later).
 
 ### [Get-NBExternalAuthentication](Get-NBExternalAuthentication.md)
 
@@ -575,7 +575,7 @@ Takes users' access to a domain away.
 
 ### [Remove-NBEvent](Remove-NBEvent.md)
 
-Deletes Event Console events.
+Deletes Event Console events (8.0 and later).
 
 ### [Remove-NBExternalAuthentication](Remove-NBExternalAuthentication.md)
 
@@ -719,7 +719,7 @@ Changes a domain's name, description or licence.
 
 ### [Set-NBEvent](Set-NBEvent.md)
 
-Acknowledges or closes Event Console events, or both.
+Acknowledges or closes Event Console events, or both (8.0 and later).
 
 ### [Set-NBExternalAuthentication](Set-NBExternalAuthentication.md)
 

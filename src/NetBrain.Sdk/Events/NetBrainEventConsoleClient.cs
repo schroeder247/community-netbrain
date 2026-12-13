@@ -9,7 +9,7 @@ namespace Community.NetBrain.Events;
 
 /// <summary>
 /// Reads, acknowledges, closes and deletes Event Console events (Event Console Management): the alerts Qapps, monitors,
-/// benchmarks and triggered diagnoses raise. Every family takes the same calls.
+/// benchmarks and triggered diagnoses raise (8.0 and later). Every family takes the same calls.
 /// </summary>
 public class NetBrainEventConsoleClient
 {

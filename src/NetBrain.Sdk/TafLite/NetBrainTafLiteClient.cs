@@ -147,7 +147,8 @@ public class NetBrainTafLiteClient
     private static int[] Outputs(IEnumerable<NetBrainIntentOutput>? outputs)
     {
         int[] chosen = [.. (outputs ?? []).Distinct().Select(o => (int)o)];
-        return chosen.Length == 0 ? [(int)NetBrainIntentOutput.All] : chosen;
+        // Every part is every value, as the examples send it: 0 ("all") leaves the raw data out.
+        return chosen.Length == 0 ? [.. Enum.GetValues<NetBrainIntentOutput>().Select(o => (int)o)] : chosen;
     }
 
     private static List<NetBrainIntentResult> Results(JsonElement reply)

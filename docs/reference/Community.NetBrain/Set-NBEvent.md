@@ -12,7 +12,7 @@ title: Set-NBEvent
 
 ## SYNOPSIS
 
-Acknowledges or closes Event Console events, or both.
+Acknowledges or closes Event Console events, or both (8.0 and later).
 
 ## SYNTAX
 

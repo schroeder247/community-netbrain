@@ -34,7 +34,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-
+By -Id, from the pipeline or as the first argument, or by -Name. Writes the application with its devices and their weights.
 
 ## EXAMPLES
 

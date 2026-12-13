@@ -29,6 +29,6 @@ public sealed record NetBrainTafRequest(JsonElement SpecificData)
     /// <summary>Gets the third-party ticket's id, recorded with the raw data.</summary>
     public string? TicketId { get; init; }
 
-    /// <summary>Gets the access code a new incident gets (R11.1 and later); NetBrain makes one up when <see langword="null"/>.</summary>
+    /// <summary>Gets the access code a new incident gets (R11.1b and later); NetBrain makes one up when <see langword="null"/>.</summary>
     public string? AccessCode { get; init; }
 }

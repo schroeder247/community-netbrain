@@ -3865,7 +3865,7 @@ Find-NBExternalGroup NetOps -Type ActiveDirectory -Address dc1.example.com -Cred
       <command:noun>NBAamApplication</command:noun>
     </command:details>
     <maml:description>
-      <maml:para />
+      <maml:para>By -Id, from the pipeline or as the first argument, or by -Name. Writes the application with its devices and their weights.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -4011,7 +4011,7 @@ Get-NBAamApplication -Name Payroll
       <command:noun>NBAamPath</command:noun>
     </command:details>
     <maml:description>
-      <maml:para />
+      <maml:para>By -Id, from the pipeline or as the first argument, or by -Application and -Name together. Writes the path with its source, destination, ports and options.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -5002,7 +5002,7 @@ Get-NBApiEndpoint -Path /V1/CMDB/Topology/Devices/Neighbors -All | Format-List M
       <command:noun>NBApiServer</command:noun>
     </command:details>
     <maml:description>
-      <maml:para />
+      <maml:para>Lists every API server of the current domain with its type, endpoint, user name and front server; its password is never read or written. Set-NBApiServerCredential changes an API server's sign-in, and the AWS and Azure commands manage those accounts.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -5760,7 +5760,7 @@ Get-NBAzureAccount
     <command:details>
       <command:name>Get-NBBenchmarkResult</command:name>
       <maml:description>
-        <maml:para>Gets how a benchmark run went, device by device (R10.0a and later).</maml:para>
+        <maml:para>Gets how a benchmark run went, device by device (R10.1 and later).</maml:para>
       </maml:description>
       <command:verb>Get</command:verb>
       <command:noun>NBBenchmarkResult</command:noun>
@@ -6903,7 +6903,7 @@ Get-NBDataCenterStatus
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>PageSize</maml:name>
         <maml:description>
-          <maml:para>How many devices to ask for per page.</maml:para>
+          <maml:para>How many devices to ask for per page, 10 to 100: the range NetBrain accepts.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
         <dev:type>
@@ -7876,7 +7876,7 @@ Get-NBDeviceData core1 -Command 'show version'
       <command:noun>NBDeviceDataTable</command:noun>
     </command:details>
     <maml:description>
-      <maml:para>Each row's properties are the table's columns. Name the device by -Hostname or -ManagementIp.</maml:para>
+      <maml:para>Each row's properties are the table's columns. Name the device by -Hostname or -ManagementIp; with devices from the pipeline, name the table too (-Table arpTable), as a first unnamed value would be taken for the hostname.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -9664,7 +9664,7 @@ Get-NBDownloadLibrary
       <command:noun>NBDownloadLibraryStatus</command:noun>
     </command:details>
     <maml:description>
-      <maml:para />
+      <maml:para>Takes a library from Get-NBDownloadLibrary through the pipeline (its Id). An install or uninstall is refused while another is running, so check for Idle first; Install-NBDownloadLibrary -Wait follows one to its end.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -9866,7 +9866,7 @@ Get-NBDownloadLibrary 'Golden Config Baseline' | Get-NBDownloadLibraryTask
     <command:details>
       <command:name>Get-NBEvent</command:name>
       <maml:description>
-        <maml:para>Gets Event Console's events: the alerts Qapps, monitors, benchmarks and triggered diagnoses raise.</maml:para>
+        <maml:para>Gets Event Console's events: the alerts Qapps, monitors, benchmarks and triggered diagnoses raise (8.0 and later).</maml:para>
       </maml:description>
       <command:verb>Get</command:verb>
       <command:noun>NBEvent</command:noun>
@@ -11467,7 +11467,7 @@ Get-NBSiteDevice 'My Network/US/HQ' | Get-NBNeighbor
       <command:noun>NBNetworkDefinition</command:noun>
     </command:details>
     <maml:description>
-      <maml:para />
+      <maml:para>Writes every definition with its address range, device type and driver, reading NetBrain's pages to the end.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -12598,7 +12598,7 @@ Start-NBPlugin 'Shared/Plugins/Collect inventory' | Get-NBPluginRun
       <command:noun>NBPluginSchedule</command:noun>
     </command:details>
     <maml:description>
-      <maml:para />
+      <maml:para>Takes a task's id from the pipeline (pipe Set-NBPluginSchedule's output). Writes the task as NetBrain stores it: its schedule, plugins and enabled state, and LastExecId for Get-NBPluginRun and Get-NBPluginLog.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -21722,7 +21722,7 @@ New-NBUser jdoe -Email jdoe@example.com -FirstName John -LastName Doe -Authentic
       <command:noun>NBAamApplication</command:noun>
     </command:details>
     <maml:description>
-      <maml:para />
+      <maml:para>Takes applications from Get-NBAamApplication through the pipeline (their Id); asks for confirmation first. Remove-NBAamPath deletes paths alone.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -22081,7 +22081,7 @@ Remove-NBAamPath -Application Payroll -PathName 'Web to DB', 'Web to cache'
       <command:noun>NBAdtColumn</command:noun>
     </command:details>
     <maml:description>
-      <maml:para />
+      <maml:para>Names the table by -Id (pipe it from Get-NBAdtTable) and the column by its name. Every row loses its value in that column; asks for confirmation first.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -24100,7 +24100,7 @@ Remove-NBDeviceGroupMember $group.Id old-core1
       <command:noun>NBDiscoverySeed</command:noun>
     </command:details>
     <maml:description>
-      <maml:para>With no -ManagementIp, removes every seed; asks for confirmation then.</maml:para>
+      <maml:para>With no -ManagementIp, removes every seed: -WhatIf shows it, and the command asks again before doing it unless -Force.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -24119,6 +24119,13 @@ Remove-NBDeviceGroupMember $group.Id old-core1
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
           <dev:type>
             <maml:name>System.String[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Force</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
@@ -24163,6 +24170,15 @@ Remove-NBDeviceGroupMember $group.Id old-core1
         <command:parameterValue required="true" variableLength="true">Community.NetBrain.PowerShell.NetBrainConnection</command:parameterValue>
         <dev:type>
           <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>Force</maml:name>
+        <maml:description>
+          <maml:para>Removes every seed without asking again, as a script needs.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="1" aliases="Ip, MgmtIp">
@@ -24742,7 +24758,7 @@ Remove-NBDomainUser alice, bob -Domain Lab
     <command:details>
       <command:name>Remove-NBEvent</command:name>
       <maml:description>
-        <maml:para>Deletes Event Console events.</maml:para>
+        <maml:para>Deletes Event Console events (8.0 and later).</maml:para>
       </maml:description>
       <command:verb>Remove</command:verb>
       <command:noun>NBEvent</command:noun>
@@ -25183,7 +25199,7 @@ $result | Remove-NBMap
       <command:noun>NBNetworkDefinition</command:noun>
     </command:details>
     <maml:description>
-      <maml:para />
+      <maml:para>Takes definitions from Get-NBNetworkDefinition through the pipeline (their Id); asks for confirmation first.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -28138,7 +28154,7 @@ Set-NBApiServerCredential 'ServiceNow prod' (Get-Credential svc-netbrain)
       <command:noun>NBAwsAccount</command:noun>
     </command:details>
     <maml:description>
-      <maml:para />
+      <maml:para>Takes the account from Get-NBAwsAccount through the pipeline (its Id). Sends only the keys given: -AccessKeyId alone, -SecretAccessKey alone, or both. The secret access key is a SecureString and is never written.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -32196,7 +32212,7 @@ Set-NBDomainProperty Lab -Tenant 'Initial Tenant' -NewName 'Lab East' -Module @{
     <command:details>
       <command:name>Set-NBEvent</command:name>
       <maml:description>
-        <maml:para>Acknowledges or closes Event Console events, or both.</maml:para>
+        <maml:para>Acknowledges or closes Event Console events, or both (8.0 and later).</maml:para>
       </maml:description>
       <command:verb>Set</command:verb>
       <command:noun>NBEvent</command:noun>
@@ -37677,7 +37693,7 @@ Start-NBChangeTask $task.RunbookId -Wait
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none">
         <maml:name>Hostname</maml:name>
         <maml:description>
-          <maml:para>The devices; every device when left out.</maml:para>
+          <maml:para>The devices; every device when left out and nothing is piped.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
         <dev:type>
@@ -39293,7 +39309,7 @@ Start-NBTopologyBuild Layer3 -Wait
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AccessCode</maml:name>
         <maml:description>
-          <maml:para>The access code a new incident gets (R11.1 and later); NetBrain makes one up when left out.</maml:para>
+          <maml:para>The access code a new incident gets (R11.1b and later); NetBrain makes one up when left out.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
         <dev:type>

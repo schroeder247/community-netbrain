@@ -151,6 +151,8 @@ public class NetBrainPluginsClient
     public virtual Task<NetBrainSchedulePluginTask> SetScheduleTaskAsync(NetBrainSchedulePluginTask task, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(task);
+        // NetBrain may save a task whose call it refuses: only an id the caller chose can find it again.
+        ArgumentException.ThrowIfNullOrWhiteSpace(task.Id, nameof(task));
         ArgumentException.ThrowIfNullOrWhiteSpace(task.Name, nameof(task));
         if (task.Schedule?.Frequency is null || task.Schedule.StartDate is null || task.Schedule.TimeZone is null || task.Schedule.Start is null)
             throw new ArgumentException("A scheduled plugin task needs a schedule built with NetBrainPluginSchedule.Starting.", nameof(task));

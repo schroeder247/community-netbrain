@@ -13,8 +13,9 @@ public sealed partial class LogEventTests
     [Fact]
     public void The_log_events_page_lists_every_event_with_its_level_and_message()
     {
-        Type log = typeof(NetBrainClient).Assembly.GetType("Community.NetBrain.Http.NetBrainLog", throwOnError: true)!;
-        string[] declared = [.. log.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static)
+        // Every type of the SDK, so an event declared outside NetBrainLog is not missed either.
+        string[] declared = [.. typeof(NetBrainClient).Assembly.GetTypes()
+            .SelectMany(t => t.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.DeclaredOnly))
             .Select(m => m.GetCustomAttribute<LoggerMessageAttribute>())
             .OfType<LoggerMessageAttribute>()
             .OrderBy(a => a.EventId)

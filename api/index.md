@@ -1,3 +1,5 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0 -->
 # API reference
 
 The public types of `Community.NetBrain.Sdk`, from each type's and member's doc comments. Start at

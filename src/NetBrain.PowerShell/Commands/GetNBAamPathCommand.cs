@@ -7,6 +7,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Gets an AAM application path, by id or by the application's and path's names (R12.1 and later).</para>
+/// <para type="description">By -Id, from the pipeline or as the first argument, or by -Application and -Name together. Writes the path with its source, destination, ports and options.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBAamPath", DefaultParameterSetName = "ById")]
 [OutputType(typeof(NetBrainAamPath))]

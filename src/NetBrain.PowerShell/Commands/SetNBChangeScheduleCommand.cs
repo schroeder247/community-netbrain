@@ -25,7 +25,7 @@ public sealed class SetNBChangeScheduleCommand : NetBrainChangeScheduleCmdlet
     protected override void ProcessRecord()
     {
         NetBrainChangeRunbookKey runbook = Runbook;
-        if (!ShouldProcess(runbook.ToString(), "Move schedule to " + ExecutionTime.ToString("u", System.Globalization.CultureInfo.InvariantCulture))) return;
+        if (!ShouldProcess(runbook.ToString(), "Move schedule to " + new DateTimeOffset(ExecutionTime).UtcDateTime.ToString("u", System.Globalization.CultureInfo.InvariantCulture))) return;
         DateTimeOffset start = Moment(ExecutionTime), end = Moment(DoNotExecuteAfter);
         NetBrainChangeManagementClient cm = Service.ChangeManagement;
         _ = TryWrite(ct => cm.UpdateScheduleAsync(runbook, start, end, ct), runbook.ToString());

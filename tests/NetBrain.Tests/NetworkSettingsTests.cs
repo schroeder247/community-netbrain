@@ -167,4 +167,23 @@ public sealed class NetworkSettingsTests
         Assert.IsType<NetBrainR11NetworkSettingsClient>((await r11.GetServiceAsync(Ct)).NetworkSettings);
         Assert.IsType<NetBrainR12NetworkSettingsClient>((await r13.GetServiceAsync(Ct)).NetworkSettings);
     }
+
+    [Fact]
+    public async Task A_login_s_usage_is_paged_with_the_index_the_last_page_answered_unchanged()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", Settings + "/TelnetInfo/CheckDeviceCount", call =>
+        {
+            bool first = Index(call) is null;
+            string devices = string.Join(",", Enumerable.Range(first ? 0 : 100, first ? 100 : 1).Select(i => "{\"hostname\":\"r" + i + "\"}"));
+            return FakeNetBrain.Ok("\"alias\":\"nb\",\"deviceCount\":101,\"devices\":[" + devices + "],\"index\":" + (first ? 100 : 101));
+        });
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+        NetBrainR11NetworkSettingsClient settings = (await client.GetServiceAsync<NetBrainR11Service>(Ct)).NetworkSettings;
+
+        NetBrainTelnetLoginUsage usage = await settings.GetTelnetLoginUsageAsync("nb", Ct);
+
+        Assert.Equal(101, usage.Devices.Count);
+        Assert.Equal([null, 100], fake.Calls("GET", Settings + "/TelnetInfo/CheckDeviceCount").Select(Index));
+    }
 }

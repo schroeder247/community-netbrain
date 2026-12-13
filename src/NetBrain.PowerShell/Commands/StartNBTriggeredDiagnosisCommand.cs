@@ -39,7 +39,7 @@ public sealed class StartNBTriggeredDiagnosisCommand : NetBrainTafCmdlet
     [Parameter]
     public string? TicketId { get; set; }
 
-    /// <summary><para type="description">The access code a new incident gets (R11.1 and later); NetBrain makes one up when left out.</para></summary>
+    /// <summary><para type="description">The access code a new incident gets (R11.1b and later); NetBrain makes one up when left out.</para></summary>
     [Parameter]
     public string? AccessCode { get; set; }
 

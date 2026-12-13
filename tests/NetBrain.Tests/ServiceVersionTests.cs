@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Community.NetBrain.Catalog;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Services;
 using Community.NetBrain.Topology;
@@ -92,10 +93,10 @@ public sealed class ServiceVersionTests
     }
 
     [Fact]
-    public async Task Group_devices_are_named_in_the_path_on_8x_and_by_a_path_query_from_R10_1()
+    public async Task Group_devices_are_named_by_the_group_s_name_in_the_path_on_8x_and_by_a_path_query_from_R10_1()
     {
         using FakeNetBrain fake = new();
-        fake.On("GET", "/V1/CMDB/Devices/GroupDevices/Shared Device Groups/Core", _ => FakeNetBrain.Ok("\"devices\":[{\"id\":\"1\",\"hostname\":\"r1\"}]"));
+        fake.On("GET", "/V1/CMDB/Devices/GroupDevices/Core", _ => FakeNetBrain.Ok("\"devices\":[{\"id\":\"1\",\"hostname\":\"r1\"}]"));
         fake.On("GET", "/V1/CMDB/Devices/GroupDevices", _ => FakeNetBrain.Ok("\"devices\":[{\"id\":\"1\",\"hostname\":\"r1\"}]"));
         await using NetBrainClient v8 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         await using NetBrainClient r11 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
@@ -162,5 +163,18 @@ public sealed class ServiceVersionTests
         Assert.Equal(258, NetBrainClient.Catalog.Endpoints.Count);
         Assert.Equal(245, NetBrainClient.Catalog.For(NetBrainServiceVersion.R13).Count());
         Assert.Equal("/V1/CMDB/Discovery/Tasks/{taskId}/Run", NetBrainClient.Catalog.Find(HttpMethod.Post, "/V1/CMDB/Discovery/Tasks/core-scan/Run")?.Path);
+    }
+
+    [Theory]
+    [InlineData("GET", "/V2/System/nodeinfo", NetBrainServiceVersion.V8)]
+    [InlineData("POST", "/V2/CMDB/Tenants", NetBrainServiceVersion.V8)]
+    [InlineData("GET", "/V3/AAM/Applications", NetBrainServiceVersion.R12)]
+    [InlineData("PUT", "/V1/CMDB/NetworkSettings/TelnetInfo/EnableAccount", NetBrainServiceVersion.R11)]
+    public void An_endpoint_one_release_of_a_family_documents_is_available_in_that_family(string method, string path, NetBrainServiceVersion family)
+    {
+        NetBrainEndpoint endpoint = NetBrainClient.Catalog.Find(new HttpMethod(method), path) ?? throw new InvalidOperationException(path + " is not in the catalog.");
+
+        Assert.True(endpoint.IsAvailableIn(family));
+        Assert.False(endpoint.IsAvailableIn(NetBrainServiceVersion.R13));
     }
 }

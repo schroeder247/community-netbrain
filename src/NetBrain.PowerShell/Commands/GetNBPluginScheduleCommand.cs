@@ -7,6 +7,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Gets a scheduled plugin task: the plugins it runs, when, and its last run's id (R13).</para>
+/// <para type="description">Takes a task's id from the pipeline (pipe Set-NBPluginSchedule's output). Writes the task as NetBrain stores it: its schedule, plugins and enabled state, and LastExecId for Get-NBPluginRun and Get-NBPluginLog.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBPluginSchedule")]
 [OutputType(typeof(NetBrainSchedulePluginTask))]

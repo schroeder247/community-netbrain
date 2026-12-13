@@ -1,0 +1,86 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+name: Docs
+
+# The docfx site (docs/adr/0008-documentation-site.md), built strictly on every change to what it reads: a broken link,
+# a missing include or an unresolved cross-reference fails the run. A push to main publishes it to GitHub Pages once
+# the repository variable DEPLOY_PAGES is 'true' (Settings > Pages > Source: GitHub Actions); until then only the build
+# runs.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/NetBrain.Sdk/**'
+      - 'samples/**'
+      - 'docs/**'
+      - 'api/**'
+      - '*.md'
+      - 'docfx.json'
+      - 'toc.yml'
+      - 'Directory.Build.*'
+      - 'Directory.Packages.props'
+      - 'global.json'
+      - '.config/dotnet-tools.json'
+      - '.github/workflows/docs.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/NetBrain.Sdk/**'
+      - 'samples/**'
+      - 'docs/**'
+      - 'api/**'
+      - '*.md'
+      - 'docfx.json'
+      - 'toc.yml'
+      - 'Directory.Build.*'
+      - 'Directory.Packages.props'
+      - 'global.json'
+      - '.config/dotnet-tools.json'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false   # no step pushes, so the token is not kept in .git/config
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+          dotnet-version: 10.0.x
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+      # docfx at the version .config/dotnet-tools.json pins; its metadata step reads the SDK project, which needs a restore.
+      - run: dotnet tool restore
+      - run: dotnet restore src/NetBrain.Sdk/NetBrain.Sdk.csproj
+      - name: Build the site (strict)
+        run: dotnet docfx docfx.json --warningsAsErrors
+      - if: github.event_name != 'pull_request' && vars.DEPLOY_PAGES == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DEPLOY_PAGES == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    # One deployment at a time, and a running one is never cancelled.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

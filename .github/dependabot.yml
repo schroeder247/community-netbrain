@@ -1,0 +1,59 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+#
+# Weekly version updates for the NuGet packages (central versions in Directory.Packages.props, with the lock files) and
+# for the workflows' actions (pinned by commit, the tag in a comment). Packages that move together arrive in one pull
+# request. Moved by hand, never here:
+# - the runtime family (Microsoft.Extensions.DependencyInjection, .Http, .Logging, .Options and their abstractions):
+#   one version per framework through NetBrainRuntimeFamily, which a single bump cannot express; both lines move on
+#   .NET's servicing day;
+# - PowerShell past 7.6: the module ships on the LTS, and 7.7 needs the STS runtime;
+# - the local tools in .config/dotnet-tools.json (docfx, PowerShell), pinned with rollForward false and moved with the
+#   help and the site regenerated.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      dotnet-extensions:
+        patterns:
+          - "Microsoft.Extensions.*"
+      analyzers:
+        patterns:
+          - "Microsoft.CodeAnalysis.*"
+      testing:
+        patterns:
+          - "Microsoft.Testing.*"
+          - "xunit*"
+      powershell:
+        patterns:
+          - "Microsoft.PowerShell.SDK"
+          - "System.Management.Automation"
+    ignore:
+      - dependency-name: "Microsoft.Extensions.DependencyInjection"
+      - dependency-name: "Microsoft.Extensions.DependencyInjection.Abstractions"
+      - dependency-name: "Microsoft.Extensions.Http"
+      - dependency-name: "Microsoft.Extensions.Logging"
+      - dependency-name: "Microsoft.Extensions.Logging.Abstractions"
+      - dependency-name: "Microsoft.Extensions.Options"
+      - dependency-name: "Microsoft.PowerShell.SDK"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "System.Management.Automation"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    commit-message:
+      prefix: "deps"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    # CodeQL refuses to run when its init and analyze steps are on different versions, so both move in one pull request.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
+    commit-message:
+      prefix: "ci"

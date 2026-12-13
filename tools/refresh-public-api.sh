@@ -14,7 +14,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 if [ $# -gt 0 ]; then projects=("$@"); else projects=("$root/src/NetBrain.Sdk/NetBrain.Sdk.csproj" "$root/src/NetBrain.PowerShell/NetBrain.PowerShell.csproj"); fi
 for project in "${projects[@]}"; do
   dir="$(cd "$(dirname "$project")" && pwd)"
-  for pass in 1 2 3 4; do
+  for _ in 1 2 3 4; do
     log="$(mktemp)"
     dotnet build "$project" -nologo -v q >"$log" 2>&1 || true
     if ! grep -qE 'RS001[67]' "$log"; then rm -f "$log"; break; fi
@@ -37,11 +37,11 @@ PY
   done
   log="$(mktemp)"
   if ! dotnet build "$project" -nologo -v q >"$log" 2>&1; then
-    echo "the build of ${dir#$root/} still fails; nothing more to refresh:" >&2
+    echo "the build of ${dir#"$root"/} still fails; nothing more to refresh:" >&2
     grep -E ' error ' "$log" | sed -E 's/ \[.*//' | sort -u | head -20 >&2
     rm -f "$log"
     exit 1
   fi
   rm -f "$log"
-  echo "refreshed ${dir#$root/} ($(grep -vc '^#' "$dir/PublicAPI.Unshipped.txt") entries)"
+  echo "refreshed ${dir#"$root"/} ($(grep -vc '^#' "$dir/PublicAPI.Unshipped.txt") entries)"
 done

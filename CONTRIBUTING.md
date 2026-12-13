@@ -11,6 +11,8 @@ dotnet build NetBrain.slnx -warnaserror
 dotnet format whitespace NetBrain.slnx --verify-no-changes
 dotnet test --solution NetBrain.slnx
 tools/regenerate-catalog.sh --check
+python3 -I tools/update-log-events.py --check
+shellcheck tools/*.sh
 dotnet tool restore
 dotnet pwsh tools/update-help.ps1 -Check
 dotnet docfx docfx.json --warningsAsErrors
@@ -18,6 +20,18 @@ dotnet docfx docfx.json --warningsAsErrors
 
 A change to a public member is followed by `tools/refresh-public-api.sh`, and its `PublicAPI.Unshipped.txt` diff is
 part of the review. A new or renamed cmdlet is followed by `python3 -I tools/update-module-manifest.py`.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs the gates on every pull request to main and every push to it: the build and both test
+suites on Linux (Release, then the format, clean-tree and help checks and a pack, which runs package validation) and
+on Windows (Debug), and, in a job without .NET, shellcheck, the catalog check against NetBrain's pinned docs and the
+log event check. `docs.yml` builds the site strictly when what it reads changes. No job talks to a NetBrain server.
+Two repository variables turn on what needs a setting first: `DEPLOY_PAGES` set to `true` publishes the site from main
+to GitHub Pages (Settings > Pages > Source: GitHub Actions), and `CODE_SCANNING` set to `true` runs CodeQL on the C#
+and the workflows (a private repository needs GitHub Advanced Security). Dependabot proposes NuGet and action updates
+weekly; the runtime family, PowerShell past 7.6 and the local tools move by hand (`.github/dependabot.yml` says why).
+Actions are pinned by commit, with the tag in a comment.
 
 ## Documentation
 

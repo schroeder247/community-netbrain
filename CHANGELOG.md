@@ -173,6 +173,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   sample on the site and in the README is checked against the module by `HelpTests`
   ([ADR 0008](docs/adr/0008-documentation-site.md)).
 
+- **Continuous integration** (`.github/workflows`): every pull request and push to main builds and tests on Linux and
+  Windows and runs the gates in CONTRIBUTING.md, the cmdlet help, catalog, log event and shellcheck checks included;
+  the docfx site is built strictly, and published to GitHub Pages and scanned by CodeQL once the repository variables
+  `DEPLOY_PAGES` and `CODE_SCANNING` turn them on. Dependabot proposes NuGet and action updates weekly.
+
 ### Changed
 
 - **The public API files are listed once**: the analyzer package adds `PublicAPI.Shipped.txt` and

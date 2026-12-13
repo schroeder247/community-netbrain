@@ -1,0 +1,118 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+name: CI
+
+# The gates in CONTRIBUTING.md, on every push to main and every pull request: the build and both test suites on Linux
+# and Windows, then the checks that read the tree (formatting, a clean tree after the build, the cmdlet help, the log
+# event reference, the endpoint catalog against NetBrain's pinned docs, the shell scripts). The docfx site is Docs
+# (docs.yml). No job talks to a NetBrain server: the tests answer from recorded replies.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# A pull request's new commit cancels the run of the one before it; a push to main is never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Least privilege: no job writes to the repository.
+permissions:
+  contents: read
+
+jobs:
+  # The whole solution under -warnaserror, both test projects (the SDK's on net10.0 and net11.0, the module's on
+  # net10.0) and a pack so package validation runs. Linux builds, tests and packs the Release configuration, the one a
+  # release ships, and then checks the cmdlet help against that build; Windows builds and tests Debug, so the module
+  # runs where most of its users are and the Debug-only assertions run too. The checks that only read the tree are the
+  # same on both, so Linux runs them once.
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      # Not named Configuration: MSBuild would read that environment variable as a property in every step.
+      BUILD_CONFIGURATION: ${{ matrix.os == 'ubuntu-latest' && 'Release' || 'Debug' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false   # no step pushes, so the token is not kept in .git/config
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          # The SDK global.json pins (.NET 11), and the newest .NET 10 SDK for the net10.0 runtime the tests also run on.
+          global-json-file: global.json
+          dotnet-version: 10.0.x
+          # The NuGet global-packages folder, keyed by every project's lock file (restore is locked on Actions:
+          # Directory.Build.props).
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+      - run: dotnet restore NetBrain.slnx
+      - run: dotnet build NetBrain.slnx --configuration ${{ env.BUILD_CONFIGURATION }} --no-restore -warnaserror
+      # Whitespace only: the build already fails on every style and analyzer rule (warnings as errors).
+      - if: runner.os == 'Linux'
+        run: dotnet format whitespace NetBrain.slnx --verify-no-changes --no-restore
+      # A build writes nothing into the source tree: after the build and the format check `git status` is empty.
+      - name: The build left the tree clean
+        if: runner.os == 'Linux'
+        run: |
+          if ! git diff --exit-code --stat; then
+            echo "::error::the build or dotnet format changed tracked files (listed above); generated output belongs under obj/ or bin/"
+            exit 1
+          fi
+          untracked="$(git status --porcelain)"
+          if [ -n "$untracked" ]; then
+            echo "$untracked"
+            echo "::error::the build left files in the source tree (listed above); write generated output under obj/ or bin/, or ignore it"
+            exit 1
+          fi
+      - run: >-
+          dotnet test --solution NetBrain.slnx --configuration ${{ env.BUILD_CONFIGURATION }} --no-build
+          --results-directory trx -- --report-trx
+      - name: Upload the test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: test-results-${{ runner.os }}
+          path: trx/
+          if-no-files-found: ignore
+          retention-days: 14
+      # The help check reads the built module, so it runs on the Release build above. `dotnet tool restore` provides
+      # PowerShell 7.6 as `dotnet pwsh` (.config/dotnet-tools.json); platyPS comes from the PowerShell Gallery at the
+      # version CONTRIBUTING.md names.
+      - name: The cmdlet help matches the module
+        if: runner.os == 'Linux'
+        run: |
+          dotnet tool restore
+          dotnet pwsh -NoProfile -Command 'Install-PSResource Microsoft.PowerShell.PlatyPS -Version 1.0.4 -TrustRepository -Quiet'
+          dotnet pwsh -NoProfile -File tools/update-help.ps1 -Configuration Release -Check
+      # Package validation (Directory.Build.targets) runs in the pack; the package is kept for inspection, never published.
+      - if: runner.os == 'Linux'
+        run: dotnet pack NetBrain.slnx --configuration Release --no-build --output artifacts
+      - if: runner.os == 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: packages
+          path: artifacts/
+          retention-days: 14
+
+  # The generated files are what their generators make today. None of these needs .NET: the catalog check fetches
+  # NetBrain's docs at the commits tools/netbrain-sources.lock pins into a git-ignored folder, generates into a
+  # temporary one and compares; nothing is written to the tree and nothing fetched is kept.
+  generated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false   # no step pushes, so the token is not kept in .git/config
+      # ubuntu-latest has shellcheck.
+      - run: shellcheck tools/*.sh
+      - name: The endpoint catalog matches NetBrain's pinned docs
+        run: tools/regenerate-catalog.sh --check
+      - name: The log event reference matches the SDK's [LoggerMessage] declarations
+        run: python3 -I tools/update-log-events.py --check

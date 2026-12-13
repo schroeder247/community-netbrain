@@ -16,7 +16,7 @@ dest="${NETBRAIN_SOURCES:-$root/.netbrain-sources}"
 mkdir -p "$dest"
 
 wanted=" $* "
-grep -v '^#' "$lock" | grep -v '^[[:space:]]*$' | while read -r version family commit; do
+grep -v '^#' "$lock" | grep -v '^[[:space:]]*$' | while read -r version _ commit; do   # _: the family column
   if [ $# -gt 0 ] && [[ "$wanted" != *" $version "* ]]; then continue; fi
   dir="$dest/$version"
   url="https://github.com/NetBrainAPI/NetBrain-REST-API-$version.git"

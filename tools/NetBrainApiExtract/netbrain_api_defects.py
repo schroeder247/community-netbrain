@@ -853,7 +853,7 @@ def check_required_marker(p, f):
         if required and optional:
             f.add(p, 'REQUIRED-MARKER', 'medium', line, '`%s`: marked both required and optional' % short(name, 50))
         if required:
-            first = re.split(r'<br\s*/?>', desc, 1)[0]
+            first = re.split(r'<br\s*/?>', desc, maxsplit=1)[0]
             first = re.sub(r'<[^>]+>', '', first)
             if re.search(r'\boptional\b', first, re.I) and not re.search(r'\b(required|mandatory)\b', first,
                                                                          re.I):

@@ -177,4 +177,59 @@ public sealed class ServiceVersionTests
         Assert.True(endpoint.IsAvailableIn(family));
         Assert.False(endpoint.IsAvailableIn(NetBrainServiceVersion.R13));
     }
+
+    [Theory]
+    [InlineData("8.01", "8.0.1")]
+    [InlineData("V8.03", "8.0.3")]
+    [InlineData("R12.3a", "12.3")]
+    [InlineData("R12.1", "12.1.4")]
+    [InlineData("R10.0a", "10.0")]
+    public void A_documentation_release_and_the_version_a_server_reports_for_it_are_one_release(string release, string reported) =>
+        Assert.Equal(NetBrainProductVersion.ReleaseKey(release), NetBrainProductVersion.ReleaseKey(reported));
+
+    [Theory]
+    [InlineData("12.0.2", "R12")]
+    [InlineData("12.2", "R12.1")]
+    [InlineData("12.3", "R12.3a")]
+    [InlineData("8.0.2", "V8.02")]
+    [InlineData("13.0", "R13")]
+    [InlineData("6.2", null)]
+    public void A_server_s_version_falls_in_the_latest_release_not_newer_than_it(string reported, string? release) =>
+        Assert.Equal(release, new NetBrainProductVersion { ProductVersion = reported }.Release);
+
+    [Fact]
+    public async Task A_call_its_release_added_after_the_server_s_is_refused_with_nothing_sent()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/System/ProductVersion", _ => FakeNetBrain.Ok("\"productVersion\":\"12.0.2\""));
+        fake.On("GET", "/V3/CMDB/ADT/Manual/Tables/{id}", _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().Build();
+        NetBrainR12Service r12 = await client.GetServiceAsync<NetBrainR12Service>(Ct);
+
+        NetBrainApiException refusal = await Assert.ThrowsAsync<NetBrainApiException>(() => r12.Adt.GetTableAsync("t-1", Ct));
+
+        Assert.Equal("R12", r12.Release);
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, refusal.Kind);
+        Assert.Contains("from R12.1", refusal.Message, StringComparison.Ordinal);
+        Assert.Empty(fake.Calls("GET", "/V3/CMDB/ADT/Manual/Tables/t-1"));
+        NetBrainApiException untyped = await Assert.ThrowsAsync<NetBrainApiException>(() => r12.SendAsync(HttpMethod.Get, "/V3/CMDB/ADT/Manual/Tables/t-1", cancellationToken: Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, untyped.Kind);
+    }
+
+    [Theory]
+    [InlineData("12.1.4", true)]
+    [InlineData("12.0.2", false)]
+    public async Task A_call_is_sent_when_the_release_documents_it_or_the_check_is_off(string reported, bool check)
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/System/ProductVersion", _ => FakeNetBrain.Ok("\"productVersion\":\"" + reported + "\""));
+        fake.On("GET", "/V3/CMDB/ADT/Manual/Tables/t-1", _ => FakeNetBrain.Refuse(791006, "No such table."));
+        await using NetBrainClient client = fake.Builder().WithReleaseCheck(check).Build();
+        NetBrainR12Service r12 = await client.GetServiceAsync<NetBrainR12Service>(Ct);
+
+        NetBrainApiException refusal = await Assert.ThrowsAsync<NetBrainApiException>(() => r12.Adt.GetTableAsync("t-1", Ct));
+
+        Assert.Equal(NetBrainApiErrorKind.NotFound, refusal.Kind);
+        Assert.Single(fake.Calls("GET", "/V3/CMDB/ADT/Manual/Tables/t-1"));
+    }
 }

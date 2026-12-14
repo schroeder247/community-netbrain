@@ -122,12 +122,12 @@ HelpMessage: ''
 
 ### -Hostname
 
-Hostnames to match.
+Hostnames to match. A name with wildcards (core*) is matched without regard to case on the devices NetBrain lists for the other parameters, so it reads every device of the domain unless -ManagementIp or -Filter narrows them.
 
 ```yaml
 Type: System.String[]
 DefaultValue: ''
-SupportsWildcards: false
+SupportsWildcards: true
 Aliases:
 - Name
 ParameterSets:

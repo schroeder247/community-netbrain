@@ -15,8 +15,9 @@ namespace Community.NetBrain.PowerShell.Commands;
 [OutputType(typeof(NetBrainDevice))]
 public sealed class GetNBDeviceCommand : NetBrainServerCmdlet
 {
-    /// <summary><para type="description">Hostnames to match.</para></summary>
+    /// <summary><para type="description">Hostnames to match. A name with wildcards (core*) is matched without regard to case on the devices NetBrain lists for the other parameters, so it reads every device of the domain unless -ManagementIp or -Filter narrows them.</para></summary>
     [Parameter(Position = 0, ValueFromPipelineByPropertyName = true)]
+    [SupportsWildcards]
     [Alias("Name")]
     public string[]? Hostname { get; set; }
 
@@ -46,12 +47,25 @@ public sealed class GetNBDeviceCommand : NetBrainServerCmdlet
     protected override void ProcessRecord()
     {
         NetBrainDeviceQuery query = new NetBrainDeviceQuery().WithPageSize(PageSize);
+        // NetBrain matches hostnames exactly; patterns are matched here, on what NetBrain lists for everything else.
+        WildcardPattern[] patterns = [.. (Hostname ?? []).Where(WildcardPattern.ContainsWildcardCharacters).Select(n => new WildcardPattern(n, WildcardOptions.IgnoreCase))];
+        if (patterns.Length > 0)
+        {
+            HashSet<string> literal = new((Hostname ?? []).Where(n => !WildcardPattern.ContainsWildcardCharacters(n)), StringComparer.OrdinalIgnoreCase);
+            Func<NetBrainDevice, bool> keep = d => literal.Contains(d.Hostname) || patterns.Any(p => p.IsMatch(d.Hostname));
+            _ = TryStream(ct => Service.Devices.EnumerateAsync(Narrowed(query), ct), Server, keep);
+            return;
+        }
         if (Hostname is { Length: > 0 }) query = query.WithHostname(Hostname);
+        _ = TryStream(ct => Service.Devices.EnumerateAsync(Narrowed(query), ct), Server);
+    }
+
+    private NetBrainDeviceQuery Narrowed(NetBrainDeviceQuery query)
+    {
         if (ManagementIp is { Length: > 0 }) query = query.WithManagementIp(ManagementIp);
         foreach (DictionaryEntry entry in Filter ?? [])
             query = query.WithAttribute(Convert.ToString(entry.Key, CultureInfo.InvariantCulture)!, Convert.ToString(entry.Value, CultureInfo.InvariantCulture) ?? string.Empty);
         if (AllAttributes || Filter is { Count: > 0 }) query = query.WithAllAttributes();
-        if (IgnoreCase) query = query.IgnoringCase();
-        _ = TryStream(ct => Service.Devices.EnumerateAsync(query, ct), Server);
+        return IgnoreCase ? query.IgnoringCase() : query;
     }
 }

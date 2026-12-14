@@ -16,6 +16,7 @@ public sealed class GetNBDiscoveryTaskCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The task name; wildcards allowed.</para></summary>
     [Parameter(Position = 0)]
     [SupportsWildcards]
+    [ArgumentCompleter(typeof(NetBrainDiscoveryTaskCompleter))]
     public string? Name { get; set; }
 
     /// <inheritdoc/>

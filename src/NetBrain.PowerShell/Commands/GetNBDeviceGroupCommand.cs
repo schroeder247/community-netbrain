@@ -16,6 +16,7 @@ public sealed class GetNBDeviceGroupCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The group's path; wildcards allowed.</para></summary>
     [Parameter(Position = 0)]
     [SupportsWildcards]
+    [ArgumentCompleter(typeof(NetBrainDeviceGroupCompleter))]
     public string? Name { get; set; }
 
     /// <inheritdoc/>

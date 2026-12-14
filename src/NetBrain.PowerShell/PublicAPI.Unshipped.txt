@@ -2038,3 +2038,15 @@ Community.NetBrain.PowerShell.NetBrainTafLiteCmdlet
 override Community.NetBrain.PowerShell.NetBrainConnection.ToString() -> string!
 override Community.NetBrain.PowerShell.NetBrainConnectionTransformationAttribute.Transform(System.Management.Automation.EngineIntrinsics! engineIntrinsics, object? inputData) -> object?
 override Community.NetBrain.PowerShell.NetBrainRecordTransformationAttribute.Transform(System.Management.Automation.EngineIntrinsics! engineIntrinsics, object? inputData) -> object?
+Community.NetBrain.PowerShell.NetBrainTenantCompleter
+Community.NetBrain.PowerShell.NetBrainTenantCompleter.NetBrainTenantCompleter() -> void
+Community.NetBrain.PowerShell.NetBrainDomainCompleter
+Community.NetBrain.PowerShell.NetBrainDomainCompleter.NetBrainDomainCompleter() -> void
+Community.NetBrain.PowerShell.NetBrainNameCompleter
+Community.NetBrain.PowerShell.NetBrainDeviceGroupCompleter
+Community.NetBrain.PowerShell.NetBrainDeviceGroupCompleter.NetBrainDeviceGroupCompleter() -> void
+Community.NetBrain.PowerShell.NetBrainDiscoveryTaskCompleter
+Community.NetBrain.PowerShell.NetBrainDiscoveryTaskCompleter.NetBrainDiscoveryTaskCompleter() -> void
+Community.NetBrain.PowerShell.NetBrainRoleCompleter
+Community.NetBrain.PowerShell.NetBrainRoleCompleter.NetBrainRoleCompleter() -> void
+Community.NetBrain.PowerShell.NetBrainNameCompleter.CompleteArgument(string! commandName, string! parameterName, string! wordToComplete, System.Management.Automation.Language.CommandAst! commandAst, System.Collections.IDictionary! fakeBoundParameters) -> System.Collections.Generic.IEnumerable<System.Management.Automation.CompletionResult!>!

@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Collections;
 using System.Management.Automation;
 using Community.NetBrain.Devices;
 using Xunit;
@@ -8,7 +9,7 @@ using SmaPowerShell = System.Management.Automation.PowerShell;
 
 namespace Community.NetBrain.PowerShell.Tests;
 
-/// <summary>PowerShell idioms: names with wildcards, matched without regard to case, and rows piped from Import-Csv.</summary>
+/// <summary>PowerShell idioms: names with wildcards, rows piped from Import-Csv, and Tab completing what NetBrain names.</summary>
 public sealed class PipelineIdiomTests
 {
     [Fact]
@@ -57,5 +58,27 @@ public sealed class PipelineIdiomTests
         Assert.Equal(2, created.Count);
         Assert.Contains("\"alice@example.com\"", created[0].Body, StringComparison.Ordinal);
         Assert.Contains("\"NetOps\"", created[1].Body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Tab_completes_tenant_names_once_a_minute_and_domains_of_the_tenant_typed()
+    {
+        using ModuleServer server = new();
+        server.Answer("GET", "/V1/CMDB/Tenants", "\"tenants\":[{\"tenantId\":\"t-1\",\"tenantName\":\"Initial Tenant\"},{\"tenantId\":\"t-2\",\"tenantName\":\"Prod\"}]");
+        server.Answer("GET", "/V1/CMDB/Domains", "\"domains\":[{\"domainId\":\"d-1\",\"domainName\":\"Production\",\"tenantId\":\"t-2\"}]");
+        await using NetBrainClient client = Client(server, NetBrainServiceVersion.R13);
+        Hashtable bound = new() { ["Connection"] = await ConnectAsync(client) };
+
+        string[] tenants = [.. new NetBrainTenantCompleter().CompleteArgument("Set-NBTenant", "Tenant", "", null!, bound).Select(c => c.CompletionText)];
+        int asked = server.Calls("GET", "/V1/CMDB/Tenants").Count;
+        string[] again = [.. new NetBrainTenantCompleter().CompleteArgument("Set-NBTenant", "Tenant", "p", null!, bound).Select(c => c.CompletionText)];
+        bound["Tenant"] = "Prod";
+        string[] domains = [.. new NetBrainDomainCompleter().CompleteArgument("Remove-NBDomain", "Domain", "Pro", null!, bound).Select(c => c.CompletionText)];
+
+        Assert.Equal(["'Initial Tenant'", "Prod"], tenants);
+        Assert.Equal(["Prod"], again);
+        Assert.Equal(asked + 1, server.Calls("GET", "/V1/CMDB/Tenants").Count); // the second Tab was answered from the cache; the domains' tenant lookup asked once
+        Assert.Equal(["Production"], domains);
+        Assert.Contains("tenantId=t-2", Assert.Single(server.Calls("GET", "/V1/CMDB/Domains")).Query, StringComparison.Ordinal);
     }
 }

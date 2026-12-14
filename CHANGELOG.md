@@ -180,6 +180,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Tab completes what NetBrain names**: tenants, domains (of the `-Tenant` typed), device groups, discovery tasks and
+  roles complete on the 39 parameters that take them, from the connected server, kept for a minute per connection.
+  A connection made with `-SessionPerCommand` is never asked, and a server that does not answer within five seconds
+  offers nothing rather than an error.
+
 - **`Import-Csv | New-NB…`**: `New-NBUser`, `New-NBRole`, `New-NBTenant` and `New-NBDeviceGroup` take their plain
   parameters from the pipeline by property name, so a CSV with a row per user, role, tenant or group creates them all.
   Passwords and other secrets are never taken from the pipeline.

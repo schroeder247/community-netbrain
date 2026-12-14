@@ -23,10 +23,12 @@ public sealed class AddNBDomainUserCommand : NetBrainServerCmdlet
 
     /// <summary><para type="description">The domain, by name or id; the working domain when left out.</para></summary>
     [Parameter]
+    [ArgumentCompleter(typeof(NetBrainDomainCompleter))]
     public string? Domain { get; set; }
 
     /// <summary><para type="description">The domain's tenant, by name or id, when a domain name is in more than one.</para></summary>
     [Parameter]
+    [ArgumentCompleter(typeof(NetBrainTenantCompleter))]
     public string? Tenant { get; set; }
 
     /// <inheritdoc/>

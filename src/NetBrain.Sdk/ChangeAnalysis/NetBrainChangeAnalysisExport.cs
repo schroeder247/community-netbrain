@@ -3,10 +3,14 @@
 namespace Community.NetBrain.ChangeAnalysis;
 
 /// <summary>What a Change Analysis report covers: a time span, data types and devices.</summary>
-/// <param name="Start">The report's start.</param>
-/// <param name="End">The report's end.</param>
-public sealed record NetBrainChangeAnalysisExport(DateTimeOffset Start, DateTimeOffset End)
+public sealed record NetBrainChangeAnalysisExport
 {
+    /// <summary>Gets the report's start.</summary>
+    public required DateTimeOffset Start { get; init; }
+
+    /// <summary>Gets the report's end.</summary>
+    public required DateTimeOffset End { get; init; }
+
     /// <summary>Gets the data types, such as <see cref="NetBrainChangeAnalysisDataTypes.Configuration"/>; at least one.</summary>
     public IReadOnlyList<string> DataTypes { get; init => field = value ?? []; } = [];
 

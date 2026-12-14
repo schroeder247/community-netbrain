@@ -34,12 +34,15 @@ public abstract class NetBrainAdtCmdlet : NetBrainServerCmdlet
         if (plain is not IDictionary table)
         {
             string name = Text(plain);
-            return new(name, name, "String");
+            return new() { ColumnName = name, DisplayName = name, DataType = "String" };
         }
         string columnName = Text(Entry(table, "ColumnName") ?? Entry(table, "Name") ?? throw new PSArgumentException("A column's hashtable needs a ColumnName."));
         object? candidates = Unwrap(Entry(table, "CandidateValue") ?? Entry(table, "CandidateValues"));
-        return new(columnName, Entry(table, "DisplayName") is { } display ? Text(display) : columnName, Entry(table, "DataType") is { } type ? Text(type) : "String")
+        return new()
         {
+            ColumnName = columnName,
+            DisplayName = Entry(table, "DisplayName") is { } display ? Text(display) : columnName,
+            DataType = Entry(table, "DataType") is { } type ? Text(type) : "String",
             Description = Entry(table, "Description") is { } description ? Text(description) : null,
             CandidateValues = candidates switch
             {

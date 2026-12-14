@@ -3,11 +3,17 @@
 namespace Community.NetBrain.ChangeManagement;
 
 /// <summary>Represents a ticket of another vendor's ticketing system (such as a ServiceNow change) and the Change Management runbook it goes with.</summary>
-/// <param name="RunbookId">The Change Management runbook's id.</param>
-/// <param name="TicketId">The ticket's id in its system.</param>
-/// <param name="Vendor">The ticketing system's vendor, such as <c>serviceNow</c>.</param>
-public sealed record NetBrainChangeTicket(string RunbookId, string TicketId, string Vendor)
+public sealed record NetBrainChangeTicket
 {
+    /// <summary>Gets the Change Management runbook's id.</summary>
+    public required string RunbookId { get; init; }
+
+    /// <summary>Gets the ticket's id in its system.</summary>
+    public required string TicketId { get; init; }
+
+    /// <summary>Gets the ticketing system's vendor, such as <c>serviceNow</c>.</summary>
+    public required string Vendor { get; init; }
+
     /// <summary>Gets the ticket's name or number in its system, such as <c>CHG0030015</c>.</summary>
     public string? TicketName { get; init; }
 

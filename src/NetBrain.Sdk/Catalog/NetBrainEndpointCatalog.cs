@@ -53,7 +53,7 @@ public sealed class NetBrainEndpointCatalog
         int bestParameters = int.MaxValue;
         foreach (NetBrainEndpoint endpoint in Endpoints)
         {
-            if (!string.Equals(endpoint.Method, method.Method, StringComparison.OrdinalIgnoreCase)) continue;
+            if (!string.Equals(endpoint.Method.Method, method.Method, StringComparison.OrdinalIgnoreCase)) continue;
             string[] template = Segments(endpoint.Path);
             if (template.Length != segments.Length) continue;
             int parameters = 0;
@@ -80,13 +80,15 @@ public sealed class NetBrainEndpointCatalog
             ?? throw new InvalidOperationException("The endpoint catalog is not embedded in this build of the SDK.");
         CatalogWire wire = JsonSerializer.Deserialize(stream, NetBrainJsonContext.Default.CatalogWire)
             ?? throw new InvalidDataException("The embedded endpoint catalog is empty.");
-        List<NetBrainEndpoint> endpoints = [.. (wire.Endpoints ?? []).Select(e => new NetBrainEndpoint(
-            e.Method,
-            e.Path,
-            e.Area,
-            e.Name,
-            [.. (e.Families ?? []).Select(Enum.Parse<NetBrainServiceVersion>)],
-            e.Versions ?? []))];
+        List<NetBrainEndpoint> endpoints = [.. (wire.Endpoints ?? []).Select(e => new NetBrainEndpoint
+        {
+            Method = HttpMethod.Parse(e.Method),
+            Path = e.Path,
+            Area = e.Area,
+            Name = e.Name,
+            ServiceVersions = [.. (e.Families ?? []).Select(Enum.Parse<NetBrainServiceVersion>)],
+            DocVersions = e.Versions ?? [],
+        })];
         return new NetBrainEndpointCatalog(wire.DocVersions ?? [], endpoints);
     }
 }

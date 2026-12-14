@@ -3,6 +3,11 @@
 namespace Community.NetBrain.TafLite;
 
 /// <summary>A Network Intent result's CSV table.</summary>
-/// <param name="FileName">The table's file name.</param>
-/// <param name="Csv">The table, as CSV text.</param>
-public sealed record NetBrainIntentCsv(string? FileName, string? Csv);
+public sealed record NetBrainIntentCsv
+{
+    /// <summary>Gets the table's file name.</summary>
+    public string? FileName { get; init; }
+
+    /// <summary>Gets the table, as CSV text.</summary>
+    public string? Csv { get; init; }
+}

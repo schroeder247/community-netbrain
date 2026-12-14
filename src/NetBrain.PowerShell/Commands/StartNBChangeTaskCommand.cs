@@ -8,7 +8,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Runs a Change Management task now (R12.3 and later).</para>
-/// <para type="description">Writes the execution's id, for Get-NBChangeTaskExecution; with -Wait, follows it and writes its last state once it finishes or stops. -TimeToLiveMinutes bounds the execution on the server (a day when left out).</para>
+/// <para type="description">Writes the execution's id, for Get-NBChangeTaskExecution; with -Wait, follows it and writes its last state once it finishes or stops. -TimeToLive bounds the execution on the server (a day when left out): 90m, 2h, 01:30:00, or a number of minutes.</para>
 /// </summary>
 [Cmdlet(VerbsLifecycle.Start, "NBChangeTask", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
 [OutputType(typeof(string), typeof(NetBrainChangeExecution))]
@@ -18,10 +18,11 @@ public sealed class StartNBChangeTaskCommand : NetBrainServerCmdlet
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     public string RunbookId { get; set; } = string.Empty;
 
-    /// <summary><para type="description">Minutes the execution may take on the server, more than one.</para></summary>
+    /// <summary><para type="description">How long the execution may take on the server, more than a minute: 90m, 2h, 01:30:00, or a number of minutes.</para></summary>
     [Parameter]
-    [ValidateRange(2, int.MaxValue)]
-    public int? TimeToLiveMinutes { get; set; }
+    [Alias("TimeToLiveMinutes")]
+    [NetBrainDurationTransformation(60)]
+    public TimeSpan? TimeToLive { get; set; }
 
     /// <summary><para type="description">Waits for the execution to finish or stop and writes its last state.</para></summary>
     [Parameter]
@@ -40,10 +41,15 @@ public sealed class StartNBChangeTaskCommand : NetBrainServerCmdlet
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
+        TimeSpan? ttl = TimeToLive;
+        if (ttl is { } span && span <= TimeSpan.FromMinutes(1))
+        {
+            WriteError(new ErrorRecord(new PSArgumentOutOfRangeException(nameof(TimeToLive), span, "NetBrain takes a time to live of more than one minute."), "TimeToLiveTooShort", ErrorCategory.InvalidArgument, span));
+            return;
+        }
         if (!ShouldProcess(RunbookId, "Run Change Management task")) return;
         if (Require<NetBrainR12Service>("Start-NBChangeTask") is not { } r12) return;
         string runbookId = RunbookId;
-        TimeSpan? ttl = TimeToLiveMinutes is { } minutes ? TimeSpan.FromMinutes(minutes) : null;
         NetBrainR12ChangeManagementClient cm = r12.ChangeManagement;
         if (Wait)
         {

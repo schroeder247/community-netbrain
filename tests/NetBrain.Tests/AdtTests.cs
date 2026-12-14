@@ -26,10 +26,12 @@ public sealed class AdtTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainAdtClient adt = await AdtAsync(client);
 
-        NetBrainAdtTable created = await adt.CreateTableAsync(new("New ADT Test", "/Shared Tables")
+        NetBrainAdtTable created = await adt.CreateTableAsync(new()
         {
+            Name = "New ADT Test",
+            Location = "/Shared Tables",
             Description = "test",
-            Columns = [new("column1", "Column1", "String") { CandidateValues = ["value1", "value2"] }],
+            Columns = [new() { ColumnName = "column1", DisplayName = "Column1", DataType = "String", CandidateValues = ["value1", "value2"] }],
         }, Ct);
         NetBrainAdtTable byId = await adt.GetTableAsync("8c90", Ct);
         await adt.GetTableByPathAsync("Shared Tables/New ADT Test", Ct);
@@ -39,7 +41,7 @@ public sealed class AdtTests
         Assert.Equal(("8c90", "Shared Tables/New ADT Test", "Column1"), (created.Id, created.Location, created.Columns.Single().DisplayName));
         Assert.Equal("a", byId.Rows.Single().GetProperty("column1").GetString());
         Assert.Equal("Shared Tables/New ADT Test", Assert.Single(fake.Calls("GET", Tables).Single().QueryValues("path")));
-        await Assert.ThrowsAsync<ArgumentException>(() => adt.CreateTableAsync(new("x", "/Shared Tables"), Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => adt.CreateTableAsync(new() { Name = "x", Location = "/Shared Tables" }, Ct));
     }
 
     [Fact]
@@ -76,7 +78,7 @@ public sealed class AdtTests
         NetBrainAdtClient adt = await AdtAsync(client);
         NetBrainAdtLock settings = new() { Password = "s3cret-lock", Annotation = "freeze" };
 
-        int columns = await adt.AddColumnsAsync("t-1", [new("ABC1", "ABC1", "Int")], Ct);
+        int columns = await adt.AddColumnsAsync("t-1", [new() { ColumnName = "ABC1", DisplayName = "ABC1", DataType = "Int" }], Ct);
         await adt.DeleteColumnAsync("t-1", "ABC 1", Ct);
         await adt.LockAsync("t-1", settings, Ct);
         await adt.LockAsync("t-1", new NetBrainAdtLock(), Ct);
@@ -91,5 +93,70 @@ public sealed class AdtTests
         Assert.DoesNotContain("s3cret", settings.ToString(), StringComparison.Ordinal);
         Assert.Single(fake.Calls("DELETE", Tables + "/t-1/Columns/ABC 1"));
         Assert.Single(fake.Calls("DELETE", Tables + "/t-1"));
+    }
+
+    [Fact]
+    public async Task A_table_handle_makes_no_call_until_asked_and_then_sends_its_id_to_each_call()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", Tables + "/t-1", _ => FakeNetBrain.Ok(TableInfo));
+        fake.On("POST", Tables + "/t-1/Rows", _ => FakeNetBrain.Ok("\"count\":1"));
+        fake.On("PUT", Tables + "/t-1/Rows", _ => FakeNetBrain.Ok("\"result\":\"Update\",\"count\":1"));
+        fake.On("DELETE", Tables + "/t-1/Rows", _ => FakeNetBrain.Ok("\"count\":1"));
+        fake.On("POST", Tables + "/t-1/Columns", _ => FakeNetBrain.Ok("\"count\":1"));
+        fake.On("DELETE", Tables + "/t-1/Columns/c2", _ => FakeNetBrain.Ok());
+        fake.On("PUT", Tables + "/t-1/LockSettings", _ => FakeNetBrain.Ok());
+        fake.On("PUT", Tables + "/t-1/unLock", _ => FakeNetBrain.Ok());
+        fake.On("DELETE", Tables + "/t-1", _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainAdtClient adt = await AdtAsync(client);
+        int before = fake.Requests.Count;
+
+        NetBrainAdtTableClient table = adt["t-1"];
+
+        Assert.Equal(before, fake.Requests.Count);
+        Assert.Equal("t-1", table.ToString());
+        Assert.Throws<ArgumentException>(() => adt[" "]);
+        Assert.Equal("8c90", (await table.GetAsync(Ct)).Id);
+        Assert.Equal("8c90", (await table.FindAsync(Ct))?.Id);
+        Assert.Equal(1, await table.AddRowsAsync([new Dictionary<string, object?> { ["column1"] = "b" }], Ct));
+        Assert.Equal(NetBrainAdtUpdateOutcome.Updated, (await table.UpdateRowsAsync(new Dictionary<string, object?> { ["column1"] = "b" }, new Dictionary<string, object?> { ["column1"] = "c" }, cancellationToken: Ct)).Outcome);
+        Assert.Equal(1, await table.DeleteRowsAsync(new Dictionary<string, object?> { ["column1"] = "c" }, Ct));
+        Assert.Equal(1, await table.AddColumnsAsync([new() { ColumnName = "c2", DisplayName = "C2", DataType = "Int" }], Ct));
+        await table.DeleteColumnAsync("c2", Ct);
+        await table.LockAsync(new NetBrainAdtLock(), Ct);
+        await table.UnlockAsync(cancellationToken: Ct);
+        await table.DeleteAsync(Ct);
+        Assert.Equal(11, fake.Requests.Count - before);
+    }
+
+    [Fact]
+    public async Task A_table_NetBrain_has_not_is_null_to_Find_and_an_error_to_Get()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", Tables + "/ghost", _ => FakeNetBrain.Ok());
+        fake.On("GET", Tables, _ => FakeNetBrain.Refuse(791006, "ADT does not exist."));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainAdtClient adt = await AdtAsync(client);
+
+        Assert.Null(await adt["ghost"].FindAsync(Ct));
+        NetBrainNotFoundException missing = await Assert.ThrowsAsync<NetBrainNotFoundException>(() => adt.GetTableAsync("ghost", Ct));
+        Assert.Contains("ghost", missing.Message, StringComparison.Ordinal);
+        Assert.Null(await adt.FindTableByPathAsync("Shared Tables/Ghost", Ct));
+        NetBrainApiException refused = await Assert.ThrowsAsync<NetBrainApiException>(() => adt.GetTableByPathAsync("Shared Tables/Ghost", Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotFound, refused.Kind);
+    }
+
+    [Fact]
+    public async Task A_column_without_its_name_display_name_or_data_type_is_refused_before_sending()
+    {
+        using FakeNetBrain fake = new();
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainAdtClient adt = await AdtAsync(client);
+        int before = fake.Requests.Count;
+
+        await Assert.ThrowsAsync<ArgumentException>(() => adt.AddColumnsAsync("t-1", [new() { ColumnName = "c1", DisplayName = "C1" }], Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => adt.CreateTableAsync(new() { Name = "x", Location = "/Shared Tables", Columns = [new() { DataType = "String" }] }, Ct));
+        Assert.Equal(before, fake.Requests.Count);
     }
 }

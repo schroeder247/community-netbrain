@@ -6,8 +6,8 @@ using System.Text.Json.Serialization;
 namespace Community.NetBrain.ChangeManagement;
 
 /// <summary>
-/// Represents a Change Management runbook's scheduled task. Its times are kept as NetBrain writes them: its examples
-/// take ISO 8601 UTC and answer <c>2020/01/15</c>.
+/// Represents a Change Management runbook's scheduled task. Its times are read in any form NetBrain's examples answer,
+/// ISO 8601 or <c>2020/01/15</c>; one without a zone is UTC.
 /// </summary>
 public sealed record NetBrainChangeSchedule
 {
@@ -26,13 +26,13 @@ public sealed record NetBrainChangeSchedule
     [JsonPropertyName("scheduled_task_status")]
     public string? ScheduledTaskStatus { get; init; }
 
-    /// <summary>Gets when it starts, as NetBrain writes it.</summary>
+    /// <summary>Gets when it starts, or <see langword="null"/> when NetBrain sent none or not a time.</summary>
     [JsonPropertyName("execution_time")]
-    public string? ExecutionTime { get; init; }
+    public DateTimeOffset? ExecutionTime { get; init; }
 
-    /// <summary>Gets after when it may no longer start, as NetBrain writes it.</summary>
+    /// <summary>Gets after when it may no longer start, or <see langword="null"/> when NetBrain sent none or not a time.</summary>
     [JsonPropertyName("do_not_execute_after")]
-    public string? DoNotExecuteAfter { get; init; }
+    public DateTimeOffset? DoNotExecuteAfter { get; init; }
 
     /// <summary>Gets the status, as NetBrain words it.</summary>
     public string? Status { get; init; }

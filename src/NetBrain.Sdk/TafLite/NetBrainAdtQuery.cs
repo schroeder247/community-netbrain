@@ -7,10 +7,14 @@ namespace Community.NetBrain.TafLite;
 /// <summary>
 /// Which rows and columns of a TAF Lite ADT view to read. The pass key is a credential: <see cref="ToString"/> leaves it out.
 /// </summary>
-/// <param name="Endpoint">The endpoint NetBrain made when the ADT view was added to TAF Lite.</param>
-/// <param name="PassKey">The key that opens the ADT view.</param>
-public sealed record NetBrainAdtQuery(string Endpoint, string PassKey)
+public sealed record NetBrainAdtQuery
 {
+    /// <summary>Gets the endpoint NetBrain made when the ADT view was added to TAF Lite.</summary>
+    public required string Endpoint { get; init; }
+
+    /// <summary>Gets the key that opens the ADT view.</summary>
+    public required string PassKey { get; init; }
+
     /// <summary>Gets the devices whose rows to read, matched against the ADT's device column; every row when empty.</summary>
     public IReadOnlyList<string> FilterDevices { get; init => field = value ?? []; } = [];
 

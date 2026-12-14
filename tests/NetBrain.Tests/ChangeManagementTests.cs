@@ -27,7 +27,13 @@ public sealed class ChangeManagementTests
         fake.On("POST", "/V1/CM/Approval/State", _ => FakeNetBrain.Ok("\"runbookUrl\":\"http://nb.example/map.html?t=1&rba=r-1\""));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainChangeManagementClient cm = (await client.GetServiceAsync(Ct)).ChangeManagement;
-        NetBrainChangeTicket ticket = new("r-1", "00008", "serviceNow") { TicketUrl = new Uri("https://dev.service-now.com/nav_to.do?uri=%2Fincident.do") };
+        NetBrainChangeTicket ticket = new()
+        {
+            RunbookId = "r-1",
+            TicketId = "00008",
+            Vendor = "serviceNow",
+            TicketUrl = new Uri("https://dev.service-now.com/nav_to.do?uri=%2Fincident.do"),
+        };
 
         Uri? bound = await cm.BindTicketAsync(ticket, Ct);
         Uri? approved = await cm.SetApprovalStateAsync(ticket, NetBrainChangeApprovalState.Approved, Ct);
@@ -69,7 +75,8 @@ public sealed class ChangeManagementTests
 
         NetBrainChangeSchedule schedule = await (await client.GetServiceAsync(Ct)).ChangeManagement.GetScheduleAsync(NetBrainChangeRunbookKey.ByRunbook("r-1"), Ct);
 
-        Assert.Equal(("st-1", "admin", "pending", "2020/01/15"), (schedule.ScheduledTaskId, schedule.Scheduler, schedule.ScheduledTaskStatus, schedule.ExecutionTime));
+        Assert.Equal(("st-1", "admin", "pending"), (schedule.ScheduledTaskId, schedule.Scheduler, schedule.ScheduledTaskStatus));
+        Assert.Equal((new DateTimeOffset(2020, 1, 15, 0, 0, 0, TimeSpan.Zero), new DateTimeOffset(2020, 1, 16, 0, 0, 0, TimeSpan.Zero)), (schedule.ExecutionTime, schedule.DoNotExecuteAfter));
         Assert.Equal(["r-1"], fake.Calls("GET", HeadingSchedule).Single().QueryValues("runbook_Id"));
         Assert.Contains(collector.GetSnapshot(), r => r.Id.Id == 1800);
         Assert.False(schedule.AdditionalProperties.ContainsKey("statusCode"));
@@ -99,12 +106,13 @@ public sealed class ChangeManagementTests
         fake.On("POST", "/V3/CM", _ => FakeNetBrain.Ok("\"runbookId\":\"cc87\",\"runbookUrl\":\"http://nb.example/map.html?rba=cc87\""));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainR12ChangeManagementClient cm = (await client.GetServiceAsync<NetBrainR12Service>(Ct)).ChangeManagement;
-        NetBrainChangeTaskDefinition task = new("API_TEST_CHANGE_TASK")
+        NetBrainChangeTaskDefinition task = new()
         {
+            Name = "API_TEST_CHANGE_TASK",
             CreateIncident = true,
             ChangeNodes = [new() { Devices = ["ASA"], Configlet = "conf t\n shutdown", Rollback = "conf t\n no shutdown" }],
-            SingleVariables = [new("_TargetDevices", ["US-R1"])],
-            TableVariables = [new("tableVar", [new("col1", "int", ["2"])])],
+            SingleVariables = [new() { Name = "_TargetDevices", Values = ["US-R1"] }],
+            TableVariables = [new() { TableName = "tableVar", Columns = [new() { Name = "col1", Type = NetBrainTemplateColumnType.WholeNumber, Values = ["2"] }] }],
         };
 
         NetBrainChangeTaskCreated created = await cm.CreateTaskAsync(task, Ct);
@@ -113,7 +121,7 @@ public sealed class ChangeManagementTests
         Assert.Equal("{\"name\":\"API_TEST_CHANGE_TASK\",\"createIncident\":true,\"defineChangeNodes\":[{\"configlet\":\"conf t\\n shutdown\",\"rollback\":\"conf t\\n no shutdown\",\"devices\":[\"ASA\"]}],"
             + "\"templateVars\":{\"singleVars\":[{\"name\":\"_TargetDevices\",\"values\":[\"US-R1\"]}],\"tableVars\":[{\"tableName\":\"tableVar\",\"columns\":[{\"name\":\"col1\",\"type\":\"int\",\"values\":[\"2\"]}]}]}}",
             fake.Calls("POST", "/V3/CM").Single().Body);
-        await Assert.ThrowsAsync<ArgumentException>(() => cm.CreateTaskAsync(new("empty") { ChangeNodes = [new() { Configlet = "x" }] }, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => cm.CreateTaskAsync(new() { Name = "empty", ChangeNodes = [new() { Configlet = "x" }] }, Ct));
     }
 
     [Fact]
@@ -170,5 +178,56 @@ public sealed class ChangeManagementTests
         Assert.IsType<NetBrainChangeManagementClient>((await v8.GetServiceAsync(Ct)).ChangeManagement);
         Assert.IsType<NetBrainChangeManagementClient>((await r11.GetServiceAsync(Ct)).ChangeManagement);
         Assert.IsType<NetBrainR12ChangeManagementClient>((await r13.GetServiceAsync(Ct)).ChangeManagement);
+    }
+
+    [Fact]
+    public async Task A_task_handle_makes_no_call_until_asked_and_then_names_its_runbook_to_each_call()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V3/CM/rb-1", _ => FakeNetBrain.Ok("\"runbookId\":\"rb-1\",\"runbookName\":\"Change\",\"status\":0"));
+        fake.On("POST", "/V3/CM/Execute", _ => FakeNetBrain.Ok("\"taskId\":\"ex-1\""));
+        fake.On("DELETE", "/V3/CM/rb-1", _ => FakeNetBrain.Ok());
+        fake.On("POST", Schedule, _ => FakeNetBrain.Ok("\"scheduled_task_id\":\"st-1\""));
+        fake.On("GET", Schedule, _ => FakeNetBrain.Ok("\"runbook_id\":\"rb-1\",\"execution_time\":\"2020-01-17T20:06:00Z\",\"do_not_execute_after\":\"\""));
+        fake.On("DELETE", Schedule, _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainR12ChangeManagementClient cm = (await client.GetServiceAsync<NetBrainR12Service>(Ct)).ChangeManagement;
+        int before = fake.Requests.Count;
+        DateTimeOffset at = new(2020, 1, 17, 20, 6, 0, TimeSpan.Zero);
+
+        NetBrainChangeTaskClient change = cm["rb-1"];
+
+        Assert.Equal((before, "rb-1"), (fake.Requests.Count, change.ToString()));
+        Assert.Throws<ArgumentException>(() => cm[""]);
+        Assert.Equal("Change", (await change.GetAsync(Ct)).RunbookName);
+        Assert.Equal("ex-1", await change.ExecuteAsync(TimeSpan.FromHours(2), Ct));
+        Assert.Equal("st-1", await change.ScheduleAsync(at, at.AddHours(1), Ct));
+        NetBrainChangeSchedule schedule = await change.GetScheduleAsync(Ct);
+        await change.DeleteScheduleAsync(Ct);
+        await change.DeleteAsync(Ct);
+
+        Assert.Equal("{\"runbookId\":\"rb-1\",\"ttl-in-minutes\":120}", fake.Calls("POST", "/V3/CM/Execute").Single().Body);
+        Assert.StartsWith("{\"Runbook_id\":\"rb-1\",", fake.Calls("POST", Schedule).Single().Body, StringComparison.Ordinal);
+        Assert.Equal(["rb-1"], fake.Calls("GET", Schedule).Single().QueryValues("runbook_Id"));
+        Assert.Equal(["rb-1"], fake.Calls("DELETE", Schedule).Single().QueryValues("runbook_Id"));
+        Assert.Single(fake.Calls("DELETE", "/V3/CM/rb-1"));
+        Assert.Equal(at, schedule.ExecutionTime);
+        Assert.Null(schedule.DoNotExecuteAfter);
+    }
+
+    [Fact]
+    public async Task A_task_or_a_schedule_NetBrain_says_it_has_not_is_null_to_Find_and_an_error_to_Get()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V3/CM/ghost", _ => FakeNetBrain.Refuse(791006, "Runbook does not exist."));
+        fake.On("GET", Schedule, _ => FakeNetBrain.Refuse(791006, "Scheduled task does not exist."));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainR12ChangeManagementClient cm = (await client.GetServiceAsync<NetBrainR12Service>(Ct)).ChangeManagement;
+
+        Assert.Null(await cm["ghost"].FindAsync(Ct));
+        Assert.Null(await cm["ghost"].FindScheduleAsync(Ct));
+        Assert.Null(await cm.FindScheduleAsync(NetBrainChangeRunbookKey.ByTicket("CHG1"), Ct));
+        NetBrainApiException refused = await Assert.ThrowsAsync<NetBrainApiException>(() => cm.GetTaskAsync("ghost", Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotFound, refused.Kind);
     }
 }

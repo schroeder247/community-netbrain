@@ -3,10 +3,14 @@
 namespace Community.NetBrain.AuditLogs;
 
 /// <summary>Which audit logs to read: a time span, and optionally a tenant, a domain and modules.</summary>
-/// <param name="Start">The earliest time.</param>
-/// <param name="End">The latest time.</param>
-public sealed record NetBrainAuditLogQuery(DateTimeOffset Start, DateTimeOffset End)
+public sealed record NetBrainAuditLogQuery
 {
+    /// <summary>Gets the earliest time.</summary>
+    public required DateTimeOffset Start { get; init; }
+
+    /// <summary>Gets the latest time.</summary>
+    public required DateTimeOffset End { get; init; }
+
     /// <summary>Gets the tenant, by id or name; every tenant when <see langword="null"/>.</summary>
     public string? Tenant { get; init; }
 

@@ -3,10 +3,14 @@
 namespace Community.NetBrain.Adt;
 
 /// <summary>A manual ADT to create: its name, the folder it goes in, and its columns (static data types only).</summary>
-/// <param name="Name">The table's name.</param>
-/// <param name="Location">The folder, such as <c>/Shared Tables</c>.</param>
-public sealed record NetBrainAdtNewTable(string Name, string Location)
+public sealed record NetBrainAdtNewTable
 {
+    /// <summary>Gets the table's name.</summary>
+    public required string Name { get; init; }
+
+    /// <summary>Gets the folder, such as <c>/Shared Tables</c>.</summary>
+    public required string Location { get; init; }
+
     /// <summary>Gets the table's description.</summary>
     public string? Description { get; init; }
 

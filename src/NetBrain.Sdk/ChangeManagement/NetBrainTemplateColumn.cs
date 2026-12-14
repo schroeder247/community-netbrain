@@ -3,7 +3,14 @@
 namespace Community.NetBrain.ChangeManagement;
 
 /// <summary>Represents a column of a table variable of a template-based runbook template.</summary>
-/// <param name="Name">The column's name, as the runbook template shows it.</param>
-/// <param name="Type">Its type, as the template has it: <c>string</c>, <c>int</c>, <c>float</c>, <c>bool</c>, <c>device</c> or <c>interface</c>.</param>
-/// <param name="Values">Its values, as strings.</param>
-public sealed record NetBrainTemplateColumn(string Name, string Type, IReadOnlyList<string> Values);
+public sealed record NetBrainTemplateColumn
+{
+    /// <summary>Gets the column's name, as the runbook template shows it.</summary>
+    public required string Name { get; init; }
+
+    /// <summary>Gets its type, as the template has it, such as <see cref="NetBrainTemplateColumnType.Text"/>.</summary>
+    public required NetBrainTemplateColumnType Type { get; init; }
+
+    /// <summary>Gets its values, as strings.</summary>
+    public required IReadOnlyList<string> Values { get; init; }
+}

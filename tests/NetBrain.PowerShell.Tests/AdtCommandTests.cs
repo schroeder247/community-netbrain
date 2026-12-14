@@ -59,7 +59,7 @@ public sealed class AdtCommandTests
 
         Assert.Equal(2, Assert.Single(added).BaseObject);
         Assert.Equal("{\"rowDatas\":[{\"host\":\"R1\"},{\"host\":\"R2\"}]}", server.Body("POST", Tables + "/t-1/Rows"));
-        Assert.Equal(new NetBrainAdtRowUpdate(NetBrainAdtUpdateOutcome.Updated, 1), Assert.Single(updated).BaseObject);
+        Assert.Equal(new NetBrainAdtRowUpdate { Outcome = NetBrainAdtUpdateOutcome.Updated, Count = 1 }, Assert.Single(updated).BaseObject);
         Assert.Equal("{\"condition\":{\"host\":\"R1\"},\"updateData\":{\"rack\":4},\"insertifnotMatch\":false}", server.Body("PUT", Tables + "/t-1/Rows"));
         Assert.Equal(1, Assert.Single(deleted).BaseObject);
     }

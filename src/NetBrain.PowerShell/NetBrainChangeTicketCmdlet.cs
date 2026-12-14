@@ -33,5 +33,5 @@ public abstract class NetBrainChangeTicketCmdlet : NetBrainServerCmdlet
     public Uri? TicketUrl { get; set; }
 
     /// <summary>Gets the ticket as the SDK takes it.</summary>
-    private protected NetBrainChangeTicket Ticket => new(RunbookId, TicketId, Vendor) { TicketName = TicketName, TicketUrl = TicketUrl };
+    private protected NetBrainChangeTicket Ticket => new() { RunbookId = RunbookId, TicketId = TicketId, Vendor = Vendor, TicketName = TicketName, TicketUrl = TicketUrl };
 }

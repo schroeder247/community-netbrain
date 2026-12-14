@@ -25,6 +25,14 @@ public class NetBrainAuditLogsClient
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
 
+    /// <summary>Reads the audit log entries of a time span, of every tenant, domain and module the user may read, 100 to a call, as they are enumerated.</summary>
+    /// <param name="earliest">The earliest time.</param>
+    /// <param name="latest">The latest time.</param>
+    /// <param name="cancellationToken">Cancels reading.</param>
+    /// <returns>The entries.</returns>
+    public virtual IAsyncEnumerable<NetBrainAuditLog> GetAuditLogsAsync(DateTimeOffset earliest, DateTimeOffset latest, CancellationToken cancellationToken = default) =>
+        GetAuditLogsAsync(new NetBrainAuditLogQuery { Start = earliest, End = latest }, cancellationToken);
+
     /// <summary>Reads audit log entries (<c>GET /V1/CMDB/AuditLogs</c>), 100 to a call, as they are enumerated.</summary>
     /// <param name="query">The time span, and optionally a tenant, a domain and modules.</param>
     /// <param name="cancellationToken">Cancels reading.</param>

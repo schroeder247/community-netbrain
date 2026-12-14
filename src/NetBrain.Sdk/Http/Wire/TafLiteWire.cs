@@ -1,6 +1,5 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
-using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Community.NetBrain.TafLite;
@@ -34,8 +33,13 @@ internal sealed class TafLiteStatusEnvelope : NetBrainEnvelope
 
     public List<NetBrainTafLiteIntent>? Intents { get; set; }
 
-    public NetBrainTafLiteStatus ToStatus(string taskId) =>
-        new(TaskId ?? taskId, Status is { } s && Enum.IsDefined((NetBrainTafLiteTaskStatus)s) ? (NetBrainTafLiteTaskStatus)s : null, StatusMessage, Intents ?? []);
+    public NetBrainTafLiteStatus ToStatus(string taskId) => new()
+    {
+        TaskId = TaskId ?? taskId,
+        Status = (NetBrainTafLiteTaskStatus?)Status,
+        StatusText = StatusMessage,
+        Intents = Intents ?? [],
+    };
 }
 
 internal sealed record IntentResultRequest(string Endpoint, string NiResultId, IReadOnlyList<int> Output);
@@ -75,11 +79,17 @@ internal sealed class IntentResultWire
         IntentId = NiId,
         IntentName = NiName,
         ResultId = NiResultId,
-        TimePoint = DateTimeOffset.TryParse(TimePoint, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out DateTimeOffset time) ? time : null,
+        TimePoint = NetBrainValues.Moment(TimePoint),
         StatusCodes = [.. (StatusCodes ?? []).Select(c => c.ValueKind == JsonValueKind.String ? c.GetString() ?? string.Empty : c.GetRawText())],
         Csvs = Csvs ?? [],
-        RawData = [.. (RawDatas ?? []).Select(r => new NetBrainIntentRawData(r.DeviceName ?? r.Device, r.Command, r.RawData))],
-        Maps = [.. (Maps ?? []).Select(m => new NetBrainIntentMap(m.Id, m.Name, Uri.TryCreate(m.Url, UriKind.RelativeOrAbsolute, out Uri? url) && m.Url!.Length > 0 ? url : null, m.Type))],
+        RawData = [.. (RawDatas ?? []).Select(r => new NetBrainIntentRawData { DeviceName = r.DeviceName ?? r.Device, Command = r.Command, RawData = r.RawData })],
+        Maps = [.. (Maps ?? []).Select(m => new NetBrainIntentMap
+        {
+            Id = m.Id,
+            Name = m.Name,
+            Url = Uri.TryCreate(m.Url, UriKind.RelativeOrAbsolute, out Uri? url) && m.Url!.Length > 0 ? url : null,
+            Type = NetBrainIntentMapType.TryParse(m.Type, out NetBrainIntentMapType type) ? type : default,
+        })],
         DownloadTicketId = string.IsNullOrEmpty(DownloadTicketId) ? null : DownloadTicketId,
         Extra = Rest,
     };

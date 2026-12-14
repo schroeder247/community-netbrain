@@ -29,23 +29,53 @@ public class NetBrainAdtClient
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
 
+    /// <summary>Gets a handle on the manual ADT <paramref name="id"/>; no call is made until one of its methods is.</summary>
+    /// <param name="id">The table's id.</param>
+    /// <returns>The handle.</returns>
+    public virtual NetBrainAdtTableClient this[string id]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(id);
+            return new NetBrainAdtTableClient(this, id);
+        }
+    }
+
     /// <summary>Answers a manual ADT by its id (<c>GET /V3/CMDB/ADT/Manual/Tables/{id}</c>).</summary>
     /// <param name="id">The table's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The table, with its columns and rows.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain answered no table with this id.</exception>
+    /// <exception cref="NetBrainApiException">NetBrain says it has no such table (<see cref="NetBrainApiErrorKind.NotFound"/>), or refused.</exception>
     /// <remarks>The id goes in the path, as the cURL examples put it (the Python examples send it as a query parameter; docs/upstream-defects.md, NB-API-080).</remarks>
     public virtual Task<NetBrainAdtTable> GetTableAsync(string id, CancellationToken cancellationToken = default) =>
-        TableAsync(NetBrainRequest.Get(Tables + "/{id}").Route("id", Required(id)), cancellationToken);
+        TableAsync(NetBrainRequest.Get(Tables + "/{id}").Route("id", Required(id)), "id '" + id + "'", cancellationToken);
+
+    /// <summary>Answers a manual ADT by its id, or <see langword="null"/> when NetBrain has none with it.</summary>
+    /// <param name="id">The table's id.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The table, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainAdtTable?> FindTableAsync(string id, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetTableAsync(id, cancellationToken));
 
     /// <summary>Answers a manual ADT by its path, such as <c>Shared Tables/ADT Test1</c> (<c>GET /V3/CMDB/ADT/Manual/Tables?path=</c>).</summary>
     /// <param name="path">The table's path.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The table, with its columns and rows.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain answered no table at this path.</exception>
+    /// <exception cref="NetBrainApiException">NetBrain says it has no such table (<see cref="NetBrainApiErrorKind.NotFound"/>), or refused.</exception>
     public virtual Task<NetBrainAdtTable> GetTableByPathAsync(string path, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
-        return TableAsync(NetBrainRequest.Get(Tables).Query("path", path), cancellationToken);
+        return TableAsync(NetBrainRequest.Get(Tables).Query("path", path), "path '" + path + "'", cancellationToken);
     }
+
+    /// <summary>Answers a manual ADT by its path, or <see langword="null"/> when NetBrain has none there.</summary>
+    /// <param name="path">The table's path.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The table, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainAdtTable?> FindTableByPathAsync(string path, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetTableByPathAsync(path, cancellationToken));
 
     /// <summary>Creates a manual ADT (<c>POST /V3/CMDB/ADT/Manual/Tables</c>).</summary>
     /// <param name="table">The name, folder and columns.</param>
@@ -57,7 +87,9 @@ public class NetBrainAdtClient
         ArgumentException.ThrowIfNullOrWhiteSpace(table.Name, nameof(table));
         ArgumentException.ThrowIfNullOrWhiteSpace(table.Location, nameof(table));
         if (table.Columns.Count == 0) throw new ArgumentException("A manual ADT needs at least one column.", nameof(table));
-        return TableAsync(NetBrainRequest.Post(Tables).Body(new AdtNewTableRequest(table.Name, table.Location, table.Description, table.Columns), AdtJsonContext.Default.AdtNewTableRequest), cancellationToken);
+        RequireColumns(table.Columns, nameof(table));
+        return Transport.SendAsync(NetBrainRequest.Post(Tables).Body(new AdtNewTableRequest(table.Name, table.Location, table.Description, table.Columns), AdtJsonContext.Default.AdtNewTableRequest),
+            AdtJsonContext.Default.AdtTableEnvelope, static reply => reply.TableInfo ?? new NetBrainAdtTable(), cancellationToken);
     }
 
     /// <summary>Deletes a manual ADT by its id (<c>DELETE /V3/CMDB/ADT/Manual/Tables/{id}</c>).</summary>
@@ -87,6 +119,7 @@ public class NetBrainAdtClient
         ArgumentNullException.ThrowIfNull(columns);
         List<NetBrainAdtTableColumn> list = [.. columns];
         if (list.Count == 0) throw new ArgumentException("Name at least one column.", nameof(columns));
+        RequireColumns(list, nameof(columns));
         return CountAsync(NetBrainRequest.Post(Tables + "/{id}/Columns").Route("id", Required(id)).Body(new AdtColumnsRequest(list), AdtJsonContext.Default.AdtColumnsRequest), cancellationToken);
     }
 
@@ -155,7 +188,7 @@ public class NetBrainAdtClient
             "Insert" => NetBrainAdtUpdateOutcome.Inserted,
             _ => null,
         };
-        return new NetBrainAdtRowUpdate(outcome, reply.Count ?? 0);
+        return new NetBrainAdtRowUpdate { Outcome = outcome, Count = reply.Count ?? 0 };
     }
 
     /// <summary>Deletes the rows of a manual ADT that match a condition (<c>DELETE /V3/CMDB/ADT/Manual/Tables/{id}/Rows</c>).</summary>
@@ -198,8 +231,15 @@ public class NetBrainAdtClient
     public virtual Task UnlockAsync(string id, string? password = null, CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Put(Tables + "/{id}/unLock").Route("id", Required(id)).Body(new AdtUnlockRequest(password), AdtJsonContext.Default.AdtUnlockRequest), cancellationToken);
 
-    private Task<NetBrainAdtTable> TableAsync(NetBrainRequest request, CancellationToken cancellationToken) =>
-        Transport.SendAsync(request, AdtJsonContext.Default.AdtTableEnvelope, static reply => reply.TableInfo ?? new NetBrainAdtTable(), cancellationToken);
+    private Task<NetBrainAdtTable> TableAsync(NetBrainRequest request, string key, CancellationToken cancellationToken) =>
+        Transport.SendAsync(request, AdtJsonContext.Default.AdtTableEnvelope,
+            reply => reply.TableInfo ?? throw new NetBrainNotFoundException("NetBrain answered no manual ADT with " + key + "."), cancellationToken);
+
+    private static void RequireColumns(IReadOnlyList<NetBrainAdtTableColumn> columns, string parameter)
+    {
+        if (columns.Any(static c => c is null || string.IsNullOrWhiteSpace(c.ColumnName) || string.IsNullOrWhiteSpace(c.DisplayName) || string.IsNullOrWhiteSpace(c.DataType)))
+            throw new ArgumentException("Every column needs its column name, display name and data type.", parameter);
+    }
 
     private Task<int> CountAsync(NetBrainRequest request, CancellationToken cancellationToken) =>
         Transport.SendAsync(request, AdtJsonContext.Default.AdtCountEnvelope, static reply => reply.Count ?? 0, cancellationToken);

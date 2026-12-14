@@ -58,13 +58,15 @@ public sealed class SetNBPluginCommand : NetBrainR13Cmdlet
                 WriteError(new ErrorRecord(new FileNotFoundException("No file at '" + file + "'.", file), "NoFile", ErrorCategory.ObjectNotFound, path));
                 return;
             }
-            files.Add(new(System.IO.Path.GetFileName(file), File.ReadAllText(file)));
+            files.Add(new() { Name = System.IO.Path.GetFileName(file), Content = File.ReadAllText(file) });
         }
         if (R13("Set-NBPlugin") is not { } r13) return;
         string id = Id ?? Guid.NewGuid().ToString();
         if (!ShouldProcess(Name, Id is null ? "Create the plugin" : "Update plugin " + id)) return;
-        NetBrainPluginDefinition plugin = new(id, Name)
+        NetBrainPluginDefinition plugin = new()
         {
+            Id = id,
+            Name = Name,
             ParentPath = ParentPath,
             ParentId = ParentId,
             Description = Description,

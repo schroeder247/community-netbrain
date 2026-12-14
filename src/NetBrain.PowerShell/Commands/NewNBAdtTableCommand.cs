@@ -35,7 +35,7 @@ public sealed class NewNBAdtTableCommand : NetBrainAdtCmdlet
         NetBrainAdtNewTable table;
         try
         {
-            table = new(Name, Location) { Description = Description, Columns = [.. Column.Select(ReadColumn)] };
+            table = new() { Name = Name, Location = Location, Description = Description, Columns = [.. Column.Select(ReadColumn)] };
         }
         catch (PSArgumentException e)
         {

@@ -3,6 +3,11 @@
 namespace Community.NetBrain.Adt;
 
 /// <summary>What updating ADT rows did, and to how many rows.</summary>
-/// <param name="Outcome">What it did, or <see langword="null"/> for a word NetBrain's page does not list.</param>
-/// <param name="Count">How many rows it updated or inserted.</param>
-public sealed record NetBrainAdtRowUpdate(NetBrainAdtUpdateOutcome? Outcome, int Count);
+public sealed record NetBrainAdtRowUpdate
+{
+    /// <summary>Gets what it did, or <see langword="null"/> for a word NetBrain's page does not list.</summary>
+    public NetBrainAdtUpdateOutcome? Outcome { get; init; }
+
+    /// <summary>Gets how many rows it updated or inserted.</summary>
+    public int Count { get; init; }
+}

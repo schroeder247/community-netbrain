@@ -3,8 +3,17 @@
 namespace Community.NetBrain.TafLite;
 
 /// <summary>A TAF Lite task's state and the Network Intents it ran.</summary>
-/// <param name="TaskId">The task's id.</param>
-/// <param name="Status">The task's state.</param>
-/// <param name="StatusText">NetBrain's words for the state (<c>statusMessage</c>).</param>
-/// <param name="Intents">The Network Intents, with their result ids once the task is finished.</param>
-public sealed record NetBrainTafLiteStatus(string TaskId, NetBrainTafLiteTaskStatus? Status, string? StatusText, IReadOnlyList<NetBrainTafLiteIntent> Intents);
+public sealed record NetBrainTafLiteStatus
+{
+    /// <summary>Gets the task's id.</summary>
+    public string TaskId { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets the task's state.</summary>
+    public NetBrainTafLiteTaskStatus? Status { get; init; }
+
+    /// <summary>Gets NetBrain's words for the state (<c>statusMessage</c>).</summary>
+    public string? StatusText { get; init; }
+
+    /// <summary>Gets the Network Intents, with their result ids once the task is finished.</summary>
+    public IReadOnlyList<NetBrainTafLiteIntent> Intents { get; init => field = value ?? []; } = [];
+}

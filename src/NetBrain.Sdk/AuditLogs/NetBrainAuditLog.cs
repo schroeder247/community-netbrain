@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -8,7 +9,7 @@ namespace Community.NetBrain.AuditLogs;
 /// <summary>Represents an audit log entry: who did what, from where, in which module.</summary>
 public sealed record NetBrainAuditLog
 {
-    /// <summary>Gets when it happened.</summary>
+    /// <summary>Gets when it happened, or <see langword="null"/> when NetBrain sent none or not a time.</summary>
     public DateTimeOffset? Time { get; init; }
 
     /// <summary>Gets who did it.</summary>
@@ -23,8 +24,8 @@ public sealed record NetBrainAuditLog
     /// <summary>Gets the machine it came from.</summary>
     public string? MachineName { get; init; }
 
-    /// <summary>Gets the address it came from.</summary>
-    public string? IpAddress { get; init; }
+    /// <summary>Gets the address it came from, IPv4 or IPv6, or <see langword="null"/> when NetBrain sent none or not an address.</summary>
+    public IPAddress? IpAddress { get; init; }
 
     /// <summary>Gets the browser or client, such as <c>Chrome</c>.</summary>
     public string? UserAgent { get; init; }

@@ -1,6 +1,9 @@
 <!--
 This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+SPDX-FileCopyrightText: 2026 Community NetBrain contributors
+SPDX-License-Identifier: MPL-2.0
 
 Evaluated AFTER each project body: the conditions here read what the project declared about itself.
 -->
@@ -19,6 +22,8 @@ Evaluated AFTER each project body: the conditions here read what the project dec
     <ApiCompatExcludeAttributesFile Include="$(MSBuildThisFileDirectory)ApiCompatExcludedAttributes.txt" />
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="" Visible="false" />
     <None Include="$(MSBuildThisFileDirectory)THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" Visible="false" />
+    <!-- The license text beside its SPDX expression (PackageLicenseExpression), as the .NET packages carry LICENSE.TXT. -->
+    <None Include="$(MSBuildThisFileDirectory)LICENSE" Pack="true" PackagePath="" Visible="false" />
   </ItemGroup>
   <!-- The public surface is tracked in PublicAPI.Shipped.txt / PublicAPI.Unshipped.txt beside each library; a change to
        it is a reviewed diff (tools/refresh-public-api.sh writes it). The analyzer package adds both files itself; naming

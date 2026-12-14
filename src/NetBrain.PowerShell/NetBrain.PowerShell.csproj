@@ -1,7 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
   This Source Code Form is subject to the terms of the Mozilla Public
-  License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+  SPDX-FileCopyrightText: 2026 Community NetBrain contributors
+  SPDX-License-Identifier: MPL-2.0
   -->
   <PropertyGroup>
     <!-- PowerShell 7.6 runs on .NET 10, the LTS: the module ships on it alone. -->
@@ -29,6 +32,10 @@
     <None Include="Community.NetBrain.format.ps1xml" CopyToOutputDirectory="PreserveNewest" />
     <!-- Get-Help reads these: the MAML and the about topic tools/update-help.ps1 writes from docs/reference. -->
     <None Include="en-US/*" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The module's licence (MPL-2.0, with its disclaimer of warranty) and the licences and notices of the assemblies the
+         folder carries beside its own (THIRD-PARTY-NOTICES.md, which tools/update-notices.py renders from them). -->
+    <None Include="../../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="../../THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Community.NetBrain.PowerShell.Tests" />

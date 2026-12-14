@@ -1,5 +1,8 @@
 <!-- This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0 -->
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+SPDX-FileCopyrightText: 2026 Community NetBrain contributors
+SPDX-License-Identifier: MPL-2.0 -->
 # Contributing
 
 ## Gates
@@ -12,6 +15,8 @@ dotnet format whitespace NetBrain.slnx --verify-no-changes
 dotnet test --solution NetBrain.slnx
 tools/regenerate-catalog.sh --check
 python3 -I tools/update-log-events.py --check
+python3 -I tools/update-notices.py --check
+pipx run --spec reuse==6.3.0 reuse lint
 shellcheck tools/*.sh
 dotnet tool restore
 dotnet pwsh tools/update-help.ps1 -Check
@@ -59,6 +64,17 @@ restore` provides PowerShell itself as `dotnet pwsh`.
 - A log message never carries a token, a password, a secret or a request or reply body.
 - One public type per file; a file's namespace is its folder; cmdlets are `Commands/VerbNBNounCommand.cs`.
 - A behaviour change comes with a test and a CHANGELOG line.
+
+## License of contributions
+
+This project is licensed under the [Mozilla Public License Version 2.0 (MPL-2.0)](LICENSE). By submitting a
+contribution (code, documentation, tests, examples) you agree that it is licensed under MPL-2.0 and that you have the
+right to submit it under that license. You keep the copyright on it. No sign-off line is required on commits.
+
+A new file starts with the project's licence header (a `.json`, `.csv` or other file that takes no comment is covered
+by [REUSE.toml](REUSE.toml) instead), and `reuse lint` passes. A new or updated dependency that the PowerShell module
+carries needs its licence and notices rendered: build, then `python3 -I tools/update-notices.py`; a licence no
+component was under before needs its text in `LICENSES/`.
 
 ## NetBrain's documentation
 

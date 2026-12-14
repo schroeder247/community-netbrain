@@ -41,6 +41,8 @@
       {
         "files": [
           "LICENSE",
+          "THIRD-PARTY-NOTICES.md",
+          "REUSE.toml",
           "docs/api-versions.csv",
           "docs/upstream-defects.csv"
         ]
@@ -57,7 +59,7 @@
     "globalMetadata": {
       "_appName": "Community NetBrain",
       "_appTitle": "Community NetBrain",
-      "_appFooter": "Community NetBrain: an unofficial .NET SDK and PowerShell module for the NetBrain REST API. Provided \"as is\", without warranty of any kind: use at your own risk. This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain is a trademark of NetBrain Technologies, Inc.",
+      "_appFooter": "Community NetBrain: an unofficial .NET SDK and PowerShell module for the NetBrain REST API. Provided \"as is\", without warranty of any kind: use at your own risk. This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain, Qapp and Smart CLI are trademarks or registered trademarks of NetBrain Technologies, Inc.",
       "_enableSearch": true,
       "pdf": false
     }

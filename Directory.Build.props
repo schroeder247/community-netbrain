@@ -1,6 +1,9 @@
 <!--
 This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+SPDX-FileCopyrightText: 2026 Community NetBrain contributors
+SPDX-License-Identifier: MPL-2.0
 
 Evaluated BEFORE each project body, so nothing here may depend on a property a project sets (OutputType,
 IsTestProject). Those conditions live in Directory.Build.targets.
@@ -30,7 +33,7 @@ IsTestProject). Those conditions live in Directory.Build.targets.
     <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
     <!-- The words every package and the module carry about warranty and trademarks (docs/LEGAL.md). -->
     <NetBrainWarrantyNotice>Provided "as is", without warranty of any kind: use at your own risk.</NetBrainWarrantyNotice>
-    <NetBrainTrademarkNotice>This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain is a trademark of NetBrain Technologies, Inc.</NetBrainTrademarkNotice>
+    <NetBrainTrademarkNotice>This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain, Qapp and Smart CLI are trademarks or registered trademarks of NetBrain Technologies, Inc.</NetBrainTrademarkNotice>
     <!-- The LTS's language, pinned, so an SDK that rolls forward cannot move it. -->
     <LangVersion>14</LangVersion>
     <Nullable>enable</Nullable>

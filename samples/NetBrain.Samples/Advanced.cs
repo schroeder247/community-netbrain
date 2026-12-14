@@ -5,7 +5,6 @@ using System.Net;
 using Community.NetBrain.Catalog;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Services;
-using Community.NetBrain.Topology;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Community.NetBrain.Samples;
@@ -130,11 +129,11 @@ internal static class Advanced
     }
 
     #region lowest-family
-    /// <summary>Needs R12's topology: the parameter type says so, and the compiler holds every caller to it.</summary>
-    internal static async Task<int> CountNeighborsAsync(NetBrainR12Service netbrain, string hostname, CancellationToken cancellationToken)
+    /// <summary>Needs R12's search: the parameter type says so, and the compiler holds every caller to it.</summary>
+    internal static async Task<int> CountMatchesAsync(NetBrainR12Service netbrain, string keyword, CancellationToken cancellationToken)
     {
-        IReadOnlyList<NetBrainNeighbor> neighbors = await netbrain.Topology.GetNeighborsAsync([hostname], cancellationToken: cancellationToken);
-        return neighbors.Count;
+        IReadOnlyList<string> hostnames = await netbrain.Search.SearchDevicesAsync(keyword, cancellationToken: cancellationToken);
+        return hostnames.Count;
     }
 
     /// <summary>Works on every release: it uses only the shared core.</summary>
@@ -155,7 +154,7 @@ internal static class Advanced
         if (netbrain is NetBrainR12Service r12)
         {
             NetBrainR12DevicesClient devices = r12.Devices;
-            Console.WriteLine($"{devices.GetType().Name}; core1 has {await CountNeighborsAsync(r12, "core1", cancellationToken)} neighbors");
+            Console.WriteLine($"{devices.GetType().Name}; {await CountMatchesAsync(r12, "core", cancellationToken)} devices match "core"");
         }
 
         // Or ask for the family by type: an older server is a NetBrainVersionException, before anything else is sent.

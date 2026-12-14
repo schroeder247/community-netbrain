@@ -44,6 +44,13 @@ public sealed class NetBrainClientOptions
     /// <summary>Gets or sets how often a read (GET) that failed transiently is tried again. The default is 3.</summary>
     public int MaxRetries { get; set; } = 3;
 
+    /// <summary>
+    /// Gets or sets whether a call the server's release does not document is refused before it is sent
+    /// (<see cref="NetBrainApiErrorKind.NotSupported"/>); <see langword="true"/> by default. The release is the one the
+    /// server reports; with a pinned <see cref="ServiceVersion"/> only the family is checked, by <c>SendAsync</c>.
+    /// </summary>
+    public bool CheckRelease { get; set; } = true;
+
     /// <summary>Gets or sets a name appended to the User-Agent header, so the server's logs say which tool called.</summary>
     public string? ApplicationName { get; set; }
 }

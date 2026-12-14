@@ -11,8 +11,8 @@ Every error the module writes has an id that says what went wrong, and a matchin
 
 | Error id | Means | Category |
 |---|---|---|
-| `NetBrainRefused.<Kind>` | NetBrain refused the call; the kind is Validation, NotFound, AlreadyExists, LoginFailed, InvalidToken, Permission, Busy, NotEnabled or ServerError | by kind, such as `PermissionDenied` |
-| `NetBrainVersion` | the server's release lacks the command | `NotImplemented` |
+| `NetBrainRefused.<Kind>` | NetBrain refused the call; the kind is Validation, NotFound, AlreadyExists, LoginFailed, InvalidToken, Permission, Busy, NotEnabled, ServerError, or NotSupported for a call your exact release does not document, refused before sending | by kind, such as `PermissionDenied` |
+| `NetBrainVersion` | the server's release family lacks the command | `NotImplemented` |
 | `NetBrainNotFound` | a name matched nothing | `ObjectNotFound` |
 | `NetBrainUnreachable` | the server could not be reached | `ConnectionError` |
 | `NetBrainTimeout` | the call or the wait ran out of time | `OperationTimeout` |

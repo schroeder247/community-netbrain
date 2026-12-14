@@ -16,6 +16,7 @@ as with an HTTP error. The SDK reads the code on every reply, whatever the HTTP 
 | Busy | NetBrain is doing something that blocks this; try later |
 | NotEnabled | the feature is turned off on this server |
 | ServerError | anything else NetBrain reports |
+| NotSupported | your server's exact release does not document the call; refused here before sending, naming the release that added it |
 
 ## In C#
 

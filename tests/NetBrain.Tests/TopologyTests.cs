@@ -96,4 +96,68 @@ public sealed class TopologyTests
         Assert.Equal(13, rows.Count);
         Assert.Equal([[], ["10"]], fake.Calls("GET", "/V1/CMDB/Topology/OneIPTable").Select(c => c.QueryValues("beginIndex")));
     }
+
+    [Theory]
+    [InlineData(NetBrainServiceVersion.V8)]
+    [InlineData(NetBrainServiceVersion.R11)]
+    public async Task Neighbors_are_read_before_R12_in_the_version_1_form_without_filterBus(NetBrainServiceVersion version)
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", Neighbors, call => Entries(call.QueryValues("hostname")));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(version).Build();
+
+        IReadOnlyList<NetBrainNeighbor> neighbors = await (await client.GetServiceAsync(Ct)).Topology.GetNeighborsAsync(["core1"], cancellationToken: Ct);
+
+        Assert.Equal("core1-peer", Assert.Single(neighbors).NeighborDevice);
+        FakeNetBrain.Recorded call = Assert.Single(fake.Calls("GET", Neighbors));
+        Assert.Equal(["1"], call.QueryValues("version"));
+        Assert.Empty(call.QueryValues("filterBus"));
+    }
+
+    [Fact]
+    public async Task R12_can_leave_out_neighbors_on_a_shared_link()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", Neighbors, call => Entries(call.QueryValues("hostname")));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+
+        await (await client.GetServiceAsync<NetBrainR12Service>(Ct)).Topology.GetNeighborsAsync(["core1"], null, excludeSharedLinks: true, Ct);
+
+        Assert.Equal(["true"], Assert.Single(fake.Calls("GET", Neighbors)).QueryValues("filterBus"));
+    }
+
+    [Fact]
+    public async Task On_8x_the_One_IP_table_is_asked_for_once_without_paging_and_its_codes_are_read()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Topology/OneIPTable", _ => FakeNetBrain.Ok("\"OneIPList\":["
+            + string.Join(",", Enumerable.Range(0, 10).Select(i => "{\"ip\":\"10.0.0." + i + "\",\"userFlag\":6,\"switchType\":1009,\"serverType\":2}")) + "]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
+
+        List<NetBrainOneIpEntry> rows = await (await client.GetServiceAsync(Ct)).Topology.EnumerateOneIpTableAsync(new NetBrainOneIpQuery { PageSize = 10 }, Ct).ToListAsync(Ct);
+
+        Assert.Equal(10, rows.Count);
+        Assert.Equal((6, 1009, 2), (rows[0].UserFlag, rows[0].SwitchType, rows[0].ServerType));
+        FakeNetBrain.Recorded call = Assert.Single(fake.Calls("GET", "/V1/CMDB/Topology/OneIPTable"));
+        Assert.Empty(call.QueryValues("count"));
+        Assert.Empty(call.QueryValues("beginIndex"));
+    }
+
+    [Fact]
+    public async Task On_R11_the_One_IP_table_is_paged_by_index_and_its_VLAN_group_read()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Topology/OneIPTable", call =>
+        {
+            int begin = call.QueryValues("beginIndex") is [string b] ? int.Parse(b, System.Globalization.CultureInfo.InvariantCulture) : 0;
+            string entries = string.Join(",", Enumerable.Range(begin, begin == 0 ? 10 : 2).Select(i => "{\"ip\":\"10.0.0." + i + "\",\"vlanGroup\":\"g1\"}"));
+            return FakeNetBrain.Ok("\"OneIPList\":[" + entries + "]");
+        });
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
+
+        List<NetBrainOneIpEntry> rows = await (await client.GetServiceAsync(Ct)).Topology.EnumerateOneIpTableAsync(new NetBrainOneIpQuery { PageSize = 10 }, Ct).ToListAsync(Ct);
+
+        Assert.Equal(12, rows.Count);
+        Assert.Equal("g1", rows[^1].VlanGroup);
+    }
 }

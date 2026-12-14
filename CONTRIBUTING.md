@@ -12,6 +12,7 @@ dotnet format whitespace NetBrain.slnx --verify-no-changes
 dotnet test --solution NetBrain.slnx
 tools/regenerate-catalog.sh --check
 python3 -I tools/update-log-events.py --check
+python3 -I tools/sdk-coverage.py --check
 shellcheck tools/*.sh
 dotnet tool restore
 dotnet pwsh tools/update-help.ps1 -Check
@@ -24,9 +25,13 @@ part of the review. A new or renamed cmdlet is followed by `python3 -I tools/upd
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs the gates on every pull request to main and every push to it: the build and both test
-suites on Linux (Release, then the format, clean-tree and help checks and a pack, which runs package validation) and
-on Windows (Debug), and, in a job without .NET, shellcheck, the catalog check against NetBrain's pinned docs and the
-log event check. `docs.yml` builds the site strictly when what it reads changes. No job talks to a NetBrain server.
+suites on Linux (Release, then the format, clean-tree and help checks and a pack, which runs package validation) and on
+Windows and macOS (Debug), each suite held to its test floor, and, in a job without .NET, shellcheck, the catalog check
+against NetBrain's pinned docs and the log event check. A test floor (`NetBrainTestFloor` in each test project, per
+system) is the number of tests that suite executes today; a run that executes fewer fails, so a removed or undiscovered
+test is a deliberate edit of that number. Raise the floor in the change that adds tests; `-p:NetBrainInnerLoop=true`
+skips it for a filtered local run. `docs.yml` builds the site strictly when what it reads changes. No job talks to a
+NetBrain server.
 Two repository variables turn on what needs a setting first: `DEPLOY_PAGES` set to `true` publishes the site from main
 to GitHub Pages (Settings > Pages > Source: GitHub Actions), and `CODE_SCANNING` set to `true` runs CodeQL on the C#
 and the workflows (a private repository needs GitHub Advanced Security). Dependabot proposes NuGet and action updates
@@ -71,5 +76,7 @@ are kept, and `schema/` and `docs/api-versions.*` are generated from the pinned 
 1. Add the release to `tools/netbrain-sources.lock` with its commit (and its family, if it starts one).
 2. Run `tools/regenerate-catalog.sh` and review the diff of `schema/netbrain-api.json`, `docs/api-versions.md` and
    `docs/upstream-defects.md`.
+   Then run `python3 -I tools/sdk-coverage.py --summary`: it lists every endpoint the release added that has no typed
+   method yet, which `--check` (and CI) fails on until each is typed or listed in its `ALLOW_UNTYPED` with a reason.
 3. Add or override in the family's service and area clients what the release changed; commit the lock, the
    regenerated files and the code together.

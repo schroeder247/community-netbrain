@@ -7,13 +7,13 @@ for the families and their hierarchy; this page is about writing code that uses 
 
 ## Ask for the lowest family you need
 
-A method that needs R12's topology says so in its parameter type; a method that uses only the shared core takes
+A method that needs R12's device search says so in its parameter type; a method that uses only the shared core takes
 `NetBrainService`, and works on every release:
 
 [!code-csharp[](../../../samples/NetBrain.Samples/Advanced.cs#lowest-family)]
 
 The compiler then holds every caller to the method's needs. A caller with an 8.x server cannot call
-`CountNeighborsAsync` by mistake: it has no `NetBrainR12Service` to pass.
+`CountMatchesAsync` by mistake: it has no `NetBrainR12Service` to pass.
 
 ## Get there from a client
 
@@ -24,8 +24,17 @@ The compiler then holds every caller to the method's needs. A caller with an 8.x
 - **`GetServiceAsync<TService>()`** answers the service when the server's family is that one or newer, and throws
   `NetBrainVersionException` otherwise. Use it where an older server is an error, not a branch.
 - **Covariant overrides** give each family's areas their own types: `r12.Devices` is a `NetBrainR12DevicesClient`
-  (with R12's device table calls), `r12.Topology` a `NetBrainR12TopologyClient`. Code typed against the base
+  (with R12's device table calls), `r12.Topology` a `NetBrainR12TopologyClient` (with R12's
+extra neighbor options). Code typed against the base
   `NetBrainDevicesClient` still works on them, and every family sends its own form of the call.
+
+## Releases inside a family
+
+A family is a run of releases, and a later release in it can add calls: R12.1 added Automation Data Tables, for
+example. The client also checks each call against the exact release the server reports, and refuses one that release
+does not document with a `NetBrainApiException` of kind `NotSupported`, naming the release that added it, before it
+is sent. `WithReleaseCheck(false)` turns the check off for a server running ahead of its documentation, such as one
+with a hotfix. [SDK coverage by release](../../sdk-coverage.md) shows which calls each release has.
 
 ## Pin the family, or ask
 

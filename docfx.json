@@ -42,6 +42,7 @@
         "files": [
           "LICENSE",
           "docs/api-versions.csv",
+          "docs/sdk-coverage.csv",
           "docs/upstream-defects.csv"
         ]
       }

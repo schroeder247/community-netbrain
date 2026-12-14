@@ -12,3 +12,5 @@ Each guide does one task, start to finish, and assumes you can connect and run c
 - [Work with several servers](several-servers.md): named connections, and copying between servers.
 
 Every command's own examples are in the [cmdlet reference](../../reference/Community.NetBrain/Community.NetBrain.md).
+For scripts others rely on, see [Advanced PowerShell](../../advanced/powershell/index.md). The .NET guides are
+[here](../dotnet/index.md).

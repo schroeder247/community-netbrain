@@ -5,6 +5,10 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
 In this lesson you write a script that runs on a schedule with nobody at the keyboard: it signs in without a prompt,
 leaves no session behind, stops at the first error and leaves a log you can read the next morning.
 
+> [!NOTE]
+> Writing C# instead? The same lesson for the SDK is [5. In an application](../dotnet/05-in-an-application.md).
+> The ideas behind this lesson: [Sessions and sign-in](../../concepts/sessions.md), [Secrets and logs](../../concepts/secrets-and-logs.md), [The endpoint catalog](../../concepts/endpoint-catalog.md).
+
 ## Sign in without a person
 
 On R12 and later, create an OAuth client in NetBrain (or a Token User) for the job, and keep its secret in a vault.
@@ -71,5 +75,9 @@ ends each session with its command, so nothing is left for NetBrain's idle timeo
 `finally` runs whether the work succeeded or stopped on an error, so the script always signs out and closes its log.
 </details>
 
-You have finished the path. The [how-to guides](../../guides/powershell/index.md) cover single tasks, and
-[How it works](../../concepts/index.md) explains the ideas behind the module.
+You have finished the path. From here:
+
+- the [how-to guides](../../guides/powershell/index.md) cover single tasks;
+- [How it works](../../concepts/index.md) explains the ideas behind the module;
+- [Advanced PowerShell](../../advanced/powershell/index.md) covers pipelines, errors, several releases and the SDK
+  underneath the module.

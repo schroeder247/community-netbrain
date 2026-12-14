@@ -1,0 +1,12 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+- name: Overview
+  href: index.md
+- name: Pipelines and objects
+  href: pipelines.md
+- name: Errors you can act on
+  href: errors.md
+- name: Scripts for several releases
+  href: several-releases.md
+- name: The SDK from PowerShell
+  href: sdk-from-powershell.md

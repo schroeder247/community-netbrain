@@ -5,6 +5,10 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
 In this lesson you preview a change before making it, make it, give NetBrain secrets without exposing them, and read
 what NetBrain says when it refuses. Use a lab domain.
 
+> [!NOTE]
+> Writing C# instead? The same lesson for the SDK is [3. Changes and refusals](../dotnet/03-changes-and-refusals.md).
+> The ideas behind this lesson: [Refusals and errors](../../concepts/refusals.md), [Secrets and logs](../../concepts/secrets-and-logs.md).
+
 ## Preview, then change
 
 Every command that changes NetBrain supports `-WhatIf`, which shows what it would do and does nothing:

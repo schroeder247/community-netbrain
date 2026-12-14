@@ -15,11 +15,19 @@
   - name: .NET
     href: docs/guides/dotnet/toc.yml
 - name: Concepts
-  href: docs/concepts/index.md
-- name: Cmdlets
-  href: docs/reference/Community.NetBrain/toc.yml
-- name: API
-  href: api/
+  href: docs/concepts/toc.yml
+- name: Advanced
+  items:
+  - name: PowerShell
+    href: docs/advanced/powershell/toc.yml
+  - name: .NET
+    href: docs/advanced/dotnet/toc.yml
+- name: Reference
+  items:
+  - name: Cmdlets
+    href: docs/reference/Community.NetBrain/toc.yml
+  - name: .NET API
+    href: api/
 - name: Reports
   items:
   - name: Endpoints by release

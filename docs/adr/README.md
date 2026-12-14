@@ -14,3 +14,4 @@ An accepted record is not rewritten: it gains dated amendments, or a later recor
 | [0006](0006-powershell-views.md) | PowerShell default views | Accepted |
 | [0007](0007-cmdlet-help.md) | Cmdlet help | Accepted |
 | [0008](0008-documentation-site.md) | Documentation site | Accepted |
+| [0009](0009-api-design-principles.md) | API design principles: fluent, type-safe, Framework Design Guidelines | Accepted |

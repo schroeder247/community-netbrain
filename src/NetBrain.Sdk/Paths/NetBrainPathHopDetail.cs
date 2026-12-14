@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Community.NetBrain.Topology;
 
 namespace Community.NetBrain.Paths;
 
@@ -46,9 +47,9 @@ public sealed record NetBrainPathHopDetail
     [JsonPropertyName("mediaInfo")]
     public NetBrainPathMedia? Media { get; init; }
 
-    /// <summary>Gets the hop's topology, such as <c>L3_Topo_Type</c>.</summary>
+    /// <summary>Gets the hop's topology, such as <see cref="NetBrainTopologyName.Layer3"/>; <see langword="default"/> when NetBrain sent none.</summary>
     [JsonPropertyName("topoType")]
-    public string? TopologyType { get; init; }
+    public NetBrainTopologyName TopologyType { get; init; }
 
     /// <summary>Gets whether the two devices are linked point to point.</summary>
     [JsonPropertyName("isP2P")]

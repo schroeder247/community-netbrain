@@ -5,11 +5,10 @@ using Community.NetBrain.Http.Wire;
 namespace Community.NetBrain.Triggers;
 
 /// <summary>Represents the site map of a device (mode 1, <c>map_device_sitemap_para</c>).</summary>
-/// <param name="Device">The device whose site map opens.</param>
-public sealed record NetBrainTriggerSiteMap(string Device) : NetBrainTriggerMap
+public sealed record NetBrainTriggerSiteMap : NetBrainTriggerMap
 {
     /// <summary>Gets the device whose site map opens.</summary>
-    public string Device { get; init; } = !string.IsNullOrWhiteSpace(Device) ? Device : throw new ArgumentException("Name the device.", nameof(Device));
+    public required string Device { get; init => field = !string.IsNullOrWhiteSpace(value) ? value : throw new ArgumentException("Name the device.", nameof(Device)); }
 
     /// <inheritdoc/>
     public override NetBrainTriggerMapMode Mode => NetBrainTriggerMapMode.SiteMap;
@@ -20,6 +19,6 @@ public sealed record NetBrainTriggerSiteMap(string Device) : NetBrainTriggerMap
     internal override TriggerMapWire ToWire() => new()
     {
         MapCreateMode = (int)Mode,
-        SiteMapPara = new(Device, Duplicate),
+        SiteMapPara = new(TriggerRunRequest.Named(Device, nameof(Device)), Duplicate),
     };
 }

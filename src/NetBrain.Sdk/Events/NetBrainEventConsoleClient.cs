@@ -89,8 +89,8 @@ public class NetBrainEventConsoleClient
         if (items.Count == 0) throw new ArgumentException("Name at least one event.", nameof(eventIds));
         JsonElement reply = await Transport.SendRawAsync(request.Body(new EventChangeRequest(items), EventsJsonContext.Default.EventChangeRequest), s_partial, cancellationToken).ConfigureAwait(false);
         return StatusOf(reply) == PartialSuccess
-            ? new NetBrainEventChangeResult(false, reply.TryGetProperty("statusDescription", out JsonElement text) && text.ValueKind == JsonValueKind.String ? text.GetString() : null)
-            : new NetBrainEventChangeResult(true, null);
+            ? new NetBrainEventChangeResult { Complete = false, Warning = reply.TryGetProperty("statusDescription", out JsonElement text) && text.ValueKind == JsonValueKind.String ? text.GetString() : null }
+            : new NetBrainEventChangeResult { Complete = true };
     }
 
     private static int StatusOf(JsonElement reply) =>

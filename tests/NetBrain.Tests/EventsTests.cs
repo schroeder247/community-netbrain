@@ -20,7 +20,7 @@ public sealed class EventsTests
     {
         using FakeNetBrain fake = new();
         fake.On("GET", Console, _ => FakeNetBrain.Ok("\"content\":[{\"eventId\":\"e-1\",\"device\":\"NY-core\",\"event\":\"Interface is down.\",\"firstTime\":\"2019-07-11T17:37:25Z\","
-            + "\"count\":3,\"acknowleged\":true,\"status\":false,\"taskType\":1,\"severity\":2},{\"eventId\":\"e-2\",\"acknowledged\":false,\"status\":true}]"));
+            + "\"count\":3,\"acknowleged\":true,\"status\":false,\"taskType\":1,\"severity\":2},{\"eventId\":\"e-2\",\"acknowledged\":false,\"status\":true,\"firstTime\":\"7/11/2019 5:37:25 PM\",\"lastTime\":\"\"}]"));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainEventConsoleClient console = (await client.GetServiceAsync(Ct)).EventConsole;
 
@@ -30,7 +30,8 @@ public sealed class EventsTests
         Assert.Equal(("e-1", "Interface is down.", true, false, NetBrainEventTaskType.RunQapp), (events[0].EventId, events[0].Description, events[0].Acknowledged, events[0].Open, events[0].TaskType));
         Assert.Equal(new DateTimeOffset(2019, 7, 11, 17, 37, 25, TimeSpan.Zero), events[0].FirstTime);
         Assert.Equal(2, events[0].AdditionalProperties["severity"].GetInt32());
-        Assert.Equal((false, true), (events[1].Acknowledged, events[1].Open));
+        Assert.Equal((false, true, events[0].FirstTime), (events[1].Acknowledged, events[1].Open, events[1].FirstTime));
+        Assert.Null(events[1].LastTime);
         FakeNetBrain.Recorded all = fake.Calls("GET", Console)[0], narrow = fake.Calls("GET", Console)[1];
         Assert.Equal(("1,2,3", "0,1,2"), (Assert.Single(all.QueryValues("eventType")), Assert.Single(all.QueryValues("eventLevel"))));
         Assert.Empty(all.QueryValues("startTime"));
@@ -53,7 +54,7 @@ public sealed class EventsTests
         Assert.False(changed.Complete);
         Assert.Contains("[e-9] not found", changed.Warning, StringComparison.Ordinal);
         Assert.Equal("{\"eventIDs\":[{\"eventID\":\"e-1\",\"eventStatus\":[1,2]},{\"eventID\":\"e-9\",\"eventStatus\":[1,2]}]}", fake.Calls("PUT", Console).Single().Body);
-        Assert.Equal(new NetBrainEventChangeResult(true, null), deleted);
+        Assert.Equal(new NetBrainEventChangeResult { Complete = true, Warning = null }, deleted);
         Assert.Equal("{\"eventIDs\":[{\"eventID\":\"e-1\"}]}", fake.Calls("DELETE", Console).Single().Body);
     }
 
@@ -93,6 +94,24 @@ public sealed class EventsTests
         Assert.Equal((null, null), (handled.MapUrl, handled.RunbookId));
         using JsonDocument list = JsonDocument.Parse("[1]");
         await Assert.ThrowsAsync<ArgumentException>(() => events.CreateAsync(list.RootElement, Ct));
+    }
+
+    [Fact]
+    public async Task An_event_NetBrain_has_not_is_null_to_Find_and_an_error_to_Get()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", Triggered + "/gone", _ => FakeNetBrain.Refuse(791006, "The event does not exist."));
+        fake.On("GET", Triggered + "/blank", _ => FakeNetBrain.Ok());
+        fake.On("GET", Triggered + "/e-1", _ => FakeNetBrain.Ok("\"task\":{\"translationStatus\":2,\"taskStatus\":1}"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainTriggeredEventsClient events = (await client.GetServiceAsync(Ct)).TriggeredEvents;
+
+        Assert.Null(await events.FindAsync("gone", Ct));
+        Assert.Null(await events.FindAsync("blank", Ct));
+        Assert.Equal(("e-1", 1), ((await events.FindAsync("e-1", Ct))!.EventId, (await events.FindAsync("e-1", Ct))!.TaskStatus));
+        NetBrainNotFoundException missing = await Assert.ThrowsAsync<NetBrainNotFoundException>(() => events.GetAsync("blank", Ct));
+        Assert.Contains("blank", missing.Message, StringComparison.Ordinal);
+        Assert.Equal(NetBrainApiErrorKind.NotFound, (await Assert.ThrowsAsync<NetBrainApiException>(() => events.GetAsync("gone", Ct))).Kind);
     }
 
     [Fact]

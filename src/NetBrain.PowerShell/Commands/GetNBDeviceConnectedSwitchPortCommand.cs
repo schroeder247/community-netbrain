@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Management.Automation;
+using System.Net;
 using Community.NetBrain.Topology;
 
 namespace Community.NetBrain.PowerShell.Commands;
@@ -17,8 +18,12 @@ public sealed class GetNBDeviceConnectedSwitchPortCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The end system's IP address.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("MgmtIp", "ManagementIp")]
-    public string Ip { get; set; } = string.Empty;
+    public IPAddress Ip { get; set; } = IPAddress.None;
 
     /// <inheritdoc/>
-    protected override void ProcessRecord() => _ = TryWrite(ct => Service.Topology.GetConnectedSwitchPortAsync(Ip, ct), Ip);
+    protected override void ProcessRecord()
+    {
+        IPAddress ip = Ip;
+        _ = TryWrite(ct => Service.Topology.GetConnectedSwitchPortAsync(ip, ct), ip.ToString());
+    }
 }

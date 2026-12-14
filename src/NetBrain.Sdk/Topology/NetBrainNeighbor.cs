@@ -3,10 +3,23 @@
 namespace Community.NetBrain.Topology;
 
 /// <summary>Represents one neighbor connection of a device.</summary>
-/// <param name="Device">The device whose neighbor this is.</param>
-/// <param name="Interface">The device's interface that forms the connection.</param>
-/// <param name="Media">The media the connection belongs to, such as a subnet.</param>
-/// <param name="Topology">The topology the connection belongs to, as NetBrain names it (<c>L3_Topo_Type</c>).</param>
-/// <param name="NeighborDevice">The device at the other end.</param>
-/// <param name="NeighborInterface">The neighbor's interface.</param>
-public sealed record NetBrainNeighbor(string Device, string? Interface, string? Media, string? Topology, string? NeighborDevice, string? NeighborInterface);
+public sealed record NetBrainNeighbor
+{
+    /// <summary>Gets the device whose neighbor this is.</summary>
+    public string Device { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets the device's interface that forms the connection.</summary>
+    public string? Interface { get; init; }
+
+    /// <summary>Gets the media the connection belongs to, such as a subnet.</summary>
+    public string? Media { get; init; }
+
+    /// <summary>Gets the topology the connection belongs to, such as <see cref="NetBrainTopologyName.Layer3"/>; <see langword="default"/> when NetBrain sent none.</summary>
+    public NetBrainTopologyName Topology { get; init; }
+
+    /// <summary>Gets the device at the other end.</summary>
+    public string? NeighborDevice { get; init; }
+
+    /// <summary>Gets the neighbor's interface.</summary>
+    public string? NeighborInterface { get; init; }
+}

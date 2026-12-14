@@ -3,9 +3,11 @@
 namespace Community.NetBrain.Aam;
 
 /// <summary>An AAM application to create or update: its name, description and devices.</summary>
-/// <param name="Name">The application's name, unique in the domain.</param>
-public sealed record NetBrainAamApplicationDefinition(string Name)
+public sealed record NetBrainAamApplicationDefinition
 {
+    /// <summary>Gets the application's name, unique in the domain.</summary>
+    public required string Name { get; init; }
+
     /// <summary>Gets the application's description.</summary>
     public string? Description { get; init; }
 

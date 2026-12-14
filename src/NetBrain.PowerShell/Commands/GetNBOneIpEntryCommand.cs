@@ -1,6 +1,8 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Management.Automation;
+using System.Net;
+using System.Net.NetworkInformation;
 using Community.NetBrain.Services;
 using Community.NetBrain.Topology;
 
@@ -17,15 +19,15 @@ public sealed class GetNBOneIpEntryCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The IP address.</para></summary>
     [Parameter(Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("ManagementIp", "MgmtIp")]
-    public string? Ip { get; set; }
+    public IPAddress? Ip { get; set; }
 
-    /// <summary><para type="description">The MAC address.</para></summary>
+    /// <summary><para type="description">The MAC address, such as 0022.bdf8.19ff or 00-22-BD-F8-19-FF.</para></summary>
     [Parameter]
-    public string? Mac { get; set; }
+    public PhysicalAddress? Mac { get; set; }
 
-    /// <summary><para type="description">The subnet.</para></summary>
+    /// <summary><para type="description">The subnet, such as 10.1.1.0/24.</para></summary>
     [Parameter]
-    public string? LanSegment { get; set; }
+    public IPNetwork? LanSegment { get; set; }
 
     /// <summary><para type="description">The switch name.</para></summary>
     [Parameter]
@@ -40,6 +42,6 @@ public sealed class GetNBOneIpEntryCommand : NetBrainServerCmdlet
     {
         if (Require<NetBrainR12Service>("Get-NBOneIpEntry") is not { } r12) return;
         NetBrainOneIpQuery query = new() { Ip = Ip, Mac = Mac, LanSegment = LanSegment, SwitchName = SwitchName, Dns = Dns };
-        _ = TryStream(ct => r12.Topology.EnumerateOneIpTableAsync(query, ct), Ip ?? Mac);
+        _ = TryStream(ct => r12.Topology.EnumerateOneIpTableAsync(query, ct), Ip?.ToString() ?? Mac?.ToString());
     }
 }

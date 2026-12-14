@@ -116,3 +116,5 @@ jobs:
         run: tools/regenerate-catalog.sh --check
       - name: The log event reference matches the SDK's [LoggerMessage] declarations
         run: python3 -I tools/update-log-events.py --check
+      - name: Every endpoint each family documents has a typed method, and the coverage report is current
+        run: python3 -I tools/sdk-coverage.py --check

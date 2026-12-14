@@ -38,16 +38,23 @@ public class NetBrainDataCenterClient
             static reply => (NetBrainDataCenterStatus)(reply.Status ?? (int)NetBrainDataCenterStatus.Error), cancellationToken);
     }
 
-    /// <summary>Activates or deactivates the data center this client's server belongs to (<c>POST /V1/data-center/opr</c>).</summary>
-    /// <param name="activate">Whether to activate it; deactivate it otherwise.</param>
-    /// <param name="timeout">How long the switch may take.</param>
+    /// <summary>Activates the data center this client's server belongs to (<c>POST /V1/data-center/opr</c>, operation 1).</summary>
+    /// <param name="timeout">How long the switch may take; at least a second.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>Whether NetBrain switched it.</returns>
+    /// <returns>Whether NetBrain activated it.</returns>
     /// <remarks>Deactivate the active data center through its own web API server first, then activate the backup through the backup's.</remarks>
-    public virtual Task<bool> SwitchAsync(bool activate, TimeSpan timeout, CancellationToken cancellationToken = default)
+    public virtual Task<bool> ActivateAsync(TimeSpan timeout, CancellationToken cancellationToken = default) => SwitchAsync(1, timeout, cancellationToken);
+
+    /// <summary>Deactivates the data center this client's server belongs to (<c>POST /V1/data-center/opr</c>, operation 0).</summary>
+    /// <param name="timeout">How long the switch may take; at least a second.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Whether NetBrain deactivated it.</returns>
+    public virtual Task<bool> DeactivateAsync(TimeSpan timeout, CancellationToken cancellationToken = default) => SwitchAsync(0, timeout, cancellationToken);
+
+    private Task<bool> SwitchAsync(int operation, TimeSpan timeout, CancellationToken cancellationToken)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(timeout, TimeSpan.FromSeconds(1), nameof(timeout));
-        return Success(NetBrainRequest.Post("/V1/data-center/opr").Body(new DataCenterSwitchRequest(activate ? 1 : 0, Seconds(timeout)!.Value), DataCenterJsonContext.Default.DataCenterSwitchRequest), cancellationToken);
+        return Success(NetBrainRequest.Post("/V1/data-center/opr").Body(new DataCenterSwitchRequest(operation, Seconds(timeout)!.Value), DataCenterJsonContext.Default.DataCenterSwitchRequest), cancellationToken);
     }
 
     /// <summary>Lists the Front Servers, registered and connected or not (<c>GET /V1/CMDB/fs/list</c>, R12.3 and later); NetBrain may take a while.</summary>

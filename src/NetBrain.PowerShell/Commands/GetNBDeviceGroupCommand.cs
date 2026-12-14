@@ -22,6 +22,6 @@ public sealed class GetNBDeviceGroupCommand : NetBrainServerCmdlet
     protected override void ProcessRecord()
     {
         WildcardPattern? pattern = Name is null ? null : new WildcardPattern(Name, WildcardOptions.IgnoreCase);
-        _ = TryWriteEach(ct => Service.DeviceGroups.ListAsync(ct), g => pattern?.IsMatch(g.Name) ?? true, Server);
+        _ = TryWriteEach(ct => Service.DeviceGroups.GetAllAsync(ct), g => pattern?.IsMatch(g.Name) ?? true, Server);
     }
 }

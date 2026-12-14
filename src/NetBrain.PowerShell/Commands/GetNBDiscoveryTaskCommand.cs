@@ -22,6 +22,6 @@ public sealed class GetNBDiscoveryTaskCommand : NetBrainServerCmdlet
     protected override void ProcessRecord()
     {
         WildcardPattern? pattern = Name is null ? null : new WildcardPattern(Name, WildcardOptions.IgnoreCase);
-        _ = TryWriteEach(ct => Service.Discovery.ListAsync(ct), t => pattern?.IsMatch(t.Name) ?? true, Server);
+        _ = TryWriteEach(ct => Service.Discovery.GetAllAsync(ct), t => pattern?.IsMatch(t.Name) ?? true, Server);
     }
 }

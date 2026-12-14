@@ -36,7 +36,7 @@ public class NetBrainR11NetworkSettingsClient : NetBrainNetworkSettingsClient
     /// The type goes in the query, as the page's examples send it; its URL line puts it in the path, its heading leaves it
     /// out (docs/upstream-defects.md, NB-API-069). The page documents the <c>telnetInfo</c> type alone.
     /// </remarks>
-    public virtual Task<IReadOnlyList<NetBrainNetworkSetting>> ListTelnetLoginsAsync(string? aliasName = null, string? userName = null, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainNetworkSetting>> GetTelnetLoginsAsync(string? aliasName = null, string? userName = null, CancellationToken cancellationToken = default)
     {
         NetBrainRequest request = NetBrainRequest.Get(SettingsPath).Query("type", "telnetInfo").Query("alias", aliasName).Query("userName", userName);
         return Transport.SendAsync(request, NetworkSettingsJsonContext.Default.TelnetLoginsEnvelope,

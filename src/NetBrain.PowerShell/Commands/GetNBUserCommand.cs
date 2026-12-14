@@ -34,6 +34,6 @@ public sealed class GetNBUserCommand : NetBrainServerCmdlet
             return;
         }
         WildcardPattern? pattern = Name is null ? null : new WildcardPattern(Name, WildcardOptions.IgnoreCase);
-        _ = TryWriteEach(ct => users.ListAsync(ct), u => pattern?.IsMatch(u.UserName) ?? true, Server);
+        _ = TryWriteEach(ct => users.GetAllAsync(ct), u => pattern?.IsMatch(u.UserName) ?? true, Server);
     }
 }

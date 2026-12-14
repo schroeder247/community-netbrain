@@ -142,7 +142,7 @@ public sealed class DiscoveryTests
             """));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        IReadOnlyList<NetBrainDiscoveryTask> tasks = await (await client.GetServiceAsync(Ct)).Discovery.ListAsync(Ct);
+        IReadOnlyList<NetBrainDiscoveryTask> tasks = await (await client.GetServiceAsync(Ct)).Discovery.GetAllAsync(Ct);
 
         Assert.Equal((TimeSpan.Zero, new DateTimeOffset(2019, 1, 30, 14, 0, 0, TimeSpan.Zero)), (tasks[0].LastRunSpan!.Value, tasks[0].NextRunTime!.Value));
         Assert.Equal(("Not Started", NetBrainDiscoveryFrequency.Weekly, "Weekly"), (tasks[0].CurrentStatus, tasks[0].Frequency, tasks[0].Frequency.ToString()));

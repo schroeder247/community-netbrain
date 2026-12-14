@@ -376,7 +376,7 @@ public sealed class TenantTests
         Assert.Equal(("t-9", "t-9"), (lab.TenantId, lab.ToString()));
         Assert.Throws<ArgumentException>(() => tenants[""]);
         Assert.Equal("Lab", (await lab.GetAsync(Ct)).Name);
-        Assert.Equal("d-1", Assert.Single(await lab.ListDomainsAsync(Ct)).Id);
+        Assert.Equal("d-1", Assert.Single(await lab.GetDomainsAsync(Ct)).Id);
         await lab.UpdateAsync(new NetBrainTenantDefinition { Name = "Lab 2", License = foundation }, Ct);
         await lab.AssignUsersAsync([new NetBrainTenantUserAssignment { UserName = "alice" }], Ct);
         Assert.Equal("d-2", await lab.CreateDomainAsync(new NetBrainDomainDefinition { Name = "Edge", License = foundation }, Ct));

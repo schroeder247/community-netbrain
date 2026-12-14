@@ -39,7 +39,7 @@ public sealed class GetNBInterfaceCommand : NetBrainServerCmdlet
     protected override void ProcessRecord()
     {
         if (NameOnly)
-            _ = TryWriteEach(ct => Service.Interfaces.ListAsync(Hostname, ct), target: Hostname);
+            _ = TryWriteEach(ct => Service.Interfaces.GetNamesAsync(Hostname, ct), target: Hostname);
         else
             _ = TryWriteEach(ct => Service.Interfaces.GetAttributesAsync(Hostname, Name, Type, Attribute, ct), target: Hostname);
     }

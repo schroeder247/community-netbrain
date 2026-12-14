@@ -32,7 +32,7 @@ public class NetBrainR12NetworkSettingsClient : NetBrainR11NetworkSettingsClient
     /// The lists are read from <c>settings</c>, as the example answers them, or from the reply's top level, where the
     /// page's table puts them (docs/upstream-defects.md, NB-API-069).
     /// </remarks>
-    public virtual Task<IReadOnlyList<NetBrainNetworkSetting>> ListAsync(CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainNetworkSetting>> GetAllAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get(SettingsPath + "/All"), NetworkSettingsJsonContext.Default.NetworkSettingsEnvelope, static reply =>
         {
             List<NetBrainNetworkSetting> settings = [];

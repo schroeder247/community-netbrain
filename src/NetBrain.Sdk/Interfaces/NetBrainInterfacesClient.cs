@@ -30,7 +30,7 @@ public class NetBrainInterfacesClient
     /// <param name="hostname">The device.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The interface names.</returns>
-    public virtual Task<IReadOnlyList<string>> ListAsync(string hostname, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<string>> GetNamesAsync(string hostname, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(hostname);
         return Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/Interfaces").Query("hostname", hostname), DeviceDataJsonContext.Default.InterfacesEnvelope,

@@ -33,7 +33,7 @@ public class NetBrainNetworkDefinitionsClient
     /// <param name="cancellationToken">Cancels reading.</param>
     /// <returns>The definitions.</returns>
     /// <remarks>The page goes in the query, as the Python example sends it; the cURL example sends a body with its GET (docs/upstream-defects.md, NB-API-083).</remarks>
-    public virtual async IAsyncEnumerable<NetBrainNetworkDefinition> GetDefinitionsAsync([EnumeratorCancellation] CancellationToken cancellationToken = default)
+    public virtual async IAsyncEnumerable<NetBrainNetworkDefinition> EnumerateAsync([EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         for (int index = 1; ; index++)
         {

@@ -20,7 +20,7 @@ public sealed class InterfaceAndModuleTests
         fake.On("GET", "/V1/CMDB/Interfaces", _ => FakeNetBrain.Ok("\"interfaces\":[\"Loopback0\",\"Ethernet0/0\"]"));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
 
-        IReadOnlyList<string> names = await (await client.GetServiceAsync(Ct)).Interfaces.ListAsync("SW5", Ct);
+        IReadOnlyList<string> names = await (await client.GetServiceAsync(Ct)).Interfaces.GetNamesAsync("SW5", Ct);
 
         Assert.Equal(["Loopback0", "Ethernet0/0"], names);
         Assert.Equal(["SW5"], fake.Calls("GET", "/V1/CMDB/Interfaces").Single().QueryValues("hostname"));
@@ -103,7 +103,7 @@ public sealed class InterfaceAndModuleTests
         fake.On("GET", "/V1/CMDB/Modules", _ => FakeNetBrain.Ok("\"" + field + "\":[\"slot1\",\"slot2\"]"));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
 
-        IReadOnlyList<string> modules = await (await client.GetServiceAsync(Ct)).Modules.ListAsync("R1", Ct);
+        IReadOnlyList<string> modules = await (await client.GetServiceAsync(Ct)).Modules.GetNamesAsync("R1", Ct);
 
         Assert.Equal(["slot1", "slot2"], modules);
     }

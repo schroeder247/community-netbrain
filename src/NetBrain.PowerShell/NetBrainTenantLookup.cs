@@ -10,7 +10,7 @@ internal static class NetBrainTenantLookup
     /// <summary>Answers the tenant named or numbered <paramref name="nameOrId"/>.</summary>
     public static async Task<NetBrainTenant> FindTenantAsync(NetBrainTenantsClient tenants, string nameOrId, CancellationToken cancellationToken)
     {
-        IReadOnlyList<NetBrainTenant> all = await tenants.ListAsync(cancellationToken).ConfigureAwait(false);
+        IReadOnlyList<NetBrainTenant> all = await tenants.GetAllAsync(cancellationToken).ConfigureAwait(false);
         return all.FirstOrDefault(t => Matches(t.Id, nameOrId)) ?? all.FirstOrDefault(t => Matches(t.Name, nameOrId))
             ?? throw new NetBrainNotFoundException("No tenant is named '" + nameOrId + "'; Get-NBTenant lists them.");
     }
@@ -22,10 +22,10 @@ internal static class NetBrainTenantLookup
     public static async Task<NetBrainDomain> FindDomainAsync(NetBrainTenantsClient tenants, string? tenantNameOrId, string nameOrId, CancellationToken cancellationToken)
     {
         IReadOnlyList<NetBrainTenant> chosen = tenantNameOrId is null
-            ? await tenants.ListAsync(cancellationToken).ConfigureAwait(false)
+            ? await tenants.GetAllAsync(cancellationToken).ConfigureAwait(false)
             : [await FindTenantAsync(tenants, tenantNameOrId, cancellationToken).ConfigureAwait(false)];
         List<NetBrainDomain> domains = [];
-        foreach (NetBrainTenant tenant in chosen) domains.AddRange(await tenants.ListDomainsAsync(tenant.Id, cancellationToken).ConfigureAwait(false));
+        foreach (NetBrainTenant tenant in chosen) domains.AddRange(await tenants.GetDomainsAsync(tenant.Id, cancellationToken).ConfigureAwait(false));
         if (domains.FirstOrDefault(d => Matches(d.Id, nameOrId)) is { } byId) return byId;
         List<NetBrainDomain> named = domains.FindAll(d => Matches(d.Name, nameOrId));
         return named.Count switch

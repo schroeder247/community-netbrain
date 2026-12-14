@@ -32,7 +32,7 @@ public sealed class UserTests
             """));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        NetBrainUser user = Assert.Single(await (await client.GetServiceAsync(Ct)).Users.ListAsync(Ct));
+        NetBrainUser user = Assert.Single(await (await client.GetServiceAsync(Ct)).Users.GetAllAsync(Ct));
 
         Assert.Equal(("netops", false, true), (user.UserName, user.IsSystemAdmin, user.IsUserManager));
         Assert.Equal((NetBrainUserStatus.Deactivated, NetBrainAuthenticationType.Ldap), (user.Status, user.AuthenticationType));
@@ -276,7 +276,7 @@ public sealed class UserTests
             """));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        IReadOnlyList<NetBrainUser> users = await (await client.GetServiceAsync(Ct)).Users.ListAsync(Ct);
+        IReadOnlyList<NetBrainUser> users = await (await client.GetServiceAsync(Ct)).Users.GetAllAsync(Ct);
 
         Assert.Equal(new DateTimeOffset(2027, 1, 1, 0, 0, 0, TimeSpan.Zero), users[0].DeactivatedTime);
         Assert.Equal(new DateTimeOffset(3000, 1, 2, 0, 0, 0, TimeSpan.Zero), users[1].DeactivatedTime);

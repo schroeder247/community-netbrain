@@ -29,6 +29,6 @@ public sealed class GetNBRoleCommand : NetBrainServerCmdlet
             return;
         }
         WildcardPattern? pattern = Name is null ? null : new WildcardPattern(Name, WildcardOptions.IgnoreCase);
-        _ = TryWriteEach(ct => roles.ListAsync(ct), r => pattern?.IsMatch(r.Name) ?? true, Server);
+        _ = TryWriteEach(ct => roles.GetAllAsync(ct), r => pattern?.IsMatch(r.Name) ?? true, Server);
     }
 }

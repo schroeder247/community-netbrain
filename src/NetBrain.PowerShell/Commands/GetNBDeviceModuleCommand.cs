@@ -36,7 +36,7 @@ public sealed class GetNBDeviceModuleCommand : NetBrainServerCmdlet
     protected override void ProcessRecord()
     {
         if (NameOnly)
-            _ = TryWriteEach(ct => Service.Modules.ListAsync(Hostname, ct), target: Hostname);
+            _ = TryWriteEach(ct => Service.Modules.GetNamesAsync(Hostname, ct), target: Hostname);
         else if (!string.IsNullOrWhiteSpace(Name))
             _ = TryWrite(ct => Service.Modules.GetAttributesAsync(Hostname, Name, Attribute, ct), Hostname);
         else
@@ -45,7 +45,7 @@ public sealed class GetNBDeviceModuleCommand : NetBrainServerCmdlet
 
     private async IAsyncEnumerable<NetBrainDeviceModule> ModulesAsync([EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        foreach (string module in await Service.Modules.ListAsync(Hostname, cancellationToken).ConfigureAwait(false))
+        foreach (string module in await Service.Modules.GetNamesAsync(Hostname, cancellationToken).ConfigureAwait(false))
             yield return await Service.Modules.GetAttributesAsync(Hostname, module, Attribute, cancellationToken).ConfigureAwait(false);
     }
 }

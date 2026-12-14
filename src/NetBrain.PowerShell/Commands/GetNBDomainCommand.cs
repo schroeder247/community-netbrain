@@ -29,11 +29,11 @@ public sealed class GetNBDomainCommand : NetBrainServerCmdlet
         WildcardPattern? pattern = Name is null ? null : new WildcardPattern(Name, WildcardOptions.IgnoreCase);
         _ = TryWriteEach(async ct =>
         {
-            IReadOnlyList<NetBrainTenant> tenants = await Service.Tenants.ListAsync(ct).ConfigureAwait(false);
+            IReadOnlyList<NetBrainTenant> tenants = await Service.Tenants.GetAllAsync(ct).ConfigureAwait(false);
             IEnumerable<NetBrainTenant> chosen = Tenant is null ? tenants : tenants.Where(t =>
                 string.Equals(t.Id, Tenant, StringComparison.OrdinalIgnoreCase) || string.Equals(t.Name, Tenant, StringComparison.OrdinalIgnoreCase));
             List<NetBrainDomain> domains = [];
-            foreach (NetBrainTenant tenant in chosen) domains.AddRange(await Service.Tenants.ListDomainsAsync(tenant.Id, ct).ConfigureAwait(false));
+            foreach (NetBrainTenant tenant in chosen) domains.AddRange(await Service.Tenants.GetDomainsAsync(tenant.Id, ct).ConfigureAwait(false));
             return (IReadOnlyList<NetBrainDomain>)domains;
         }, d => pattern?.IsMatch(d.Name) ?? true, Tenant);
     }

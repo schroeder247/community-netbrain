@@ -21,7 +21,7 @@ public sealed class RoleTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainRolesClient roles = (await client.GetServiceAsync(Ct)).Roles;
 
-        NetBrainRole all = Assert.Single(await roles.ListAsync(Ct));
+        NetBrainRole all = Assert.Single(await roles.GetAllAsync(Ct));
         NetBrainRole? engineer = await roles.FindAsync("engineer", Ct);
         NetBrainRole? missing = await roles.FindAsync("Superman", Ct);
 

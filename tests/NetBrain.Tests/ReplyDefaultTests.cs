@@ -23,7 +23,7 @@ public sealed class ReplyDefaultTests
         fake.On("GET", "/V1/CMDB/Roles", _ => FakeNetBrain.Ok("\"RoleData\":[{\"roleName\":\"Viewer\"}]"));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        NetBrainRole role = Assert.Single(await (await client.GetServiceAsync(Ct)).Roles.ListAsync(Ct));
+        NetBrainRole role = Assert.Single(await (await client.GetServiceAsync(Ct)).Roles.GetAllAsync(Ct));
 
         Assert.NotNull(role.Privileges);
         Assert.Empty(role.Privileges);
@@ -38,8 +38,8 @@ public sealed class ReplyDefaultTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainTenantsClient tenants = (await client.GetServiceAsync(Ct)).Tenants;
 
-        NetBrainTenant tenant = Assert.Single(await tenants.ListAsync(Ct));
-        NetBrainDomain domain = Assert.Single(await tenants.ListDomainsAsync("t-1", Ct));
+        NetBrainTenant tenant = Assert.Single(await tenants.GetAllAsync(Ct));
+        NetBrainDomain domain = Assert.Single(await tenants.GetDomainsAsync("t-1", Ct));
 
         Assert.Equal(("t-1", string.Empty), (tenant.Id, tenant.Name));
         Assert.Equal(("d-1", string.Empty, string.Empty), (domain.Id, domain.Name, domain.TenantId));

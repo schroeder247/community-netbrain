@@ -10,7 +10,7 @@ namespace Community.NetBrain.Tenants;
 /// <example>
 /// <code>
 /// NetBrainTenantClient lab = netbrain.Tenants[tenantId];
-/// IReadOnlyList&lt;NetBrainDomain&gt; domains = await lab.ListDomainsAsync();
+/// IReadOnlyList&lt;NetBrainDomain&gt; domains = await lab.GetDomainsAsync();
 /// await lab.AssignUsersAsync([new NetBrainTenantUserAssignment { UserName = "jdoe" }]);
 /// </code>
 /// </example>
@@ -50,8 +50,8 @@ public class NetBrainTenantClient
     /// <summary>Answers the tenant's domains the user can reach.</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The domains.</returns>
-    public virtual Task<IReadOnlyList<NetBrainDomain>> ListDomainsAsync(CancellationToken cancellationToken = default) =>
-        Tenants.ListDomainsAsync(TenantId, cancellationToken);
+    public virtual Task<IReadOnlyList<NetBrainDomain>> GetDomainsAsync(CancellationToken cancellationToken = default) =>
+        Tenants.GetDomainsAsync(TenantId, cancellationToken);
 
     /// <summary>Changes the tenant, as <see cref="NetBrainTenantsClient.UpdateAsync"/> does: NetBrain sets what it is sent.</summary>
     /// <param name="tenant">The tenant as it is to be.</param>

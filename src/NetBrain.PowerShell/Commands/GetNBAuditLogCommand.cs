@@ -23,10 +23,12 @@ public sealed class GetNBAuditLogCommand : NetBrainServerCmdlet
 
     /// <summary><para type="description">The tenant, by id or name.</para></summary>
     [Parameter]
+    [ArgumentCompleter(typeof(NetBrainTenantCompleter))]
     public string? Tenant { get; set; }
 
     /// <summary><para type="description">The domain, by id or name.</para></summary>
     [Parameter]
+    [ArgumentCompleter(typeof(NetBrainDomainCompleter))]
     public string? Domain { get; set; }
 
     /// <summary><para type="description">The modules, such as Login or Device Management.</para></summary>

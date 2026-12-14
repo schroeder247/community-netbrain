@@ -16,6 +16,7 @@ public sealed class GetNBDiscoveryTaskStatusCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The task, by name or id.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("Name", "Id")]
+    [ArgumentCompleter(typeof(NetBrainDiscoveryTaskCompleter))]
     public string Task { get; set; } = string.Empty;
 
     /// <inheritdoc/>

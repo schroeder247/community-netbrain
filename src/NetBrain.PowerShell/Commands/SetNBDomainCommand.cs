@@ -20,10 +20,12 @@ public sealed class SetNBDomainCommand : NetBrainServerCmdlet
 
     /// <summary><para type="description">The tenant, by name or id.</para></summary>
     [Parameter(Mandatory = true, ParameterSetName = "ByName")]
+    [ArgumentCompleter(typeof(NetBrainTenantCompleter))]
     public string Tenant { get; set; } = string.Empty;
 
     /// <summary><para type="description">The domain, by name or id; the tenant alone when left out.</para></summary>
     [Parameter(ParameterSetName = "ByName")]
+    [ArgumentCompleter(typeof(NetBrainDomainCompleter))]
     public string? Domain { get; set; }
 
     /// <inheritdoc/>

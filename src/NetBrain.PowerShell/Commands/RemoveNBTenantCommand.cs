@@ -16,6 +16,7 @@ public sealed class RemoveNBTenantCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The tenant, by name or id.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("TenantId", "Id")]
+    [ArgumentCompleter(typeof(NetBrainTenantCompleter))]
     public string Tenant { get; set; } = string.Empty;
 
     /// <inheritdoc/>

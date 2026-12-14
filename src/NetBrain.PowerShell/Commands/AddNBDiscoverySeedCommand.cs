@@ -18,6 +18,7 @@ public sealed class AddNBDiscoverySeedCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The task, by name or id.</para></summary>
     [Parameter(Mandatory = true, Position = 0)]
     [Alias("Name", "Id")]
+    [ArgumentCompleter(typeof(NetBrainDiscoveryTaskCompleter))]
     public string Task { get; set; } = string.Empty;
 
     /// <summary><para type="description">Management addresses or subnets.</para></summary>

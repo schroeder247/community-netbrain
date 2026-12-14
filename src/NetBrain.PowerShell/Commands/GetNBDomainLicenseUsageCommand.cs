@@ -17,11 +17,13 @@ public sealed class GetNBDomainLicenseUsageCommand : NetBrainServerCmdlet
     /// <summary><para type="description">Only this tenant's domains, by name or id.</para></summary>
     [Parameter(ValueFromPipelineByPropertyName = true)]
     [Alias("TenantId")]
+    [ArgumentCompleter(typeof(NetBrainTenantCompleter))]
     public string? Tenant { get; set; }
 
     /// <summary><para type="description">Only this domain, by name or id.</para></summary>
     [Parameter(Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("DomainId", "Id")]
+    [ArgumentCompleter(typeof(NetBrainDomainCompleter))]
     public string? Domain { get; set; }
 
     /// <inheritdoc/>

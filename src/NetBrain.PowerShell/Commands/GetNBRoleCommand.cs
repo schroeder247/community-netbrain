@@ -17,6 +17,7 @@ public sealed class GetNBRoleCommand : NetBrainServerCmdlet
     [Parameter(Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("RoleName")]
     [SupportsWildcards]
+    [ArgumentCompleter(typeof(NetBrainRoleCompleter))]
     public string? Name { get; set; }
 
     /// <inheritdoc/>

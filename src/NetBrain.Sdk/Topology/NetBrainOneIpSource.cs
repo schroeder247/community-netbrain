@@ -14,7 +14,7 @@ namespace Community.NetBrain.Topology;
 /// NetBrain's Get One IP Table page lists the values (R13/Topology Management/Get One IP Table API.md:98).
 /// <see langword="default"/> has empty text and names no source: a row read without one has it.
 /// </remarks>
-[JsonConverter(typeof(OneIpSourceConverter))]
+[JsonConverter(typeof(TextValueConverter<NetBrainOneIpSource>))]
 public readonly struct NetBrainOneIpSource : IEquatable<NetBrainOneIpSource>, IParsable<NetBrainOneIpSource>
 {
     private readonly string? _value;

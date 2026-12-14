@@ -95,6 +95,13 @@ internal static partial class NetBrainValues
     /// <summary>A number of seconds, or <see langword="null"/> for none or a negative count.</summary>
     public static TimeSpan? Seconds(double? seconds) => seconds is >= 0 and < 1e12 ? TimeSpan.FromSeconds(seconds.Value) : null;
 
+    /// <summary>A moment as the request pages write it: UTC, to the millisecond, with <c>Z</c> (<c>2026-01-01T08:00:00.000Z</c>).</summary>
+    public static string MomentText(DateTimeOffset moment) =>
+        moment.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
+
+    /// <summary>A duration as a whole number of minutes, rounded up, for a request.</summary>
+    public static long WholeMinutes(TimeSpan duration) => (long)Math.Ceiling(duration.TotalMinutes);
+
     /// <summary>A duration as a whole number of seconds, rounded up, for a request.</summary>
     public static int WholeSeconds(TimeSpan duration) => (int)Math.Ceiling(duration.TotalSeconds);
 

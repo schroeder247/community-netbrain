@@ -7,10 +7,17 @@ namespace Community.NetBrain.PowerShell;
 
 /// <summary>
 /// What one running command writes: output and log records produced on whatever thread the SDK continues on, queued
-/// here and written by the command on its own pipeline thread (PowerShell accepts writes from that thread only).
+/// here and written by the command on its own pipeline thread (PowerShell accepts writes from that thread only). At most
+/// <see cref="Room"/> output objects wait at once, so a slow command downstream paces the SDK's paging instead of the
+/// whole result piling up in memory; log records never wait.
 /// </summary>
 internal sealed class NetBrainPipeline
 {
+    /// <summary>How many output objects may wait to be written: one page of NetBrain's largest.</summary>
+    public const int Room = 100;
+
+    // One token per output object waiting: a bounded channel, so writing a token waits while the pipeline is full.
+    private readonly Channel<byte> _room = Channel.CreateBounded<byte>(new BoundedChannelOptions(Room) { SingleReader = true, FullMode = BoundedChannelFullMode.Wait });
     private static readonly AsyncLocal<NetBrainPipeline?> s_current = new();
     private readonly Channel<Action<Cmdlet>> _writes = Channel.CreateUnbounded<Action<Cmdlet>>(new UnboundedChannelOptions { SingleReader = true });
 
@@ -27,6 +34,20 @@ internal sealed class NetBrainPipeline
     }
 
     public void Post(Action<Cmdlet> write) => _ = _writes.Writer.TryWrite(write);
+
+    /// <summary>Queues an output object once there is room, so the producer waits for the pipeline instead of racing ahead of it.</summary>
+    public async ValueTask PostOutputAsync(object? item, CancellationToken cancellationToken)
+    {
+        await _room.Writer.WriteAsync(0, cancellationToken).ConfigureAwait(false);
+        if (!_writes.Writer.TryWrite(cmdlet =>
+            {
+                _ = _room.Reader.TryRead(out _);
+                cmdlet.WriteObject(item);
+            }))
+        {
+            _ = _room.Reader.TryRead(out _);
+        }
+    }
 
     public void Complete() => _ = _writes.Writer.TryComplete();
 

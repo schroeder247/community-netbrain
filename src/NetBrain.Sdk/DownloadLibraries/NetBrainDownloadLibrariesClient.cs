@@ -94,17 +94,13 @@ public class NetBrainDownloadLibrariesClient
         TimeSpan limit = timeout ?? TimeSpan.FromHours(1);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
+        using NetBrainPoll poll = new(interval, limit, time);
         while (true)
         {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
             NetBrainDownloadActivity activity = await GetActivityAsync(libraryId, cancellationToken).ConfigureAwait(false);
             NetBrainLog.DownloadLibraryPolled(Transport.Logger, libraryId, activity.ToString());
             if (activity == NetBrainDownloadActivity.Idle) return await GetTasksAsync(libraryId, cancellationToken).ConfigureAwait(false);
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"NetBrain Download library '{libraryId}' was still {activity} after {limit}."));
-            await pause.ConfigureAwait(false);
+            await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"NetBrain Download library '{libraryId}' was still {activity} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }
 

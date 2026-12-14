@@ -73,9 +73,8 @@ public class NetBrainDevicesClient
     public virtual async Task<NetBrainDevice?> FindAsync(string hostname, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(hostname);
-        await foreach (NetBrainDevice device in EnumerateAsync(new NetBrainDeviceQuery().WithHostname(hostname).WithAllAttributes().WithPageSize(NetBrainDeviceQuery.MinimumPageSize), cancellationToken).ConfigureAwait(false))
-            return device;
-        return null;
+        return await EnumerateAsync(new NetBrainDeviceQuery().WithHostname(hostname).WithAllAttributes().WithPageSize(NetBrainDeviceQuery.MinimumPageSize), cancellationToken)
+            .FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>Answers a device's attributes (<c>GET /V1/CMDB/Devices/Attributes</c>).</summary>
@@ -235,8 +234,8 @@ public class NetBrainDevicesClient
     private protected static string? Value(string? text) => string.IsNullOrWhiteSpace(text) ? null : text;
 
     /// <summary>Reads a baseline time; NetBrain writes <c>0001-01-01T00:00:00</c> when it has none.</summary>
-    private static DateTimeOffset? BaselineTime(string? text) =>
-        DateTimeOffset.TryParse(text, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal, out DateTimeOffset at) && at.Year > 1 ? at : null;
+    // NetBrain writes year 1 for data it has never retrieved.
+    private static DateTimeOffset? BaselineTime(string? text) => NetBrainValues.Moment(text) is { Year: > 1 } at ? at : null;
 
     private protected static IReadOnlyList<NetBrainDevice> ToDevices(DevicesEnvelope reply) => [.. (reply.Devices ?? []).Select(d => d.ToDevice())];
 

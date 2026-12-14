@@ -59,15 +59,20 @@ public class NetBrainDeviceTuningClient
                 DeviceTuningJsonContext.Default.TuneResultEnvelope, static r => r, cancellationToken).ConfigureAwait(false);
             return named.ToResult(taskId, named.Devices ?? []);
         }
+        // The result is one state over every device, so the pages are gathered rather than streamed.
         List<TuneDeviceWire> devices = [];
         TuneResultEnvelope reply;
+        string? previousFirst = null;
         for (int begin = 0; ; begin += Page)
         {
             reply = await Transport.SendAsync(NetBrainRequest.Get(TunePath).Query("taskId", taskId).Query("begin", begin).Query("count", Page),
                 DeviceTuningJsonContext.Default.TuneResultEnvelope, static r => r, cancellationToken).ConfigureAwait(false);
             List<TuneDeviceWire> page = reply.Devices ?? [];
+            // A server that ignores begin answers the first page again: stop there, as the other pagers do.
+            if (page.Count == 0 || (previousFirst is not null && string.Equals(page[0].DeviceName, previousFirst, StringComparison.Ordinal))) break;
             devices.AddRange(page);
             if (page.Count < Page) break;
+            previousFirst = page[0].DeviceName;
         }
         return reply.ToResult(taskId, devices);
     }
@@ -87,11 +92,9 @@ public class NetBrainDeviceTuningClient
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         TimeProvider time = Transport.Time;
         string taskId = await StartAsync(request, cancellationToken).ConfigureAwait(false);
-        long started = time.GetTimestamp();
+        using NetBrainPoll poll = new(interval, limit, time);
         while (true)
         {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
             TuneResultEnvelope state = await Transport.SendAsync(NetBrainRequest.Get(TunePath).Query("taskId", taskId).Query("begin", 0).Query("count", 1),
                 DeviceTuningJsonContext.Default.TuneResultEnvelope, static r => r, cancellationToken).ConfigureAwait(false);
             NetBrainTuneTaskStatus status = state.Status ?? NetBrainTuneTaskStatus.Invalid;
@@ -103,9 +106,7 @@ public class NetBrainDeviceTuningClient
                 case NetBrainTuneTaskStatus.Invalid:
                     throw new NetBrainApiException(string.Create(CultureInfo.InvariantCulture, $"NetBrain answered tune task '{taskId}' as invalid."));
             }
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Tune task '{taskId}' was still {status} after {limit}."));
-            await pause.ConfigureAwait(false);
+            await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"Tune task '{taskId}' was still {status} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }
 }

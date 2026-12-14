@@ -24,7 +24,7 @@ internal sealed class MinutesConverter : JsonConverter<TimeSpan?>
     public override void Write(Utf8JsonWriter writer, TimeSpan? value, JsonSerializerOptions options)
     {
         ArgumentNullException.ThrowIfNull(writer);
-        if (value is { } duration) writer.WriteNumberValue((long)Math.Ceiling(duration.TotalMinutes));
+        if (value is { } duration) writer.WriteNumberValue(NetBrainValues.WholeMinutes(duration));
         else writer.WriteNullValue();
     }
 

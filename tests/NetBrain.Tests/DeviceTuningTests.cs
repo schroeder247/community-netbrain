@@ -66,6 +66,20 @@ public sealed class DeviceTuningTests
     }
 
     [Fact]
+    public async Task A_server_that_ignores_begin_is_read_once_not_forever()
+    {
+        using FakeNetBrain fake = new();
+        string page = string.Join(',', Enumerable.Range(1, 100).Select(i => "{\"deviceName\":\"sw" + i + "\"}"));
+        fake.On("GET", Tune, _ => FakeNetBrain.Ok("\"taskId\":\"t-1\",\"status\":3,\"devices\":[" + page + "]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        NetBrainTuneResult result = await (await client.GetServiceAsync(Ct)).DeviceTuning.GetResultAsync("t-1", cancellationToken: Ct);
+
+        Assert.Equal(100, result.Devices.Count);
+        Assert.Equal(2, fake.Calls("GET", Tune).Count);
+    }
+
+    [Fact]
     public async Task Named_devices_results_are_asked_for_by_hostname_in_one_call()
     {
         using FakeNetBrain fake = new();

@@ -169,17 +169,13 @@ public class NetBrainTriggeredAutomationClient
         TimeSpan limit = timeout ?? TimeSpan.FromMinutes(30);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
+        using NetBrainPoll poll = new(interval, limit, time);
         while (true)
         {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
             NetBrainTafResult result = await GetResultAsync(taskId, domain, cancellationToken).ConfigureAwait(false);
             NetBrainLog.TafTaskPolled(Transport.Logger, taskId, result.Status?.ToString() ?? "unknown");
             if (result.Status is not (NetBrainTafTaskStatus.Pending or NetBrainTafTaskStatus.Running)) return result;
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"TAF task '{taskId}' was still {result.Status} after {limit}."));
-            await pause.ConfigureAwait(false);
+            await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"TAF task '{taskId}' was still {result.Status} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }
 
@@ -252,5 +248,5 @@ public class NetBrainTriggeredAutomationClient
             reply => reply.ToResult(taskId), cancellationToken);
 
     private static string? Utc(DateTimeOffset? time) =>
-        time?.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
+        (time is { } moment ? NetBrainValues.MomentText(moment) : null);
 }

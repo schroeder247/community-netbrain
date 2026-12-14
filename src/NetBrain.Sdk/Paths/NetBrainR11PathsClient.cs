@@ -72,11 +72,9 @@ public class NetBrainR11PathsClient : NetBrainPathsClient
         TimeSpan interval = pollInterval ?? s_defaultPollInterval;
         TimeSpan limit = timeout ?? s_defaultTimeout;
         TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
+        using NetBrainPoll poll = new(interval, limit, time);
         while (true)
         {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
             NetBrainPathCalculationStatus status = await GetStatusAsync(taskId, cancellationToken).ConfigureAwait(false);
             NetBrainLog.PathPolled(Transport.Logger, taskId, status.ToString());
             switch (status)
@@ -87,9 +85,7 @@ public class NetBrainR11PathsClient : NetBrainPathsClient
                     throw new NetBrainApiException(string.Create(CultureInfo.InvariantCulture,
                         $"Path calculation {taskId} ended {status}; its overview may say why (GetOverviewAsync)."));
             }
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Path calculation {taskId} was still {status} after {limit}."));
-            await pause.ConfigureAwait(false);
+            await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"Path calculation {taskId} was still {status} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }
 

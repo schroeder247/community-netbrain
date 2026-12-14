@@ -204,13 +204,19 @@ public class NetBrainSiteTransaction : IAsyncDisposable
     // Static, and holding its transaction weakly, so that a transaction its caller dropped is collected and stops here.
     private static async Task HeartbeatsAsync(WeakReference<NetBrainSiteTransaction> owner, NetBrainTransport transport, TimeSpan interval, CancellationToken stop)
     {
-        // Each pause starts before its heartbeat is sent, so heartbeats go out an interval apart however long a reply takes.
-        Task pause = Task.Delay(interval, transport.Time, stop);
+        // A periodic timer on the client's clock: heartbeats go out an interval apart however long a reply takes.
+        using PeriodicTimer timer = new(interval, transport.Time);
         while (true)
         {
-            await pause.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
-            if (stop.IsCancellationRequested || !owner.TryGetTarget(out _)) return;
-            pause = Task.Delay(interval, transport.Time, stop);
+            try
+            {
+                if (!await timer.WaitForNextTickAsync(stop).ConfigureAwait(false)) return;
+            }
+            catch (OperationCanceledException) when (stop.IsCancellationRequested)
+            {
+                return;
+            }
+            if (!owner.TryGetTarget(out _)) return;
             try
             {
                 await transport.SendAsync(NetBrainRequest.Post(HeartbeatPath), stop).ConfigureAwait(false);

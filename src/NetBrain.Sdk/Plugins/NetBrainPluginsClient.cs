@@ -148,17 +148,13 @@ public class NetBrainPluginsClient
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         string executionId = await RunAsync(path, input, null, cancellationToken).ConfigureAwait(false);
         TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
+        using NetBrainPoll poll = new(interval, limit, time);
         while (true)
         {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
             NetBrainPluginRunStatus status = await GetRunStatusAsync(executionId, cancellationToken).ConfigureAwait(false);
             NetBrainLog.PluginRunPolled(Transport.Logger, executionId, status.ToString());
             if (status >= NetBrainPluginRunStatus.CompletedNormally) return (executionId, status);
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Plugin run '{executionId}' was still {status} after {limit}."));
-            await pause.ConfigureAwait(false);
+            await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"Plugin run '{executionId}' was still {status} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }
 

@@ -15,7 +15,7 @@ namespace Community.NetBrain.Paths;
 /// NetBrain's Get Saved Paths page lists the values (R13/Path Browser/Get Saved Paths API.md:68).
 /// <see langword="default"/> has empty text and names no comparison: a path read without one (before R12.1) has it.
 /// </remarks>
-[JsonConverter(typeof(PathComparisonConverter))]
+[JsonConverter(typeof(TextValueConverter<NetBrainPathComparison>))]
 public readonly struct NetBrainPathComparison : IEquatable<NetBrainPathComparison>, IParsable<NetBrainPathComparison>
 {
     private readonly string? _value;

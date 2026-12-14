@@ -141,12 +141,10 @@ public class NetBrainBenchmarkClient
             // A task that has never run may have no history to answer; the start says whether the task exists.
         }
         await StartAsync(task, cancellationToken).ConfigureAwait(false);
-        long started = time.GetTimestamp();
+        using NetBrainPoll poll = new(interval, limit, time);
         bool seenRunning = false;
         for (int polls = 1; ; polls++)
         {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
             NetBrainBenchmarkTaskStatus status = await GetStatusAsync(task, cancellationToken).ConfigureAwait(false);
             NetBrainLog.BenchmarkPolled(Transport.Logger, task, status.ToString());
             seenRunning |= status == NetBrainBenchmarkTaskStatus.Running;
@@ -157,9 +155,7 @@ public class NetBrainBenchmarkClient
                 if (run is { IsFinished: true } || (run is null && (seenRunning || polls >= 3)))
                     return Outcome(task, run ?? new NetBrainBenchmarkRun { Status = status, IsFinished = true }, status);
             }
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Benchmark task '{task}' was still {status} after {limit}."));
-            await pause.ConfigureAwait(false);
+            await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"Benchmark task '{task}' was still {status} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }
 

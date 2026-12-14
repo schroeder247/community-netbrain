@@ -27,6 +27,7 @@ internal sealed class NetBrainTransport
     private readonly NetBrainCredential _credential;
     private readonly ILogger _logger;
     private readonly TimeProvider _time;
+    private readonly NetBrainMetrics _metrics;
     private readonly Uri _apiBase;
     private readonly Uri _oauthUri;
     private readonly string _server;
@@ -41,7 +42,7 @@ internal sealed class NetBrainTransport
     private Session? _current;
     private Task<Session>? _pending;
 
-    public NetBrainTransport(HttpClient http, NetBrainClientOptions options, ILogger logger, TimeProvider time)
+    public NetBrainTransport(HttpClient http, NetBrainClientOptions options, ILogger logger, TimeProvider time, NetBrainMetrics metrics)
     {
         ArgumentNullException.ThrowIfNull(http);
         ArgumentNullException.ThrowIfNull(options);
@@ -51,6 +52,7 @@ internal sealed class NetBrainTransport
         _credential = options.Credential;
         _logger = logger;
         _time = time;
+        _metrics = metrics;
         (_apiBase, _oauthUri) = Bases(options.Endpoint);
         _server = options.Endpoint.GetLeftPart(UriPartial.Authority);
         _tenantId = options.TenantId;
@@ -67,6 +69,9 @@ internal sealed class NetBrainTransport
 
     /// <summary>Gets the SDK's logger.</summary>
     public ILogger Logger => _logger;
+
+    /// <summary>Gets or sets the release family once the client knows it, for the metrics' tag.</summary>
+    public NetBrainServiceVersion? Family { get; set; }
 
     /// <summary>Answers the API base (<c>…/ServicesAPI/API/</c>) and the OAuth token endpoint for a server address.</summary>
     internal static (Uri Api, Uri OAuth) Bases(Uri endpoint)
@@ -168,6 +173,7 @@ internal sealed class NetBrainTransport
             _current = null;
         }
         if (session is null || _credential is not NetBrainLoginCredential) return;
+        _metrics.Session(-1);
         await EndSessionAsync(session.Token, cancellationToken).ConfigureAwait(false);
     }
 
@@ -233,18 +239,37 @@ internal sealed class NetBrainTransport
             if (session is not null) _current = session;
             _pending = null;
         }
+        if (session is not null && _credential is NetBrainLoginCredential) _metrics.Session(+1);
         source.TrySetFromTask(attempt);
     }
 
     private void Forget(Session session)
     {
+        bool forgotten;
         lock (_gate)
         {
-            if (ReferenceEquals(_current, session)) _current = null;
+            forgotten = ReferenceEquals(_current, session);
+            if (forgotten) _current = null;
         }
+        if (forgotten && _credential is NetBrainLoginCredential) _metrics.Session(-1);
     }
 
     private async Task<Session> SignInAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            Session session = await SignInOnceAsync(cancellationToken).ConfigureAwait(false);
+            _metrics.SignIn(_credential, succeeded: true);
+            return session;
+        }
+        catch
+        {
+            _metrics.SignIn(_credential, succeeded: false);
+            throw;
+        }
+    }
+
+    private async Task<Session> SignInOnceAsync(CancellationToken cancellationToken)
     {
         Session session = _credential switch
         {
@@ -354,13 +379,26 @@ internal sealed class NetBrainTransport
         using Activity? activity = Start(request);
         long started = _time.GetTimestamp();
         NetBrainLog.Sending(_logger, request.Method.Method, request.Template);
-        using HttpResponseMessage response = await SendHttpAsync(message, HttpCompletionOption.ResponseContentRead, cancellationToken).ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, activity, cancellationToken).ConfigureAwait(false);
-        TEnvelope? reply = await response.Content.ReadFromJsonAsync(envelope, cancellationToken).ConfigureAwait(false)
-            ?? throw new InvalidDataException("NetBrain answered " + request.Method.Method + " " + request.Template + " with an empty body.");
-        Answered(request, (int)response.StatusCode, reply.StatusCode, started, activity);
-        if (reply.StatusCode != NetBrainEnvelope.Success) throw Refused(request, reply.StatusCode, reply.StatusDescription, (int)response.StatusCode, activity);
-        return reply;
+        string? error = null;
+        try
+        {
+            using HttpResponseMessage response = await SendHttpAsync(message, HttpCompletionOption.ResponseContentRead, cancellationToken).ConfigureAwait(false);
+            if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, activity, cancellationToken).ConfigureAwait(false);
+            TEnvelope? reply = await response.Content.ReadFromJsonAsync(envelope, cancellationToken).ConfigureAwait(false)
+                ?? throw new InvalidDataException("NetBrain answered " + request.Method.Method + " " + request.Template + " with an empty body.");
+            Answered(request, (int)response.StatusCode, reply.StatusCode, started, activity);
+            if (reply.StatusCode != NetBrainEnvelope.Success) throw Refused(request, reply.StatusCode, reply.StatusDescription, (int)response.StatusCode, activity);
+            return reply;
+        }
+        catch (Exception failure)
+        {
+            error = NetBrainMetrics.ErrorType(failure);
+            throw;
+        }
+        finally
+        {
+            _metrics.Request(request, _time.GetElapsedTime(started), Family?.ToString(), error);
+        }
     }
 
     private async Task<JsonElement> SendRawOnceAsync(NetBrainRequest request, string token, IReadOnlyCollection<int> accepted, CancellationToken cancellationToken)
@@ -369,14 +407,27 @@ internal sealed class NetBrainTransport
         using Activity? activity = Start(request);
         long started = _time.GetTimestamp();
         NetBrainLog.Sending(_logger, request.Method.Method, request.Template);
-        using HttpResponseMessage response = await SendHttpAsync(message, HttpCompletionOption.ResponseContentRead, cancellationToken).ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, activity, cancellationToken).ConfigureAwait(false);
-        JsonElement reply = await response.Content.ReadFromJsonAsync(NetBrainJsonContext.Default.JsonElement, cancellationToken).ConfigureAwait(false);
-        int status = StatusOf(reply, out string? description);
-        Answered(request, (int)response.StatusCode, status, started, activity);
-        // A reply without a status code (a file, a bare list) is taken as it is.
-        if (status != 0 && status != NetBrainEnvelope.Success && !accepted.Contains(status)) throw Refused(request, status, description, (int)response.StatusCode, activity);
-        return reply;
+        string? error = null;
+        try
+        {
+            using HttpResponseMessage response = await SendHttpAsync(message, HttpCompletionOption.ResponseContentRead, cancellationToken).ConfigureAwait(false);
+            if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, activity, cancellationToken).ConfigureAwait(false);
+            JsonElement reply = await response.Content.ReadFromJsonAsync(NetBrainJsonContext.Default.JsonElement, cancellationToken).ConfigureAwait(false);
+            int status = StatusOf(reply, out string? description);
+            Answered(request, (int)response.StatusCode, status, started, activity);
+            // A reply without a status code (a file, a bare list) is taken as it is.
+            if (status != 0 && status != NetBrainEnvelope.Success && !accepted.Contains(status)) throw Refused(request, status, description, (int)response.StatusCode, activity);
+            return reply;
+        }
+        catch (Exception failure)
+        {
+            error = NetBrainMetrics.ErrorType(failure);
+            throw;
+        }
+        finally
+        {
+            _metrics.Request(request, _time.GetElapsedTime(started), Family?.ToString(), error);
+        }
     }
 
     private async Task<string?> DownloadOnceAsync(NetBrainRequest request, string token, Stream destination, CancellationToken cancellationToken)
@@ -387,31 +438,44 @@ internal sealed class NetBrainTransport
         using Activity? activity = Start(request);
         long started = _time.GetTimestamp();
         NetBrainLog.Sending(_logger, request.Method.Method, request.Template);
-        using HttpResponseMessage response = await SendHttpAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, activity, cancellationToken).ConfigureAwait(false);
-        if (response.Content.Headers.ContentType?.MediaType is { } type && type.EndsWith("json", StringComparison.OrdinalIgnoreCase))
+        string? error = null;
+        try
         {
-            // A JSON reply is NetBrain's envelope (a refusal, or an expired ticket) more often than the file itself.
-            byte[] body = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
-            int status = 0;
-            string? description = null;
-            try
+            using HttpResponseMessage response = await SendHttpAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+            if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, activity, cancellationToken).ConfigureAwait(false);
+            if (response.Content.Headers.ContentType?.MediaType is { } type && type.EndsWith("json", StringComparison.OrdinalIgnoreCase))
             {
-                using JsonDocument document = JsonDocument.Parse(body);
-                status = StatusOf(document.RootElement, out description);
+                // A JSON reply is NetBrain's envelope (a refusal, or an expired ticket) more often than the file itself.
+                byte[] body = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+                int status = 0;
+                string? description = null;
+                try
+                {
+                    using JsonDocument document = JsonDocument.Parse(body);
+                    status = StatusOf(document.RootElement, out description);
+                }
+                catch (JsonException)
+                {
+                    // Not JSON after all: the file is what it is.
+                }
+                Answered(request, (int)response.StatusCode, status, started, activity);
+                if (status != 0 && status != NetBrainEnvelope.Success) throw Refused(request, status, description, (int)response.StatusCode, activity);
+                await destination.WriteAsync(body, cancellationToken).ConfigureAwait(false);
+                return FileName(response);
             }
-            catch (JsonException)
-            {
-                // Not JSON after all: the file is what it is.
-            }
-            Answered(request, (int)response.StatusCode, status, started, activity);
-            if (status != 0 && status != NetBrainEnvelope.Success) throw Refused(request, status, description, (int)response.StatusCode, activity);
-            await destination.WriteAsync(body, cancellationToken).ConfigureAwait(false);
+            Answered(request, (int)response.StatusCode, 0, started, activity);
+            await response.Content.CopyToAsync(destination, cancellationToken).ConfigureAwait(false);
             return FileName(response);
         }
-        Answered(request, (int)response.StatusCode, 0, started, activity);
-        await response.Content.CopyToAsync(destination, cancellationToken).ConfigureAwait(false);
-        return FileName(response);
+        catch (Exception failure)
+        {
+            error = NetBrainMetrics.ErrorType(failure);
+            throw;
+        }
+        finally
+        {
+            _metrics.Request(request, _time.GetElapsedTime(started), Family?.ToString(), error);
+        }
     }
 
     /// <summary>

@@ -9,4 +9,8 @@
   <ItemGroup>
     <ProjectReference Include="../../src/NetBrain.Sdk/NetBrain.Sdk.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Bind's tests read an in-memory configuration. -->
+    <PackageReference Include="Microsoft.Extensions.Configuration" />
+  </ItemGroup>
 </Project>

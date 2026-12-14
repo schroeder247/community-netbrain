@@ -3,6 +3,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Community.NetBrain.Services;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
@@ -16,16 +17,29 @@ internal static class Production
         #region di
         ServiceCollection services = new();
         services.AddLogging();
-        // One client for the application, built on first use with the container's logging.
-        services.AddNetBrainClient(netbrain => netbrain
+        // One client for the application, built on first use with the container's logging, HTTP factory and metrics.
+        services.AddNetBrainClient()
             .WithEndpoint("netbrain.example.com")
             .WithClientSecret(clientId, secret)
-            .WithDomain("Initial Tenant", "Production"));
+            .WithDomain("Initial Tenant", "Production");
         // A second server, resolved as a keyed service: [FromKeyedServices("lab")] NetBrainClient lab.
-        services.AddNetBrainClient("lab", netbrain => netbrain
+        services.AddNetBrainClient("lab")
             .WithEndpoint("nb-lab.example.com")
-            .WithClientSecret(clientId, secret));
+            .WithClientSecret(clientId, secret);
+        // Reports whether each server signs in and answers.
+        services.AddHealthChecks().AddNetBrain().AddNetBrain("lab");
         return services.BuildServiceProvider();
+        #endregion
+    }
+
+    internal static void Configured(IServiceCollection services, IConfiguration configuration)
+    {
+        #region configuration
+        // appsettings.json: "NetBrain": { "Endpoint": "netbrain.example.com", "ClientId": "...", "Tenant": "Initial Tenant" }
+        // with the secret from user secrets or a vault as NetBrain:ClientSecret. Verbs after Bind override what it read.
+        services.AddNetBrainClient()
+            .Bind(configuration.GetSection("NetBrain"))
+            .WithApplicationName("Inventory");
         #endregion
     }
 

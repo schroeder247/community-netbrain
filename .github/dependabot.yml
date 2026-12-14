@@ -4,7 +4,8 @@
 # Weekly version updates for the NuGet packages (central versions in Directory.Packages.props, with the lock files) and
 # for the workflows' actions (pinned by commit, the tag in a comment). Packages that move together arrive in one pull
 # request. Moved by hand, never here:
-# - the runtime family (Microsoft.Extensions.DependencyInjection, .Http, .Logging, .Options and their abstractions):
+# - the runtime family (Microsoft.Extensions.DependencyInjection, .Http, .Logging, .Options, .Configuration.Abstractions,
+#   .Diagnostics.HealthChecks and their abstractions):
 #   one version per framework through NetBrainRuntimeFamily, which a single bump cannot express; both lines move on
 #   .NET's servicing day;
 # - PowerShell past 7.6, the package and the local tool alike: the module ships on the LTS and its help is checked
@@ -40,6 +41,9 @@ updates:
       - dependency-name: "Microsoft.Extensions.Logging"
       - dependency-name: "Microsoft.Extensions.Logging.Abstractions"
       - dependency-name: "Microsoft.Extensions.Options"
+      - dependency-name: "Microsoft.Extensions.Configuration"
+      - dependency-name: "Microsoft.Extensions.Configuration.Abstractions"
+      - dependency-name: "Microsoft.Extensions.Diagnostics.HealthChecks"
       - dependency-name: "Microsoft.PowerShell.SDK"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "System.Management.Automation"

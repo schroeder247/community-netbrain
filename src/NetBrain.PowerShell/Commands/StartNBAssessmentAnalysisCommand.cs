@@ -47,16 +47,8 @@ public sealed class StartNBAssessmentAnalysisCommand : NetBrainR13Cmdlet
         NetBrainAssessmentLibraryClient library = r13.AssessmentLibrary;
         bool wait = Wait;
         TimeSpan poll = PollInterval, timeout = Timeout;
-        _ = TryRun(async ct =>
-        {
-            string taskId = await library.AnalyzeAsync(selection, ct).ConfigureAwait(false);
-            if (!wait)
-            {
-                NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(taskId));
-                return;
-            }
-            NetBrainAssessmentTask ended = await library.WaitAsync(taskId, poll, timeout, cancellationToken: ct).ConfigureAwait(false);
-            NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(ended));
-        });
+        _ = wait
+            ? TryWrite(ct => library.AnalyzeAndWaitAsync(selection, poll, timeout, ct))
+            : TryWrite(ct => library.AnalyzeAsync(selection, ct));
     }
 }

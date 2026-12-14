@@ -149,18 +149,38 @@ public sealed class FilesAndReportsTests
     }
 
     [Fact]
-    public async Task Devices_are_searched_by_keyword_on_R12_and_a_limit_outside_10_to_100_is_refused()
+    public async Task Devices_are_searched_by_keyword_on_R12_a_hundred_at_a_time_until_a_page_holds_fewer()
     {
         using FakeNetBrain fake = new();
-        fake.On("GET", "/V3/CMDB/Search", _ => FakeNetBrain.Ok("\"searchResult\":{\"devices\":[{\"deviceName\":\"BJ*POP\"},{\"deviceName\":\"BJ_core_3550\"}]}"));
+        string[] first = [.. Enumerable.Range(0, 100).Select(i => "BJ-" + i.ToString(System.Globalization.CultureInfo.InvariantCulture))];
+        fake.On("GET", "/V3/CMDB/Search", call => call.QueryValues("index").Single() == "0"
+            ? FakeNetBrain.Ok("\"searchResult\":{\"devices\":[" + string.Join(',', first.Select(n => "{\"deviceName\":\"" + n + "\"}")) + "]}")
+            : FakeNetBrain.Ok("\"searchResult\":{\"devices\":[{\"deviceName\":\"BJ*POP\"},{\"deviceName\":\"BJ_core_3550\"}]}"));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
         NetBrainR12Service r12 = await client.GetServiceAsync<NetBrainR12Service>(Ct);
 
-        IReadOnlyList<string> names = await r12.Search.SearchDevicesAsync("bj", 10, 0, Ct);
+        List<string> names = await r12.Search.SearchDevicesAsync("bj", Ct).ToListAsync(Ct);
+        List<string> few = await r12.Search.SearchDevicesAsync("bj", Ct).Take(3).ToListAsync(Ct);
 
-        Assert.Equal(["BJ*POP", "BJ_core_3550"], names);
-        FakeNetBrain.Recorded call = fake.Calls("GET", "/V3/CMDB/Search").Single();
-        Assert.Equal(("bj", "10", "0"), (call.QueryValues("keyword").Single(), call.QueryValues("limit").Single(), call.QueryValues("index").Single()));
-        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => r12.Search.SearchDevicesAsync("bj", 5, cancellationToken: Ct));
+        Assert.Equal([.. first, "BJ*POP", "BJ_core_3550"], names);
+        Assert.Equal(["BJ-0", "BJ-1", "BJ-2"], few);
+        Assert.Equal(["0", "100", "0"], fake.Calls("GET", "/V3/CMDB/Search").Select(c => c.QueryValues("index").Single()));
+        Assert.All(fake.Calls("GET", "/V3/CMDB/Search"), c => Assert.Equal(("bj", "100"), (c.QueryValues("keyword").Single(), c.QueryValues("limit").Single())));
+        Assert.Throws<ArgumentException>(() => r12.Search.SearchDevicesAsync(" ", Ct));
+    }
+
+    [Fact]
+    public async Task A_search_follows_the_index_a_server_answers_and_stops_on_a_page_it_has_seen()
+    {
+        using FakeNetBrain fake = new();
+        string page = "\"searchResult\":{\"devices\":[" + string.Join(',', Enumerable.Range(0, 100).Select(i => "{\"deviceName\":\"D" + i.ToString(System.Globalization.CultureInfo.InvariantCulture) + "\"}")) + "]},\"index\":4000";
+        fake.On("GET", "/V3/CMDB/Search", _ => FakeNetBrain.Ok(page));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+        NetBrainR12Service r12 = await client.GetServiceAsync<NetBrainR12Service>(Ct);
+
+        List<string> names = await r12.Search.SearchDevicesAsync("d", Ct).ToListAsync(Ct);
+
+        Assert.Equal(100, names.Count);
+        Assert.Equal(["0", "4001"], fake.Calls("GET", "/V3/CMDB/Search").Select(c => c.QueryValues("index").Single()));
     }
 }

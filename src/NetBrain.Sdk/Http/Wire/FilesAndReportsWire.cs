@@ -102,6 +102,9 @@ internal sealed class AuditLogWire
 internal sealed class SearchEnvelope : NetBrainEnvelope
 {
     public SearchResultWire? SearchResult { get; set; }
+
+    // The last record scanned, which the request's index describes but the reply's table does not name.
+    public int? Index { get; set; }
 }
 
 internal sealed class SearchResultWire

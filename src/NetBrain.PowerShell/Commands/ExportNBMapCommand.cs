@@ -35,11 +35,15 @@ public sealed class ExportNBMapCommand : NetBrainServerCmdlet
     {
         string file = GetUnresolvedProviderPathFromPSPath(Path);
         if (!ShouldProcess(file, "Export map " + Url)) return;
-        _ = TryWrite(async ct =>
+        NetBrainMapsClient maps = Service.Maps;
+        Uri url = Url;
+        NetBrainMapFormat format = Format;
+        string[]? pages = Page;
+        // Written beside the file first, so a refusal leaves no partial file behind.
+        _ = TryWrite(ct => NetBrainFileSave.SetAsync(file, System.IO.Path.GetFileName(file), async (stream, c) =>
         {
-            byte[] content = await Service.Maps.ExportAsync(Url, Format, Page, ct).ConfigureAwait(false);
-            await File.WriteAllBytesAsync(file, content, ct).ConfigureAwait(false);
-            return new FileInfo(file);
-        }, Url);
+            await maps.ExportAsync(url, stream, format, pages, c).ConfigureAwait(false);
+            return null;
+        }, ct), url);
     }
 }

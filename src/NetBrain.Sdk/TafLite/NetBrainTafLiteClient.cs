@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Community.NetBrain.Http;
 using Community.NetBrain.Http.Wire;
@@ -120,9 +121,52 @@ public class NetBrainTafLiteClient
     /// <returns>The columns and rows.</returns>
     public virtual Task<NetBrainAdtData> GetAdtDataAsync(NetBrainAdtQuery query, CancellationToken cancellationToken = default)
     {
+        Check(query);
+        return AdtPageAsync(query, cancellationToken);
+    }
+
+    /// <summary>
+    /// Lists an ADT view's rows (<c>POST /V3/TAF/Lite/adt/data</c>), a page at a time from
+    /// <see cref="NetBrainAdtQuery.PageNumber"/> (the first when <see langword="null"/>) on, as the caller reads.
+    /// </summary>
+    /// <param name="query">The endpoint, pass key, rows, columns and page size (NetBrain's 100 when <see langword="null"/>).</param>
+    /// <param name="cancellationToken">Cancels the listing.</param>
+    /// <returns>Each row's values by column name, in column order (<see cref="NetBrainAdtData.GetRow"/>).</returns>
+    /// <remarks>Reading ends at a page with fewer rows than the page size, an empty one, or one that begins as the page before it did.</remarks>
+    public virtual IAsyncEnumerable<IReadOnlyList<KeyValuePair<string, JsonElement>>> EnumerateAdtRowsAsync(NetBrainAdtQuery query, CancellationToken cancellationToken = default)
+    {
+        Check(query);
+        if (query.PageSize is < 1) throw new ArgumentOutOfRangeException(nameof(query), query.PageSize, "A page holds at least one row.");
+        if (query.PageNumber is < 1) throw new ArgumentOutOfRangeException(nameof(query), query.PageNumber, "Pages are numbered from 1.");
+        return AdtRowsAsync(query, cancellationToken);
+    }
+
+    private async IAsyncEnumerable<IReadOnlyList<KeyValuePair<string, JsonElement>>> AdtRowsAsync(NetBrainAdtQuery query, [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        int size = query.PageSize ?? 100;
+        int start = query.PageNumber ?? 1;
+        string? previousFirst = null;
+        for (int number = start; ; number++)
+        {
+            NetBrainAdtData page = await AdtPageAsync(query with { PageSize = size, PageNumber = number }, cancellationToken).ConfigureAwait(false);
+            if (page.Rows.Count == 0) yield break;
+            string first = string.Join('\u001f', page.Rows[0].Select(static c => c.GetRawText()));
+            if (number > start && first == previousFirst) yield break;
+            previousFirst = first;
+            for (int i = 0; i < page.Rows.Count; i++) yield return page.GetRow(i);
+            if (page.Rows.Count < size) yield break;
+        }
+    }
+
+    private static void Check(NetBrainAdtQuery query)
+    {
         ArgumentNullException.ThrowIfNull(query);
         ArgumentException.ThrowIfNullOrWhiteSpace(query.Endpoint, nameof(query));
         ArgumentException.ThrowIfNullOrEmpty(query.PassKey, nameof(query));
+    }
+
+    private Task<NetBrainAdtData> AdtPageAsync(NetBrainAdtQuery query, CancellationToken cancellationToken)
+    {
         AdtDataRequest body = new(query.Endpoint, query.PassKey, query.FilterDevices, query.Columns.Count == 0 ? null : query.Columns,
             new AdtDataOption(query.AutoRefresh, query.RowFilter.Count == 0 ? null : query.RowFilter, query.PageSize, query.PageNumber));
         return Transport.SendAsync(NetBrainRequest.Post(Lite + "adt/data").Body(body, TafLiteJsonContext.Default.AdtDataRequest), TafLiteJsonContext.Default.AdtDataEnvelope,

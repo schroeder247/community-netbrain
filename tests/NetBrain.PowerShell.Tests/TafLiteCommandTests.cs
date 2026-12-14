@@ -59,14 +59,20 @@ public sealed class TafLiteCommandTests
         read.AddParameter("Endpoint", "T123").AddParameter("PassKey", key).AddParameter("PageSize", 10);
         using SmaPowerShell old = Command("Get-NBAdtData", await ConnectAsync(r11));
         old.AddParameter("Endpoint", "T123").AddParameter("PassKey", key);
+        using SmaPowerShell one = Command("Get-NBAdtData", await ConnectAsync(r12));
+        one.AddParameter("Endpoint", "T123").AddParameter("PassKey", key).AddParameter("PageNumber", 3);
 
         PSObject[] rows = await InvokeAsync(read);
         await InvokeAsync(old);
+        PSObject[] third = await InvokeAsync(one);
 
         PSObject row = Assert.Single(rows);
         Assert.Equal("SJC - BOS", row.Properties["Path"].Value);
         Assert.Equal(["R1", "R2"], ((object[])row.Properties["Devices"].Value).Cast<string>());
-        Assert.Contains("\"pageSize\":10", server.Body("POST", "/V3/TAF/Lite/adt/data"), StringComparison.Ordinal);
+        IReadOnlyList<ModuleCall> calls = server.Calls("POST", "/V3/TAF/Lite/adt/data");
+        Assert.Contains("\"pageSize\":10,\"pageNumber\":1", calls[0].Body, StringComparison.Ordinal);
+        Assert.Contains("\"pageNumber\":3", calls[1].Body, StringComparison.Ordinal);
+        Assert.Equal((2, "SJC - BOS"), (calls.Count, Assert.Single(third).Properties["Path"].Value));
         Assert.IsType<NetBrainVersionException>(Assert.Single(old.Streams.Error).Exception);
     }
 

@@ -54,6 +54,10 @@ internal static class Guides
         {
             Console.WriteLine($"{family}: {(neighbors?.IsAvailableIn(family) == true ? "documented" : "not documented")}");
         }
+
+        // The catalog is the list of those endpoints; For narrows it to what one family documents.
+        NetBrainEndpointCatalog r13 = NetBrainClient.Catalog.For(NetBrainServiceVersion.R13);
+        Console.WriteLine($"R13 documents {r13.Count} of {NetBrainClient.Catalog.Count} endpoints, from {r13[0].Method} {r13[0].Path}.");
         #endregion
     }
 }

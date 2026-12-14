@@ -47,6 +47,23 @@ public class NetBrainMapsClient
             static reply => reply.FileData ?? throw new InvalidDataException("NetBrain answered the export with no file."), cancellationToken);
     }
 
+    /// <summary>Writes a map, as a file, to a stream (<c>GET /V1/CMDB/Maps</c>).</summary>
+    /// <param name="mapUrl">The map's address.</param>
+    /// <param name="destination">The stream to write the file to; left open.</param>
+    /// <param name="format">The file format.</param>
+    /// <param name="pages">The map pages to export, for <see cref="NetBrainMapFormat.Visio"/>; all when <see langword="null"/>.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>A task that completes once the file is written.</returns>
+    /// <exception cref="NetBrainApiException">The map was never saved or does not exist in the working domain (792010), or NetBrain refused the call.</exception>
+    /// <remarks>NetBrain answers the file inside its JSON reply, so the file is read whole before it is written.</remarks>
+    public virtual async Task ExportAsync(Uri mapUrl, Stream destination, NetBrainMapFormat format = NetBrainMapFormat.Xmap, IReadOnlyList<string>? pages = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(destination);
+        if (!destination.CanWrite) throw new ArgumentException("The stream cannot be written.", nameof(destination));
+        byte[] content = await ExportAsync(mapUrl, format, pages, cancellationToken).ConfigureAwait(false);
+        await destination.WriteAsync(content, cancellationToken).ConfigureAwait(false);
+    }
+
     /// <summary>Deletes a map (<c>DELETE /V1/CMDB/Maps</c>).</summary>
     /// <param name="mapUrl">The map's address.</param>
     /// <param name="cancellationToken">Cancels the call.</param>

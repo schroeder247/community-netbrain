@@ -43,7 +43,7 @@ public sealed class GetNBApiEndpointCommand : NetBrainCmdlet
         WildcardPattern? area = Area is null ? null : new WildcardPattern(Area, WildcardOptions.IgnoreCase);
         WildcardPattern? name = Name is null ? null : new WildcardPattern(Name, WildcardOptions.IgnoreCase);
         WildcardPattern? path = Path is null ? null : new WildcardPattern(Path, WildcardOptions.IgnoreCase);
-        foreach (NetBrainEndpoint endpoint in NetBrainEndpointCatalog.Default.Endpoints)
+        foreach (NetBrainEndpoint endpoint in NetBrainEndpointCatalog.Default)
         {
             if (version is { } v && !endpoint.IsAvailableIn(v)) continue;
             if (area?.IsMatch(endpoint.Area) == false || name?.IsMatch(endpoint.Name) == false || path?.IsMatch(endpoint.Path) == false) continue;

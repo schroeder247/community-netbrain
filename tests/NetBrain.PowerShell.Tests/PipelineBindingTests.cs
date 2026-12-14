@@ -48,8 +48,10 @@ public sealed class PipelineBindingTests
     static PipelineBindingTests()
     {
         foreach (string record in new[] { "NetBrainAamPath", "NetBrainAamBatchPath", "NetBrainAamReportEntry", "NetBrainSavedPath" })
-        foreach (string end in new[] { "Source", "Destination" })
-            s_unrelated["StartNBPathCalculationCommand." + end + "<-" + record] = "a device name or an address, as NetBrain wrote it";
+        {
+            foreach (string end in new[] { "Source", "Destination" })
+                s_unrelated["StartNBPathCalculationCommand." + end + "<-" + record] = "a device name or an address, as NetBrain wrote it";
+        }
     }
 
     private static bool Unrelated(string cmdlet, PropertyInfo parameter, Type record) =>

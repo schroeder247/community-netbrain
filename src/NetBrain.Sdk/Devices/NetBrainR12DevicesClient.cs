@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Community.NetBrain.Http;
 
@@ -38,6 +39,42 @@ public class NetBrainR12DevicesClient : NetBrainDevicesClient
     /// <returns>The columns and rows.</returns>
     public virtual Task<NetBrainDeviceDataTable> GetTableDataAsync(NetBrainDeviceTableQuery query, CancellationToken cancellationToken = default)
     {
+        Check(query);
+        return TablePageAsync(query, cancellationToken);
+    }
+
+    /// <summary>
+    /// Lists the rows of a device's data table from the current baseline (<c>GET /V1/CMDB/Devices/DeviceTableData</c>), a
+    /// page of <see cref="NetBrainDeviceTableQuery.PageSize"/> rows at a time from <see cref="NetBrainDeviceTableQuery.PageIndex"/>
+    /// on, as the caller reads; every row in one call when the page size is 0.
+    /// </summary>
+    /// <param name="query">Which table of which device, and the page size.</param>
+    /// <param name="cancellationToken">Cancels the listing.</param>
+    /// <returns>Each row's values by column header, in column order (<see cref="NetBrainDeviceDataTable.GetRow"/>).</returns>
+    /// <remarks>Reading ends at a page NetBrain marks as the last (<c>isAllLoaded</c>), one with fewer rows than asked, an empty one, or one that begins as the page before it did.</remarks>
+    public virtual IAsyncEnumerable<IReadOnlyList<KeyValuePair<string, JsonElement>>> EnumerateTableRowsAsync(NetBrainDeviceTableQuery query, CancellationToken cancellationToken = default)
+    {
+        Check(query);
+        return TableRowsAsync(query, cancellationToken);
+    }
+
+    private async IAsyncEnumerable<IReadOnlyList<KeyValuePair<string, JsonElement>>> TableRowsAsync(NetBrainDeviceTableQuery query, [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        string? previousFirst = null;
+        for (int index = query.PageIndex; ; index++)
+        {
+            NetBrainDeviceDataTable page = await TablePageAsync(query with { PageIndex = index }, cancellationToken).ConfigureAwait(false);
+            if (page.Rows.Count == 0) yield break;
+            string first = string.Join('\u001f', page.Rows[0].Select(static c => c.GetRawText()));
+            if (index > query.PageIndex && first == previousFirst) yield break;
+            previousFirst = first;
+            for (int i = 0; i < page.Rows.Count; i++) yield return page.GetRow(i);
+            if (query.PageSize == 0 || page.IsAllLoaded || page.Rows.Count < query.PageSize) yield break;
+        }
+    }
+
+    private static void Check(NetBrainDeviceTableQuery query)
+    {
         ArgumentNullException.ThrowIfNull(query);
         ArgumentException.ThrowIfNullOrWhiteSpace(query.TableName, nameof(query));
         if (Value(query.Hostname) is null && query.ManagementIp is null)
@@ -45,6 +82,10 @@ public class NetBrainR12DevicesClient : NetBrainDevicesClient
         ArgumentOutOfRangeException.ThrowIfNegative(query.PageIndex, nameof(query));
         ArgumentOutOfRangeException.ThrowIfNegative(query.PageSize, nameof(query));
         if (query.PageSize == 0 && query.PageIndex != 0) throw new ArgumentException("A page size of 0 reads every row: the page index must be 0.", nameof(query));
+    }
+
+    private Task<NetBrainDeviceDataTable> TablePageAsync(NetBrainDeviceTableQuery query, CancellationToken cancellationToken)
+    {
         NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/Devices/DeviceTableData")
             .Query("hostname", Value(query.Hostname))
             .Query("ip", query.ManagementIp?.ToString())

@@ -32,7 +32,7 @@ public sealed class GetNBNeighborCommand : NetBrainServerCmdlet
     {
         // Piped devices are asked for in one call, as NetBrain takes many hostnames at once.
         if (_hostnames.Count > 0 && Require<NetBrainR12Service>("Get-NBNeighbor") is { } r12)
-            _ = TryWriteEach(ct => r12.Topology.GetNeighborsAsync(_hostnames, TopologyType, ct), target: Server);
+            _ = TryStream(ct => r12.Topology.EnumerateNeighborsAsync(_hostnames, TopologyType, ct), Server);
         base.EndProcessing();
     }
 }

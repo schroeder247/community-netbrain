@@ -39,7 +39,7 @@ public sealed class ProductVersionTests
         HttpMethod[] known = [HttpMethod.Get, HttpMethod.Post, HttpMethod.Put, HttpMethod.Delete, HttpMethod.Patch];
         NetBrainEndpoint groups = NetBrainEndpointCatalog.Default.Find(new HttpMethod("get"), "/V1/CMDB/DeviceGroups")!;
 
-        Assert.All(NetBrainEndpointCatalog.Default.Endpoints, e => Assert.Contains(e.Method, known));
+        Assert.All(NetBrainEndpointCatalog.Default, e => Assert.Contains(e.Method, known));
         Assert.Same(HttpMethod.Get, groups.Method);
         Assert.Null(NetBrainEndpointCatalog.Default.Find(HttpMethod.Patch, "/V1/CMDB/DeviceGroups"));
     }

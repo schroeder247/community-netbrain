@@ -15,7 +15,7 @@ internal static class LongRunningWork
         #region discovery
         // Starts the run and follows it; answers what this run found, not an earlier one.
         IReadOnlyList<NetBrainDiscoveryResult> found = await netbrain.Discovery.RunAndWaitAsync(
-            "Nightly core", pollInterval: TimeSpan.FromSeconds(10), timeout: TimeSpan.FromMinutes(30), cancellationToken: cancellationToken);
+            "Nightly core", new() { Interval = TimeSpan.FromSeconds(10), Timeout = TimeSpan.FromMinutes(30) }, cancellationToken);
         Console.WriteLine($"{found.Count} devices answered");
         #endregion
     }
@@ -27,8 +27,18 @@ internal static class LongRunningWork
         NetBrainPathGateway gateway = (await netbrain.Paths.ResolveGatewaysAsync(source.ToString(), cancellationToken))[0];
         NetBrainPathCalculation path = await netbrain.Paths.RunAndWaitAsync(
             new NetBrainPathRequest(source, gateway, IPAddress.Parse("10.2.2.20")) { DestinationPort = 443 },
-            timeout: TimeSpan.FromMinutes(5), cancellationToken: cancellationToken);
+            new() { Timeout = TimeSpan.FromMinutes(5) }, cancellationToken);
         Console.WriteLine(path.TaskId);
+        #endregion
+    }
+
+    internal static async Task ResumeAsync(NetBrainR11Service netbrain, NetBrainPathRequest request, CancellationToken cancellationToken)
+    {
+        #region resume
+        // Start now and keep the id: a later process, or a later run of this one, waits for the same calculation.
+        string taskId = await netbrain.Paths.StartAsync(request, cancellationToken);
+        NetBrainPathCalculation path = await netbrain.Paths.WaitAsync(taskId, cancellationToken: cancellationToken);
+        Console.WriteLine(path.Overview.Count);
         #endregion
     }
 }

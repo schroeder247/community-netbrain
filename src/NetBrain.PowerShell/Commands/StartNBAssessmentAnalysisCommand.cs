@@ -42,7 +42,7 @@ public sealed class StartNBAssessmentAnalysisCommand : NetBrainR13Cmdlet
         NetBrainAssessmentSelection selection = new() { LibraryVersions = LibraryVersion ?? [], AfIds = AfId ?? [] };
         NetBrainAssessmentLibraryClient library = r13.AssessmentLibrary;
         bool wait = Wait;
-        TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
+        NetBrainPollingOptions polling = new() { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) };
         _ = TryRun(async ct =>
         {
             string taskId = await library.AnalyzeAsync(selection, ct).ConfigureAwait(false);
@@ -51,7 +51,7 @@ public sealed class StartNBAssessmentAnalysisCommand : NetBrainR13Cmdlet
                 NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(taskId));
                 return;
             }
-            NetBrainAssessmentTask ended = await library.WaitAsync(taskId, poll, timeout, cancellationToken: ct).ConfigureAwait(false);
+            NetBrainAssessmentTask ended = await library.WaitAsync(taskId, polling, ct).ConfigureAwait(false);
             NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(ended));
         });
     }

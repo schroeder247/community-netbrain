@@ -158,29 +158,23 @@ public class NetBrainTriggeredAutomationClient
     /// <summary>Waits for a TAF task to stop running, asking <see cref="GetResultAsync"/> for its state, and answers its results.</summary>
     /// <param name="taskId">The task id a trigger answered.</param>
     /// <param name="domain">Where the task runs; NetBrain's only domain when <see langword="null"/>.</param>
-    /// <param name="pollInterval">How often to ask; 5 seconds when <see langword="null"/>.</param>
-    /// <param name="timeout">How long to wait in all; 30 minutes when <see langword="null"/>.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 5 seconds for up to 30 minutes when unset.</param>
     /// <param name="cancellationToken">Cancels the wait (the task goes on on the server).</param>
     /// <returns>The results once the task is finished, failed or aborted.</returns>
-    /// <exception cref="TimeoutException">The task was still pending or running after <paramref name="timeout"/>.</exception>
-    public virtual async Task<NetBrainTafResult> WaitAsync(string taskId, NetBrainTafDomain? domain = null, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    /// <exception cref="TimeoutException">The task was still pending or running after the polling timeout.</exception>
+    public virtual Task<NetBrainTafResult> WaitAsync(string taskId, NetBrainTafDomain? domain = null, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
     {
-        TimeSpan interval = pollInterval ?? TimeSpan.FromSeconds(5);
-        TimeSpan limit = timeout ?? TimeSpan.FromMinutes(30);
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
-        TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
-        while (true)
-        {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
-            NetBrainTafResult result = await GetResultAsync(taskId, domain, cancellationToken).ConfigureAwait(false);
-            NetBrainLog.TafTaskPolled(Transport.Logger, taskId, result.Status?.ToString() ?? "unknown");
-            if (result.Status is not (NetBrainTafTaskStatus.Pending or NetBrainTafTaskStatus.Running)) return result;
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"TAF task '{taskId}' was still {result.Status} after {limit}."));
-            await pause.ConfigureAwait(false);
-        }
+        ArgumentException.ThrowIfNullOrWhiteSpace(taskId);
+        return NetBrainPoller.PollAsync(Transport.Time, polling, TimeSpan.FromSeconds(5), TimeSpan.FromMinutes(30), "TAF task '" + taskId + "'",
+            async (_, _, ct) =>
+            {
+                NetBrainTafResult result = await GetResultAsync(taskId, domain, ct).ConfigureAwait(false);
+                string state = result.Status?.ToString() ?? "unknown";
+                NetBrainLog.TafTaskPolled(Transport.Logger, taskId, state);
+                return result.Status is NetBrainTafTaskStatus.Pending or NetBrainTafTaskStatus.Running
+                    ? NetBrainPoll<NetBrainTafResult>.Pending(state)
+                    : NetBrainPoll<NetBrainTafResult>.Done(result, state);
+            }, cancellationToken);
     }
 
     /// <summary>Answers a temporary Incident Portal access token (<c>POST /V1/portal-auth-ticket</c>).</summary>

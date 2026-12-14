@@ -74,38 +74,41 @@ public class NetBrainDeviceTuningClient
 
     /// <summary>Starts a tune task, waits for it to stop and answers every device's result.</summary>
     /// <param name="request">Which devices and checks; every device and NetBrain's default checks when <see langword="null"/>.</param>
-    /// <param name="pollInterval">How often to ask for the state; 5 seconds when <see langword="null"/>.</param>
-    /// <param name="timeout">How long to wait in all; 1 hour when <see langword="null"/>.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 5 seconds for up to 1 hour when unset.</param>
     /// <param name="cancellationToken">Cancels the wait (the task goes on on the server).</param>
     /// <returns>The results.</returns>
     /// <exception cref="NetBrainApiException">NetBrain answered the task as invalid.</exception>
-    /// <exception cref="TimeoutException">The task had not stopped within <paramref name="timeout"/>.</exception>
-    public virtual async Task<NetBrainTuneResult> RunAndWaitAsync(NetBrainTuneRequest? request = null, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    /// <exception cref="TimeoutException">The task had not stopped within the polling timeout.</exception>
+    public virtual async Task<NetBrainTuneResult> RunAndWaitAsync(NetBrainTuneRequest? request = null, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
     {
-        TimeSpan interval = pollInterval ?? TimeSpan.FromSeconds(5);
-        TimeSpan limit = timeout ?? TimeSpan.FromHours(1);
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
-        TimeProvider time = Transport.Time;
         string taskId = await StartAsync(request, cancellationToken).ConfigureAwait(false);
-        long started = time.GetTimestamp();
-        while (true)
-        {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
-            TuneResultEnvelope state = await Transport.SendAsync(NetBrainRequest.Get(TunePath).Query("taskId", taskId).Query("begin", 0).Query("count", 1),
-                DeviceTuningJsonContext.Default.TuneResultEnvelope, static r => r, cancellationToken).ConfigureAwait(false);
-            NetBrainTuneTaskStatus status = state.Status ?? NetBrainTuneTaskStatus.Invalid;
-            NetBrainLog.TunePolled(Transport.Logger, taskId, status.ToString());
-            switch (status)
+        return await WaitAsync(taskId, request?.Hostnames, polling, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Waits for a tune task this or another process started to stop, and answers its result.</summary>
+    /// <param name="taskId">The task's id, as <see cref="StartAsync"/> answered it.</param>
+    /// <param name="hostnames">Only these devices' results, or <see langword="null"/> for all.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 5 seconds for up to 1 hour when unset.</param>
+    /// <param name="cancellationToken">Cancels the wait (the task goes on on the server).</param>
+    /// <returns>The result.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain answered the task as invalid.</exception>
+    /// <exception cref="TimeoutException">The task had not stopped within the polling timeout.</exception>
+    public virtual Task<NetBrainTuneResult> WaitAsync(string taskId, IReadOnlyList<string>? hostnames = null, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(taskId);
+        return NetBrainPoller.PollAsync(Transport.Time, polling, TimeSpan.FromSeconds(5), TimeSpan.FromHours(1), "Tune task '" + taskId + "'",
+            async (_, _, ct) =>
             {
-                case NetBrainTuneTaskStatus.Stopped:
-                    return await GetResultAsync(taskId, request?.Hostnames, cancellationToken).ConfigureAwait(false);
-                case NetBrainTuneTaskStatus.Invalid:
-                    throw new NetBrainApiException(string.Create(CultureInfo.InvariantCulture, $"NetBrain answered tune task '{taskId}' as invalid."));
-            }
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Tune task '{taskId}' was still {status} after {limit}."));
-            await pause.ConfigureAwait(false);
-        }
+                TuneResultEnvelope state = await Transport.SendAsync(NetBrainRequest.Get(TunePath).Query("taskId", taskId).Query("begin", 0).Query("count", 1),
+                    DeviceTuningJsonContext.Default.TuneResultEnvelope, static r => r, ct).ConfigureAwait(false);
+                NetBrainTuneTaskStatus status = state.Status ?? NetBrainTuneTaskStatus.Invalid;
+                NetBrainLog.TunePolled(Transport.Logger, taskId, status.ToString());
+                return status switch
+                {
+                    NetBrainTuneTaskStatus.Stopped => NetBrainPoll<NetBrainTuneResult>.Done(await GetResultAsync(taskId, hostnames, ct).ConfigureAwait(false), status.ToString()),
+                    NetBrainTuneTaskStatus.Invalid => throw new NetBrainApiException(string.Create(CultureInfo.InvariantCulture, $"NetBrain answered tune task '{taskId}' as invalid.")),
+                    _ => NetBrainPoll<NetBrainTuneResult>.Pending(status.ToString()),
+                };
+            }, cancellationToken);
     }
 }

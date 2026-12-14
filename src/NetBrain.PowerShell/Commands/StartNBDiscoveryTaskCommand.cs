@@ -37,7 +37,7 @@ public sealed class StartNBDiscoveryTaskCommand : NetBrainServerCmdlet
     {
         if (!ShouldProcess(Task, "Run discovery task")) return;
         if (Wait)
-            _ = TryWriteEach(ct => Service.Discovery.RunAndWaitAsync(Task, TimeSpan.FromSeconds(PollIntervalSec), TimeSpan.FromSeconds(TimeoutSec), ct), target: Task);
+            _ = TryWriteEach(ct => Service.Discovery.RunAndWaitAsync(Task, new NetBrainPollingOptions { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) }, ct), target: Task);
         else
             _ = TryRun(ct => Service.Discovery.StartAsync(Task, ct), Task);
     }

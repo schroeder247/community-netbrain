@@ -43,54 +43,42 @@ public class NetBrainR11PathsClient : NetBrainPathsClient
     /// its own, so the state read is always this calculation's.
     /// </summary>
     /// <param name="request">The path; its gateway as <see cref="NetBrainPathsClient.ResolveGatewaysAsync"/> answered it.</param>
-    /// <param name="pollInterval">How often to ask for the state; 2 seconds when <see langword="null"/>.</param>
-    /// <param name="timeout">How long to wait in all; 10 minutes when <see langword="null"/>.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 2 seconds for up to 10 minutes when unset.</param>
     /// <param name="cancellationToken">Cancels the wait (the calculation goes on on the server).</param>
     /// <returns>The calculation's task id and overview.</returns>
     /// <exception cref="NetBrainApiException">The calculation failed or was stopped.</exception>
-    /// <exception cref="TimeoutException">The calculation did not finish within <paramref name="timeout"/>.</exception>
-    public virtual async Task<NetBrainPathCalculation> RunAndWaitAsync(NetBrainPathRequest request, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    /// <exception cref="TimeoutException">The calculation did not finish within the polling timeout.</exception>
+    public virtual async Task<NetBrainPathCalculation> RunAndWaitAsync(NetBrainPathRequest request, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
-        CheckWait(pollInterval, timeout);
         string taskId = await StartAsync(request, cancellationToken).ConfigureAwait(false);
-        return await WaitAsync(taskId, pollInterval, timeout, cancellationToken).ConfigureAwait(false);
+        return await WaitAsync(taskId, polling, cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>Waits for a calculation already started to finish and answers what it found.</summary>
     /// <param name="taskId">The calculation's task id.</param>
-    /// <param name="pollInterval">How often to ask for the state; 2 seconds when <see langword="null"/>.</param>
-    /// <param name="timeout">How long to wait in all; 10 minutes when <see langword="null"/>.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 2 seconds for up to 10 minutes when unset.</param>
     /// <param name="cancellationToken">Cancels the wait (the calculation goes on on the server).</param>
     /// <returns>The calculation's task id and overview.</returns>
     /// <exception cref="NetBrainApiException">The calculation failed or was stopped.</exception>
-    /// <exception cref="TimeoutException">The calculation did not finish within <paramref name="timeout"/>.</exception>
-    public virtual async Task<NetBrainPathCalculation> WaitAsync(string taskId, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    /// <exception cref="TimeoutException">The calculation did not finish within the polling timeout.</exception>
+    public virtual Task<NetBrainPathCalculation> WaitAsync(string taskId, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(taskId);
-        CheckWait(pollInterval, timeout);
-        TimeSpan interval = pollInterval ?? s_defaultPollInterval;
-        TimeSpan limit = timeout ?? s_defaultTimeout;
-        TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
-        while (true)
-        {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
-            NetBrainPathCalculationStatus status = await GetStatusAsync(taskId, cancellationToken).ConfigureAwait(false);
-            NetBrainLog.PathPolled(Transport.Logger, taskId, status.ToString());
-            switch (status)
+        return NetBrainPoller.PollAsync(Transport.Time, polling, s_defaultPollInterval, s_defaultTimeout, "Path calculation " + taskId,
+            async (_, _, ct) =>
             {
-                case NetBrainPathCalculationStatus.Succeeded:
-                    return new NetBrainPathCalculation(taskId, await GetOverviewAsync(taskId, cancellationToken).ConfigureAwait(false));
-                case NetBrainPathCalculationStatus.Failed or NetBrainPathCalculationStatus.Canceled:
-                    throw new NetBrainApiException(string.Create(CultureInfo.InvariantCulture,
-                        $"Path calculation {taskId} ended {status}; its overview may say why (GetOverviewAsync)."));
-            }
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Path calculation {taskId} was still {status} after {limit}."));
-            await pause.ConfigureAwait(false);
-        }
+                NetBrainPathCalculationStatus status = await GetStatusAsync(taskId, ct).ConfigureAwait(false);
+                NetBrainLog.PathPolled(Transport.Logger, taskId, status.ToString());
+                return status switch
+                {
+                    NetBrainPathCalculationStatus.Succeeded =>
+                        NetBrainPoll<NetBrainPathCalculation>.Done(new NetBrainPathCalculation(taskId, await GetOverviewAsync(taskId, ct).ConfigureAwait(false)), status.ToString()),
+                    NetBrainPathCalculationStatus.Failed or NetBrainPathCalculationStatus.Canceled =>
+                        throw new NetBrainApiException(string.Create(CultureInfo.InvariantCulture, $"Path calculation {taskId} ended {status}; its overview may say why (GetOverviewAsync).")),
+                    _ => NetBrainPoll<NetBrainPathCalculation>.Pending(status.ToString()),
+                };
+            }, cancellationToken);
     }
 
     /// <summary>
@@ -107,12 +95,6 @@ public class NetBrainR11PathsClient : NetBrainPathsClient
         ArgumentOutOfRangeException.ThrowIfLessThan(pageSize, 10);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(pageSize, 100);
         return SavedPathPagesAsync(string.IsNullOrEmpty(application) ? null : application, allAttributes, pageSize, cancellationToken);
-    }
-
-    private static void CheckWait(TimeSpan? pollInterval, TimeSpan? timeout)
-    {
-        if (pollInterval is { } interval) ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
-        if (timeout is { } limit) ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(limit, TimeSpan.Zero, nameof(timeout));
     }
 
     private async IAsyncEnumerable<NetBrainSavedPath> SavedPathPagesAsync(string? application, bool allAttributes, int pageSize, [EnumeratorCancellation] CancellationToken cancellationToken)

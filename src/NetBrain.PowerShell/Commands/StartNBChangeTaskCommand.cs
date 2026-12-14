@@ -47,8 +47,8 @@ public sealed class StartNBChangeTaskCommand : NetBrainServerCmdlet
         NetBrainR12ChangeManagementClient cm = r12.ChangeManagement;
         if (Wait)
         {
-            TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
-            _ = TryWrite(ct => cm.ExecuteAndWaitAsync(runbookId, ttl, poll, timeout, ct), runbookId);
+            NetBrainPollingOptions polling = new() { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) };
+            _ = TryWrite(ct => cm.ExecuteAndWaitAsync(runbookId, ttl, polling, ct), runbookId);
         }
         else
         {

@@ -30,7 +30,7 @@ A NetBrain API stub (set up in NetBrain's API Stub Manager) opens a map; `Export
 $tenant = Get-NBTenant -Name 'Initial Tenant'
 $domain = Get-NBDomain -Tenant $tenant.Id -Name Production
 $map = Invoke-NBTrigger -StubName 'Path check' -TenantId $tenant.Id -DomainId $domain.Id -User admin `
-    -Map ([Community.NetBrain.Triggers.NetBrainTriggerPathMap]::new('10.1.1.10', '10.2.2.20'))
+    -Map ([Community.NetBrain.Triggers.NetBrainTriggerPathMap]@{ Source = '10.1.1.10'; Destination = '10.2.2.20' })
 $map | Export-NBMap -Path ./maps -Format Visio
 ```
 

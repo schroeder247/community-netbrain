@@ -43,7 +43,7 @@ Runs an API stub for a device and opens the map on the device's site.
 $tenant = Get-NBTenant -Name 'Initial Tenant'
 $domain = Get-NBDomain -Tenant $tenant.Id -Name Production
 Invoke-NBTrigger -StubName 'Interface down' -TenantId $tenant.Id -DomainId $domain.Id -User admin -Device core1 `
-    -Map ([Community.NetBrain.Triggers.NetBrainTriggerSiteMap]::new('core1'))
+    -Map ([Community.NetBrain.Triggers.NetBrainTriggerSiteMap]@{ Device = 'core1' })
 ```
 
 ## PARAMETERS

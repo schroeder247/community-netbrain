@@ -37,7 +37,7 @@ public sealed class StartNBTopologyBuildCommand : NetBrainServerCmdlet
     {
         if (!ShouldProcess(Server.Name, "Build the " + Topology + " topology")) return;
         if (Wait)
-            _ = TryWrite(ct => Service.Topology.RunBuildAndWaitAsync(Topology, TimeSpan.FromSeconds(PollIntervalSec), TimeSpan.FromSeconds(TimeoutSec), ct), Topology);
+            _ = TryWrite(ct => Service.Topology.RunBuildAndWaitAsync(Topology, new NetBrainPollingOptions { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) }, ct), Topology);
         else
             _ = TryWrite(ct => Service.Topology.StartBuildAsync(Topology, ct), Topology);
     }

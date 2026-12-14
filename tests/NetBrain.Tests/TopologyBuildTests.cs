@@ -90,7 +90,7 @@ public sealed class TopologyBuildTests
         await using NetBrainClient client = fake.Builder().UseTimeProvider(time).WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainTopologyClient topology = (await client.GetServiceAsync(Ct)).Topology;
 
-        await Assert.ThrowsAsync<TimeoutException>(() => topology.RunBuildAndWaitAsync(NetBrainTopologyType.Layer3, TimeSpan.FromSeconds(30), TimeSpan.FromMinutes(2), Ct));
+        await Assert.ThrowsAsync<TimeoutException>(() => topology.RunBuildAndWaitAsync(NetBrainTopologyType.Layer3, new() { Interval = TimeSpan.FromSeconds(30), Timeout = TimeSpan.FromMinutes(2) }, Ct));
 
         Assert.Equal(4, fake.Calls("GET", "/V1/CMDB/Topology/Tasks/t-3/Status").Count);
     }

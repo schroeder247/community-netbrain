@@ -180,6 +180,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **`Import-Csv | New-NB…`**: `New-NBUser`, `New-NBRole`, `New-NBTenant` and `New-NBDeviceGroup` take their plain
+  parameters from the pipeline by property name, so a CSV with a row per user, role, tenant or group creates them all.
+  Passwords and other secrets are never taken from the pipeline.
+
 - **`Get-NBDevice` takes hostname patterns**: `Get-NBDevice core*, edge?` matches without regard to case on the
   devices NetBrain lists for the other parameters, since NetBrain matches hostnames exactly.
 

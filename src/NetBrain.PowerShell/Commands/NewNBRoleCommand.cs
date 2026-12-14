@@ -14,7 +14,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 public sealed class NewNBRoleCommand : NetBrainServerCmdlet
 {
     /// <summary><para type="description">The role's name.</para></summary>
-    [Parameter(Mandatory = true, Position = 0)]
+    [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("RoleName")]
     public string Name { get; set; } = string.Empty;
 
@@ -23,7 +23,7 @@ public sealed class NewNBRoleCommand : NetBrainServerCmdlet
     public NetBrainPrivilege[]? Privilege { get; set; }
 
     /// <summary><para type="description">The description.</para></summary>
-    [Parameter]
+    [Parameter(ValueFromPipelineByPropertyName = true)]
     public string? Description { get; set; }
 
     /// <inheritdoc/>

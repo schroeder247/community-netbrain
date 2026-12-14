@@ -8,8 +8,8 @@ using SmaPowerShell = System.Management.Automation.PowerShell;
 
 namespace Community.NetBrain.PowerShell.Tests;
 
-/// <summary>Names with wildcards, matched as PowerShell matches them: without regard to case.</summary>
-public sealed class WildcardCommandTests
+/// <summary>PowerShell idioms: names with wildcards, matched without regard to case, and rows piped from Import-Csv.</summary>
+public sealed class PipelineIdiomTests
 {
     [Fact]
     public async Task Get_NBDevice_matches_a_hostname_pattern_on_what_NetBrain_lists_and_sends_no_hostname()
@@ -31,5 +31,31 @@ public sealed class WildcardCommandTests
         Assert.False(shell.HadErrors, string.Join("; ", shell.Streams.Error));
         Assert.Equal(["CORE1", "core2", "lab9"], found.Select(o => ((NetBrainDevice)o.BaseObject).Hostname));
         Assert.DoesNotContain("hostname=", Assert.Single(server.Calls("GET", "/V1/CMDB/Devices")).Query, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task New_NBUser_creates_one_user_per_row_piped_from_a_CSV()
+    {
+        using ModuleServer server = new();
+        server.Answer("POST", "/V1/CMDB/Users", "\"statusDescription\":\"Success.\"");
+        await using NetBrainClient client = Client(server, NetBrainServiceVersion.R13);
+        NetBrainConnection connection = await ConnectAsync(client);
+        using SmaPowerShell shell = ModuleHarness.Shell();
+        shell.AddCommand("Import-Module").AddParameter("Name", Path.Combine(Path.GetDirectoryName(typeof(NetBrainCmdlet).Assembly.Location)!, "Community.NetBrain.psd1"));
+        await shell.InvokeAsync();
+        shell.Commands.Clear();
+        shell.AddScript("""
+            param($c)
+            "UserName,Email,FirstName,LastName,Department`nalice,alice@example.com,Alice,Ng,NetOps`nbob,bob@example.com,Bob,Li,NetOps" |
+                ConvertFrom-Csv | New-NBUser -Connection $c
+            """).AddArgument(connection);
+
+        await shell.InvokeAsync();
+
+        Assert.False(shell.HadErrors, string.Join("; ", shell.Streams.Error));
+        IReadOnlyList<ModuleCall> created = server.Calls("POST", "/V1/CMDB/Users");
+        Assert.Equal(2, created.Count);
+        Assert.Contains("\"alice@example.com\"", created[0].Body, StringComparison.Ordinal);
+        Assert.Contains("\"NetOps\"", created[1].Body, StringComparison.Ordinal);
     }
 }

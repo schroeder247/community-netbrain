@@ -34,7 +34,9 @@ internal sealed class ProductVersionEnvelope : NetBrainEnvelope
 
     public string? SoftwareVersion { get; set; }
 
-    public string? Date { get; set; }
+    /// <summary>Written as git writes a date, <c>Mon Oct 14 15:34:19 2019 +0800</c>, in every release's example.</summary>
+    [JsonConverter(typeof(MomentConverter))]
+    public DateTimeOffset? Date { get; set; }
 
     public string? GitVersion { get; set; }
 }

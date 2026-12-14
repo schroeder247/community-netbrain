@@ -81,12 +81,24 @@ public class NetBrainAssessmentLibraryClient
     /// <param name="taskId">The task's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The state.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain shows no such task, or not yet (791006, <see cref="NetBrainApiErrorKind.NotFound"/>), or refused.</exception>
     public virtual Task<NetBrainAssessmentTask> GetTaskAsync(string taskId, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(taskId);
         return Transport.SendAsync(NetBrainRequest.Get(Library + "Tasks/{taskId}/Status").Route("taskId", taskId), AssessmentLibraryJsonContext.Default.AssessmentTaskEnvelope,
-            reply => new NetBrainAssessmentTask(reply.TaskId ?? taskId, reply.Status), cancellationToken);
+            reply => new NetBrainAssessmentTask
+            {
+                TaskId = reply.TaskId ?? taskId,
+                Status = NetBrainAssessmentTaskStatus.TryParse(reply.Status, out NetBrainAssessmentTaskStatus status) ? status : default,
+            }, cancellationToken);
     }
+
+    /// <summary>Answers a task's state, or <see langword="null"/> when NetBrain shows no such task (791006), which it also answers for a few seconds after a task starts.</summary>
+    /// <param name="taskId">The task's id.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The state, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainAssessmentTask?> FindTaskAsync(string taskId, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetTaskAsync(taskId, cancellationToken));
 
     /// <summary>Waits for a task to end, reading 791006 as "not visible yet" for its first <paramref name="notVisibleFor"/>.</summary>
     /// <param name="taskId">The task's id.</param>
@@ -117,10 +129,10 @@ public class NetBrainAssessmentLibraryClient
             {
                 task = null;
             }
-            NetBrainLog.AssessmentTaskPolled(Transport.Logger, taskId, task?.Status ?? "not visible yet");
+            NetBrainLog.AssessmentTaskPolled(Transport.Logger, taskId, task?.Status.ToString() ?? "not visible yet");
             if (task is { IsEnded: true }) return task;
             if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Assessment Library task '{taskId}' was still {task?.Status ?? "not visible"} after {limit}."));
+                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Assessment Library task '{taskId}' was still {task?.Status.ToString() ?? "not visible"} after {limit}."));
             await pause.ConfigureAwait(false);
         }
     }

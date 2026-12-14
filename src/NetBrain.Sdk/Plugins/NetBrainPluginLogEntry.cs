@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.Plugins;
 
@@ -21,7 +22,8 @@ public sealed record NetBrainPluginLogEntry
     [JsonPropertyName("msg")]
     public string? Message { get; init; }
 
-    /// <summary>Gets when it was written.</summary>
+    /// <summary>Gets when it was written, or <see langword="null"/> when NetBrain sent none or not a time.</summary>
+    [JsonConverter(typeof(MomentConverter))]
     public DateTimeOffset? Time { get; init; }
 
     /// <summary>Gets the error's details, if any.</summary>

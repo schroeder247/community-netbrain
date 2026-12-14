@@ -3,6 +3,11 @@
 namespace Community.NetBrain.Plugins;
 
 /// <summary>A plugin's source file: a Python script or a companion file.</summary>
-/// <param name="Name">The file's name, such as <c>main.py</c>.</param>
-/// <param name="Content">The file's text; NetBrain stores it as it is, without checking it.</param>
-public sealed record NetBrainPluginFile(string Name, string Content);
+public sealed record NetBrainPluginFile
+{
+    /// <summary>Gets the file's name, such as <c>main.py</c>.</summary>
+    public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets the file's text; NetBrain stores it as it is, without checking it.</summary>
+    public string Content { get; init => field = value ?? string.Empty; } = string.Empty;
+}

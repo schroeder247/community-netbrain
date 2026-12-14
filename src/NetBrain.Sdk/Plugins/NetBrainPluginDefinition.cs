@@ -6,10 +6,14 @@ namespace Community.NetBrain.Plugins;
 /// A private plugin to create or update: an id NetBrain keeps (a new GUID creates, an existing one updates), a name, a
 /// folder by id or path, and its source files.
 /// </summary>
-/// <param name="Id">The plugin's id: a new GUID to create it, its id to update it.</param>
-/// <param name="Name">The plugin's name: letters, digits and underscores, not starting with a digit.</param>
-public sealed record NetBrainPluginDefinition(string Id, string Name)
+public sealed record NetBrainPluginDefinition
 {
+    /// <summary>Gets the plugin's id: a new GUID to create it, its id to update it.</summary>
+    public required string Id { get; init; }
+
+    /// <summary>Gets the plugin's name: letters, digits and underscores, not starting with a digit.</summary>
+    public required string Name { get; init; }
+
     /// <summary>Gets the folder's id; it wins over <see cref="ParentPath"/>.</summary>
     public string? ParentId { get; init; }
 

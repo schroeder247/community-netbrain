@@ -1,6 +1,5 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
-using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Community.NetBrain.AuditLogs;
@@ -75,7 +74,7 @@ internal sealed class AuditLogWire
 
     public NetBrainAuditLog ToLog() => new()
     {
-        Time = DateTimeOffset.TryParse(Time, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out DateTimeOffset time) ? time : null,
+        Time = NetBrainValues.Moment(Time),
         UserName = UserName switch
         {
             { ValueKind: JsonValueKind.String } s => s.GetString(),
@@ -85,7 +84,7 @@ internal sealed class AuditLogWire
         TenantName = Text(TenantName),
         DomainName = Text(DomainName),
         MachineName = Text(MachineName),
-        IpAddress = Text(IpAddress),
+        IpAddress = NetBrainValues.Address(IpAddress),
         UserAgent = UserAgent,
         Module = Module,
         Message = Message,

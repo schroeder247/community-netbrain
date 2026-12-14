@@ -3,11 +3,17 @@
 namespace Community.NetBrain.ChangeAnalysis;
 
 /// <summary>How far a Change Analysis export has got.</summary>
-/// <param name="TaskId">The export's task id.</param>
-/// <param name="FileTotal">How many files it has to process.</param>
-/// <param name="FileProcessed">How many it has processed.</param>
-public sealed record NetBrainChangeAnalysisExportStatus(string TaskId, int FileTotal, int FileProcessed)
+public sealed record NetBrainChangeAnalysisExportStatus
 {
+    /// <summary>Gets the export's task id.</summary>
+    public string TaskId { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets how many files it has to process.</summary>
+    public int FileTotal { get; init; }
+
+    /// <summary>Gets how many it has processed.</summary>
+    public int FileProcessed { get; init; }
+
     /// <summary>Gets whether every file is processed, so the report can be downloaded.</summary>
     public bool IsDone => FileProcessed >= FileTotal;
 }

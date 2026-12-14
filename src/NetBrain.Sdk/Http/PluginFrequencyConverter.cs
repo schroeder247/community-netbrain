@@ -33,7 +33,11 @@ internal sealed class PluginFrequencyConverter : JsonConverter<NetBrainPluginFre
             Interval = Int(body, "interval"),
             StartTime = Int(body, "startTime") is { } s ? TimeSpan.FromSeconds(s) : null,
             TimeRanges = body.TryGetProperty("timeRange", out JsonElement ranges) && ranges.ValueKind == JsonValueKind.Array
-                ? [.. ranges.EnumerateArray().Where(r => r.ValueKind == JsonValueKind.Object).Select(r => new NetBrainPluginTimeRange(TimeSpan.FromSeconds(Int(r, "startTime") ?? 0), Int(r, "endTime") is { } e ? TimeSpan.FromSeconds(e) : null))]
+                ? [.. ranges.EnumerateArray().Where(r => r.ValueKind == JsonValueKind.Object).Select(r => new NetBrainPluginTimeRange
+                {
+                    Start = TimeSpan.FromSeconds(Int(r, "startTime") ?? 0),
+                    End = Int(r, "endTime") is { } e ? TimeSpan.FromSeconds(e) : null,
+                })]
                 : [],
             WeekDays = type == NetBrainPluginFrequencyType.Weekly && body.TryGetProperty("day", out JsonElement days) && days.ValueKind == JsonValueKind.Array
                 ? [.. days.EnumerateArray().Where(d => d.ValueKind == JsonValueKind.Number).Select(d => (DayOfWeek)d.GetInt32())]

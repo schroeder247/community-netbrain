@@ -709,7 +709,7 @@ Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Body.get -> object?
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Body.set -> void
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.InvokeNBApiCommand() -> void
-Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Method.get -> string!
+Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Method.get -> System.Net.Http.HttpMethod!
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Method.set -> void
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Path.get -> string!
 Community.NetBrain.PowerShell.Commands.InvokeNBApiCommand.Path.set -> void
@@ -1716,8 +1716,8 @@ Community.NetBrain.PowerShell.Commands.StartNBChangeTaskCommand.RunbookId.set ->
 Community.NetBrain.PowerShell.Commands.StartNBChangeTaskCommand.StartNBChangeTaskCommand() -> void
 Community.NetBrain.PowerShell.Commands.StartNBChangeTaskCommand.TimeoutSec.get -> int
 Community.NetBrain.PowerShell.Commands.StartNBChangeTaskCommand.TimeoutSec.set -> void
-Community.NetBrain.PowerShell.Commands.StartNBChangeTaskCommand.TimeToLiveMinutes.get -> int?
-Community.NetBrain.PowerShell.Commands.StartNBChangeTaskCommand.TimeToLiveMinutes.set -> void
+Community.NetBrain.PowerShell.Commands.StartNBChangeTaskCommand.TimeToLive.get -> System.TimeSpan?
+Community.NetBrain.PowerShell.Commands.StartNBChangeTaskCommand.TimeToLive.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBChangeTaskCommand.Wait.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.StartNBChangeTaskCommand.Wait.set -> void
 Community.NetBrain.PowerShell.Commands.StartNBDeviceTuneCommand

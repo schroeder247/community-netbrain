@@ -59,8 +59,10 @@ public sealed class GetNBAdtDataCommand : NetBrainTafLiteCmdlet
     protected override void ProcessRecord()
     {
         if (Lite("Get-NBAdtData") is not { } lite) return;
-        NetBrainAdtQuery query = new(Endpoint, Plain(PassKey))
+        NetBrainAdtQuery query = new()
         {
+            Endpoint = Endpoint,
+            PassKey = Plain(PassKey),
             FilterDevices = FilterDevice ?? [],
             Columns = Column ?? [],
             RowFilter = Pairs(RowFilter),

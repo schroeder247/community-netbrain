@@ -30,14 +30,22 @@ public sealed class TafLiteTests
             return FakeNetBrain.Ok("\"taskId\":\"ef97\",\"status\":" + states.Dequeue() + ",\"statusMessage\":\"x\",\"intents\":[{\"id\":\"ni-1\",\"name\":\"NI2\",\"resultId\":\"r-1\",\"hasAlert\":true}]");
         });
         await using NetBrainClient client = fake.Builder().UseTimeProvider(time).WithServiceVersion(NetBrainServiceVersion.R13).Build();
-        NetBrainTafLiteRun run = new("T100007", "TAFLite!secret") { IntentColumns = ["NI2"], DataSource = NetBrainTafLiteDataSource.Baseline, RowFilter = new Dictionary<string, string> { ["Column1"] = "v1" }, MaxIntentColumns = 2 };
+        NetBrainTafLiteRun run = new()
+        {
+            Endpoint = "T100007",
+            PassKey = "TAFLite!secret",
+            IntentColumns = ["NI2"],
+            DataSource = NetBrainTafLiteDataSource.Baseline,
+            RowFilter = new Dictionary<string, string> { ["Column1"] = "v1" },
+            MaxIntentColumns = 2,
+        };
 
         NetBrainTafLiteStatus status = await (await LiteAsync(client)).RunAndWaitAsync(run, cancellationToken: Ct);
 
         Assert.Equal("{\"endpoint\":\"T100007\",\"passKey\":\"TAFLite!secret\",\"filterDevices\":[],\"intentColumns\":[\"NI2\"],\"option\":{\"dataSource\":1,\"rowFilter\":{\"Column1\":\"v1\"},\"maxExecuteNIColumn\":2}}",
             fake.Calls("POST", "/V3/TAF/Lite/run").Single().Body);
         Assert.Equal(("ef97", NetBrainTafLiteTaskStatus.Finished), (status.TaskId, status.Status));
-        Assert.Equal(new NetBrainTafLiteIntent("ni-1", "NI2", "r-1", true), Assert.Single(status.Intents));
+        Assert.Equal(new NetBrainTafLiteIntent { Id = "ni-1", Name = "NI2", ResultId = "r-1", HasAlert = true }, Assert.Single(status.Intents));
         Assert.Equal(3, fake.Calls("POST", "/V3/TAF/Lite/result").Count);
         Assert.Equal("{\"endpoint\":\"T100007\",\"taskId\":\"ef97\"}", fake.Calls("POST", "/V3/TAF/Lite/result")[0].Body);
         Assert.DoesNotContain("secret", run.ToString(), StringComparison.Ordinal);
@@ -58,8 +66,8 @@ public sealed class TafLiteTests
         Assert.Equal("{\"endpoint\":\"T100007\",\"niResultId\":\"r-1\",\"output\":[1,4]}", fake.Calls("POST", "/V3/TAF/Lite/result/datas").Single().Body);
         Assert.Equal(("ni-1", "r-1", new DateTimeOffset(2024, 6, 20, 2, 17, 40, 853, TimeSpan.Zero)), (result.IntentId, result.ResultId, result.TimePoint));
         Assert.Equal(["BJ-R1", "GW2Lab"], result.RawData.Select(r => r.DeviceName));
-        Assert.Equal(("map.html?id=m-1", "Intent Map"), (result.Maps.Single().Url?.OriginalString, result.Maps.Single().Type));
-        Assert.Equal(new NetBrainIntentCsv("t.csv", "a,b"), result.Csvs.Single());
+        Assert.Equal(("map.html?id=m-1", NetBrainIntentMapType.IntentMap), (result.Maps.Single().Url?.OriginalString, result.Maps.Single().Type));
+        Assert.Equal(new NetBrainIntentCsv { FileName = "t.csv", Csv = "a,b" }, result.Csvs.Single());
         Assert.Empty(result.AdditionalProperties);
     }
 
@@ -106,7 +114,7 @@ public sealed class TafLiteTests
             + "\"summary\":\"1 Rows 3 Columns\""));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        NetBrainAdtData data = await (await LiteAsync(client)).GetAdtDataAsync(new("T123123Z", "Aaaa$$") { AutoRefresh = true, PageSize = 50 }, Ct);
+        NetBrainAdtData data = await (await LiteAsync(client)).GetAdtDataAsync(new() { Endpoint = "T123123Z", PassKey = "Aaaa$$", AutoRefresh = true, PageSize = 50 }, Ct);
 
         Assert.Equal("{\"endpoint\":\"T123123Z\",\"passKey\":\"Aaaa$$\",\"filterDevices\":[],\"option\":{\"autoRefresh\":true,\"pageSize\":50}}", fake.Calls("POST", "/V3/TAF/Lite/adt/data").Single().Body);
         Assert.Equal(("Critical Application Path", "1 Rows 3 Columns", "Device List"), (data.AdtName, data.Summary, data.Columns[1].Type));
@@ -122,5 +130,24 @@ public sealed class TafLiteTests
         await using NetBrainClient r11 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
 
         await Assert.ThrowsAsync<NetBrainVersionException>(() => r11.GetServiceAsync<NetBrainR12Service>(Ct));
+    }
+
+    [Fact]
+    public async Task A_map_kind_or_a_state_NetBrain_adds_later_is_kept_and_an_empty_time_or_kind_is_none()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("POST", "/V3/TAF/Lite/result", _ => FakeNetBrain.Ok("\"taskId\":\"t-1\",\"status\":7"));
+        fake.On("POST", "/V3/TAF/Lite/result/datas", _ => (HttpStatusCode.OK, "[{\"niId\":\"ni-1\",\"timePoint\":\"\","
+            + "\"maps\":[{\"id\":\"m-1\",\"type\":\"external map\"},{\"id\":\"m-2\",\"type\":\"Path Map\"},{\"id\":\"m-3\",\"type\":\"\"}]}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+        NetBrainTafLiteClient lite = await LiteAsync(client);
+
+        NetBrainTafLiteStatus status = await lite.GetStatusAsync("T1", "t-1", Ct);
+        NetBrainIntentResult result = Assert.Single(await lite.GetIntentResultsAsync("T1", "r-1", cancellationToken: Ct));
+
+        Assert.Equal((NetBrainTafLiteTaskStatus)7, status.Status);
+        Assert.Null(result.TimePoint);
+        Assert.Equal([NetBrainIntentMapType.ExternalMap, new NetBrainIntentMapType("Path Map"), default], result.Maps.Select(m => m.Type));
+        Assert.Equal("external map", result.Maps[0].Type.ToString());
     }
 }

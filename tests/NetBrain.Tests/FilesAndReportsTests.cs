@@ -56,8 +56,10 @@ public sealed class FilesAndReportsTests
         fake.OnFile("GET", "/V1/CMDB/ChangeAnalysis/Export/Tasks/ca-1/Download", [0x50, 0x4B], "application/zip", "ChangeAnalysis.zip");
         await using NetBrainClient client = fake.Builder().UseTimeProvider(time).WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainChangeAnalysisClient analysis = (await client.GetServiceAsync(Ct)).ChangeAnalysis;
-        NetBrainChangeAnalysisExport report = new(new DateTimeOffset(2020, 6, 1, 4, 0, 0, TimeSpan.Zero), new DateTimeOffset(2020, 6, 2, 4, 0, 0, TimeSpan.Zero))
+        NetBrainChangeAnalysisExport report = new()
         {
+            Start = new DateTimeOffset(2020, 6, 1, 4, 0, 0, TimeSpan.Zero),
+            End = new DateTimeOffset(2020, 6, 2, 4, 0, 0, TimeSpan.Zero),
             DataTypes = [NetBrainChangeAnalysisDataTypes.Configuration, NetBrainChangeAnalysisDataTypes.Table("BGP Neighbors")],
         };
         using MemoryStream file = new();
@@ -79,7 +81,12 @@ public sealed class FilesAndReportsTests
         fake.On("GET", "/V1/CMDB/AuditLogs", call => FakeNetBrain.Ok("\"auditLogs\":[" + string.Join(",", Enumerable.Range(int.Parse(call.QueryValues("skip").Single(), System.Globalization.CultureInfo.InvariantCulture),
             call.QueryValues("skip").Single() == "0" ? 100 : 30).Select(Entry)) + "]"));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
-        NetBrainAuditLogQuery query = new(new DateTimeOffset(2025, 8, 28, 16, 20, 0, TimeSpan.FromHours(2)), new DateTimeOffset(2025, 8, 28, 15, 37, 0, TimeSpan.Zero)) { Modules = ["Login", "Device Management"] };
+        NetBrainAuditLogQuery query = new()
+        {
+            Start = new DateTimeOffset(2025, 8, 28, 16, 20, 0, TimeSpan.FromHours(2)),
+            End = new DateTimeOffset(2025, 8, 28, 15, 37, 0, TimeSpan.Zero),
+            Modules = ["Login", "Device Management"],
+        };
 
         List<NetBrainAuditLog> logs = [];
         await foreach (NetBrainAuditLog log in (await client.GetServiceAsync(Ct)).AuditLogs.GetAuditLogsAsync(query, Ct)) logs.Add(log);
@@ -90,6 +97,40 @@ public sealed class FilesAndReportsTests
         Assert.Equal(("2025-08-28T14:20:00.000Z", "2025-08-28T15:37:00.000Z", "100"), (first.QueryValues("From").Single(), first.QueryValues("To").Single(), first.QueryValues("limit").Single()));
         Assert.Equal(["Login", "Device Management"], first.QueryValues("modules"));
         Assert.Equal(["0", "100"], fake.Calls("GET", "/V1/CMDB/AuditLogs").Select(c => c.QueryValues("skip").Single()));
+    }
+
+    [Fact]
+    public async Task A_folder_NetBrain_answers_no_id_for_is_null_to_Find_and_an_error_to_Get()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("POST", "/V1/CMDB/Files/GetFolderIdByFolderPath", _ => FakeNetBrain.Ok("\"folderId\":\"\""));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+        NetBrainFilesClient files = (await client.GetServiceAsync(Ct)).Files;
+
+        Assert.Null(await files.FindFolderIdAsync("Public/Nowhere", Ct));
+        NetBrainNotFoundException missing = await Assert.ThrowsAsync<NetBrainNotFoundException>(() => files.GetFolderIdAsync("Public/Nowhere", Ct));
+        Assert.Contains("Public/Nowhere", missing.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task An_audit_log_s_address_and_time_are_typed_and_read_leniently_and_a_span_needs_no_query()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/AuditLogs", _ => FakeNetBrain.Ok("\"auditLogs\":["
+            + "{\"time\":\"2020-05-26T14:18:22.785Z\",\"ipAddress\":\"96.237.64.81\"},"
+            + "{\"time\":\"2025-08-28T14:19:57.476Z\",\"ipAddress\":\"2607:fea8:60e2:6f00:cdbd:100c:327d:e6f6\"},"
+            + "{\"time\":\"\",\"ipAddress\":\"\"},{\"time\":\"soon\",\"ipAddress\":\"workstation-7\"}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+        DateTimeOffset from = new(2020, 5, 26, 0, 0, 0, TimeSpan.Zero);
+
+        List<NetBrainAuditLog> logs = [];
+        await foreach (NetBrainAuditLog log in (await client.GetServiceAsync(Ct)).AuditLogs.GetAuditLogsAsync(from, from.AddYears(6), Ct)) logs.Add(log);
+
+        Assert.Equal([System.Net.IPAddress.Parse("96.237.64.81"), System.Net.IPAddress.Parse("2607:fea8:60e2:6f00:cdbd:100c:327d:e6f6"), null, null], logs.Select(l => l.IpAddress));
+        Assert.Equal([new DateTimeOffset(2020, 5, 26, 14, 18, 22, 785, TimeSpan.Zero), new DateTimeOffset(2025, 8, 28, 14, 19, 57, 476, TimeSpan.Zero), null, null], logs.Select(l => l.Time));
+        FakeNetBrain.Recorded call = fake.Calls("GET", "/V1/CMDB/AuditLogs").Single();
+        Assert.Equal(("2020-05-26T00:00:00.000Z", "2026-05-26T00:00:00.000Z"), (call.QueryValues("From").Single(), call.QueryValues("To").Single()));
+        Assert.Empty(call.QueryValues("modules"));
     }
 
     [Fact]

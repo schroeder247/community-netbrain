@@ -19,10 +19,10 @@ public sealed class InvokeNBApiCommand : NetBrainServerCmdlet
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     public string Path { get; set; } = string.Empty;
 
-    /// <summary><para type="description">The HTTP method.</para></summary>
+    /// <summary><para type="description">The HTTP method: GET, POST, PUT, DELETE or PATCH.</para></summary>
     [Parameter(Position = 1, ValueFromPipelineByPropertyName = true)]
     [ValidateSet("GET", "POST", "PUT", "DELETE", "PATCH")]
-    public string Method { get; set; } = "GET";
+    public HttpMethod Method { get; set; } = HttpMethod.Get;
 
     /// <summary><para type="description">Query parameters; an array value repeats the parameter.</para></summary>
     [Parameter]
@@ -35,8 +35,8 @@ public sealed class InvokeNBApiCommand : NetBrainServerCmdlet
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
-        string method = Method.ToUpperInvariant();
-        if (method != "GET" && !ShouldProcess(Path, method)) return;
+        HttpMethod method = HttpMethod.Parse(Method.Method);
+        if (method != HttpMethod.Get && !ShouldProcess(Path, method.Method)) return;
         List<KeyValuePair<string, string>> query = [];
         foreach (DictionaryEntry entry in Query ?? [])
         {
@@ -52,6 +52,6 @@ public sealed class InvokeNBApiCommand : NetBrainServerCmdlet
             PSObject { BaseObject: string text } => JsonNode.Parse(text),
             var value => JsonNode.Parse(NetBrainPowerShellJson.ToJson(value)),
         };
-        _ = TryWrite(async ct => NetBrainPowerShellJson.ToPowerShell(await Service.SendAsync(new HttpMethod(method), Path, query, body, ct).ConfigureAwait(false)), Path);
+        _ = TryWrite(async ct => NetBrainPowerShellJson.ToPowerShell(await Service.SendAsync(method, Path, query, body, ct).ConfigureAwait(false)), Path);
     }
 }

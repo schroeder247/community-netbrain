@@ -27,6 +27,18 @@ public class NetBrainDownloadLibrariesClient
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
 
+    /// <summary>Gets a handle on the library <paramref name="libraryId"/>; no call is made until one of its methods is.</summary>
+    /// <param name="libraryId">The library's id.</param>
+    /// <returns>The handle.</returns>
+    public virtual NetBrainDownloadLibraryClient this[string libraryId]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(libraryId);
+            return new NetBrainDownloadLibraryClient(this, libraryId);
+        }
+    }
+
     /// <summary>Lists the libraries visible in the domain, newest first (<c>GET /V1/NBDownload/Libraries</c>).</summary>
     /// <param name="name">Only the library of this exact name, case ignored; every library when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -59,7 +71,7 @@ public class NetBrainDownloadLibrariesClient
     /// <returns>The tasks being uninstalled, and those skipped as never installed.</returns>
     public virtual Task<NetBrainDownloadUninstall> UninstallAsync(string libraryId, IEnumerable<string>? taskIds = null, CancellationToken cancellationToken = default) =>
         Transport.SendAsync(Library(NetBrainRequest.Post(Libraries + "/{libraryId}/Uninstall"), libraryId).Body(Tasks(taskIds), DownloadLibrariesJsonContext.Default.DownloadTasksRequest),
-            DownloadLibrariesJsonContext.Default.DownloadStartedEnvelope, static reply => new NetBrainDownloadUninstall(reply.TaskIds ?? [], reply.IgnoredTaskIds ?? []), cancellationToken);
+            DownloadLibrariesJsonContext.Default.DownloadStartedEnvelope, static reply => new NetBrainDownloadUninstall { TaskIds = reply.TaskIds ?? [], IgnoredTaskIds = reply.IgnoredTaskIds ?? [] }, cancellationToken);
 
     /// <summary>Answers whether an install or uninstall of a library is running, however it was started (<c>GET /V1/NBDownload/Libraries/{libraryId}/Status</c>).</summary>
     /// <param name="libraryId">The library's id.</param>

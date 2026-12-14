@@ -79,6 +79,7 @@ public class NetBrainChangeManagementClient
     /// <param name="runbook">The runbook, by id or by its ticket.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The scheduled task.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain has no scheduled task for the runbook (<see cref="NetBrainApiErrorKind.NotFound"/>), or refused.</exception>
     /// <remarks>The runbook goes in the query as <c>runbook_Id</c>, as the examples send it.</remarks>
     public virtual Task<NetBrainChangeSchedule> GetScheduleAsync(NetBrainChangeRunbookKey runbook, CancellationToken cancellationToken = default)
     {
@@ -86,6 +87,13 @@ public class NetBrainChangeManagementClient
         return SendMovedAsync(path => NetBrainRequest.Get(path).Query("runbook_Id", runbook.RunbookId).Query("ticket_id", runbook.TicketId),
             ChangeManagementJsonContext.Default.ScheduleEnvelope, static reply => reply.ToSchedule(), cancellationToken);
     }
+
+    /// <summary>Answers a Change Management runbook's scheduled task, or <see langword="null"/> when NetBrain says it has none (8.02 and later).</summary>
+    /// <param name="runbook">The runbook, by id or by its ticket.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The scheduled task, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainChangeSchedule?> FindScheduleAsync(NetBrainChangeRunbookKey runbook, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetScheduleAsync(runbook, cancellationToken));
 
     /// <summary>Moves a Change Management runbook's scheduled task, while it is waiting (8.02 and later).</summary>
     /// <param name="runbook">The runbook, by id or by its ticket.</param>

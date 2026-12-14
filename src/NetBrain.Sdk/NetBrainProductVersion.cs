@@ -16,8 +16,8 @@ public sealed partial record NetBrainProductVersion
     /// <summary>Gets the software build version, such as <c>8.0.01</c>.</summary>
     public string? SoftwareVersion { get; init; }
 
-    /// <summary>Gets the build date as the server writes it.</summary>
-    public string? Date { get; init; }
+    /// <summary>Gets the build's date, or <see langword="null"/> when the server sent none or not a time.</summary>
+    public DateTimeOffset? Date { get; init; }
 
     /// <summary>Gets the build's source revision.</summary>
     public string? GitVersion { get; init; }

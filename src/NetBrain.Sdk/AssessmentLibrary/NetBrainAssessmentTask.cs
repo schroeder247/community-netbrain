@@ -3,10 +3,14 @@
 namespace Community.NetBrain.AssessmentLibrary;
 
 /// <summary>An analyze, generate or uninstall task's state.</summary>
-/// <param name="TaskId">The task's id.</param>
-/// <param name="Status">The state, as NetBrain names it: <c>NotStart</c>, <c>Running</c>, <c>Completed</c>, <c>CompletedWithWarning</c>, <c>CompletedWithError</c>, <c>Crashed</c> or <c>Cancelled</c>.</param>
-public sealed record NetBrainAssessmentTask(string TaskId, string? Status)
+public sealed record NetBrainAssessmentTask
 {
-    /// <summary>Gets whether the task has ended: any state but <c>NotStart</c> and <c>Running</c>.</summary>
-    public bool IsEnded => Status is not ("NotStart" or "Running" or null);
+    /// <summary>Gets the task's id.</summary>
+    public string TaskId { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets the state, such as <see cref="NetBrainAssessmentTaskStatus.Running"/>; <see langword="default"/> when NetBrain sent none.</summary>
+    public NetBrainAssessmentTaskStatus Status { get; init; }
+
+    /// <summary>Gets whether the task has ended: any state but <see cref="NetBrainAssessmentTaskStatus.NotStart"/>, <see cref="NetBrainAssessmentTaskStatus.Running"/> and none.</summary>
+    public bool IsEnded => Status.IsEnded;
 }

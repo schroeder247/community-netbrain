@@ -19,7 +19,8 @@ once for you.
 [!code-csharp[](../../../samples/NetBrain.Samples/ErrorsAndChanges.cs#notfound)]
 
 Where a method looks something up by name, a name that matches nothing is `NetBrainNotFoundException`, a
-`KeyNotFoundException`.
+`KeyNotFoundException`. Each read by key has a `FindAsync` beside its `GetAsync` that answers `null` instead, for code
+that expects a miss; a handle such as `netbrain.Devices["core1"]` has both.
 
 ## Not on this release
 
@@ -36,6 +37,7 @@ password) leave it out of `ToString()`.
 1. Create a site that exists already and handle `AlreadyExists`.
 2. Sign in with a user who lacks a privilege and handle `Permission`.
 3. Delete a user name that does not exist and catch `NetBrainNotFoundException`.
+4. Look up a hostname that does not exist with `FindAsync`, then with `GetAsync`, and compare.
 
 ## Check yourself
 

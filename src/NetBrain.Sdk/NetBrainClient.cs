@@ -76,6 +76,7 @@ public class NetBrainClient : IDisposable, IAsyncDisposable
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
         Task<NetBrainService> service;
+        // A cached task rather than a Lazy<Task>: a detection that failed or was cancelled is asked again on next need.
         lock (_gate)
         {
             if (_service is null || _service.IsFaulted || _service.IsCanceled) _service = ResolveAsync();

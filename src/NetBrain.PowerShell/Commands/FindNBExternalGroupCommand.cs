@@ -64,6 +64,6 @@ public sealed class FindNBExternalGroupCommand : NetBrainServerCmdlet
         NetBrainAuthenticationType type = Type;
         string? keyword = Keyword;
         NetBrainExternalAuthenticationClient client = r12.ExternalAuthentication;
-        _ = TryStream(ct => client.SearchGroupsAsync(type, server, keyword, ct), Address);
+        _ = TryStream(ct => client.EnumerateGroupsAsync(type, server, keyword, ct), Address);
     }
 }

@@ -142,7 +142,7 @@ public sealed class ExternalAuthenticationTests
         NetBrainExternalServer server = new() { Address = "ldap1/dc=corp", Port = 389, ConnectName = "cn=Manager,dc=corp", ConnectPassword = "b1nd-secret", Groups = [new NetBrainExternalGroup { Name = "unsent" }] };
 
         List<NetBrainExternalGroupMatch> groups = await (await client.GetServiceAsync<NetBrainR12Service>(Ct)).ExternalAuthentication
-            .SearchGroupsAsync(NetBrainAuthenticationType.Ldap, server, cancellationToken: Ct).ToListAsync(Ct);
+            .EnumerateGroupsAsync(NetBrainAuthenticationType.Ldap, server, cancellationToken: Ct).ToListAsync(Ct);
 
         Assert.Equal([("A", false), ("B", true)], groups.Select(g => (g.Name, g.PortalOnly)));
         IReadOnlyList<FakeNetBrain.Recorded> calls = fake.Calls("POST", Documented + "/SearchGroup");

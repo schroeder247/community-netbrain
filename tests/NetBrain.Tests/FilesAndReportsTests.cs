@@ -159,14 +159,14 @@ public sealed class FilesAndReportsTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
         NetBrainR12Service r12 = await client.GetServiceAsync<NetBrainR12Service>(Ct);
 
-        List<string> names = await r12.Search.SearchDevicesAsync("bj", Ct).ToListAsync(Ct);
-        List<string> few = await r12.Search.SearchDevicesAsync("bj", Ct).Take(3).ToListAsync(Ct);
+        List<string> names = await r12.Search.EnumerateDevicesAsync("bj", Ct).ToListAsync(Ct);
+        List<string> few = await r12.Search.EnumerateDevicesAsync("bj", Ct).Take(3).ToListAsync(Ct);
 
         Assert.Equal([.. first, "BJ*POP", "BJ_core_3550"], names);
         Assert.Equal(["BJ-0", "BJ-1", "BJ-2"], few);
         Assert.Equal(["0", "100", "0"], fake.Calls("GET", "/V3/CMDB/Search").Select(c => c.QueryValues("index").Single()));
         Assert.All(fake.Calls("GET", "/V3/CMDB/Search"), c => Assert.Equal(("bj", "100"), (c.QueryValues("keyword").Single(), c.QueryValues("limit").Single())));
-        Assert.Throws<ArgumentException>(() => r12.Search.SearchDevicesAsync(" ", Ct));
+        Assert.Throws<ArgumentException>(() => r12.Search.EnumerateDevicesAsync(" ", Ct));
     }
 
     [Fact]
@@ -178,7 +178,7 @@ public sealed class FilesAndReportsTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
         NetBrainR12Service r12 = await client.GetServiceAsync<NetBrainR12Service>(Ct);
 
-        List<string> names = await r12.Search.SearchDevicesAsync("d", Ct).ToListAsync(Ct);
+        List<string> names = await r12.Search.EnumerateDevicesAsync("d", Ct).ToListAsync(Ct);
 
         Assert.Equal(100, names.Count);
         Assert.Equal(["0", "4001"], fake.Calls("GET", "/V3/CMDB/Search").Select(c => c.QueryValues("index").Single()));

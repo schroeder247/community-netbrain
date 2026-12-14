@@ -51,8 +51,9 @@ These follow ADR 0009 (docs/adr/0009-typed-bcl-fluent-api.md) and break 0.1.0-al
   NetBrain resolves for the source, and log which.
 - **The endpoint catalog is the list itself**: `NetBrainEndpointCatalog` is an `IReadOnlyList<NetBrainEndpoint>`, its
   `Endpoints` property is gone, and `For(release)` returns a catalog.
-- **Device search streams every match**: `Search.SearchDevicesAsync(keyword)` returns `IAsyncEnumerable<string>` and
-  its `limit` and `index` parameters are gone (use `Take` and `Skip`); `Find-NBDevice` writes every match, with `-First`
+- **Device search streams every match**: `Search.SearchDevicesAsync(keyword, limit, index)` is
+  `EnumerateDevicesAsync(keyword)`, an `IAsyncEnumerable<string>` (use `Take` and `Skip`), and
+  `ExternalAuthentication.SearchGroupsAsync` is `EnumerateGroupsAsync`; `Find-NBDevice` writes every match, with `-First`
   and `-Skip` in place of `-Limit` and `-Index`.
 - **`Get-NBAdtData` reads every page** unless `-PageNumber` names one.
 - **Schedules**: plugin frequencies take times of day as `TimeOnly` and name their arguments as discovery schedules do

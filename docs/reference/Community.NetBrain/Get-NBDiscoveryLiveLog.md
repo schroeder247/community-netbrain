@@ -19,8 +19,8 @@ Gets the live access log of each device a discovery task reached.
 ### __AllParameterSets
 
 ```
-Get-NBDiscoveryLiveLog [-Task] <string> [-ManagementIp <string[]>] [-Connection <NetBrainConnection>]
- [<CommonParameters>]
+Get-NBDiscoveryLiveLog [-Task] <string> [-ManagementIp <string[]>]
+ [-Connection <NetBrainConnection>] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -109,6 +109,8 @@
   href: Get-NBDeviceSetting.md
 - name: Get-NBDeviceTuneResult
   href: Get-NBDeviceTuneResult.md
+- name: Get-NBDiscoveryLiveLog
+  href: Get-NBDiscoveryLiveLog.md
 - name: Get-NBDiscoveryResult
   href: Get-NBDiscoveryResult.md
 - name: Get-NBDiscoverySeed

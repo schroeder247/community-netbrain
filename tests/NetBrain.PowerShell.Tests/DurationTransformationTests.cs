@@ -1,0 +1,39 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Management.Automation;
+using Xunit;
+
+namespace Community.NetBrain.PowerShell.Tests;
+
+public sealed class DurationTransformationTests
+{
+    private static readonly NetBrainDurationTransformationAttribute s_seconds = new();
+    private static readonly NetBrainDurationTransformationAttribute s_minutes = new(60);
+
+    [Theory]
+    [InlineData(300, 300)]
+    [InlineData("300", 300)]
+    [InlineData("90s", 90)]
+    [InlineData("30m", 1800)]
+    [InlineData("1h 30m", 5400)]
+    [InlineData("00:30:00", 1800)]
+    [InlineData("1d", 86400)]
+    public void A_number_is_seconds_and_text_names_its_units(object input, int seconds) =>
+        Assert.Equal(TimeSpan.FromSeconds(seconds), s_seconds.Transform(null!, input));
+
+    [Fact]
+    public void A_bare_number_is_in_the_parameter_s_unit_and_a_TimeSpan_passes_through()
+    {
+        Assert.Equal(TimeSpan.FromMinutes(30), s_minutes.Transform(null!, 30));
+        Assert.Equal(TimeSpan.FromMinutes(30), s_minutes.Transform(null!, PSObject.AsPSObject(30)));
+        Assert.Equal(TimeSpan.FromSeconds(45), s_minutes.Transform(null!, "45s"));
+        Assert.Equal(TimeSpan.FromHours(2), s_seconds.Transform(null!, TimeSpan.FromHours(2)));
+        Assert.Null(s_seconds.Transform(null!, null));
+    }
+
+    [Theory]
+    [InlineData("soon")]
+    [InlineData(-5)]
+    public void What_is_not_a_duration_is_refused(object input) =>
+        Assert.Throws<ArgumentTransformationMetadataException>(() => s_seconds.Transform(null!, input));
+}

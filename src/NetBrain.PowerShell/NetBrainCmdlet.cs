@@ -49,7 +49,10 @@ public abstract class NetBrainCmdlet : PSCmdlet
     private bool Run(Func<NetBrainPipeline, CancellationToken, Task> work, object? target)
     {
         NetBrainPipeline pipeline = new();
-        CancellationToken stop = PipelineStopToken;
+        // PowerShell cancels its stop token on Ctrl+C, but not when a command downstream (Select-Object -First) ends the
+        // pipeline: then writing throws, and this token stops the work instead.
+        using CancellationTokenSource cancel = CancellationTokenSource.CreateLinkedTokenSource(PipelineStopToken);
+        CancellationToken stop = cancel.Token;
         Task running;
         using (NetBrainPipeline.Enter(pipeline))
         {
@@ -64,7 +67,7 @@ public abstract class NetBrainCmdlet : PSCmdlet
             running.GetAwaiter().GetResult();
             return true;
         }
-        catch (OperationCanceledException) when (stop.IsCancellationRequested)
+        catch (OperationCanceledException) when (PipelineStopToken.IsCancellationRequested)
         {
             throw new PipelineStoppedException();
         }
@@ -72,6 +75,16 @@ public abstract class NetBrainCmdlet : PSCmdlet
         {
             WriteError(NetBrainErrors.Record(failure, target));
             return false;
+        }
+        finally
+        {
+            // However the drain ended, the work ends with it: nothing reads NetBrain for output nobody takes, and a
+            // -SessionPerCommand sign-out afterwards is not undone by a call still in flight.
+            if (!running.IsCompleted)
+            {
+                cancel.Cancel();
+                ((Task)running).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing).GetAwaiter().GetResult();
+            }
         }
     }
 

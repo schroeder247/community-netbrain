@@ -37,9 +37,9 @@ public sealed class GetNBDeviceCommand : NetBrainServerCmdlet
     [Parameter]
     public SwitchParameter IgnoreCase { get; set; }
 
-    /// <summary><para type="description">How many devices to ask for per page.</para></summary>
+    /// <summary><para type="description">How many devices to ask for per page, 10 to 100: the range NetBrain accepts.</para></summary>
     [Parameter]
-    [ValidateRange(1, 10000)]
+    [ValidateRange(NetBrainDeviceQuery.MinimumPageSize, NetBrainDeviceQuery.MaximumPageSize)]
     public int PageSize { get; set; } = 100;
 
     /// <inheritdoc/>

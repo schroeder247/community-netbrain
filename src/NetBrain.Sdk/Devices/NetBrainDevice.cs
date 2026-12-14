@@ -12,10 +12,10 @@ namespace Community.NetBrain.Devices;
 public sealed record NetBrainDevice
 {
     /// <summary>Gets the device id.</summary>
-    public string Id { get; init; } = string.Empty;
+    public string Id { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the hostname.</summary>
-    public string Hostname { get; init; } = string.Empty;
+    public string Hostname { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the management IP address as the server wrote it.</summary>
     public string? ManagementIp { get; init; }
@@ -63,7 +63,7 @@ public sealed record NetBrainDevice
     public string? Layer => Text("layer");
 
     /// <summary>Gets every other attribute the server sent, including customized ones, by NetBrain's attribute name.</summary>
-    public IReadOnlyDictionary<string, JsonElement> Attributes { get; init; } = new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase);
+    public IReadOnlyDictionary<string, JsonElement> Attributes { get; init => field = value ?? new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase); } = new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Answers an attribute as text, or <see langword="null"/> when the server sent none.</summary>
     /// <param name="name">NetBrain's attribute name, such as <c>vendor</c> or a customized attribute's name.</param>

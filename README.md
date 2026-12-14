@@ -9,11 +9,28 @@ Use it to:
 
 - list and filter devices with LINQ that NetBrain itself evaluates, a page at a time;
 - read and set device, interface and module attributes and configurations, and manage device groups;
+- read and change the settings NetBrain reaches devices with: front server, locks, CLI, SNMP and API servers;
+- manage the network settings discovery uses: Telnet/SSH and privilege logins, SNMP credentials, jump boxes, SSH keys;
+- tune device access: have NetBrain try reaching devices with those settings, and read how each check went;
 - change sites inside a site transaction that is always committed or discarded;
 - run discovery, topology builds, benchmarks and path calculations, and wait for the run you started, not the previous one;
 - export and delete maps, and trigger diagnoses with a typed map per mode;
-- manage users, roles, device access policies and (R12+) external authentication;
-- read tenants, domains and topology (neighbors and the One-IP table on R12 and later);
+- read, acknowledge, close and delete Event Console events, and hand NetBrain third-party tickets as events;
+- trigger diagnoses from third-party events with TAF (R10.1+), follow them to their results and AI summary, and read
+  the incidents they made;
+- run ADT views' Network Intents through TAF Lite (R12+), read their results and rows, and save zipped results;
+- create and fill manual ADTs (R12.1+): columns, rows matched and updated by condition, locks;
+- manage AAM applications and their paths (R12.1+), import paths from CSV and read the verification report;
+- manage API servers: their credentials, AWS and Azure accounts, and cloud instances' discovered data;
+- manage Network Definitions, data center fail-over, front servers and their controllers (R12+);
+- install NetBrain Download libraries, generate golden assessment assets, and write, run and schedule plugins (R13);
+- browse and download NetBrain's files, export Change Analysis reports, read the audit log and search devices by name;
+- tie Change Management runbooks to ITSM tickets, pass on approvals and schedule them; on R12.3 and later, create a
+  change task with its scripts and template variables, run it and wait for each node's outcome;
+- manage users, roles, device access policies and (R12.3+) external authentication;
+- create, change and delete tenants and domains in the licence form each release takes, give users access to them, read
+  licences and their usage, and share automation resources between tenants;
+- read topology (neighbors and the One-IP table on R12 and later);
 - call **every documented endpoint** of your server's release, typed or not, with a version check before it is sent.
 
 This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain is a trademark of
@@ -41,6 +58,12 @@ The module is the build folder `src/NetBrain.PowerShell/bin/<configuration>/net1
 Import-Module ./src/NetBrain.PowerShell/bin/Debug/net10.0/Community.NetBrain.psd1
 ```
 
+## Documentation
+
+The documentation site has a learning path for PowerShell administrators and one for C# developers, how-to guides,
+the cmdlet and API references, and how it all works. Build it with `dotnet tool restore` and
+`dotnet docfx docfx.json --serve`; its pages are in `docs/`, starting from [index.md](index.md).
+
 ## Key concepts
 
 **Service families.** NetBrain's REST API had one breaking release (R10.1); every release since only adds endpoints.
@@ -48,11 +71,11 @@ The SDK has a service per family, each derived from the one before:
 
 | Service | NetBrain releases | Adds |
 |---|---|---|
-| `NetBrainService` (core) | all | devices, interfaces, modules, device groups, sites, discovery, topology builds, benchmarks, paths, maps, triggers, users, roles, device access, tenants and domains |
-| `NetBrainV8Service` | 7.1 – R10.0a | the 8.x form of what R10.1 changed: group devices, Calculate Path's flat body, benchmark and attribute shapes |
-| `NetBrainR11Service` | R10.1 – R11.1b | base of the modern line: site properties and dynamic search, path state and Path Browser, benchmark results, AD/LDAP user sync |
-| `NetBrainR12Service` | R12 – R12.3a | OAuth and Token User sign-in, neighbors, One-IP table, device data tables, external authentication |
-| `NetBrainR13Service` | R13 | (plugins, GES, NBDownload via `SendAsync`) |
+| `NetBrainService` (core) | all | devices, interfaces, modules, device groups, shared device settings, network settings (add, change, delete), device access tuning, sites, discovery, topology builds, benchmarks, paths, maps, triggers, users, roles, device access, tenants and domains, Change Management, the Event Console and event-driven triggers, file downloads, Change Analysis, audit logs, API servers |
+| `NetBrainV8Service` | 7.1 – R10.0a | the 8.x form of what R10.1 changed: group devices, Calculate Path's flat body, benchmark and attribute shapes, tenants and domains licensed by node count, the system's licence nodes per tenant and domain |
+| `NetBrainR11Service` | R10.1 – R11.1b | base of the modern line: site properties and dynamic search, path state and Path Browser, benchmark results, AD/LDAP user sync, network settings listed with their devices, licence templates, the system licence, automation resource sharing, Triggered Automation (TAF) and incident reports |
+| `NetBrainR12Service` | R12 – R12.3a | OAuth and Token User sign-in, neighbors, One-IP table, device data tables, domain licence usage, TAF Lite, search, every network setting at once and CLI password changes; ADT manual tables and AAM (R12.1); external authentication, Change Management tasks, network definitions and data center operation (R12.3) |
+| `NetBrainR13Service` | R13 | NetBrain Download libraries, the GES Assessment Library, plugins and their schedules, benchmark tasks that retrieve built-in live data and run Analysis Plugins |
 
 The client asks the server which release it runs, or you pin a family. [docs/api-versions.md](docs/api-versions.md) shows
 what each release documents, endpoint by endpoint.
@@ -98,18 +121,25 @@ Connect-NBServer netbrain.example.com -Credential (Get-Credential) -Tenant 'Init
 Get-NBDevice -Filter @{ vendor = 'Cisco' } | Get-NBDeviceConnectedSwitchPort
 Get-NBDiscoveryTask 'Nightly*' | Start-NBDiscoveryTask -Wait
 Get-NBSite 'My Network/HQ' -Recurse | Get-NBSiteDevice
+New-NBDomain -Tenant 'Initial Tenant' -Name Lab -Module @{ Foundation = 50 }
+Add-NBDomainUser alice, bob -Domain Lab -Role Engineer
 Start-NBPathCalculation -Source 10.1.1.10 -Destination 10.2.2.20 -Wait
 Get-NBApiEndpoint -Area 'Site Management'
 Invoke-NBApi /V1/CMDB/Sites/ChildSites -Query @{ sitePath = 'My Network' }
 Disconnect-NBServer
 ```
 
+Every command has help with examples, `Get-Help Get-NBDevice -Examples`, and `Get-Help about_Community.NetBrain`
+explains connecting, release families and Invoke-NBApi; the same pages are the
+[command reference](docs/reference/Community.NetBrain/Community.NetBrain.md).
+
 Coming from the earlier `NetBrain.Api` module: [docs/MIGRATING.md](docs/MIGRATING.md).
 
 ## Troubleshooting
 
-- `-Verbose` shows each sign-in and refusal; `-Debug` shows every call by endpoint. Tokens, passwords and request
-  bodies are never logged.
+- `-Verbose` shows each sign-in; `-Debug` shows every call by endpoint; a refusal is a warning as well as an error.
+  Tokens, passwords and request bodies are never logged; [docs/reference/log-events.md](docs/reference/log-events.md)
+  lists every event by id.
 - A refusal carries NetBrain's status code and its kind (`NotFound`, `Permission`, `InvalidToken`, …), whether NetBrain
   answered with HTTP 200 or an HTTP error: its documentation never says which it will be.
 - NetBrain's own documentation has many defects; [docs/upstream-defects.md](docs/upstream-defects.md) lists them and

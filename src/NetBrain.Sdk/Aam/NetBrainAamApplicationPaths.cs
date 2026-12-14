@@ -1,0 +1,11 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+namespace Community.NetBrain.Aam;
+
+/// <summary>Paths to add to an application, by the application's name (Add Multiple Application Paths in Batches).</summary>
+/// <param name="ApplicationName">The application's name.</param>
+public sealed record NetBrainAamApplicationPaths(string ApplicationName)
+{
+    /// <summary>Gets the paths.</summary>
+    public IReadOnlyList<NetBrainAamPathDefinition> Paths { get; init => field = value ?? []; } = [];
+}

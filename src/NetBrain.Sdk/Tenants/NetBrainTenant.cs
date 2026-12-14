@@ -10,11 +10,11 @@ public sealed record NetBrainTenant
 {
     /// <summary>Gets the tenant id.</summary>
     [JsonPropertyName("tenantId")]
-    public string Id { get; init; } = string.Empty;
+    public string Id { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the tenant name.</summary>
     [JsonPropertyName("tenantName")]
-    public string Name { get; init; } = string.Empty;
+    public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the description.</summary>
     public string? Description { get; init; }

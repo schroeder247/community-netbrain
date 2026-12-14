@@ -20,11 +20,11 @@ public sealed record NetBrainPathDetail
 
     /// <summary>Gets the branches the traffic can take.</summary>
     [JsonPropertyName("branch_list")]
-    public IReadOnlyList<NetBrainPathBranch> Branches { get; init; } = [];
+    public IReadOnlyList<NetBrainPathBranch> Branches { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets why the path failed, as NetBrain sent it.</summary>
     [JsonPropertyName("failure_reasons")]
-    public IReadOnlyList<JsonElement> FailureReasons { get; init; } = [];
+    public IReadOnlyList<JsonElement> FailureReasons { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]

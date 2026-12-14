@@ -9,7 +9,7 @@ namespace Community.NetBrain.Users;
 public sealed record NetBrainUserTenant
 {
     /// <summary>Gets the tenant id.</summary>
-    public string TenantId { get; init; } = string.Empty;
+    public string TenantId { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the tenant name (R10.1 and later).</summary>
     public string? TenantName { get; init; }
@@ -18,7 +18,7 @@ public sealed record NetBrainUserTenant
     public bool IsAdmin { get; init; }
 
     /// <summary>Gets the domains the user can reach in the tenant.</summary>
-    public IReadOnlyList<NetBrainUserDomain> Domains { get; init; } = [];
+    public IReadOnlyList<NetBrainUserDomain> Domains { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets whether the user may create domains in the tenant.</summary>
     public bool CanAddDomain { get; init; }

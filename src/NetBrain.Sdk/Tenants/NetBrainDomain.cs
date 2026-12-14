@@ -10,14 +10,14 @@ public sealed record NetBrainDomain
 {
     /// <summary>Gets the domain id.</summary>
     [JsonPropertyName("domainId")]
-    public string Id { get; init; } = string.Empty;
+    public string Id { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the domain name.</summary>
     [JsonPropertyName("domainName")]
-    public string Name { get; init; } = string.Empty;
+    public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the id of the tenant the domain belongs to.</summary>
-    public string TenantId { get; init; } = string.Empty;
+    public string TenantId { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the description.</summary>
     public string? Description { get; init; }

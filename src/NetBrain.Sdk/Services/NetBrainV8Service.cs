@@ -4,6 +4,7 @@ using Community.NetBrain.Benchmark;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Http;
 using Community.NetBrain.Paths;
+using Community.NetBrain.Tenants;
 
 namespace Community.NetBrain.Services;
 
@@ -15,6 +16,7 @@ public class NetBrainV8Service : NetBrainService
     private readonly NetBrainV8DevicesClient _devices;
     private readonly NetBrainV8BenchmarkClient _benchmark;
     private readonly NetBrainV8PathsClient _paths;
+    private readonly NetBrainV8TenantsClient _tenants;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainV8Service()
@@ -22,6 +24,7 @@ public class NetBrainV8Service : NetBrainService
         _devices = null!;
         _benchmark = null!;
         _paths = null!;
+        _tenants = null!;
     }
 
     internal NetBrainV8Service(NetBrainTransport transport)
@@ -30,6 +33,7 @@ public class NetBrainV8Service : NetBrainService
         _devices = new NetBrainV8DevicesClient(transport);
         _benchmark = new NetBrainV8BenchmarkClient(transport);
         _paths = new NetBrainV8PathsClient(transport);
+        _tenants = new NetBrainV8TenantsClient(transport);
     }
 
     /// <summary>Gets the device inventory calls, in their 8.x form.</summary>
@@ -40,4 +44,7 @@ public class NetBrainV8Service : NetBrainService
 
     /// <summary>Gets the path calculation calls, in their 8.x form.</summary>
     public override NetBrainV8PathsClient Paths => _paths;
+
+    /// <summary>Gets the tenant and domain calls, creating and changing them in their 8.x form.</summary>
+    public override NetBrainV8TenantsClient Tenants => _tenants;
 }

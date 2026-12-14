@@ -5,10 +5,10 @@ namespace Community.NetBrain;
 /// <summary>Classifies a refusal NetBrain answered, from its status code (<c>statusCode</c> in every reply).</summary>
 public enum NetBrainApiErrorKind
 {
-    /// <summary>A code this SDK does not classify.</summary>
+    /// <summary>A code this SDK does not classify, beside an HTTP status that says no more.</summary>
     Unknown = 0,
 
-    /// <summary>A parameter was missing or invalid (791000–791002, 791009, 792xxx).</summary>
+    /// <summary>A parameter was missing or invalid (791000–791002, 791009, 792xxx), or a licence amount out of range (795011).</summary>
     Validation,
 
     /// <summary>What the request named does not exist (791006, 793404, 794004).</summary>
@@ -23,7 +23,7 @@ public enum NetBrainApiErrorKind
     /// <summary>The session token is invalid or has expired (795001–795002, 795004–795005); the client signs in again once.</summary>
     InvalidToken,
 
-    /// <summary>The user lacks the permission (795003, 799001).</summary>
+    /// <summary>The user lacks the permission (795003, 799001), or API access control does not grant the call (795026).</summary>
     Permission,
 
     /// <summary>Another task is already running (794001).</summary>

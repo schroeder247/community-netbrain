@@ -18,6 +18,9 @@ public class NetBrainUsersClient
     /// <summary>NetBrain's status code for a user name that names no account.</summary>
     private const int DoesNotExist = 791006;
 
+    /// <summary>The authentication server NetBrain names local accounts by.</summary>
+    private const string LocalServer = "NetBrain";
+
     private readonly NetBrainTransport? _transport;
 
     /// <summary>Initializes a client for a mock, which overrides the members it uses.</summary>
@@ -85,22 +88,45 @@ public class NetBrainUsersClient
 
     /// <summary>Deletes a user account.</summary>
     /// <param name="userName">The user name.</param>
-    /// <param name="authenticationServer">The account's authentication server (<c>NetBrain</c> for a local one); leave it out when the name is unique.</param>
+    /// <param name="authenticationServer">
+    /// The account's authentication server (<c>NetBrain</c> for a local one). When left out, the account is looked up
+    /// first: a local account is deleted as such, and NetBrain refuses a name that accounts of several servers share.
+    /// </param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
+    /// <exception cref="NetBrainNotFoundException">No server was named and NetBrain has no account by that name.</exception>
     /// <remarks>
     /// From 7.1a3 on, NetBrain's page heads the call <c>DELETE /V1/CMDB/Users/{userName}/{authenticationserver}</c> but
     /// its URL line says <c>/V1/CMDB/Users</c>; its examples name both in the path, which this follows
-    /// (docs/upstream-defects.md, HEADING-URL-ea22da). Without a server, the name alone is the path, the form of
-    /// 7.1a1 and 8.0 (docs/api-versions.md, "Endpoints that moved").
+    /// (docs/upstream-defects.md, HEADING-URL-ea22da). The name alone is the path only in 7.1a1 and 8.0 (docs/api-versions.md,
+    /// "Endpoints that moved"): it is sent for an external account whose server was not named, whose server's name Get
+    /// Users does not answer, and once more, logged as event 1301, when a server answers the two-segment path with HTTP 404.
     /// </remarks>
-    public virtual Task DeleteAsync(string userName, string? authenticationServer = null, CancellationToken cancellationToken = default)
+    public virtual async Task DeleteAsync(string userName, string? authenticationServer = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userName);
-        NetBrainRequest request = string.IsNullOrWhiteSpace(authenticationServer)
-            ? NetBrainRequest.Delete(UsersPath + "/{userName}").Route("userName", userName)
-            : NetBrainRequest.Delete(UsersPath + "/{userName}/{authenticationserver}").Route("userName", userName).Route("authenticationserver", authenticationServer);
-        return Transport.SendAsync(request, cancellationToken);
+        if (string.IsNullOrWhiteSpace(authenticationServer))
+        {
+            NetBrainUser user = await GetAsync(userName, cancellationToken: cancellationToken).ConfigureAwait(false)
+                ?? throw new NetBrainNotFoundException("NetBrain has no user named '" + userName + "'.");
+            authenticationServer = user.AuthenticationType is null or NetBrainAuthenticationType.Local ? LocalServer : null;
+        }
+        NetBrainRequest alone = NetBrainRequest.Delete(UsersPath + "/{userName}").Route("userName", userName);
+        if (authenticationServer is null)
+        {
+            await Transport.SendAsync(alone, cancellationToken).ConfigureAwait(false);
+            return;
+        }
+        NetBrainRequest both = NetBrainRequest.Delete(UsersPath + "/{userName}/{authenticationserver}").Route("userName", userName).Route("authenticationserver", authenticationServer);
+        try
+        {
+            await Transport.SendAsync(both, cancellationToken).ConfigureAwait(false);
+        }
+        catch (NetBrainApiException refusal) when (refusal.HttpStatus == 404)
+        {
+            NetBrainLog.UserDeleteByNameAlone(Transport.Logger, both.Template, alone.Template);
+            await Transport.SendAsync(alone, cancellationToken).ConfigureAwait(false);
+        }
     }
 
     /// <summary>Answers every user's usage summary: sign-ins, first and last session, time online.</summary>

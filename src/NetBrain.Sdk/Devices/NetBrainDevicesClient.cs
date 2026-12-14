@@ -51,7 +51,7 @@ public class NetBrainDevicesClient
     public virtual async Task<NetBrainDevice?> GetAsync(string hostname, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(hostname);
-        await foreach (NetBrainDevice device in EnumerateAsync(new NetBrainDeviceQuery().WithHostname(hostname).WithAllAttributes().WithPageSize(1), cancellationToken).ConfigureAwait(false))
+        await foreach (NetBrainDevice device in EnumerateAsync(new NetBrainDeviceQuery().WithHostname(hostname).WithAllAttributes().WithPageSize(NetBrainDeviceQuery.MinimumPageSize), cancellationToken).ConfigureAwait(false))
             return device;
         return null;
     }

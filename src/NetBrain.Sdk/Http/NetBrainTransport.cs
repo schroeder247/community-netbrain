@@ -98,7 +98,40 @@ internal sealed class NetBrainTransport
 
     /// <summary>Sends <paramref name="request"/> and answers the reply's whole JSON, after its status code is checked.</summary>
     public Task<JsonElement> SendRawAsync(NetBrainRequest request, CancellationToken cancellationToken) =>
-        SendAuthenticatedAsync(request, SendRawOnceAsync, cancellationToken);
+        SendAuthenticatedAsync(request, (r, token, ct) => SendRawOnceAsync(r, token, [], ct), cancellationToken);
+
+    /// <summary>
+    /// Sends <paramref name="request"/> and answers the reply's whole JSON, reading the status codes in
+    /// <paramref name="accepted"/> as answers too, such as a call's partial success; any other code is still a refusal.
+    /// </summary>
+    public Task<JsonElement> SendRawAsync(NetBrainRequest request, IReadOnlyCollection<int> accepted, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(accepted);
+        return SendAuthenticatedAsync(request, (r, token, ct) => SendRawOnceAsync(r, token, accepted, ct), cancellationToken);
+    }
+
+    /// <summary>
+    /// Sends a call whose reply NetBrain's examples give with status code 0 as well as 790200, and reads it as
+    /// <typeparamref name="TEnvelope"/>; any other status code is still a refusal (docs/upstream-defects.md, NB-API-063).
+    /// </summary>
+    public async Task<TEnvelope> SendLenientAsync<TEnvelope>(NetBrainRequest request, JsonTypeInfo<TEnvelope> envelope, CancellationToken cancellationToken)
+        where TEnvelope : NetBrainEnvelope
+    {
+        JsonElement reply = await SendRawAsync(request, cancellationToken).ConfigureAwait(false);
+        return reply.Deserialize(envelope) ?? throw new InvalidDataException("NetBrain answered " + request.Method.Method + " " + request.Template + " with an empty body.");
+    }
+
+    /// <summary>
+    /// Sends <paramref name="request"/> and copies the file NetBrain answers, as it arrives, to <paramref name="destination"/>.
+    /// A JSON reply carrying a status code other than 0 or 790200 is a refusal, and nothing is written.
+    /// </summary>
+    /// <returns>The file name the reply's <c>Content-Disposition</c> gives, without any folder, or <see langword="null"/>.</returns>
+    public Task<string?> DownloadAsync(NetBrainRequest request, Stream destination, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ArgumentNullException.ThrowIfNull(destination);
+        return SendAuthenticatedAsync(request, (r, token, ct) => DownloadOnceAsync(r, token, destination, ct), cancellationToken);
+    }
 
     /// <summary>Changes the working tenant and domain: on the current session now, and on every later sign-in.</summary>
     public async Task SetWorkingDomainAsync(string tenantId, string? domainId, CancellationToken cancellationToken)
@@ -112,7 +145,17 @@ internal sealed class NetBrainTransport
             _domainName = null;
         }
         Session session = await GetSessionAsync(cancellationToken).ConfigureAwait(false);
-        await ApplyDomainAsync(session.Token, cancellationToken).ConfigureAwait(false);
+        try
+        {
+            await ApplyDomainAsync(session.Token, cancellationToken).ConfigureAwait(false);
+        }
+        catch (NetBrainApiException refusal) when (refusal.Kind == NetBrainApiErrorKind.InvalidToken && _credential.CanRenew)
+        {
+            // The session ended on the server; the new sign-in applies the working domain set above.
+            NetBrainLog.SessionEnded(_logger, _server, refusal.StatusCode);
+            Forget(session);
+            await GetSessionAsync(cancellationToken).ConfigureAwait(false);
+        }
     }
 
     /// <summary>Ends the server session of a login credential; the next call signs in again.</summary>
@@ -125,16 +168,18 @@ internal sealed class NetBrainTransport
             _current = null;
         }
         if (session is null || _credential is not NetBrainLoginCredential) return;
+        await EndSessionAsync(session.Token, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Ends a login session; a failure is logged, not thrown, so signing out never fails a dispose.</summary>
+    private async Task EndSessionAsync(string token, CancellationToken cancellationToken)
+    {
         try
         {
-            await SendOnceAsync(NetBrainRequest.Delete("/V1/Session"), session.Token, NetBrainJsonContext.Default.NetBrainEnvelope, cancellationToken).ConfigureAwait(false);
+            await SendOnceAsync(NetBrainRequest.Delete("/V1/Session"), token, NetBrainJsonContext.Default.NetBrainEnvelope, cancellationToken).ConfigureAwait(false);
             NetBrainLog.SignedOut(_logger, _server);
         }
-        catch (NetBrainApiException refusal)
-        {
-            NetBrainLog.SignOutFailed(_logger, _server, refusal.Message);
-        }
-        catch (HttpRequestException failure)
+        catch (Exception failure) when (failure is NetBrainApiException or HttpRequestException or TimeoutException or JsonException or InvalidDataException)
         {
             NetBrainLog.SignOutFailed(_logger, _server, failure.Message);
         }
@@ -209,7 +254,17 @@ internal sealed class NetBrainTransport
             _ => throw new NotSupportedException("The credential type " + _credential.GetType().Name + " is not one this SDK signs in with."),
         };
         NetBrainLog.SignedIn(_logger, _server, _credential.Kind);
-        await ApplyDomainAsync(session.Token, cancellationToken).ConfigureAwait(false);
+        try
+        {
+            await ApplyDomainAsync(session.Token, cancellationToken).ConfigureAwait(false);
+        }
+        catch when (_credential is NetBrainLoginCredential)
+        {
+            // The session is never handed out, so nothing else would end it: a wrong tenant or domain would leave one
+            // open on the server at every call.
+            await EndSessionAsync(session.Token, CancellationToken.None).ConfigureAwait(false);
+            throw;
+        }
         return session;
     }
 
@@ -234,7 +289,7 @@ internal sealed class NetBrainTransport
             new("client_secret", client.ClientSecret),
         ]);
         message.Headers.Accept.ParseAdd("application/json");
-        using HttpResponseMessage response = await _http.SendAsync(message, cancellationToken).ConfigureAwait(false);
+        using HttpResponseMessage response = await SendHttpAsync(message, HttpCompletionOption.ResponseContentRead, cancellationToken).ConfigureAwait(false);
         if (!response.IsSuccessStatusCode)
             throw NetBrainApiException.Refused(0, response.ReasonPhrase, (int)response.StatusCode, "POST", "/ServicesAPI/auth/oauth2/token");
         OAuthTokenReply? reply = await response.Content.ReadFromJsonAsync(NetBrainJsonContext.Default.OAuthTokenReply, cancellationToken).ConfigureAwait(false);
@@ -278,7 +333,7 @@ internal sealed class NetBrainTransport
     {
         TenantsEnvelope reply = await SendOnceAsync(NetBrainRequest.Get("/V1/CMDB/Tenants"), token, NetBrainJsonContext.Default.TenantsEnvelope, cancellationToken).ConfigureAwait(false);
         List<NetBrainTenant> tenants = reply.Tenants ?? [];
-        return tenants.Find(t => string.Equals(t.Name, name, StringComparison.OrdinalIgnoreCase))?.Id
+        return (tenants.Find(t => string.Equals(t.Id, name, StringComparison.Ordinal)) ?? tenants.Find(t => string.Equals(t.Name, name, StringComparison.OrdinalIgnoreCase)))?.Id
             ?? throw new NetBrainNotFoundException("NetBrain lists no tenant named '" + name + "' for this user; it lists: "
                 + string.Join(", ", tenants.Select(t => t.Name)) + ".");
     }
@@ -287,7 +342,7 @@ internal sealed class NetBrainTransport
     {
         DomainsEnvelope reply = await SendOnceAsync(NetBrainRequest.Get("/V1/CMDB/Domains").Query("tenantId", tenantId), token, NetBrainJsonContext.Default.DomainsEnvelope, cancellationToken).ConfigureAwait(false);
         List<NetBrainDomain> domains = reply.Domains ?? [];
-        return domains.Find(d => string.Equals(d.Name, name, StringComparison.OrdinalIgnoreCase))?.Id
+        return (domains.Find(d => string.Equals(d.Id, name, StringComparison.Ordinal)) ?? domains.Find(d => string.Equals(d.Name, name, StringComparison.OrdinalIgnoreCase)))?.Id
             ?? throw new NetBrainNotFoundException("NetBrain lists no domain named '" + name + "' in that tenant; it lists: "
                 + string.Join(", ", domains.Select(d => d.Name)) + ".");
     }
@@ -299,7 +354,7 @@ internal sealed class NetBrainTransport
         using Activity? activity = Start(request);
         long started = _time.GetTimestamp();
         NetBrainLog.Sending(_logger, request.Method.Method, request.Template);
-        using HttpResponseMessage response = await _http.SendAsync(message, cancellationToken).ConfigureAwait(false);
+        using HttpResponseMessage response = await SendHttpAsync(message, HttpCompletionOption.ResponseContentRead, cancellationToken).ConfigureAwait(false);
         if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, activity, cancellationToken).ConfigureAwait(false);
         TEnvelope? reply = await response.Content.ReadFromJsonAsync(envelope, cancellationToken).ConfigureAwait(false)
             ?? throw new InvalidDataException("NetBrain answered " + request.Method.Method + " " + request.Template + " with an empty body.");
@@ -308,20 +363,81 @@ internal sealed class NetBrainTransport
         return reply;
     }
 
-    private async Task<JsonElement> SendRawOnceAsync(NetBrainRequest request, string token, CancellationToken cancellationToken)
+    private async Task<JsonElement> SendRawOnceAsync(NetBrainRequest request, string token, IReadOnlyCollection<int> accepted, CancellationToken cancellationToken)
     {
         using HttpRequestMessage message = Message(request, token);
         using Activity? activity = Start(request);
         long started = _time.GetTimestamp();
         NetBrainLog.Sending(_logger, request.Method.Method, request.Template);
-        using HttpResponseMessage response = await _http.SendAsync(message, cancellationToken).ConfigureAwait(false);
+        using HttpResponseMessage response = await SendHttpAsync(message, HttpCompletionOption.ResponseContentRead, cancellationToken).ConfigureAwait(false);
         if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, activity, cancellationToken).ConfigureAwait(false);
         JsonElement reply = await response.Content.ReadFromJsonAsync(NetBrainJsonContext.Default.JsonElement, cancellationToken).ConfigureAwait(false);
         int status = StatusOf(reply, out string? description);
         Answered(request, (int)response.StatusCode, status, started, activity);
         // A reply without a status code (a file, a bare list) is taken as it is.
-        if (status != 0 && status != NetBrainEnvelope.Success) throw Refused(request, status, description, (int)response.StatusCode, activity);
+        if (status != 0 && status != NetBrainEnvelope.Success && !accepted.Contains(status)) throw Refused(request, status, description, (int)response.StatusCode, activity);
         return reply;
+    }
+
+    private async Task<string?> DownloadOnceAsync(NetBrainRequest request, string token, Stream destination, CancellationToken cancellationToken)
+    {
+        using HttpRequestMessage message = Message(request, token);
+        message.Headers.Accept.Clear();
+        message.Headers.Accept.ParseAdd("*/*");
+        using Activity? activity = Start(request);
+        long started = _time.GetTimestamp();
+        NetBrainLog.Sending(_logger, request.Method.Method, request.Template);
+        using HttpResponseMessage response = await SendHttpAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, activity, cancellationToken).ConfigureAwait(false);
+        if (response.Content.Headers.ContentType?.MediaType is { } type && type.EndsWith("json", StringComparison.OrdinalIgnoreCase))
+        {
+            // A JSON reply is NetBrain's envelope (a refusal, or an expired ticket) more often than the file itself.
+            byte[] body = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+            int status = 0;
+            string? description = null;
+            try
+            {
+                using JsonDocument document = JsonDocument.Parse(body);
+                status = StatusOf(document.RootElement, out description);
+            }
+            catch (JsonException)
+            {
+                // Not JSON after all: the file is what it is.
+            }
+            Answered(request, (int)response.StatusCode, status, started, activity);
+            if (status != 0 && status != NetBrainEnvelope.Success) throw Refused(request, status, description, (int)response.StatusCode, activity);
+            await destination.WriteAsync(body, cancellationToken).ConfigureAwait(false);
+            return FileName(response);
+        }
+        Answered(request, (int)response.StatusCode, 0, started, activity);
+        await response.Content.CopyToAsync(destination, cancellationToken).ConfigureAwait(false);
+        return FileName(response);
+    }
+
+    /// <summary>
+    /// Sends a message through the client's pipeline. The pipeline's per-attempt timeout is Polly's
+    /// <see cref="Polly.Timeout.TimeoutRejectedException"/>; callers are promised a <see cref="TimeoutException"/>.
+    /// </summary>
+    private async Task<HttpResponseMessage> SendHttpAsync(HttpRequestMessage message, HttpCompletionOption completion, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await _http.SendAsync(message, completion, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Polly.Timeout.TimeoutRejectedException timeout)
+        {
+            throw new TimeoutException("NetBrain did not answer " + message.Method.Method + " " + message.RequestUri?.AbsolutePath + " in time.", timeout);
+        }
+    }
+
+    /// <summary>The file name a download's <c>Content-Disposition</c> gives, stripped of any folder so it cannot name a place to write.</summary>
+    private static string? FileName(HttpResponseMessage response)
+    {
+        string? name = response.Content.Headers.ContentDisposition is { } disposition ? disposition.FileNameStar ?? disposition.FileName : null;
+        name = name?.Trim().Trim('"');
+        if (string.IsNullOrEmpty(name)) return null;
+        name = name[(name.LastIndexOfAny(['/', '\\']) + 1)..];
+        return name.Length == 0 || name is "." or ".." || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ? null : name;
     }
 
     private HttpRequestMessage Message(NetBrainRequest request, string? token)
@@ -382,6 +498,9 @@ internal sealed class NetBrainTransport
         foreach (JsonProperty property in reply.EnumerateObject())
         {
             if (property.NameEquals("statusCode") && property.Value.ValueKind == JsonValueKind.Number) status = property.Value.GetInt32();
+            // Some pages answer the code as text ("790200"); the typed replies read it either way, so must this.
+            else if (property.NameEquals("statusCode") && property.Value.ValueKind == JsonValueKind.String
+                && int.TryParse(property.Value.GetString(), NumberStyles.None, CultureInfo.InvariantCulture, out int parsed)) status = parsed;
             else if (property.NameEquals("statusDescription") && property.Value.ValueKind == JsonValueKind.String) description = property.Value.GetString();
         }
         return status;

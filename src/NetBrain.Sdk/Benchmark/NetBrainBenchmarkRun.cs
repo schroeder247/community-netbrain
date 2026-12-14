@@ -9,7 +9,7 @@ namespace Community.NetBrain.Benchmark;
 public sealed record NetBrainBenchmarkRun
 {
     /// <summary>Gets the run's id, which names the run to the result calls.</summary>
-    public string RunId { get; init; } = string.Empty;
+    public string RunId { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets when it started.</summary>
     public DateTimeOffset? StartTime { get; init; }

@@ -14,7 +14,7 @@ public sealed record NetBrainUser
 {
     /// <summary>Gets the user name.</summary>
     [JsonPropertyName("username")]
-    public string UserName { get; init; } = string.Empty;
+    public string UserName { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the email address.</summary>
     public string? Email { get; init; }
@@ -65,7 +65,7 @@ public sealed record NetBrainUser
 
     /// <summary>Gets the tenants the user can reach, with the user's roles in each (<c>TenantAndRole</c>).</summary>
     [JsonPropertyName("TenantAndRole")]
-    public IReadOnlyList<NetBrainUserTenant> Tenants { get; init; } = [];
+    public IReadOnlyList<NetBrainUserTenant> Tenants { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]

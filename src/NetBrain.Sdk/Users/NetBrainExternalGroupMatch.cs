@@ -9,13 +9,13 @@ namespace Community.NetBrain.Users;
 public sealed record NetBrainExternalGroupMatch
 {
     /// <summary>Gets the group's name.</summary>
-    public string Name { get; init; } = string.Empty;
+    public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the group's distinguished name (<c>path</c>, as NetBrain's example writes it).</summary>
     public string? Path { get; init; }
 
     /// <summary>Gets the group's system roles.</summary>
-    public IReadOnlyList<string> SystemRoles { get; init; } = [];
+    public IReadOnlyList<string> SystemRoles { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets whether the group's members may use the portal only.</summary>
     public bool PortalOnly { get; init; }

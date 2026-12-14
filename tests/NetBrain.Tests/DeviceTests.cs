@@ -21,15 +21,15 @@ public sealed class DeviceTests
         fake.On("GET", "/V1/CMDB/Devices", r =>
         {
             int skip = int.Parse(r.QueryValues("skip").Single(), CultureInfo.InvariantCulture);
-            return FakeNetBrain.Ok(Devices(skip, skip < 4 ? 2 : 1));
+            return FakeNetBrain.Ok(Devices(skip, skip < 20 ? 10 : 5));
         });
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
 
-        List<NetBrainDevice> devices = await service.Devices.EnumerateAsync(new NetBrainDeviceQuery().WithPageSize(2), Ct).ToListAsync(Ct);
+        List<NetBrainDevice> devices = await service.Devices.EnumerateAsync(new NetBrainDeviceQuery().WithPageSize(10), Ct).ToListAsync(Ct);
 
-        Assert.Equal(["r0", "r1", "r2", "r3", "r4"], devices.Select(d => d.Hostname));
-        Assert.Equal(["0", "2", "4"], fake.Calls("GET", "/V1/CMDB/Devices").Select(r => r.QueryValues("skip").Single()));
+        Assert.Equal(Enumerable.Range(0, 25).Select(i => "r" + i), devices.Select(d => d.Hostname));
+        Assert.Equal(["0", "10", "20"], fake.Calls("GET", "/V1/CMDB/Devices").Select(r => r.QueryValues("skip").Single()));
         Assert.All(fake.Calls("GET", "/V1/CMDB/Devices"), r => Assert.Equal(["1"], r.QueryValues("version")));
     }
 
@@ -37,13 +37,13 @@ public sealed class DeviceTests
     public async Task Reading_stops_asking_for_pages_when_the_caller_stops_reading()
     {
         using FakeNetBrain fake = new();
-        fake.On("GET", "/V1/CMDB/Devices", r => FakeNetBrain.Ok(Devices(int.Parse(r.QueryValues("skip").Single(), CultureInfo.InvariantCulture), 2)));
+        fake.On("GET", "/V1/CMDB/Devices", r => FakeNetBrain.Ok(Devices(int.Parse(r.QueryValues("skip").Single(), CultureInfo.InvariantCulture), 10)));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
 
-        List<NetBrainDevice> first = await service.Devices.EnumerateAsync(new NetBrainDeviceQuery().WithPageSize(2), Ct).Take(3).ToListAsync(Ct);
+        List<NetBrainDevice> first = await service.Devices.EnumerateAsync(new NetBrainDeviceQuery().WithPageSize(10), Ct).Take(13).ToListAsync(Ct);
 
-        Assert.Equal(3, first.Count);
+        Assert.Equal(13, first.Count);
         Assert.Equal(2, fake.Calls("GET", "/V1/CMDB/Devices").Count);
     }
 
@@ -112,5 +112,36 @@ public sealed class DeviceTests
 
         Assert.Equal((791006, NetBrainApiErrorKind.NotFound, 200), (refusal.StatusCode, refusal.Kind, refusal.HttpStatus));
         Assert.Equal("/V1/CMDB/DataEngine/DeviceData/Configuration", refusal.Path);
+    }
+
+    [Fact]
+    public async Task One_device_is_asked_for_with_the_smallest_page_NetBrain_accepts()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Devices", _ => FakeNetBrain.Ok(Devices(1, 1)));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        NetBrainDevice? device = await (await client.GetServiceAsync(Ct)).Devices.GetAsync("r1", Ct);
+
+        Assert.Equal("r1", device?.Hostname);
+        Assert.Equal(["10"], fake.Calls("GET", "/V1/CMDB/Devices").Single().QueryValues("limit"));
+    }
+
+    [Theory]
+    [InlineData(9)]
+    [InlineData(101)]
+    public void A_page_size_outside_NetBrain_s_range_is_refused(int size) =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => new NetBrainDeviceQuery().WithPageSize(size));
+
+    [Fact]
+    public async Task Filtering_by_device_type_on_8x_is_refused_since_8x_cannot_filter_on_it()
+    {
+        using FakeNetBrain fake = new();
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
+        NetBrainService service = await client.GetServiceAsync(Ct);
+
+        await Assert.ThrowsAsync<NetBrainVersionException>(async () => await service.Devices.EnumerateAsync(d => d.DeviceType == "Cisco Router", Ct).ToListAsync(Ct));
+
+        Assert.Empty(fake.Calls("GET", "/V1/CMDB/Devices"));
     }
 }

@@ -77,16 +77,17 @@ public sealed class NetBrainApiException : Exception
 
     internal static NetBrainApiErrorKind Classify(int statusCode, int httpStatus) => statusCode switch
     {
-        791000 or 791001 or 791002 or 791009 or (>= 792000 and < 793000) => NetBrainApiErrorKind.Validation,
+        791000 or 791001 or 791002 or 791009 or 795011 or (>= 792000 and < 793000) => NetBrainApiErrorKind.Validation,
         791006 or 793404 or 794004 => NetBrainApiErrorKind.NotFound,
         791007 => NetBrainApiErrorKind.AlreadyExists,
         795000 => NetBrainApiErrorKind.LoginFailed,
         795001 or 795002 or 795004 or 795005 => NetBrainApiErrorKind.InvalidToken,
-        795003 or 799001 => NetBrainApiErrorKind.Permission,
+        795003 or 795026 or 799001 => NetBrainApiErrorKind.Permission,
         794001 => NetBrainApiErrorKind.Busy,
         790210 => NetBrainApiErrorKind.NotEnabled,
         793000 or 793001 => NetBrainApiErrorKind.ServerError,
-        0 => httpStatus switch
+        // No code, or one this SDK does not know: the HTTP status beside it, where NetBrain sent an error status, says more.
+        _ => httpStatus switch
         {
             401 => NetBrainApiErrorKind.InvalidToken,
             403 => NetBrainApiErrorKind.Permission,
@@ -95,6 +96,5 @@ public sealed class NetBrainApiException : Exception
             >= 500 => NetBrainApiErrorKind.ServerError,
             _ => NetBrainApiErrorKind.Unknown,
         },
-        _ => NetBrainApiErrorKind.Unknown,
     };
 }

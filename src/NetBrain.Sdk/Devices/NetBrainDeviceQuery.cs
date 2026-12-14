@@ -83,13 +83,19 @@ public sealed record NetBrainDeviceQuery
     /// <returns>The new query.</returns>
     public NetBrainDeviceQuery WithAllAttributes() => this with { AllAttributes = true };
 
+    /// <summary>The smallest page NetBrain answers: every release refuses a <c>limit</c> below 10.</summary>
+    public const int MinimumPageSize = 10;
+
+    /// <summary>The largest page NetBrain answers: every release refuses a <c>limit</c> above 100.</summary>
+    public const int MaximumPageSize = 100;
+
     /// <summary>Answers this query, asking for <paramref name="size"/> devices per page.</summary>
-    /// <param name="size">The page size, 1 to 10000.</param>
+    /// <param name="size">The page size, 10 to 100, the range every release documents for <c>limit</c>.</param>
     /// <returns>The new query.</returns>
     public NetBrainDeviceQuery WithPageSize(int size)
     {
-        ArgumentOutOfRangeException.ThrowIfLessThan(size, 1);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(size, 10_000);
+        ArgumentOutOfRangeException.ThrowIfLessThan(size, MinimumPageSize);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(size, MaximumPageSize);
         return this with { PageSize = size };
     }
 }

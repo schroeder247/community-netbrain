@@ -27,6 +27,8 @@
   <ItemGroup>
     <None Include="Community.NetBrain.psd1" CopyToOutputDirectory="PreserveNewest" />
     <None Include="Community.NetBrain.format.ps1xml" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Get-Help reads these: the MAML and the about topic tools/update-help.ps1 writes from docs/reference. -->
+    <None Include="en-US/*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Community.NetBrain.PowerShell.Tests" />

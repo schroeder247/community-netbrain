@@ -9,7 +9,7 @@ namespace Community.NetBrain.Users;
 public sealed record NetBrainExternalAttributeMapping
 {
     /// <summary>Gets the account field, such as <c>Email</c>.</summary>
-    public string Name { get; init; } = string.Empty;
+    public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the server's attribute, or several separated by semicolons, such as <c>uid;samaccountname</c>.</summary>
     public string? MappingAttribute { get; init; }

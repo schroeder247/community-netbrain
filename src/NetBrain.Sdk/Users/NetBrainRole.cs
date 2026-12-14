@@ -10,7 +10,7 @@ public sealed record NetBrainRole
 {
     /// <summary>Gets the role's name.</summary>
     [JsonPropertyName("roleName")]
-    public string Name { get; init; } = string.Empty;
+    public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the description.</summary>
     public string? Description { get; init; }
@@ -19,7 +19,7 @@ public sealed record NetBrainRole
     /// Gets the privileges the role grants, by NetBrain's names for them (such as <c>domainManagement</c>); a role is
     /// created or changed with their numbers instead (<see cref="NetBrainPrivilege"/>).
     /// </summary>
-    public IReadOnlyList<string> Privileges { get; init; } = [];
+    public IReadOnlyList<string> Privileges { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]

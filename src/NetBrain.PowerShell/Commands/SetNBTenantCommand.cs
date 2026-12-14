@@ -1,0 +1,64 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Collections;
+using System.Management.Automation;
+using Community.NetBrain.Tenants;
+
+namespace Community.NetBrain.PowerShell.Commands;
+
+/// <summary>
+/// <para type="synopsis">Changes a tenant's name, description or licence.</para>
+/// <para type="description">Names the tenant by name or id, or takes tenants from Get-NBTenant through the pipeline. NetBrain replaces what it is sent, so what is not given is sent as the tenant has it now: -Module and -NetworkTechnology change only the amounts they name. -MaximumNodes is the licence up to R10.0a.</para>
+/// </summary>
+[Cmdlet(VerbsCommon.Set, "NBTenant", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
+[OutputType(typeof(void))]
+public sealed class SetNBTenantCommand : NetBrainServerCmdlet
+{
+    /// <summary><para type="description">The tenant, by name or id.</para></summary>
+    [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
+    [Alias("TenantId", "Id")]
+    public string Tenant { get; set; } = string.Empty;
+
+    /// <summary><para type="description">A new name.</para></summary>
+    [Parameter]
+    public string? NewName { get; set; }
+
+    /// <summary><para type="description">A new description.</para></summary>
+    [Parameter]
+    public string? Description { get; set; }
+
+    /// <summary><para type="description">New licence amounts per module, such as @{ Foundation = 200 } (R10.1 and later).</para></summary>
+    [Parameter]
+    public IDictionary? Module { get; set; }
+
+    /// <summary><para type="description">New licence amounts per network technology (R10.1 and later).</para></summary>
+    [Parameter]
+    public IDictionary? NetworkTechnology { get; set; }
+
+    /// <summary><para type="description">A whole new licence (R10.1 and later); -Module and -NetworkTechnology change its amounts.</para></summary>
+    [Parameter]
+    public NetBrainLicenseInfo? License { get; set; }
+
+    /// <summary><para type="description">A new count of licence nodes (7.1 to R10.0a).</para></summary>
+    [Parameter]
+    [ValidateRange(1, int.MaxValue)]
+    public int? MaximumNodes { get; set; }
+
+    /// <inheritdoc/>
+    protected override void ProcessRecord()
+    {
+        if (!ShouldProcess(Tenant, "Change tenant")) return;
+        NetBrainTenantsClient tenants = Service.Tenants;
+        _ = TryRun(async ct =>
+        {
+            NetBrainTenant current = await NetBrainTenantLookup.FindTenantAsync(tenants, Tenant, ct).ConfigureAwait(false);
+            NetBrainTenantDefinition changed = new(NewName ?? current.Name)
+            {
+                Description = Description ?? current.Description,
+                License = NetBrainLicenseParameters.Merge(License ?? current.LicenseInfo, Module, NetworkTechnology),
+                MaximumNodes = MaximumNodes,
+            };
+            await tenants.UpdateAsync(current.Id, changed, ct).ConfigureAwait(false);
+        }, Tenant);
+    }
+}

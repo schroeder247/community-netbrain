@@ -19,7 +19,7 @@ public sealed record NetBrainBenchmarkDeviceResult
     public string? DeviceId { get; init; }
 
     /// <summary>Gets the device's hostname.</summary>
-    public string DeviceName { get; init; } = string.Empty;
+    public string DeviceName { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets how retrieving the configuration went (<c>config</c>).</summary>
     [JsonPropertyName("config")]
@@ -56,7 +56,7 @@ public sealed record NetBrainBenchmarkDeviceResult
 
     /// <summary>Gets how retrieving each NCT table went (<c>nctTable</c>).</summary>
     [JsonPropertyName("nctTable")]
-    public IReadOnlyList<NetBrainBenchmarkTableResult> NctTables { get; init; } = [];
+    public IReadOnlyList<NetBrainBenchmarkTableResult> NctTables { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets the run's log for the device.</summary>
     public string? Log { get; init; }

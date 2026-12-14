@@ -12,7 +12,7 @@ namespace Community.NetBrain.Paths;
 public sealed record NetBrainPathHop
 {
     /// <summary>Gets the hop's id.</summary>
-    public string HopId { get; init; } = string.Empty;
+    public string HopId { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the device the hop leaves.</summary>
     [JsonPropertyName("srcDeviceName")]
@@ -34,7 +34,7 @@ public sealed record NetBrainPathHop
 
     /// <summary>Gets the ids of the hops that follow this one; empty at the destination.</summary>
     [JsonPropertyName("nextHopIdList")]
-    public IReadOnlyList<string> NextHopIds { get; init; } = [];
+    public IReadOnlyList<string> NextHopIds { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]

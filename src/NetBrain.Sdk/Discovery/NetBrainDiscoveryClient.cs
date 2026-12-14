@@ -98,15 +98,32 @@ public class NetBrainDiscoveryClient
         return Transport.SendAsync(request, cancellationToken);
     }
 
-    /// <summary>Removes seed addresses from a task; with none given, removes them all.</summary>
+    /// <summary>Removes seed addresses from a task.</summary>
     /// <param name="task">The task's id or name.</param>
-    /// <param name="managementIps">The addresses to remove, or <see langword="null"/> for all.</param>
+    /// <param name="managementIps">The addresses to remove: at least one.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
-    public virtual Task RemoveSeedsAsync(string task, IReadOnlyList<string>? managementIps = null, CancellationToken cancellationToken = default)
+    /// <exception cref="ArgumentException">
+    /// No address was given. NetBrain removes every seed of the task when the list is empty, so that takes
+    /// <see cref="RemoveAllSeedsAsync"/> (docs/upstream-defects.md, NB-API-024).
+    /// </exception>
+    public virtual Task RemoveSeedsAsync(string task, IReadOnlyList<string> managementIps, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(task);
+        ArgumentNullException.ThrowIfNull(managementIps);
+        if (managementIps.Count == 0 || managementIps.Any(string.IsNullOrWhiteSpace))
+            throw new ArgumentException("Name at least one seed address: with none, NetBrain removes every seed of the task (RemoveAllSeedsAsync does that on purpose).", nameof(managementIps));
         return Transport.SendAsync(NetBrainRequest.Delete(TaskPath + "/Seeds").Route("task", task).Query("ips", managementIps), cancellationToken);
+    }
+
+    /// <summary>Removes every seed address of a task (<c>DELETE /V1/CMDB/Discovery/Tasks/{task}/Seeds</c> without <c>ips</c>).</summary>
+    /// <param name="task">The task's id or name.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The call's completion.</returns>
+    public virtual Task RemoveAllSeedsAsync(string task, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(task);
+        return Transport.SendAsync(NetBrainRequest.Delete(TaskPath + "/Seeds").Route("task", task), cancellationToken);
     }
 
     /// <summary>Answers a task's state.</summary>

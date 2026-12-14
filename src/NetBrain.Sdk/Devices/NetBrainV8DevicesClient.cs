@@ -25,11 +25,24 @@ public class NetBrainV8DevicesClient : NetBrainDevicesClient
     public override Task CreateAttributeAsync(NetBrainAttributeDefinition attribute, CancellationToken cancellationToken = default) =>
         SendCreateAttributeAsync(attribute, columnsInSubDataType: true, cancellationToken);
 
-    /// <inheritdoc/>
+    /// <summary>Answers the devices in a device group (<c>GET /V1/CMDB/Devices/GroupDevices/{groupName}</c>).</summary>
+    /// <param name="groupPath">The group's name, or its full path such as <c>Shared Device Groups/Core</c>, whose last part the 8.x path takes.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The devices (id, hostname and management address).</returns>
     public override Task<IReadOnlyList<NetBrainDevice>> GetGroupDevicesAsync(string groupPath, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(groupPath);
-        return Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/Devices/GroupDevices/{groupName}").Route("groupName", groupPath),
+        // 8.x names the group in the path by its name alone; R10.1 and later take the full path as a query.
+        string trimmed = groupPath.TrimEnd('/');
+        string name = trimmed[(trimmed.AsSpan().LastIndexOf('/') + 1)..];
+        return Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/Devices/GroupDevices/{groupName}").Route("groupName", name),
             NetBrainJsonContext.Default.DevicesEnvelope, ToDevices, cancellationToken);
     }
+
+    /// <inheritdoc/>
+    /// <exception cref="NetBrainVersionException">The query filters on the device type, which 8.x cannot filter on (<c>subTypeName</c> arrived in R10.1).</exception>
+    public override IAsyncEnumerable<NetBrainDevice> EnumerateAsync(NetBrainDeviceQuery? query = null, CancellationToken cancellationToken = default) =>
+        query is not null && query.Attributes.ContainsKey("subTypeName")
+            ? throw new NetBrainVersionException("The 8.x family cannot filter devices by type (subTypeName arrived in R10.1): filter DeviceType from the results.")
+            : base.EnumerateAsync(query, cancellationToken);
 }

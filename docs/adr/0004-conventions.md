@@ -19,3 +19,14 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
    and a `Kind`; unreachable servers stay the BCL's exceptions; a call a family lacks is `NetBrainVersionException`.
 6. **Mockability.** Clients and services have protected constructors and virtual members.
 7. **LINQ.** A condition is translated to what NetBrain filters by, or refused; nothing is fetched to be filtered locally.
+
+## Amendments
+
+- **2026-12-11, to 4 (JSON).** A record read from a reply writes an init-only property with a non-null default as
+  `{ get; init => field = value ?? <default>; } = <default>;`. On .NET 10 the JSON source generator sets every
+  init-only property a reply leaves out to null, overwriting its initializer (.NET 11 leaves it alone), so a
+  non-nullable `string` or list would otherwise read as null there. `ReplyDefaultTests` holds this on both targets.
+
+- **2026-12-12, to 3 (Logging).** The SDK's event ids run from 1000 to 2999: the file, report and R13 areas took 2000
+  onward once 1000 to 1999 were spoken for. `docs/reference/log-events.md` lists every one, and `LogEventTests` keeps
+  it complete.

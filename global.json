@@ -1,4 +1,6 @@
 {
+  // This Source Code Form is subject to the terms of the Mozilla Public
+  // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
   // The latest STS SDK, which builds both release lines the libraries target (Directory.Build.props: NetBrainLts,
   // NetBrainSts). latestFeature takes any later band of the same major; `dotnet test` runs on Microsoft.Testing.Platform.
   "sdk": {

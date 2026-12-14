@@ -116,6 +116,10 @@ public sealed class ConnectNBServerCommand : NetBrainCmdlet
                 signedInAs = Credential.UserName;
                 break;
         }
+        if (Domain is not null && Tenant is null)
+        {
+            ThrowTerminatingError(new ErrorRecord(new PSArgumentException("-Domain needs -Tenant: a domain is named within its tenant."), "DomainWithoutTenant", ErrorCategory.InvalidArgument, Domain));
+        }
         if (Tenant is not null) builder.WithDomain(Tenant, Domain);
         if (ServiceVersion is { } version) builder.WithServiceVersion(version);
         if (SkipCertificateCheck || !CertValidation) builder.SkipCertificateCheck();
@@ -135,7 +139,7 @@ public sealed class ConnectNBServerCommand : NetBrainCmdlet
             return;
         }
         NetBrainConnection connection = new(Name ?? endpoint.Host, client, service, signedInAs, SessionPerCommand);
-        if (Context.Add(connection, makeCurrent: !NoDefault) is { } replaced) _ = TryRun(ct => replaced.Client.DisposeAsync().AsTask(), replaced);
+        if (Context.Add(connection, makeCurrent: !NoDefault) is { } replaced) _ = TryRun(replaced.CloseAsync, replaced);
         WriteObject(connection);
     }
 

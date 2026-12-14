@@ -17,8 +17,12 @@ public sealed record NetBrainEndpoint(
     IReadOnlyList<NetBrainServiceVersion> ServiceVersions,
     IReadOnlyList<string> DocVersions)
 {
-    /// <summary>Answers whether <paramref name="version"/>'s documentation has this endpoint.</summary>
+    /// <summary>
+    /// Answers whether a release of <paramref name="version"/>'s family documents this endpoint: the family's pinned
+    /// documentation, or another release in its range, such as R10.0a for the 8.x family or R12.1 for R12.
+    /// </summary>
     /// <param name="version">The release family.</param>
-    /// <returns><see langword="true"/> when it does.</returns>
-    public bool IsAvailableIn(NetBrainServiceVersion version) => ServiceVersions.Contains(version);
+    /// <returns><see langword="true"/> when one does.</returns>
+    public bool IsAvailableIn(NetBrainServiceVersion version) =>
+        ServiceVersions.Contains(version) || DocVersions.Any(release => NetBrainProductVersion.FamilyOf(release) == version);
 }

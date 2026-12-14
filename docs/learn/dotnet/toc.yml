@@ -1,0 +1,14 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+- name: The path
+  href: index.md
+- name: 1. A first client
+  href: 01-first-client.md
+- name: 2. Read data
+  href: 02-read-data.md
+- name: 3. Changes and refusals
+  href: 03-changes-and-refusals.md
+- name: 4. Long-running work
+  href: 04-long-running-work.md
+- name: 5. In an application
+  href: 05-in-an-application.md

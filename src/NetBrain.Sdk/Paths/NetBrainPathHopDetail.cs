@@ -9,7 +9,7 @@ namespace Community.NetBrain.Paths;
 public sealed record NetBrainPathHopDetail
 {
     /// <summary>Gets the hop's id.</summary>
-    public string HopId { get; init; } = string.Empty;
+    public string HopId { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the id of the hop before this one; all zeros at the source.</summary>
     [JsonPropertyName("preHopId")]

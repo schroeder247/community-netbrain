@@ -10,7 +10,7 @@ public sealed record NetBrainUserReference
 {
     /// <summary>Gets the user name.</summary>
     [JsonPropertyName("username")]
-    public string UserName { get; init; } = string.Empty;
+    public string UserName { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the authentication server; <c>NetBrain</c> for a local account.</summary>
     public string? AuthenticationServer { get; init; }

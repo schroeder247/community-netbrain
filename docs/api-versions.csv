@@ -78,7 +78,7 @@ Device Access Control,Get User Device Access Policy,GET,/V1/CMDB/UserDeviceAcces
 Device Access Control,Set User Device Access Policy,POST,/V1/CMDB/UserDeviceAccessPolicy,V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Access Control,Assign Device Access Policies To User,POST,/V1/CMDB/UserDeviceAccessPolicy/AssignDeviceAccessPolicies,V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Access Control,Get Users of One Device Access Policy,GET,/V1/CMDB/UserDeviceAccessPolicy/UsersOfDeviceAccessPolicy,V1,V7.1a3,R13,,V8.0,,x,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
-Device Group Management,Get Device Group,GET,/V1/CMDB/DeviceGroups,V1,V7.1a1,R13,,V8.0 V8.01 V8.02 V8.03 R10 R10.0a,x,x,,,,,,,x,x,x,x,x,x,x,x,x,x
+Device Group Management,Get Device Group,GET,/V1/CMDB/DeviceGroups,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Group Management,Add Device Group,POST,/V1/CMDB/DeviceGroups,V1,V8.01,R13,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Group Management,Delete Device Group,DELETE,/V1/CMDB/DeviceGroups/{deviceGroupID},V1,V8.01,R13,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Group Management,Delete Devices from Group,DELETE,/V1/CMDB/DeviceGroups/{deviceGroupID}/devices,V1,V8.01,R13,,,,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
@@ -90,7 +90,6 @@ Device Interfaces Management,Get Interface Attributes,GET,/V1/CMDB/Interfaces/At
 Device Interfaces Management,Create Interface Attribute,POST,/V1/CMDB/Interfaces/Attributes,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Device Interfaces Management,Set Interface Attributes,PUT,/V1/CMDB/Interfaces/Attributes,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Devices Management,Get Device Configuration,GET,/V1/CMDB/DataEngine/DeviceData/Configuration,V1,V7.1a1,R13,R12.3a (request +1/-0),,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
-Devices Management,Get Device Group,GET,/V1/CMDB/DeviceGroups/{groupname},V1,V8.0,R10.0a,,,,,x,x,x,x,x,x,,,,,,,,,,
 Devices Management,Delete Devices,DELETE,/V1/CMDB/Devices,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Devices Management,Get Devices,GET,/V1/CMDB/Devices,V1,V7.1a1,R13,"V8.01 (request +5/-0, response +4/-0); R10.1 (request +1/-0, response +3/-2); R12 (response +4/-4)",,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x
 Devices Management,Get Device Attributes,GET,/V1/CMDB/Devices/Attributes,V1,V7.1a1,R13,,,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x

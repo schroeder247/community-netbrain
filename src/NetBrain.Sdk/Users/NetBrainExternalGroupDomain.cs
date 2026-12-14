@@ -10,7 +10,7 @@ public sealed record NetBrainExternalGroupDomain
 {
     /// <summary>Gets the domain id (<c>guid</c>).</summary>
     [JsonPropertyName("guid")]
-    public string Id { get; init; } = string.Empty;
+    public string Id { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the members' roles in the domain, such as <c>domainAdmin</c>.</summary>
     public IReadOnlyList<string>? Roles { get; init; }

@@ -1,0 +1,29 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace Community.NetBrain.Adt;
+
+/// <summary>A column of a manual ADT (Automation Data Table): static data types only, such as String or Int.</summary>
+/// <param name="ColumnName">The column's name, its unique key, which rows use.</param>
+/// <param name="DisplayName">The name NetBrain shows.</param>
+/// <param name="DataType">The data type, such as <c>String</c>.</param>
+public sealed record NetBrainAdtTableColumn(string ColumnName, string DisplayName, string DataType)
+{
+    /// <summary>Gets the column's description.</summary>
+    public string? Description { get; init; }
+
+    /// <summary>Gets the values to choose from (<c>candidateValue</c>), as Edit Column shows them.</summary>
+    [JsonPropertyName("candidateValue")]
+    public IReadOnlyList<string> CandidateValues { get; init => field = value ?? []; } = [];
+
+    /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
+    [JsonIgnore]
+    public IReadOnlyDictionary<string, JsonElement> AdditionalProperties =>
+        Extra is null ? System.Collections.ObjectModel.ReadOnlyDictionary<string, JsonElement>.Empty : new System.Collections.ObjectModel.ReadOnlyDictionary<string, JsonElement>(Extra);
+
+    [JsonExtensionData]
+    [JsonInclude]
+    internal IDictionary<string, JsonElement>? Extra { get; set; }
+}

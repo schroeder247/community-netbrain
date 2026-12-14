@@ -188,7 +188,7 @@ public class NetBrainSiteTransaction : IAsyncDisposable
         {
             await Transport.SendAsync(NetBrainRequest.Delete(TransactionsPath), linked.Token).ConfigureAwait(false);
         }
-        catch (Exception failure) when (failure is NetBrainApiException or HttpRequestException or OperationCanceledException)
+        catch (Exception failure) when (failure is NetBrainApiException or HttpRequestException or TimeoutException or OperationCanceledException)
         {
             NetBrainLog.SiteTransactionEndFailed(Transport.Logger, Transport.Server, failure.Message);
             throw;
@@ -219,7 +219,7 @@ public class NetBrainSiteTransaction : IAsyncDisposable
             {
                 return;
             }
-            catch (Exception failure) when (failure is NetBrainApiException or HttpRequestException or OperationCanceledException)
+            catch (Exception failure) when (failure is NetBrainApiException or HttpRequestException or TimeoutException or OperationCanceledException)
             {
                 // The next call that needs the transaction fails if NetBrain dropped it; until then, keep it alive.
                 NetBrainLog.SiteHeartbeatFailed(transport.Logger, transport.Server, failure.Message);

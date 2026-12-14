@@ -85,9 +85,11 @@ request is written in the one form the page documents. A field that holds a host
 
 `NetBrainSitePath` (`My Network/HQ/Floor 1`) and `NetBrainInterfaceAddress` (`10.8.3.2/30`: an address and its prefix,
 which `IPNetwork` can't hold) are `readonly struct`s that implement exactly what `IPAddress` implements, and
-`IEquatable<T>`. A site path has its `Name`, `Parent`, `Segments` and `Append`, compares ordinally, and converts to a
-`NetBrainSiteSelector`. An interface address has `Address`, `PrefixLength` and `Network`. `default` of each is
-documented: the empty path, and `0.0.0.0/0`.
+`IEquatable<T>`. A site path has its `Name`, `Parent`, `Segments` and `Append`, and compares ordinally. It names a site
+to an area method through `NetBrainSiteSelector.ByPath`, which has an overload for it; there is no implicit conversion,
+so a selector always says whether it names a site by path or by id, and `netbrain.Sites[path]` is the handle for one
+site. An interface address has `Address`, `PrefixLength` and `Network`. `default` of each is documented: the empty path,
+and `0.0.0.0/0`.
 
 ### 3. A documented set of values is a type
 

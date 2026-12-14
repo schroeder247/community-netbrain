@@ -30,3 +30,10 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
 - **2026-12-12, to 3 (Logging).** The SDK's event ids run from 1000 to 2999: the file, report and R13 areas took 2000
   onward once 1000 to 1999 were spoken for. `docs/reference/log-events.md` lists every one, and `LogEventTests` keeps
   it complete.
+
+- **2026-12-14, by [0009](0009-typed-bcl-fluent-api.md).** A public record is nominal, never positional: `required`
+  for what a request must carry, nullable for what a reply may leave out. A value with a BCL type has it (`IPAddress`,
+  `PhysicalAddress`, `IPNetwork`, `DateTimeOffset`, `DateOnly`, `TimeSpan`), read leniently from every documented
+  form; a site path is a `NetBrainSitePath`. To 7 (LINQ): the device filter stays the one lambda over a query; other
+  queries get short overloads for their main scenario, not lambdas.
+

@@ -27,3 +27,11 @@ before its domain was set.
 
 A process that is killed cannot sign out; its session ends at the server's idle timeout. That is the case
 `-SessionPerCommand` and OAuth exist for.
+
+## Amendments
+
+- **2026-12-14, by [0009](0009-typed-bcl-fluent-api.md), to 2.** A client an application's container made
+  (`AddNetBrainClient`) is ended by the container, which signs it out when it is disposed; a caller's `Dispose` or
+  `DisposeAsync` of that client leaves it running. A client from `NetBrainClient.CreateBuilder()` is the caller's, as
+  before.
+

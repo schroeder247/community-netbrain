@@ -1,0 +1,259 @@
+Area,Endpoint,Method,Path,Since,V8,R11,R12,R13,Tested
+AAM (Application Assurance Module),Get Application Information,GET,/V3/AAM/Application,R12.3a,,,typed,typed,yes
+AAM (Application Assurance Module),Create New Application,POST,/V3/AAM/Application,R12.1,,,typed,typed,yes
+AAM (Application Assurance Module),Update Application,PUT,/V3/AAM/Application,R12.1,,,typed,typed,yes
+AAM (Application Assurance Module),Get Path Information,GET,/V3/AAM/Application/Path,R12.1,,,typed,typed,yes
+AAM (Application Assurance Module),Add Path to Application,POST,/V3/AAM/Application/Path,R12.1,,,typed,typed,yes
+AAM (Application Assurance Module),Update Application Path,PUT,/V3/AAM/Application/Path,R12.1,,,typed,typed,yes
+AAM (Application Assurance Module),Delete Application Path,DELETE,/V3/AAM/Application/Path/{id},R12.1,,,typed,typed,yes
+AAM (Application Assurance Module),Get Path Information,GET,/V3/AAM/Application/Path/{ID},R12.1,,,typed,typed,yes
+AAM (Application Assurance Module),Delete Application,DELETE,/V3/AAM/Application/{id},R12.1,,,typed,typed,
+AAM (Application Assurance Module),Get Application Information,GET,/V3/AAM/Application/{Id},R12.1,,,typed,typed,yes
+AAM (Application Assurance Module),Get Application Information,GET,/V3/AAM/Applications,R12.1,,,,,
+AAM (Application Assurance Module),Add Multiple Application Paths in Batches,POST,/V3/AAM/Batch/Add,R12.1,,,typed,typed,yes
+AAM (Application Assurance Module),Delete Batches of Application Paths,POST,/V3/AAM/Batch/Delete,R12.1,,,typed,typed,yes
+AAM (Application Assurance Module),Get AAM Report,POST,/V3/AAM/Report,R12.1,,,typed,typed,yes
+ADT (Automation Data Table),Delete ADT Table,DELETE,/V3/CMDB/ADT/Manual/Tables,R12.1,,,typed,typed,
+ADT (Automation Data Table),Get ADT Table,GET,/V3/CMDB/ADT/Manual/Tables,R12.1,,,typed,typed,yes
+ADT (Automation Data Table),Create New ADT Table,POST,/V3/CMDB/ADT/Manual/Tables,R12.1,,,typed,typed,yes
+ADT (Automation Data Table),Delete ADT Table,DELETE,/V3/CMDB/ADT/Manual/Tables/{id},R12.1,,,typed,typed,yes
+ADT (Automation Data Table),Get ADT Table,GET,/V3/CMDB/ADT/Manual/Tables/{id},R12.1,,,typed,typed,yes
+ADT (Automation Data Table),Add Columns to ADT Table,POST,/V3/CMDB/ADT/Manual/Tables/{id}/Columns,R12.1,,,typed,typed,yes
+ADT (Automation Data Table),Delete Columns of ADT Table,DELETE,/V3/CMDB/ADT/Manual/Tables/{id}/Columns/{ColumnName},R12.1,,,typed,typed,yes
+ADT (Automation Data Table),Lock ADT Table,PUT,/V3/CMDB/ADT/Manual/Tables/{id}/LockSettings,R12.1,,,typed,typed,yes
+ADT (Automation Data Table),Delete Rows of ADT Table,DELETE,/V3/CMDB/ADT/Manual/Tables/{id}/Rows,R12.1,,,typed,typed,yes
+ADT (Automation Data Table),Add Rows to ADT Table,POST,/V3/CMDB/ADT/Manual/Tables/{id}/Rows,R12.1,,,typed,typed,yes
+ADT (Automation Data Table),Update Rows of ADT Table,PUT,/V3/CMDB/ADT/Manual/Tables/{id}/Rows,R12.1,,,typed,typed,yes
+ADT (Automation Data Table),Unlock ADT Table,PUT,/V3/CMDB/ADT/Manual/Tables/{id}/unLock,R12.1,,,typed,typed,yes
+API Server Management,Get All API Servers Configured in Domain,GET,/V1/CMDB/APIServers,R10.0a,,typed,typed,typed,yes
+API Server Management,Update API Server Credential,PUT,/V1/CMDB/ApiServers,V8.02,typed,typed,typed,typed,yes
+API Server Management,Get AWS Accounts,GET,/V1/CMDB/ApiServers/AWSAccounts,R10.0a,,typed,typed,typed,yes
+API Server Management,Patch AWS Account,PATCH,/V1/CMDB/ApiServers/AWSAccounts,R10.0a,,typed,typed,typed,yes
+API Server Management,Add AWS Account,POST,/V1/CMDB/ApiServers/AWSAccounts,R10.0a,,typed,typed,typed,yes
+API Server Management,Delete AWS Account,DELETE,/V1/CMDB/ApiServers/AWSAccounts/{id},R10.0a,,typed,typed,typed,yes
+API Server Management,Get AWS Account,GET,/V1/CMDB/ApiServers/AWSAccounts/{id},R10.0a,,typed,typed,typed,yes
+API Server Management,Get Azure Accounts,GET,/V1/CMDB/ApiServers/AzureAccounts,R10.1,,typed,typed,typed,yes
+API Server Management,Patch Azure Account,PATCH,/V1/CMDB/ApiServers/AzureAccounts,R10.1,,typed,typed,typed,yes
+API Server Management,Delete Tech Instance,DELETE,/V1/CMDB/TechInstance/{techType}/{instance},R10,,typed,typed,typed,yes
+Audit Logs,Audit Logs,GET,/V1/CMDB/AuditLogs,V8.03,typed,typed,typed,typed,yes
+Authentication and Authorization,Logout,DELETE,/V1/Session,V7.1a1,typed,typed,typed,typed,yes
+Authentication and Authorization,Login,POST,/V1/Session,V7.1a1,typed,typed,typed,typed,yes
+Authentication and Authorization,Specify A Working Domain,PUT,/V1/Session/CurrentDomain,V7.1a1,typed,typed,typed,typed,yes
+Authentication and Authorization,Get Product Version,GET,/V1/System/ProductVersion,V8.02,typed,typed,typed,typed,yes
+Benchmark Task Management,Get Benchmark Run Result Device Detail,POST,/V1/CMDB/Benchmark/Result/DeviceInfo,R10.0a,,typed,typed,typed,yes
+Benchmark Task Management,Get Benchmark Run Result Device List by Filter,POST,/V1/CMDB/Benchmark/Result/DeviceList,R10.0a,,typed,typed,typed,yes
+Benchmark Task Management,Add Benchmark Task,POST,/V1/CMDB/Benchmark/Tasks,V7.1a1,typed,typed,typed,typed,yes
+Benchmark Task Management,Update Benchmark Task,PUT,/V1/CMDB/Benchmark/Tasks,V7.1a1,typed,typed,typed,typed,yes
+Benchmark Task Management,Delete Benchmark Task,DELETE,/V1/CMDB/Benchmark/Tasks/{task_name},V7.1a1,typed,typed,typed,typed,yes
+Benchmark Task Management,Run Benchmark Task Now,POST,/V1/CMDB/Benchmark/Tasks/{taskname}/Run,V7.1a1,typed,typed,typed,typed,yes
+Benchmark Task Management,Get Benchmark Task Runs,GET,/V1/CMDB/Benchmark/Tasks/{taskname}/Runs,V7.1a1,typed,typed,typed,typed,yes
+Benchmark Task Management,Get Benchmark Task Status,GET,/V1/CMDB/Benchmark/Tasks/{taskname}/Status,V7.1a1,typed,typed,typed,typed,yes
+Change Analysis Report,Create Export Task For Change Analysis Report,POST,/V1/CMDB/ChangeAnalysis/Export/Tasks,V8.03,typed,typed,typed,typed,yes
+Change Analysis Report,Download Change Analysis Report,GET,/V1/CMDB/ChangeAnalysis/Export/Tasks/{taskId}/Download,V8.03,typed,typed,typed,typed,yes
+Change Analysis Report,Check Export Task Status,GET,/V1/CMDB/ChangeAnalysis/Export/Tasks/{taskId}/Status,V8.03,typed,typed,typed,typed,yes
+Change Management,CM Approval Process - Change State,POST,/V1/CM/Approval/State,V7.1a1,typed,typed,typed,typed,yes
+Change Management,CM Approval Process - Binding Runbook,POST,/V1/CM/Binding,V7.1a1,typed,typed,typed,typed,yes
+Change Management,Get Change Management Scheduled Task,GET,/V1/CM/Tasks/ScheduledTask,R11.1b,,typed,,,yes
+Change Management,Delete Change Management Scheduled Task,DELETE,/V1/CM/Tasks/ScheduleTask,V8.02,typed,typed,typed,typed,yes
+Change Management,Get Change Management Scheduled Task,GET,/V1/CMDB/CM/Tasks/ScheduledTask,V8.02,typed,,typed,typed,yes
+Change Management,Create Change Management Scheduled Task,POST,/V1/CMDB/CM/Tasks/ScheduledTask,V8.02,typed,typed,typed,typed,
+Change Management,Update Change Management Scheduled Task,PUT,/V1/CMDB/CM/Tasks/ScheduledTask/\<runbook_id/ticket_id\>,V8.02,typed,typed,typed,typed,
+Change Management,Create Change Management Task,POST,/V3/CM,R12.3,,,typed,typed,yes
+Change Management,Execute Change Management Task,POST,/V3/CM/Execute,R12.3,,,typed,typed,yes
+Change Management,Get Change Management Task Execution Status,GET,/V3/CM/Status/{taskId},R12.3,,,typed,typed,yes
+Change Management,Delete Change Management Task,DELETE,/V3/CM/{runbookId},R12.3,,,typed,typed,yes
+Change Management,Get Change Management Task Information,GET,/V3/CM/{runbookId},R12.3,,,typed,typed,yes
+Data Center Operation,Get Front Server List,GET,/V1/CMDB/fs/list,R12.3,,,typed,typed,yes
+Data Center Operation,Get Front Server Controller List,GET,/V1/CMDB/fsc/list,R12.3,,,typed,typed,yes
+Data Center Operation,Migrate Tenants to New FSC,POST,/V1/CMDB/fsc/migrate-tenants,R12,,,typed,typed,yes
+Data Center Operation,Transfer Tenants from One FSC to Another,POST,/V1/CMDB/fsc/transfer-tenants,R12,,,typed,typed,yes
+Data Center Operation,Switch Data Center Status,POST,/V1/data-center/opr,R12,,,typed,typed,yes
+Data Center Operation,Get Data Center Status,GET,/V1/data-center/status,R12.3,,,typed,typed,yes
+Device Access Control,Get Device Access Policies,GET,/V1/CMDB/DeviceAccessPolicy,V7.1a3,typed,typed,typed,typed,yes
+Device Access Control,Add Device Access Policy,POST,/V1/CMDB/DeviceAccessPolicy,V7.1a3,typed,typed,typed,typed,yes
+Device Access Control,Update Device Access Policy,PUT,/V1/CMDB/DeviceAccessPolicy,V7.1a3,typed,typed,typed,typed,yes
+Device Access Control,Delete Device Access Policy,DELETE,/V1/CMDB/DeviceAccessPolicy/{policyName},V7.1a3,typed,typed,typed,typed,yes
+Device Access Control,Remove Device Access Policies From User,DELETE,/V1/CMDB/UserDeviceAccessPolicy,V7.1a3,typed,typed,typed,typed,yes
+Device Access Control,Get User Device Access Policy,GET,/V1/CMDB/UserDeviceAccessPolicy,V7.1a3,typed,typed,typed,typed,yes
+Device Access Control,Set User Device Access Policy,POST,/V1/CMDB/UserDeviceAccessPolicy,V7.1a3,typed,typed,typed,typed,yes
+Device Access Control,Assign Device Access Policies To User,POST,/V1/CMDB/UserDeviceAccessPolicy/AssignDeviceAccessPolicies,V7.1a3,typed,typed,typed,typed,yes
+Device Access Control,Get Users of One Device Access Policy,GET,/V1/CMDB/UserDeviceAccessPolicy/UsersOfDeviceAccessPolicy,V7.1a3,typed,typed,typed,typed,yes
+Device Group Management,Get Device Group,GET,/V1/CMDB/DeviceGroups,V7.1a1,typed,typed,typed,typed,yes
+Device Group Management,Add Device Group,POST,/V1/CMDB/DeviceGroups,V8.01,typed,typed,typed,typed,
+Device Group Management,Delete Device Group,DELETE,/V1/CMDB/DeviceGroups/{deviceGroupID},V8.01,typed,typed,typed,typed,
+Device Group Management,Delete Devices from Group,DELETE,/V1/CMDB/DeviceGroups/{deviceGroupID}/devices,V8.01,typed,typed,typed,typed,
+Device Group Management,Get Devices of Group,GET,/V1/CMDB/DeviceGroups/{deviceGroupID}/devices,V8.01,typed,typed,typed,typed,
+Device Group Management,Add Devices to Group,POST,/V1/CMDB/DeviceGroups/{deviceGroupID}/devices,V8.01,typed,typed,typed,typed,
+Device Interfaces Management,Get All Interfaces of A Device,GET,/V1/CMDB/Interfaces,V7.1a1,typed,typed,typed,typed,yes
+Device Interfaces Management,Delete Interface Attribute,DELETE,/V1/CMDB/Interfaces/Attributes,V7.1a1,typed,typed,typed,typed,yes
+Device Interfaces Management,Get Interface Attributes,GET,/V1/CMDB/Interfaces/Attributes,V7.1a1,typed,typed,typed,typed,yes
+Device Interfaces Management,Create Interface Attribute,POST,/V1/CMDB/Interfaces/Attributes,V7.1a1,typed,typed,typed,typed,yes
+Device Interfaces Management,Set Interface Attributes,PUT,/V1/CMDB/Interfaces/Attributes,V7.1a1,typed,typed,typed,typed,yes
+Devices Management,Get Device Configuration,GET,/V1/CMDB/DataEngine/DeviceData/Configuration,V7.1a1,typed,typed,typed,typed,yes
+Devices Management,Delete Devices,DELETE,/V1/CMDB/Devices,V7.1a1,typed,typed,typed,typed,
+Devices Management,Get Devices,GET,/V1/CMDB/Devices,V7.1a1,typed,typed,typed,typed,yes
+Devices Management,Get Device Attributes,GET,/V1/CMDB/Devices/Attributes,V7.1a1,typed,typed,typed,typed,yes
+Devices Management,Create Devices Attribute,POST,/V1/CMDB/Devices/Attributes,V7.1a1,typed,typed,typed,typed,yes
+Devices Management,Set Device Attribute,PUT,/V1/CMDB/Devices/Attributes,V7.1a1,typed,typed,typed,typed,
+Devices Management,Delete Devices Attribute,DELETE,/V1/CMDB/Devices/Attributes/{attributeName},V7.1a1,typed,typed,typed,typed,yes
+Devices Management,Get Front Server of A Device,GET,/V1/CMDB/Devices/device/FrontServer,V7.1a1,typed,typed,typed,typed,yes
+Devices Management,Get Device Data,GET,/V1/CMDB/Devices/DeviceRawData,V8.0,typed,typed,typed,typed,yes
+Devices Management,Get Device's Current Baseline Data Table,GET,/V1/CMDB/Devices/DeviceTableData,R12.1,,,typed,typed,yes
+Devices Management,Get Group Devices,GET,/V1/CMDB/Devices/GroupDevices,R10.1,,typed,typed,typed,yes
+Devices Management,Get Group Devices,GET,/V1/CMDB/Devices/GroupDevices/{groupName},V7.1a1,typed,,,,yes
+Devices Management,Get Connected Switch Ports of an End System,GET,/V1/CMDB/Topology/Devices/{ip}/ConnectedSwitchPort,V7.1a1,typed,typed,typed,typed,
+Discovery Task Management,Get All Discovery Tasks,GET,/V1/CMDB/Discovery/Tasks,V7.1a1,typed,typed,typed,typed,
+Discovery Task Management,Create Schedule Discovery,POST,/V1/CMDB/Discovery/Tasks,V8.0,typed,typed,typed,typed,yes
+Discovery Task Management,Edit Schedule Discovery,PUT,/V1/CMDB/Discovery/Tasks,V8.0,typed,typed,typed,typed,
+Discovery Task Management,Run Discovery Task Now,POST,/V1/CMDB/Discovery/Tasks/{taskId}/Run,V7.1a1,typed,typed,typed,typed,yes
+Discovery Task Management,Delete Seed IPs to Discovery Task,DELETE,/V1/CMDB/Discovery/Tasks/{taskId}/Seeds,V7.1a1,typed,typed,typed,typed,yes
+Discovery Task Management,Get All Seed IPs from Discovery Task,GET,/V1/CMDB/Discovery/Tasks/{taskId}/Seeds,V7.1a1,typed,typed,typed,typed,
+Discovery Task Management,Add Seed IPs to Discovery Task,POST,/V1/CMDB/Discovery/Tasks/{taskId}/Seeds,V7.1a1,typed,typed,typed,typed,yes
+Discovery Task Management,Get Discovery Tasks Status,GET,/V1/CMDB/Discovery/Tasks/{taskId}/Status,V7.1a1,typed,typed,typed,typed,yes
+Discovery Task Management,Delete Schedule Discovery,DELETE,/V1/CMDB/Discovery/Tasks/{task},V8.0,typed,typed,typed,typed,
+Discovery Task Management,Get Discovery Task Live Access Log,GET,/V1/CMDB/Discovery/Tasks/{task}/LiveAccessLog,V7.1a1,typed,typed,typed,typed,
+Discovery Task Management,Get Discovery Tasks Result,GET,/V1/CMDB/Discovery/Tasks/{task}/Results,V7.1a1,typed,typed,typed,typed,yes
+Event Console Management,Delete Event Alert,DELETE,/V1/CMDB/EventConsole,V8.0,typed,typed,typed,typed,yes
+Event Console Management,Get Event console,GET,/V1/CMDB/EventConsole,V8.0,typed,typed,typed,typed,yes
+Event Console Management,Acknowledge_close Event Alert,PUT,/V1/CMDB/EventConsole,V8.0,typed,typed,typed,typed,yes
+Event Driven Trigger,Create triggered event,POST,/V1/CMDB/EventDriven/Events,V8.02,typed,typed,typed,typed,yes
+Event Driven Trigger,Get Triggered Event Status,GET,/V1/CMDB/EventDriven/Events/{nbEventId},V8.02,typed,typed,typed,typed,yes
+External Authentication,Delete External Authentication,DELETE,/V1/CMDB/ExternalAuthtication,R12.3,,,typed,typed,yes
+External Authentication,Get External LDAP Authentication,GET,/V1/CMDB/ExternalAuthtication,R12.3,,,typed,typed,yes
+External Authentication,Save External Authentication,POST,/V1/CMDB/ExternalAuthtication/SaveExternalAuth,R12.3,,,typed,typed,yes
+External Authentication,Search Group,POST,/V1/CMDB/ExternalAuthtication/SearchGroup,R12.3,,,typed,typed,yes
+File Download,Get All File List,POST,/V1/CMDB/Files,V7.1a1,typed,typed,typed,typed,yes
+File Download,Download Files,GET,/V1/CMDB/Files/BinaryFiles/download/{fileIdOrFolderId},R11.1b,,typed,typed,typed,yes
+File Download,Get List of File IDs by Folder Path,POST,/V1/CMDB/Files/BinaryFiles/GetAllFilesByFolderPath,R11.1b,,typed,typed,typed,yes
+File Download,Get Folder ID by Folder Path,POST,/V1/CMDB/Files/GetFolderIdByFolderPath,R11.1b,,typed,typed,typed,yes
+GES Assessment Library,Analyze Relevance,POST,/V1/GES/Assessment-Library/Analyze,R13,,,,typed,yes
+GES Assessment Library,List Assessment Library Assets,GET,/V1/GES/Assessment-Library/Assets,R13,,,,typed,yes
+GES Assessment Library,Generate Golden Assets,POST,/V1/GES/Assessment-Library/Generate,R13,,,,typed,yes
+GES Assessment Library,Get Assessment Library Task Status,GET,/V1/GES/Assessment-Library/Tasks/{taskId}/Status,R13,,,,typed,yes
+GES Assessment Library,Uninstall Assessment Library Assets,POST,/V1/GES/Assessment-Library/Uninstall,R13,,,,typed,yes
+Incident Report,Export API Triggered Task Report,POST,/V1/CMDB/Incident/list,R11.1,,typed,typed,typed,yes
+Map Management,Delete Map,DELETE,/V1/CMDB/Maps,V7.1a1,typed,typed,typed,typed,yes
+Map Management,Export Map,GET,/V1/CMDB/Maps,V7.1a1,typed,typed,typed,typed,yes
+Module Management,Get All Modules of A Device,GET,/V1/CMDB/Modules,V7.1a1,typed,typed,typed,typed,yes
+Module Management,Delete Module Attribute,DELETE,/V1/CMDB/Modules/Attributes,V7.1a1,typed,typed,typed,typed,yes
+Module Management,Get Module Attributes,GET,/V1/CMDB/Modules/Attributes,V7.1a1,typed,typed,typed,typed,yes
+Module Management,Create Module Attribute,POST,/V1/CMDB/Modules/Attributes,V7.1a1,typed,typed,typed,typed,
+Module Management,Set Module Attributes,PUT,/V1/CMDB/Modules/Attributes,V7.1a1,typed,typed,typed,typed,yes
+NetBrain Download,List NetBrain Download Libraries,GET,/V1/NBDownload/Libraries,R13,,,,typed,yes
+NetBrain Download,Install NetBrain Download Library,POST,/V1/NBDownload/Libraries/{libraryId}/Install,R13,,,,typed,yes
+NetBrain Download,Get NetBrain Download Library Status,GET,/V1/NBDownload/Libraries/{libraryId}/Status,R13,,,,typed,yes
+NetBrain Download,List NetBrain Download Library Tasks,GET,/V1/NBDownload/Libraries/{libraryId}/Tasks,R13,,,,typed,yes
+NetBrain Download,Uninstall NetBrain Download Library,POST,/V1/NBDownload/Libraries/{libraryId}/Uninstall,R13,,,,typed,yes
+Network Definition,Delete Network Definition,DELETE,/V1/network-definition,R12.3,,,typed,typed,yes
+Network Definition,Get Network Definition,GET,/V1/network-definition,R12.3,,,typed,typed,yes
+Network Definition,Create Network Definition,POST,/V1/network-definition,R12.3,,,typed,typed,yes
+Network Definition,Update Network Definition,PUT,/V1/network-definition,R12.3,,,typed,typed,yes
+Network Setting,Delete Network Settings,DELETE,/V1/CMDB/NetworkSettings,V7.1a1,typed,typed,typed,typed,yes
+Network Setting,Add Network Settings,POST,/V1/CMDB/NetworkSettings,V7.1a1,typed,typed,typed,typed,yes
+Network Setting,Update Network Settings,PUT,/V1/CMDB/NetworkSettings,V7.1a1,typed,typed,typed,typed,
+Network Setting,Get All Network Settings,GET,/V1/CMDB/NetworkSettings/All,R12.3,,,typed,typed,yes
+Network Setting,Get Devices of a Network Setting,GET,/V1/CMDB/NetworkSettings/Devices,R11.1,,typed,typed,typed,yes
+Network Setting,Get Check Device Count in Network Setting,GET,/V1/CMDB/NetworkSettings/TelnetInfo/CheckDeviceCount,R11.1a,,typed,typed,typed,yes
+Network Setting,Enable Accounts in Network Setting,PUT,/V1/CMDB/NetworkSettings/TelnetInfo/EnableAccount,R11.1a,,,,,
+Network Setting,Update Device Count in Network Setting,GET,/V1/CMDB/NetworkSettings/TelnetInfo/RefreshDeviceCount,R11.1a,,typed,typed,typed,yes
+Network Setting,Get Network Settings,GET,/V1/CMDB/NetworkSettings/{type},R11.1,,typed,typed,typed,yes
+Network Setting,Update CLI Login Credential,PUT,/V3/CMDB/NetworkSettings/CLILoginCredential,R12,,,typed,typed,yes
+Path Browser,Get Saved Paths,GET,/V1/CMDB/PathBrowser/Paths,R10.1,,typed,typed,typed,yes
+Path Management,Calculate Path,POST,/V1/CMDB/Path/Calculation,V7.1a1,typed,typed,typed,typed,yes
+Path Management,Stop A Path,POST,/V1/CMDB/Path/Calculation/Stop,V7.1a1,typed,typed,typed,typed,yes
+Path Management,Get Path Calculation Overview,GET,/V1/CMDB/Path/Calculation/{taskID}/OverView,V8.0,typed,typed,typed,typed,yes
+Path Management,Get Path Calculation Result,GET,/V1/CMDB/Path/Calculation/{taskID}/Result,V7.1a1,typed,typed,typed,typed,yes
+Path Management,Get Path Calculation Status,GET,/V1/CMDB/Path/Calculation/{taskID}/Status,R10,,typed,typed,typed,yes
+Path Management,Path Calculation,GET,/V1/CMDB/Path/Gateways,V7.1a1,typed,typed,typed,typed,yes
+Plugin,Get Plugin,GET,/V1/CMDB/Plugin,R13,,,,typed,yes
+Plugin,Add or Update Plugin,POST,/V1/CMDB/Plugin,R13,,,,typed,yes
+Plugin,Get Plugin Task Log,GET,/V1/CMDB/Plugin/Log/{executionId},R13,,,,typed,yes
+Plugin,Run Debug Plugin,POST,/V1/CMDB/Plugin/Run,R13,,,,typed,yes
+Plugin,Get Plugin Task Status,GET,/V1/CMDB/Plugin/Status/{executionId},R13,,,,typed,yes
+Plugin,Get Schedule Plugin Task,GET,/V1/CMDB/SchedulePlugin,R13,,,,typed,yes
+Plugin,Add or Update Schedule Plugin Task,POST,/V1/CMDB/SchedulePlugin,R13,,,,typed,yes
+Search Management,Get Search Results,GET,/V3/CMDB/Search,R12,,,typed,typed,yes
+Shared Device Setting Management,Get shared device settings,GET,/V1/CMDB/SharedDeviceSettings,V8.03,typed,typed,typed,typed,yes
+Shared Device Setting Management,Get device API server settings,GET,/V1/CMDB/SharedDeviceSettings/APIServerSetting,V8.03,typed,typed,typed,typed,
+Shared Device Setting Management,Update device API server settings,PUT,/V1/CMDB/SharedDeviceSettings/APIServerSetting,V8.03,typed,typed,typed,typed,yes
+Shared Device Setting Management,Update device basic settings,PUT,/V1/CMDB/SharedDeviceSettings/BasicSetting,V8.03,typed,typed,typed,typed,yes
+Shared Device Setting Management,Get Device CLI Server Settings,GET,/V1/CMDB/SharedDeviceSettings/CLISetting,V8.03,typed,typed,typed,typed,yes
+Shared Device Setting Management,Update device CLI settings,PUT,/V1/CMDB/SharedDeviceSettings/CLISetting,V8.03,typed,typed,typed,typed,yes
+Shared Device Setting Management,Get device SNMP settings,GET,/V1/CMDB/SharedDeviceSettings/SNMPSetting,V8.03,typed,typed,typed,typed,yes
+Shared Device Setting Management,Update device SNMP settings,PUT,/V1/CMDB/SharedDeviceSettings/SNMPSetting,V8.03,typed,typed,typed,typed,yes
+Site Management,Delete A Site,DELETE,/V1/CMDB/Sites,V7.1a1,typed,typed,typed,typed,yes
+Site Management,Create Site,POST,/V1/CMDB/Sites,V7.1a1,typed,typed,typed,typed,yes
+Site Management,Get Child Site,GET,/V1/CMDB/Sites/ChildSites,V7.1a1,typed,typed,typed,typed,yes
+Site Management,Delete Site Devices,DELETE,/V1/CMDB/Sites/Devices,V7.1a1,typed,typed,typed,typed,yes
+Site Management,Get Site Devices,GET,/V1/CMDB/Sites/Devices,V7.1a1,typed,typed,typed,typed,yes
+Site Management,Add Site Devices,POST,/V1/CMDB/Sites/Devices,V7.1a1,typed,typed,typed,typed,yes
+Site Management,Replace Site Devices,PUT,/V1/CMDB/Sites/Devices,V7.1a1,typed,typed,typed,typed,yes
+Site Management,Create A Leaf Site,POST,/V1/CMDB/Sites/Leaf,V7.1a1,typed,typed,typed,typed,yes
+Site Management,Create Dynamic Search,PUT,/V1/CMDB/Sites/Leaf/DynamicSearch,R11.1a,,typed,typed,typed,yes
+Site Management,Create A Parent Site,POST,/V1/CMDB/Sites/Parent,V7.1a1,typed,typed,typed,typed,yes
+Site Management,Get Site Info,GET,/V1/CMDB/Sites/SiteInfo,V7.1a1,typed,typed,typed,typed,yes
+Site Management,Update Site Properties,PUT,/V1/CMDB/Sites/SiteInfo,R11.1a,,typed,typed,typed,yes
+Site Management,Remove Site Transaction,DELETE,/V1/CMDB/Sites/Transactions,V7.1a1,typed,typed,typed,typed,yes
+Site Management,Create A Site Transaction,POST,/V1/CMDB/Sites/Transactions,V7.1a1,typed,typed,typed,typed,yes
+Site Management,Commit Site Transaction,PUT,/V1/CMDB/Sites/Transactions,V7.1a1,typed,typed,typed,typed,yes
+Site Management,Site Transaction Heartbeat,POST,/V1/CMDB/Sites/Transactions/Heartbeat,V7.1a1,typed,typed,typed,typed,yes
+TAF (Triggered Automation Framework),Verify User Permission,POST,/V1/CMDB/Users/checkPermission,R10.1,,typed,typed,typed,yes
+TAF (Triggered Automation Framework),Get Temporary Incident Portal Access Token,POST,/V1/portal-auth-ticket,R10.1,,typed,typed,typed,yes
+TAF (Triggered Automation Framework),Auto Trigger,POST,/V1/TAF/Auto,R10.1,,typed,typed,typed,yes
+TAF (Triggered Automation Framework),Create IT System Data Model,POST,/V1/TAF/AutoMapping,R10.1,,typed,typed,typed,yes
+TAF (Triggered Automation Framework),Manually Trigger,POST,/V1/TAF/Manually,R10.1,,typed,typed,typed,yes
+TAF (Triggered Automation Framework),Get Trigger Diagnosis Definition,POST,/V1/TAF/ManuallyDiagnosis,R10.1,,typed,typed,typed,yes
+TAF (Triggered Automation Framework),Get Trigger Result,POST,/V1/TAF/Result,R10.1,,typed,typed,typed,yes
+TAF (Triggered Automation Framework),Get Trigger Result V2,POST,/V1/TAF/ResultV2,R11.1b,,typed,typed,typed,yes
+TAF (Triggered Automation Framework),Run Diagnosis,POST,/V1/TAF/Run,R10.1,,typed,typed,typed,yes
+TAF (Triggered Automation Framework),Update Incident Message,POST,/V1/TAF/Updated,R10.1,,typed,typed,typed,yes
+TAF Lite (Triggered Automation Framework Lite),Get the Latest Execution Results from NI,POST,/V3/CMDB/NI/result,R12,,,typed,typed,yes
+TAF Lite (Triggered Automation Framework Lite),Download,GET,/V3/download,R12,,,typed,typed,yes
+TAF Lite (Triggered Automation Framework Lite),Get ADT data,POST,/V3/TAF/Lite/adt/data,R12,,,typed,typed,yes
+TAF Lite (Triggered Automation Framework Lite),Get Running Status of Trigger Task and Running ResultID of NI,POST,/V3/TAF/Lite/result,R12,,,typed,typed,yes
+TAF Lite (Triggered Automation Framework Lite),Get NI running results of Trigger Task,POST,/V3/TAF/Lite/result/datas,R12,,,typed,typed,yes
+TAF Lite (Triggered Automation Framework Lite),Trigger Run Task,POST,/V3/TAF/Lite/run,R12,,,typed,typed,yes
+Tenants and Domains Management,Get All Accessible Domains,GET,/V1/CMDB/Domains,V7.1a1,typed,typed,typed,typed,yes
+Tenants and Domains Management,Add Domain,POST,/V1/CMDB/Domains,V7.1a1,typed,,,,yes
+Tenants and Domains Management,Update Domain,PUT,/V1/CMDB/Domains,V7.1a1,typed,,,,yes
+Tenants and Domains Management,Get Domain License Usage Summary,GET,/V1/CMDB/Domains/LicenseUsageSummary,R12,,,typed,typed,yes
+Tenants and Domains Management,Assign Users to Domain,POST,/V1/CMDB/Domains/Users,V7.1a1,typed,typed,typed,typed,yes
+Tenants and Domains Management,Delete Users from Domain,PUT,/V1/CMDB/Domains/Users,V7.1a1,typed,typed,typed,typed,yes
+Tenants and Domains Management,Delete Domain,DELETE,/V1/CMDB/Domains/{domainId},V7.1a1,typed,typed,typed,typed,yes
+Tenants and Domains Management,Get All Accessible Tenants,GET,/V1/CMDB/Tenants,V7.1a1,typed,typed,typed,typed,yes
+Tenants and Domains Management,Add Tenant,POST,/V1/CMDB/Tenants,V7.1a1,typed,,,,yes
+Tenants and Domains Management,Update Tenant,PUT,/V1/CMDB/Tenants,V7.1a1,typed,,,,yes
+Tenants and Domains Management,Share Tenant Automation Resources,POST,/V1/CMDB/Tenants/AutomationResources,R10.1,,typed,typed,typed,yes
+Tenants and Domains Management,Assign Users to Tenant,POST,/V1/CMDB/Tenants/Users,V7.1a1,typed,typed,typed,typed,yes
+Tenants and Domains Management,Delete Tenant,DELETE,/V1/CMDB/Tenants/{tenantId},V7.1a1,typed,typed,typed,typed,yes
+Tenants and Domains Management,License Node Information,GET,/V1/System/nodeinfo,V8.02,typed,,,,yes
+Tenants and Domains Management,Add Domain,POST,/V2/CMDB/Domains,R10,,,,,yes
+Tenants and Domains Management,Add Tenant,POST,/V2/CMDB/Tenants,R10,,,,,yes
+Tenants and Domains Management,License Node Information,GET,/V2/System/nodeinfo,R10,,,,,yes
+Tenants and Domains Management,Add Domain,POST,/V3/CMDB/Domains,R10.1,,typed,typed,typed,yes
+Tenants and Domains Management,Update Domain,PUT,/V3/CMDB/Domains,R10.1,,typed,typed,typed,yes
+Tenants and Domains Management,Get Domain License Template,GET,/V3/CMDB/Domains/LicenseTemplate/{tenantId},R10.1,,typed,typed,typed,yes
+Tenants and Domains Management,Add Tenant,POST,/V3/CMDB/Tenants,R10.1,,typed,typed,typed,yes
+Tenants and Domains Management,Update Tenant,PUT,/V3/CMDB/Tenants,R10.1,,typed,typed,typed,yes
+Tenants and Domains Management,Get Tenant License Template,GET,/V3/CMDB/Tenants/LicenseTemplate,R10.1,,typed,typed,typed,yes
+Tenants and Domains Management,License Node Information,GET,/V3/System/nodeinfo,R10.1,,typed,typed,typed,yes
+Topology Management,Get Device Neighbors by Topology Type,GET,/V1/CMDB/Topology/Devices/Neighbors,V7.1a1,untyped,untyped,typed,typed,yes
+Topology Management,Get One IP Table,GET,/V1/CMDB/Topology/OneIPTable,V7.1a1,untyped,untyped,typed,typed,yes
+Topology Management,Build L2 Topology,POST,/V1/CMDB/Topology/Tasks/L2,V7.1a1,typed,typed,typed,typed,yes
+Topology Management,Build L3 Topology,POST,/V1/CMDB/Topology/Tasks/L3,V7.1a1,typed,typed,typed,typed,yes
+Topology Management,Get Topology Build Task Status,GET,/V1/CMDB/Topology/Tasks/{taskId}/Status,V7.1a1,typed,typed,typed,typed,yes
+Trigger Diagnosis API,Trigger Diagnosis,POST,/V1/Triggers/Run,V7.1a1,typed,typed,typed,typed,yes
+Tune Devices Access API Design,Get Tune Devices Access Task Result,GET,/V1/CMDB/TuneDevices,V7.1a1,typed,typed,typed,typed,yes
+Tune Devices Access API Design,Create Tune Devices Access Task ID,POST,/V1/CMDB/TuneDevices,V7.1a1,typed,typed,typed,typed,yes
+User Management,Get Users,GET,/V1/CMDB/Users,V7.1a1,typed,typed,typed,typed,yes
+User Management,Add User,POST,/V1/CMDB/Users,V7.1a1,typed,typed,typed,typed,yes
+User Management,Update User,PUT,/V1/CMDB/Users,V7.1a1,typed,typed,typed,typed,yes
+User Management,Get Detail Usage Report of Users,GET,/V1/CMDB/Users/DetailUsageReport,V7.1a1,typed,typed,typed,typed,yes
+User Management,Sync AD & LADP Users,POST,/V1/CMDB/Users/SyncExternalUsers,R11.1a,,typed,typed,typed,yes
+User Management,Get Usage Report of Users,GET,/V1/CMDB/Users/UsageReport,V7.1a1,typed,typed,typed,typed,yes
+User Management,Delete User,DELETE,/V1/CMDB/Users/{userName},V7.1a1,,,,,yes
+User Management,Delete User,DELETE,/V1/CMDB/Users/{userName}/{authenticationserver},V7.1a3,typed,typed,typed,typed,yes
+User Roles Management,Get Role Information,GET,/V1/CMDB/Roles,V7.1a1,typed,typed,typed,typed,yes
+User Roles Management,Add Role,POST,/V1/CMDB/Roles,V7.1a1,typed,typed,typed,typed,yes
+User Roles Management,Update Role,PUT,/V1/CMDB/Roles,V7.1a1,typed,typed,typed,typed,yes
+User Roles Management,Delete Role,DELETE,/V1/CMDB/Roles/{roleName},V7.1a1,typed,typed,typed,typed,yes

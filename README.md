@@ -2,6 +2,11 @@
 License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0 -->
 # Community NetBrain
 
+[![CI](https://github.com/schroeder247/community-netbrain/actions/workflows/ci.yml/badge.svg)](https://github.com/schroeder247/community-netbrain/actions/workflows/ci.yml)
+[![Docs](https://github.com/schroeder247/community-netbrain/actions/workflows/docs.yml/badge.svg)](https://github.com/schroeder247/community-netbrain/actions/workflows/docs.yml)
+[![License: MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-blue.svg)](LICENSE)
+[![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)](#getting-started)
+
 A C# SDK and a PowerShell module for the NetBrain REST API, with one service per NetBrain release family (8.x, R11,
 R12, R13) built on a shared core.
 
@@ -37,7 +42,11 @@ This project is not affiliated with, endorsed by or sponsored by NetBrain Techno
 NetBrain Technologies, Inc.
 
 > [!WARNING]
-> Provided "as is", without warranty of any kind: use at your own risk. Status: alpha (0.1.0-alpha.1).
+> **No warranty. Use at your own risk.** This software is provided "AS IS". The author **cannot be held liable** for any
+> operational impact, data loss or system damage that may result from its use, including changed or deleted devices,
+> sites, maps, discovery settings or credentials, locked-out accounts, or leaked credentials. **Test in a
+> non-production environment first.** Status: alpha (0.1.0-alpha.1). See the
+> [Disclaimer of Warranty](docs/LEGAL.md#disclaimer-of-warranty) and the full [LICENSE](LICENSE).
 
 ## Getting started
 
@@ -154,3 +163,6 @@ Coming from the earlier `NetBrain.Api` module: [docs/MIGRATING.md](docs/MIGRATIN
 
 [MPL-2.0](LICENSE). NetBrain's documentation is not part of this repository: it carries no licence, so the tooling
 fetches it at pinned commits and keeps only facts (methods, paths, field names). See [docs/LEGAL.md](docs/LEGAL.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report
+security issues privately, as [SECURITY.md](SECURITY.md) describes.

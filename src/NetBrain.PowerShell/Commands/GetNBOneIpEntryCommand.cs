@@ -1,13 +1,12 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Management.Automation;
-using Community.NetBrain.Services;
 using Community.NetBrain.Topology;
 
 namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
-/// <para type="synopsis">Gets One-IP table rows: where addresses live and how they connect (R12 and later).</para>
+/// <para type="synopsis">Gets One-IP table rows: where addresses live and how they connect.</para>
 /// <para type="description">Rows stream as NetBrain pages them; every value given is matched by NetBrain.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBOneIpEntry")]
@@ -38,8 +37,7 @@ public sealed class GetNBOneIpEntryCommand : NetBrainServerCmdlet
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
-        if (Require<NetBrainR12Service>("Get-NBOneIpEntry") is not { } r12) return;
         NetBrainOneIpQuery query = new() { Ip = Ip, Mac = Mac, LanSegment = LanSegment, SwitchName = SwitchName, Dns = Dns };
-        _ = TryStream(ct => r12.Topology.EnumerateOneIpTableAsync(query, ct), Ip ?? Mac);
+        _ = TryStream(ct => Service.Topology.EnumerateOneIpTableAsync(query, ct), Ip ?? Mac);
     }
 }

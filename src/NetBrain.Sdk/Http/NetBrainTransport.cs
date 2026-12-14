@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Globalization;
 #if !NET11_0_OR_GREATER
@@ -8,6 +9,7 @@ using System.Net.Http.Json;
 #endif
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
+using Community.NetBrain.Catalog;
 using Community.NetBrain.Http.Wire;
 using Community.NetBrain.Tenants;
 using Microsoft.Extensions.Logging;
@@ -38,6 +40,8 @@ internal sealed class NetBrainTransport
     private string? _domainId;
     private string? _domainName;
 
+    private readonly bool _checkRelease;
+    private readonly ConcurrentDictionary<(string Method, string Template), int?> _firstDocumented = new();
     private Session? _current;
     private Task<Session>? _pending;
 
@@ -57,6 +61,36 @@ internal sealed class NetBrainTransport
         _tenantName = options.TenantName;
         _domainId = options.DomainId;
         _domainName = options.DomainName;
+        _checkRelease = options.CheckRelease;
+    }
+
+    /// <summary>
+    /// Gets or sets the version the server reported, which calls are checked against; <see langword="null"/> when the
+    /// family was pinned or the server does not say.
+    /// </summary>
+    public NetBrainProductVersion? ServerVersion { get; set; }
+
+    /// <summary>
+    /// Refuses <paramref name="request"/> when the server's release is older than every release that documents its
+    /// endpoint. A call the catalog does not know, or a server whose release is unknown, is let through.
+    /// </summary>
+    private void CheckRelease(NetBrainRequest request)
+    {
+        if (!_checkRelease || ServerVersion is not { } version) return;
+        int? server = NetBrainProductVersion.ReleaseKey(version.ProductVersion) ?? NetBrainProductVersion.ReleaseKey(version.SoftwareVersion);
+        if (server is null) return;
+        int? first = _firstDocumented.GetOrAdd((request.Method.Method, request.Template), static key =>
+        {
+            NetBrainEndpoint? endpoint = NetBrainEndpointCatalog.Default.Find(new HttpMethod(key.Method), key.Template);
+            return endpoint is null ? null : endpoint.DocVersions.Select(NetBrainProductVersion.ReleaseKey).Min();
+        });
+        if (first is null || first <= server) return;
+        NetBrainEndpoint documented = NetBrainEndpointCatalog.Default.Find(request.Method, request.Template)!;
+        string since = documented.DocVersions.First(v => NetBrainProductVersion.ReleaseKey(v) == first);
+        NetBrainLog.ReleaseRefused(_logger, request.Method.Method, request.Template, since, version.ProductVersion);
+        throw NetBrainApiException.NotSupported(request.Method.Method, request.Template,
+            "NetBrain documents " + request.Method.Method + " " + documented.Path + " ('" + documented.Name + "') from " + since + "; " + _server
+            + " runs " + version.ProductVersion + " (" + (version.Release ?? "an older release") + "). Nothing was sent. If the server serves it anyway, build the client with WithReleaseCheck(false).");
     }
 
     /// <summary>Gets the server, scheme and authority only, as logs name it.</summary>
@@ -187,6 +221,7 @@ internal sealed class NetBrainTransport
 
     private async Task<T> SendAuthenticatedAsync<T>(NetBrainRequest request, Func<NetBrainRequest, string, CancellationToken, Task<T>> send, CancellationToken cancellationToken)
     {
+        CheckRelease(request);
         Session session = await GetSessionAsync(cancellationToken).ConfigureAwait(false);
         try
         {

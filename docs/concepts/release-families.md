@@ -54,5 +54,8 @@ Get-NBProductVersion
 - Lesson: [1. Connect and look around](../learn/powershell/01-connect.md)
 - Advanced: [Scripts for several releases](../advanced/powershell/several-releases.md)
 
+Within a family, a later release can add calls (R12.1 added Automation Data Tables). Each call is also checked against
+the exact release your server reports: see [The endpoint catalog](endpoint-catalog.md).
+
 The reasoning is in [ADR 0002](../adr/0002-version-services.md); which family documents which endpoint is in
-[endpoints by release](../api-versions.md).
+[endpoints by release](../api-versions.md), and which the SDK covers in [SDK coverage by release](../sdk-coverage.md).

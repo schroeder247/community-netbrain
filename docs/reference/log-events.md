@@ -10,7 +10,7 @@ In C#, the events go to the `ILoggerFactory` given to `UseLogging` (or the conta
 under the category `Community.NetBrain`. In PowerShell, Information events are written to the verbose stream
 (`-Verbose`), Debug events to the debug stream (`-Debug`), and Warning events and above as warnings.
 
-40 events.
+41 events.
 
 | Id | Level | PowerShell stream | Message |
 |---|---|---|---|
@@ -27,6 +27,7 @@ under the category `Community.NetBrain`. In PowerShell, Information events are w
 | 1010 | Debug | Debug | Discovery task {Task} is {Status} |
 | 1011 | Debug | Debug | {Method} {Path} is not in the endpoint catalog; sent without a version check |
 | 1012 | Information | Verbose | {Server} does not serve Get Product Version, which NetBrain documents from 8.02 on: taking it for 7.1 to 8.01, the {ServiceVersion} service (WithServiceVersion pins another) |
+| 1013 | Warning | Warning | {Method} {Path} is documented from {Since}, not on the server's {ProductVersion}: refused before sending |
 | 1100 | Debug | Debug | Began a site transaction on {Server}; heartbeat every {HeartbeatInterval} |
 | 1101 | Warning | Warning | A site transaction heartbeat to {Server} failed: {Reason} |
 | 1102 | Information | Verbose | Committed the site transaction on {Server} (site rebuild: {RebuildSite}) |

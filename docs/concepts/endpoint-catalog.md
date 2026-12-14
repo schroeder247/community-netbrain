@@ -6,11 +6,13 @@ The project reads NetBrain's REST documentation of every release, pinned by comm
 and the families that document it. The catalog ships inside the SDK, so it is the same data offline as on the
 [endpoints by release](../api-versions.md) page.
 
-It does two jobs:
+It does two jobs, and [SDK coverage by release](../sdk-coverage.md) shows which documented calls the SDK and module
+cover:
 
-- **It checks calls.** `SendAsync` in C# and `Invoke-NBApi` in PowerShell check a call against the catalog for the
-  server's family before sending it, so a call your release does not document is refused here, with a clear message,
-  rather than by an obscure error from the server.
+- **It checks calls.** Every call, typed or sent with `SendAsync` in C# and `Invoke-NBApi` in PowerShell, is checked
+  against the exact release your server reports before it is sent, so a call that release does not document is
+  refused here (kind `NotSupported`, naming the release that added it) rather than by an obscure error from the
+  server. In C#, `WithReleaseCheck(false)` turns the check off for a server running ahead of its documentation.
 - **It answers questions.** Which release first documents a call; what one release adds over another.
 
 ## In C#

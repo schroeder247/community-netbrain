@@ -63,8 +63,17 @@ public sealed class NetBrainApiException : Exception
     /// <summary>Gets the endpoint template of the refused request.</summary>
     public string? Path { get; }
 
+    private readonly NetBrainApiErrorKind? _kind;
+
     /// <summary>Gets the refusal's class.</summary>
-    public NetBrainApiErrorKind Kind => Classify(StatusCode, HttpStatus);
+    public NetBrainApiErrorKind Kind => _kind ?? Classify(StatusCode, HttpStatus);
+
+    private NetBrainApiException(string message, NetBrainApiErrorKind kind, string method, string path)
+        : this(message, 0, null, 0, method, path) => _kind = kind;
+
+    /// <summary>Creates the exception for a call refused here, before it was sent, because the server's release lacks it.</summary>
+    internal static NetBrainApiException NotSupported(string method, string path, string message) =>
+        new(message, NetBrainApiErrorKind.NotSupported, method, path);
 
     /// <summary>Creates the exception for a refusal.</summary>
     internal static NetBrainApiException Refused(int statusCode, string? statusDescription, int httpStatus, string method, string path)

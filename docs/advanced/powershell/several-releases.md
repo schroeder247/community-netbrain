@@ -12,8 +12,8 @@ A connection knows its server's family:
 ```powershell
 $family = (Get-NBConnection -Current).ServiceVersion
 switch ($family) {
-    'V8'    { Write-Warning 'The 8.x family has no neighbor call: skipping the topology report.' }
-    default { Get-NBNeighbor core1, core2 | Export-Csv ./neighbors.csv -NoTypeInformation }
+    { $_ -in 'V8', 'R11' } { Write-Warning 'This family has no Automation Data Tables: skipping the export.' }
+    default { Get-NBAdtTable -Path 'Network/Inventory' | Export-Clixml ./inventory-table.xml }
 }
 ```
 
@@ -21,14 +21,20 @@ switch ($family) {
 
 ## Or let the command decide
 
-Without a branch, a command the release lacks stops with a `NetBrainVersion` error. In a script that should skip
-such a step rather than stop, catch it:
+Without a branch, a command fails in one of two ways on a release that lacks it: a `NetBrainVersion` error when the
+whole family lacks it (Automation Data Tables on R11), or a `NetBrainRefused.NotSupported` error when the family has
+it but your exact release does not yet (the same tables on R12.0). Both name the release you need, and neither sends
+the call. In a script that should skip such a step rather than stop, catch both:
 
 ```powershell
 try {
-    Get-NBNeighbor core1 -ErrorAction Stop
+    Get-NBAdtTable -Path 'Network/Inventory' -ErrorAction Stop
 }
 catch [Community.NetBrain.NetBrainVersionException] {
+    Write-Warning $_.Exception.Message
+}
+catch [Community.NetBrain.NetBrainApiException] {
+    if ($_.Exception.Kind -ne 'NotSupported') { throw }
     Write-Warning $_.Exception.Message
 }
 ```
@@ -53,4 +59,5 @@ Invoke-NBApi /V1/CMDB/Sites/ChildSites -Query @{ sitePath = 'My Network' }
 Get-NBApiEndpoint -Path /V1/CMDB/Sites/ChildSites | Invoke-NBApi -Query @{ sitePath = 'My Network' }
 ```
 
-The [endpoints by release](../../api-versions.md) page lists every endpoint and the releases that document it.
+The [endpoints by release](../../api-versions.md) page lists every endpoint and the releases that document it, and
+[SDK coverage by release](../../sdk-coverage.md) which of them have a command.

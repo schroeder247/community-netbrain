@@ -406,6 +406,29 @@ public sealed class TenantTests
     }
 
     [Fact]
+    public async Task Tenants_and_their_domains_are_found_by_name_in_any_case()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Tenants", _ => FakeNetBrain.Ok("\"tenants\":[{\"tenantId\":\"t-1\",\"tenantName\":\"Initial Tenant\"},{\"tenantId\":\"t-9\",\"tenantName\":\"Lab\"}]"));
+        fake.On("GET", "/V1/CMDB/Domains", _ => FakeNetBrain.Ok("\"domains\":[{\"domainId\":\"d-1\",\"domainName\":\"Production\"}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainTenantsClient tenants = (await client.GetServiceAsync(Ct)).Tenants;
+
+        NetBrainTenant lab = await tenants.GetByNameAsync("LAB", Ct);
+        NetBrainDomain production = await tenants[lab.Id].GetDomainByNameAsync("production", Ct);
+
+        Assert.Equal("t-9", lab.Id);
+        Assert.Equal("d-1", production.Id);
+        Assert.Null(await tenants.FindByNameAsync("t-9", Ct));
+        Assert.Null(await tenants.FindDomainByNameAsync("t-9", "Staging", Ct));
+        NetBrainNotFoundException missing = await Assert.ThrowsAsync<NetBrainNotFoundException>(() => tenants.GetByNameAsync("Edge", Ct));
+        Assert.Contains("'Edge'", missing.Message, StringComparison.Ordinal);
+        await Assert.ThrowsAsync<NetBrainNotFoundException>(() => tenants.GetDomainByNameAsync("t-9", "Staging", Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => tenants.FindByNameAsync(" ", Ct));
+        Assert.All(fake.Calls("GET", "/V1/CMDB/Domains"), c => Assert.Equal(["t-9"], c.QueryValues("tenantId")));
+    }
+
+    [Fact]
     public async Task The_8_x_family_s_tenant_handle_sends_the_8_x_bodies()
     {
         using FakeNetBrain fake = new();

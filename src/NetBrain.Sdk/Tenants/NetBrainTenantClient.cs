@@ -53,6 +53,21 @@ public class NetBrainTenantClient
     public virtual Task<IReadOnlyList<NetBrainDomain>> GetDomainsAsync(CancellationToken cancellationToken = default) =>
         Tenants.GetDomainsAsync(TenantId, cancellationToken);
 
+    /// <summary>Answers this tenant's domain named <paramref name="name"/>.</summary>
+    /// <param name="name">The domain's name, in any case.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The domain.</returns>
+    /// <exception cref="NetBrainNotFoundException">The tenant has no domain of that name.</exception>
+    public virtual Task<NetBrainDomain> GetDomainByNameAsync(string name, CancellationToken cancellationToken = default) =>
+        Tenants.GetDomainByNameAsync(TenantId, name, cancellationToken);
+
+    /// <summary>Answers this tenant's domain named <paramref name="name"/>, or <see langword="null"/> when there is none.</summary>
+    /// <param name="name">The domain's name, in any case.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The domain, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainDomain?> FindDomainByNameAsync(string name, CancellationToken cancellationToken = default) =>
+        Tenants.FindDomainByNameAsync(TenantId, name, cancellationToken);
+
     /// <summary>Changes the tenant, as <see cref="NetBrainTenantsClient.UpdateAsync"/> does: NetBrain sets what it is sent.</summary>
     /// <param name="tenant">The tenant as it is to be.</param>
     /// <param name="cancellationToken">Cancels the call.</param>

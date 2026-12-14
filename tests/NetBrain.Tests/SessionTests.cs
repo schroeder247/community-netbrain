@@ -46,6 +46,27 @@ public sealed class SessionTests
     }
 
     [Fact]
+    public async Task A_working_domain_set_later_by_name_is_looked_up_and_by_id_is_not()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Tenants", _ => FakeNetBrain.Ok("\"tenants\":[{\"tenantId\":\"t1\",\"tenantName\":\"Initial Tenant\"}]"));
+        fake.On("GET", "/V1/CMDB/Domains", _ => FakeNetBrain.Ok("\"domains\":[{\"domainId\":\"d1\",\"domainName\":\"Production\",\"tenantId\":\"t1\"}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+
+        await client.SetWorkingDomainAsync("initial tenant", "production", Ct);
+        int lookups = fake.Calls("GET", "/V1/CMDB/Tenants").Count + fake.Calls("GET", "/V1/CMDB/Domains").Count;
+        await client.SetWorkingDomainIdAsync("t2", "d2", Ct);
+
+        string[] bodies = [.. fake.Calls("PUT", "/V1/Session/CurrentDomain").Select(c => c.Body)];
+        Assert.Equal(2, lookups);
+        Assert.Equal(lookups, fake.Calls("GET", "/V1/CMDB/Tenants").Count + fake.Calls("GET", "/V1/CMDB/Domains").Count);
+        Assert.Equal("{\"tenantId\":\"t1\",\"domainId\":\"d1\"}", bodies[^2]);
+        Assert.Equal("{\"tenantId\":\"t2\",\"domainId\":\"d2\"}", bodies[^1]);
+        await Assert.ThrowsAsync<NetBrainNotFoundException>(() => client.SetWorkingDomainAsync("Edge", null, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => client.SetWorkingDomainAsync("Initial Tenant", " ", Ct));
+    }
+
+    [Fact]
     public async Task An_ended_session_is_signed_in_again_once_and_the_call_is_sent_again()
     {
         using FakeNetBrain fake = new();

@@ -69,6 +69,54 @@ public class NetBrainTenantsClient
         return tenants.FirstOrDefault(t => string.Equals(t.Id, tenantId, StringComparison.OrdinalIgnoreCase));
     }
 
+    /// <summary>Answers the tenant named <paramref name="name"/>, from the tenants the user can reach.</summary>
+    /// <param name="name">The tenant's name, in any case.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The tenant.</returns>
+    /// <exception cref="NetBrainNotFoundException">The user can reach no tenant of that name.</exception>
+    public virtual async Task<NetBrainTenant> GetByNameAsync(string name, CancellationToken cancellationToken = default) =>
+        await FindByNameAsync(name, cancellationToken).ConfigureAwait(false)
+        ?? throw new NetBrainNotFoundException("NetBrain lists no tenant named '" + name + "' that this user can reach.");
+
+    /// <summary>
+    /// Answers the tenant named <paramref name="name"/>, from the tenants the user can reach, or <see langword="null"/>
+    /// when there is none.
+    /// </summary>
+    /// <param name="name">The tenant's name, in any case.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The tenant, or <see langword="null"/>.</returns>
+    public virtual async Task<NetBrainTenant?> FindByNameAsync(string name, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        IReadOnlyList<NetBrainTenant> tenants = await GetAllAsync(cancellationToken).ConfigureAwait(false);
+        return tenants.FirstOrDefault(t => string.Equals(t.Name, name, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>Answers the domain named <paramref name="name"/> in a tenant the user can reach.</summary>
+    /// <param name="tenantId">The tenant's id.</param>
+    /// <param name="name">The domain's name, in any case.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The domain.</returns>
+    /// <exception cref="NetBrainNotFoundException">The tenant has no domain of that name.</exception>
+    public virtual async Task<NetBrainDomain> GetDomainByNameAsync(string tenantId, string name, CancellationToken cancellationToken = default) =>
+        await FindDomainByNameAsync(tenantId, name, cancellationToken).ConfigureAwait(false)
+        ?? throw new NetBrainNotFoundException("NetBrain lists no domain named '" + name + "' in tenant '" + tenantId + "'.");
+
+    /// <summary>
+    /// Answers the domain named <paramref name="name"/> in a tenant the user can reach, or <see langword="null"/> when
+    /// there is none.
+    /// </summary>
+    /// <param name="tenantId">The tenant's id.</param>
+    /// <param name="name">The domain's name, in any case.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The domain, or <see langword="null"/>.</returns>
+    public virtual async Task<NetBrainDomain?> FindDomainByNameAsync(string tenantId, string name, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        IReadOnlyList<NetBrainDomain> domains = await GetDomainsAsync(tenantId, cancellationToken).ConfigureAwait(false);
+        return domains.FirstOrDefault(d => string.Equals(d.Name, name, StringComparison.OrdinalIgnoreCase));
+    }
+
     /// <summary>Answers the domains of a tenant the user can reach.</summary>
     /// <param name="tenantId">The tenant's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>

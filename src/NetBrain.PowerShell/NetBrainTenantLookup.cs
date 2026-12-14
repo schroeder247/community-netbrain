@@ -7,13 +7,11 @@ namespace Community.NetBrain.PowerShell;
 /// <summary>Finds the tenant or domain a command names by name or id, as Get-NBTenant and Get-NBDomain list them.</summary>
 internal static class NetBrainTenantLookup
 {
-    /// <summary>Answers the tenant named or numbered <paramref name="nameOrId"/>.</summary>
-    public static async Task<NetBrainTenant> FindTenantAsync(NetBrainTenantsClient tenants, string nameOrId, CancellationToken cancellationToken)
-    {
-        IReadOnlyList<NetBrainTenant> all = await tenants.GetAllAsync(cancellationToken).ConfigureAwait(false);
-        return all.FirstOrDefault(t => Matches(t.Id, nameOrId)) ?? all.FirstOrDefault(t => Matches(t.Name, nameOrId))
-            ?? throw new NetBrainNotFoundException("No tenant is named '" + nameOrId + "'; Get-NBTenant lists them.");
-    }
+    /// <summary>Answers the tenant numbered or named <paramref name="nameOrId"/>, the id matched first.</summary>
+    public static async Task<NetBrainTenant> FindTenantAsync(NetBrainTenantsClient tenants, string nameOrId, CancellationToken cancellationToken) =>
+        await tenants.FindAsync(nameOrId, cancellationToken).ConfigureAwait(false)
+        ?? await tenants.FindByNameAsync(nameOrId, cancellationToken).ConfigureAwait(false)
+        ?? throw new NetBrainNotFoundException("No tenant is named '" + nameOrId + "'; Get-NBTenant lists them.");
 
     /// <summary>
     /// Answers the domain named or numbered <paramref name="nameOrId"/>, in <paramref name="tenantNameOrId"/> or, when
@@ -21,9 +19,15 @@ internal static class NetBrainTenantLookup
     /// </summary>
     public static async Task<NetBrainDomain> FindDomainAsync(NetBrainTenantsClient tenants, string? tenantNameOrId, string nameOrId, CancellationToken cancellationToken)
     {
-        IReadOnlyList<NetBrainTenant> chosen = tenantNameOrId is null
-            ? await tenants.GetAllAsync(cancellationToken).ConfigureAwait(false)
-            : [await FindTenantAsync(tenants, tenantNameOrId, cancellationToken).ConfigureAwait(false)];
+        if (tenantNameOrId is not null)
+        {
+            NetBrainTenantClient tenant = tenants[(await FindTenantAsync(tenants, tenantNameOrId, cancellationToken).ConfigureAwait(false)).Id];
+            IReadOnlyList<NetBrainDomain> own = await tenant.GetDomainsAsync(cancellationToken).ConfigureAwait(false);
+            return own.FirstOrDefault(d => Matches(d.Id, nameOrId)) ?? own.FirstOrDefault(d => Matches(d.Name, nameOrId))
+                ?? throw new NetBrainNotFoundException("Tenant '" + tenantNameOrId + "' has no domain named '" + nameOrId + "'; Get-NBDomain lists them.");
+        }
+        // No tenant named: every tenant's domains, a name more than one tenant uses refused.
+        IReadOnlyList<NetBrainTenant> chosen = await tenants.GetAllAsync(cancellationToken).ConfigureAwait(false);
         List<NetBrainDomain> domains = [];
         foreach (NetBrainTenant tenant in chosen) domains.AddRange(await tenants.GetDomainsAsync(tenant.Id, cancellationToken).ConfigureAwait(false));
         if (domains.FirstOrDefault(d => Matches(d.Id, nameOrId)) is { } byId) return byId;
@@ -31,8 +35,7 @@ internal static class NetBrainTenantLookup
         return named.Count switch
         {
             1 => named[0],
-            0 => throw new NetBrainNotFoundException((tenantNameOrId is null ? "No tenant has a domain" : "Tenant '" + tenantNameOrId + "' has no domain")
-                + " named '" + nameOrId + "'; Get-NBDomain lists them."),
+            0 => throw new NetBrainNotFoundException("No tenant has a domain named '" + nameOrId + "'; Get-NBDomain lists them."),
             _ => throw new ArgumentException(named.Count + " tenants have a domain named '" + nameOrId + "'; name the tenant with -Tenant, or the domain by id."),
         };
     }

@@ -18,4 +18,7 @@ internal static partial class NetBrainLog
 
     [LoggerMessage(1203, LogLevel.Debug, "Path calculation {TaskId} started")]
     public static partial void PathStarted(ILogger logger, string taskId);
+
+    [LoggerMessage(1204, LogLevel.Information, "Using gateway {Gateway}, the first of {Count} NetBrain resolved for {Source}")]
+    public static partial void PathGatewayChosen(ILogger logger, string gateway, int count, string source);
 }

@@ -10,7 +10,7 @@ In C#, the events go to the `ILoggerFactory` given to `UseLogging` (or the conta
 under the category `Community.NetBrain`. In PowerShell, Information events are written to the verbose stream
 (`-Verbose`), Debug events to the debug stream (`-Debug`), and Warning events and above as warnings.
 
-40 events.
+41 events.
 
 | Id | Level | PowerShell stream | Message |
 |---|---|---|---|
@@ -37,6 +37,7 @@ under the category `Community.NetBrain`. In PowerShell, Information events are w
 | 1201 | Debug | Debug | Calculating the path with the {Form} body, the form in which the server resolved its gateway |
 | 1202 | Warning | Warning | NetBrain refused {Method} {Endpoint}: {Error} |
 | 1203 | Debug | Debug | Path calculation {TaskId} started |
+| 1204 | Information | Verbose | Using gateway {Gateway}, the first of {Count} NetBrain resolved for {Source} |
 | 1300 | Information | Verbose | NetBrain answered {Method} {Endpoint} with HTTP 404; sending it once more as {Corrected}, the corrected spelling (docs/upstream-defects.md, NB-API-004) |
 | 1301 | Information | Verbose | NetBrain answered DELETE {Endpoint} with HTTP 404; sending it once more as {Alone}, the form of 7.1a1 and 8.0 |
 | 1400 | Information | Verbose | Started a {Topology} topology build, task {TaskId} |

@@ -112,17 +112,34 @@ public class NetBrainClient : IDisposable, IAsyncDisposable
     }
 
     /// <summary>
-    /// Changes the tenant and domain this client works in, now and after every later sign-in (NetBrain keeps the working
-    /// domain per session).
+    /// Changes the tenant and domain this client works in to those named <paramref name="tenantName"/> and
+    /// <paramref name="domainName"/>, now and after every later sign-in (NetBrain keeps the working domain per session),
+    /// as <c>WithDomain</c> does when the client is built. The names are looked up once; an id given in their place is
+    /// matched first.
+    /// </summary>
+    /// <param name="tenantName">The tenant's name, in any case.</param>
+    /// <param name="domainName">The domain's name, or <see langword="null"/> for the tenant alone.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The call's completion.</returns>
+    /// <exception cref="NetBrainNotFoundException">The user can reach no tenant, or the tenant has no domain, of that name.</exception>
+    public virtual Task SetWorkingDomainAsync(string tenantName, string? domainName = null, CancellationToken cancellationToken = default)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        return Transport.SetWorkingDomainAsync(tenantName, domainName, byName: true, cancellationToken);
+    }
+
+    /// <summary>
+    /// Changes the tenant and domain this client works in to those whose ids are given, now and after every later
+    /// sign-in, as <c>WithDomainId</c> does when the client is built; nothing is looked up.
     /// </summary>
     /// <param name="tenantId">The tenant's id.</param>
     /// <param name="domainId">The domain's id, or <see langword="null"/> for the tenant alone.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
-    public virtual Task SetWorkingDomainAsync(string tenantId, string? domainId = null, CancellationToken cancellationToken = default)
+    public virtual Task SetWorkingDomainIdAsync(string tenantId, string? domainId = null, CancellationToken cancellationToken = default)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
-        return Transport.SetWorkingDomainAsync(tenantId, domainId, cancellationToken);
+        return Transport.SetWorkingDomainAsync(tenantId, domainId, byName: false, cancellationToken);
     }
 
     /// <summary>

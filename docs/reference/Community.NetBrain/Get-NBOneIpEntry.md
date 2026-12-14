@@ -12,7 +12,7 @@ title: Get-NBOneIpEntry
 
 ## SYNOPSIS
 
-Gets One-IP table rows: where addresses live and how they connect (R12 and later).
+Gets One-IP table rows: where addresses live and how they connect.
 
 ## SYNTAX
 
@@ -197,7 +197,7 @@ Represents one row of NetBrain's One-IP table: where an address lives and how it
 
 ## NOTES
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.
+The 8.x releases answer every matching row at once; R10.1 and later page the rows as they are read.
 
 ## RELATED LINKS
 

@@ -103,7 +103,7 @@ public class NetBrainService
         _discovery = new NetBrainDiscoveryClient(transport);
         _sites = new NetBrainSitesClient(transport);
         _tenants = new NetBrainTenantsClient(transport);
-        _topology = new NetBrainTopologyClient(transport);
+        _topology = new NetBrainTopologyClient(transport, pagesOneIpTable: version >= NetBrainServiceVersion.R11);
         _interfaces = new NetBrainInterfacesClient(transport);
         _modules = new NetBrainModulesClient(transport);
         _benchmark = new NetBrainBenchmarkClient(transport);
@@ -127,6 +127,12 @@ public class NetBrainService
 
     /// <summary>Gets the release family this service talks to.</summary>
     public virtual NetBrainServiceVersion Version { get; }
+
+    /// <summary>
+    /// Gets the NetBrain documentation release the server reported, such as <c>R12.1</c>, which every call is checked
+    /// against before it is sent; <see langword="null"/> when the family was pinned or the server did not say.
+    /// </summary>
+    public virtual string? Release => Transport.ServerVersion?.Release;
 
     /// <summary>Gets the device inventory calls.</summary>
     public virtual NetBrainDevicesClient Devices => _devices;
@@ -215,7 +221,8 @@ public class NetBrainService
     /// <summary>
     /// Sends any NetBrain call and answers its reply's JSON, after NetBrain's status code is checked: the way to every
     /// endpoint this SDK does not type yet. The call is checked against the endpoint catalog first, and refused when this
-    /// family's documentation does not have it.
+    /// family's documentation does not have it, or (like every typed call) when the server's release is older than the
+    /// first that documents it.
     /// </summary>
     /// <param name="method">The HTTP method.</param>
     /// <param name="path">The path under <c>/ServicesAPI/API</c>, with its values, such as <c>/V1/CMDB/Sites/Devices</c>.</param>
@@ -224,6 +231,9 @@ public class NetBrainService
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The reply's JSON.</returns>
     /// <exception cref="NetBrainVersionException">NetBrain documents the endpoint for other release families only.</exception>
+    /// <exception cref="NetBrainApiException">
+    /// The server's release is older than the first that documents the endpoint (<see cref="NetBrainApiErrorKind.NotSupported"/>); nothing was sent.
+    /// </exception>
     public virtual Task<JsonElement> SendAsync(HttpMethod method, string path, IEnumerable<KeyValuePair<string, string>>? query = null, JsonNode? body = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(method);

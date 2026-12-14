@@ -24,6 +24,8 @@
   items:
   - name: Endpoints by release
     href: docs/api-versions.md
+  - name: SDK coverage by release
+    href: docs/sdk-coverage.md
   - name: Defects in NetBrain's documentation
     href: docs/upstream-defects.md
   - name: Log events

@@ -30,7 +30,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-Writes one object per row with the ADT's column names as its properties; -Raw writes the page as NetBrain answers it, with each column's type and each cell's whole shape. One page of -PageSize rows (NetBrain's default is 100) at a time.
+Writes one object per row with the ADT's column names as its properties; -Raw writes one page as NetBrain answers it, with each column's type and each cell's whole shape. Reads every page, -PageSize rows (NetBrain's default is 100) at a time, writing rows as they arrive; -PageNumber reads that page only.
 
 ## EXAMPLES
 
@@ -153,7 +153,7 @@ HelpMessage: ''
 
 ### -PageNumber
 
-Which page to read, from 1.
+The one page to read, from 1; every page when left out (the first with -Raw).
 
 ```yaml
 Type: System.Nullable`1[System.Int32]

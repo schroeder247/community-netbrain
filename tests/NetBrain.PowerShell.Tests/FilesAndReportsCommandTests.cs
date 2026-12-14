@@ -83,7 +83,7 @@ public sealed class FilesAndReportsCommandTests
         using SmaPowerShell logs = Command("Get-NBAuditLog", connection);
         logs.AddParameter("Start", new DateTime(2025, 8, 28, 14, 0, 0, DateTimeKind.Utc)).AddParameter("End", new DateTime(2025, 8, 28, 16, 0, 0, DateTimeKind.Utc)).AddParameter("Module", new[] { "Login" });
         using SmaPowerShell find = Command("Find-NBDevice", connection);
-        find.AddParameter("Keyword", "bj").AddParameter("Limit", 10);
+        find.AddParameter("Keyword", "bj").AddParameter("First", 1UL);
         using SmaPowerShell old = Command("Find-NBDevice", await ConnectAsync(r11));
         old.AddParameter("Keyword", "bj");
 
@@ -95,6 +95,6 @@ public sealed class FilesAndReportsCommandTests
         Assert.Contains("From=2025-08-28T14%3A00%3A00.000Z", Assert.Single(server.Calls("GET", "/V1/CMDB/AuditLogs")).Query, StringComparison.Ordinal);
         Assert.Equal("BJ-R3", Assert.Single(names).BaseObject);
         Assert.IsType<NetBrainVersionException>(Assert.Single(old.Streams.Error).Exception);
-        Assert.Single(server.Calls("GET", "/V3/CMDB/Search"));
+        Assert.Contains("limit=100", Assert.Single(server.Calls("GET", "/V3/CMDB/Search")).Query, StringComparison.Ordinal);
     }
 }

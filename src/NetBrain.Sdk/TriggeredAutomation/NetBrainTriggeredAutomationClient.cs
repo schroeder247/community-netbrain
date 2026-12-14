@@ -112,6 +112,55 @@ public class NetBrainTriggeredAutomationClient
         return IncidentAsync("Run", new TafRequest(request.SpecificData, option), cancellationToken);
     }
 
+    /// <summary>Triggers by incident type (<see cref="TriggerAsync"/>), and waits for the task it starts (<see cref="WaitAsync"/>).</summary>
+    /// <param name="request">The event and how to match it; its domain is where the task is followed.</param>
+    /// <param name="pollInterval">How often to ask; 5 seconds when <see langword="null"/>.</param>
+    /// <param name="timeout">How long to wait in all; 30 minutes when <see langword="null"/>.</param>
+    /// <param name="cancellationToken">Cancels the call or the wait (a started task goes on on the server).</param>
+    /// <returns>The results once the task is finished, failed or aborted.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain started no task (no incident type matched the event).</exception>
+    /// <exception cref="TimeoutException">The task was still pending or running after <paramref name="timeout"/>.</exception>
+    public virtual async Task<NetBrainTafResult> TriggerAndWaitAsync(NetBrainTafRequest request, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        NetBrainTafIncident incident = await TriggerAsync(request, cancellationToken).ConfigureAwait(false);
+        return await FollowAsync(request.Domain, incident, pollInterval, timeout, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Triggers a Triggered Diagnosis definition by hand (<see cref="TriggerManuallyAsync"/>), and waits for the task it starts (<see cref="WaitAsync"/>).</summary>
+    /// <param name="request">The event; its source is required, and its domain is where the task is followed.</param>
+    /// <param name="diagnosisId">The definition's id, from <see cref="GetDiagnosesAsync"/>.</param>
+    /// <param name="parameters">The definition's parameters, by name; none when <see langword="null"/>.</param>
+    /// <param name="pollInterval">How often to ask; 5 seconds when <see langword="null"/>.</param>
+    /// <param name="timeout">How long to wait in all; 30 minutes when <see langword="null"/>.</param>
+    /// <param name="cancellationToken">Cancels the call or the wait (a started task goes on on the server).</param>
+    /// <returns>The results once the task is finished, failed or aborted.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain started no task.</exception>
+    /// <exception cref="TimeoutException">The task was still pending or running after <paramref name="timeout"/>.</exception>
+    public virtual async Task<NetBrainTafResult> TriggerManuallyAndWaitAsync(NetBrainTafRequest request, string diagnosisId, IReadOnlyDictionary<string, string>? parameters = null,
+        TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        NetBrainTafIncident incident = await TriggerManuallyAsync(request, diagnosisId, parameters, cancellationToken).ConfigureAwait(false);
+        return await FollowAsync(request.Domain, incident, pollInterval, timeout, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Runs an incident type's diagnosis directly (<see cref="RunDiagnosisAsync"/>), and waits for its task (<see cref="WaitAsync"/>).</summary>
+    /// <param name="request">The event; its domain is where the task is followed.</param>
+    /// <param name="incidentTypeName">The incident type.</param>
+    /// <param name="pollInterval">How often to ask; 5 seconds when <see langword="null"/>.</param>
+    /// <param name="timeout">How long to wait in all; 30 minutes when <see langword="null"/>.</param>
+    /// <param name="cancellationToken">Cancels the call or the wait (a started task goes on on the server).</param>
+    /// <returns>The results once the task is finished, failed or aborted.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain started no task.</exception>
+    /// <exception cref="TimeoutException">The task was still pending or running after <paramref name="timeout"/>.</exception>
+    public virtual async Task<NetBrainTafResult> RunDiagnosisAndWaitAsync(NetBrainTafRequest request, string incidentTypeName, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        NetBrainTafIncident incident = await RunDiagnosisAsync(request, incidentTypeName, cancellationToken).ConfigureAwait(false);
+        return await FollowAsync(request.Domain, incident, pollInterval, timeout, cancellationToken).ConfigureAwait(false);
+    }
+
     /// <summary>Posts a third-party event's message to an existing incident (Update Incident Message, <c>POST /V1/TAF/Updated</c>).</summary>
     /// <param name="request">The event; its source and its incident id or task id are required.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -178,6 +227,11 @@ public class NetBrainTriggeredAutomationClient
             await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"TAF task '{taskId}' was still {result.Status} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }
+
+    private Task<NetBrainTafResult> FollowAsync(NetBrainTafDomain? domain, NetBrainTafIncident incident, TimeSpan? pollInterval, TimeSpan? timeout, CancellationToken cancellationToken) =>
+        incident.TaskId is { Length: > 0 } taskId
+            ? WaitAsync(taskId, domain, pollInterval, timeout, cancellationToken)
+            : throw new NetBrainApiException("NetBrain started no TAF task" + (incident.IncidentId is { } id ? " for incident '" + id + "'" : string.Empty) + "; check its Domain Mapping, IT System Mapping and incident types.");
 
     /// <summary>Answers a temporary Incident Portal access token (<c>POST /V1/portal-auth-ticket</c>).</summary>
     /// <param name="portalId">The Incident Portal record, such as an incident id a trigger answered.</param>

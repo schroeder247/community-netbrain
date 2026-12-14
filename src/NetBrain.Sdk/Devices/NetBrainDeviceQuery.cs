@@ -35,7 +35,7 @@ public sealed record NetBrainDeviceQuery
     /// <summary>Answers this query, also matching <paramref name="hostnames"/>.</summary>
     /// <param name="hostnames">The hostnames.</param>
     /// <returns>The new query.</returns>
-    public NetBrainDeviceQuery WithHostname(params IReadOnlyList<string> hostnames)
+    public NetBrainDeviceQuery WithHostname(params string[] hostnames)
     {
         ArgumentNullException.ThrowIfNull(hostnames);
         return this with { Hostnames = [.. Hostnames, .. hostnames] };
@@ -44,7 +44,7 @@ public sealed record NetBrainDeviceQuery
     /// <summary>Answers this query, also matching <paramref name="addresses"/>.</summary>
     /// <param name="addresses">The management IP addresses.</param>
     /// <returns>The new query.</returns>
-    public NetBrainDeviceQuery WithManagementIp(params IReadOnlyList<IPAddress> addresses)
+    public NetBrainDeviceQuery WithManagementIp(params IPAddress[] addresses)
     {
         ArgumentNullException.ThrowIfNull(addresses);
         return this with { ManagementIps = [.. ManagementIps, .. addresses] };

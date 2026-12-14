@@ -34,6 +34,7 @@ public sealed class NewNBTenantCommand : NetBrainServerCmdlet
 
     /// <summary><para type="description">A whole licence, such as one from Get-NBLicenseTemplate; -Module and -NetworkTechnology change its amounts (R10.1 and later).</para></summary>
     [Parameter]
+    [NetBrainRecordTransformation(typeof(NetBrainLicenseInfo))]
     public NetBrainLicenseInfo? License { get; set; }
 
     /// <summary><para type="description">The licence nodes the tenant may use (7.1 to R10.0a).</para></summary>

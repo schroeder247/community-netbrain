@@ -22,22 +22,26 @@ public sealed class StartNBDiscoveryTaskCommand : NetBrainServerCmdlet
     [Parameter]
     public SwitchParameter Wait { get; set; }
 
-    /// <summary><para type="description">Seconds between state checks while waiting.</para></summary>
+    /// <summary><para type="description">How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 10 seconds when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 3600)]
-    public int PollIntervalSec { get; set; } = 10;
+    [Alias("PollIntervalSec")]
+    [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 3600)]
+    public TimeSpan PollInterval { get; set; } = TimeSpan.FromSeconds(10);
 
-    /// <summary><para type="description">Seconds to wait in all.</para></summary>
+    /// <summary><para type="description">How long to wait in all, such as 30m; a bare number is seconds. 2 hours when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 86400)]
-    public int TimeoutSec { get; set; } = 7200;
+    [Alias("TimeoutSec")]
+    [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 86400)]
+    public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(7200);
 
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
         if (!ShouldProcess(Task, "Run discovery task")) return;
         if (Wait)
-            _ = TryWriteEach(ct => Service.Discovery.RunAndWaitAsync(Task, TimeSpan.FromSeconds(PollIntervalSec), TimeSpan.FromSeconds(TimeoutSec), ct), target: Task);
+            _ = TryWriteEach(ct => Service.Discovery.RunAndWaitAsync(Task, PollInterval, Timeout, ct), target: Task);
         else
             _ = TryRun(ct => Service.Discovery.StartAsync(Task, ct), Task);
     }

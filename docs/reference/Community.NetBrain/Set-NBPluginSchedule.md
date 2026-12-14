@@ -20,7 +20,7 @@ Creates a scheduled plugin task, or updates the one with -Id (R13).
 
 ```
 Set-NBPluginSchedule [-Name] <string> -PluginPath <string[]> -TimeZone <string>
- -StartDate <datetime> -Frequency <NetBrainPluginFrequencyType> -At <timespan[]> [-Id <string>]
+ -StartDate <datetime> -Frequency <NetBrainPluginFrequencyType> -At <TimeOnly[]> [-Id <string>]
  [-Input <string>] [-Parallel] [-Disabled] [-Description <string>] [-EndDate <datetime>]
  [-Every <int>] [-DayOfWeek <DayOfWeek[]>] [-Month <int[]>] [-DayOfMonth <int>]
  [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
@@ -50,7 +50,7 @@ Set-NBPluginSchedule 'Weekday inventory' -PluginPath '/My Plugins/Inventory/coll
 The times of day, such as '08:00'.
 
 ```yaml
-Type: System.TimeSpan[]
+Type: System.TimeOnly[]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

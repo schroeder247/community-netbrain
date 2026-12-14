@@ -181,10 +181,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### System.String[]
-
-Taken from the pipeline by the parameters marked so in PARAMETERS.
-
 ### Community.NetBrain.Sites.NetBrainSitePath[]
 
 -Path takes it from the pipeline by value or by property name (Path, SitePath).

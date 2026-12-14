@@ -20,7 +20,7 @@ Installs a NetBrain Download library into the domain, or some of its tasks, with
 
 ```
 Install-NBDownloadLibrary [-LibraryId] <string> [-TaskId <string[]>] [-Wait]
- [-PollIntervalSec <int>] [-TimeoutSec <int>] [-Connection <NetBrainConnection>] [-WhatIf]
+ [-PollInterval <timespan>] [-Timeout <timespan>] [-Connection <NetBrainConnection>] [-WhatIf]
  [-Confirm] [<CommonParameters>]
 ```
 
@@ -116,15 +116,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -PollIntervalSec
+### -PollInterval
 
-Seconds between state checks while waiting.
+How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 10 seconds when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- PollIntervalSec
 ParameterSets:
 - Name: (All)
   Position: Named
@@ -158,15 +159,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -TimeoutSec
+### -Timeout
 
-Seconds to wait in all.
+How long to wait in all, such as 30m; a bare number is seconds. 2 hours when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- TimeoutSec
 ParameterSets:
 - Name: (All)
   Position: Named
@@ -247,7 +249,7 @@ Represents a task of a NetBrain Download library: its install state and prerequi
 
 Supports -WhatIf and -Confirm.
 
-Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
+Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollInterval for at most -Timeout.
 
 On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.
 

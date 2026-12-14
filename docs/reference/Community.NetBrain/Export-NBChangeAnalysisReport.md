@@ -20,7 +20,7 @@ Exports a Change Analysis report of what changed on devices between two times, a
 
 ```
 Export-NBChangeAnalysisReport [-Start] <datetime> [-End] <datetime> -DataType <string[]>
- -Path <string> [-DeviceId <string[]>] [-PollIntervalSec <int>] [-TimeoutSec <int>]
+ -Path <string> [-DeviceId <string[]>] [-PollInterval <timespan>] [-Timeout <timespan>]
  [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -172,15 +172,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -PollIntervalSec
+### -PollInterval
 
-Seconds between progress checks.
+How long to pause between progress checks, such as 30s; a bare number is seconds. 3 seconds when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- PollIntervalSec
 ParameterSets:
 - Name: (All)
   Position: Named
@@ -214,15 +215,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -TimeoutSec
+### -Timeout
 
-Seconds to wait in all.
+How long to wait in all, such as 30m; a bare number is seconds. 30 minutes when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- TimeoutSec
 ParameterSets:
 - Name: (All)
   Position: Named

@@ -53,15 +53,19 @@ public sealed class StartNBTafLiteTaskCommand : NetBrainTafLiteCmdlet
     [Parameter]
     public SwitchParameter Wait { get; set; }
 
-    /// <summary><para type="description">Seconds between state checks while waiting.</para></summary>
+    /// <summary><para type="description">How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 5 seconds when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 3600)]
-    public int PollIntervalSec { get; set; } = 5;
+    [Alias("PollIntervalSec")]
+    [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 3600)]
+    public TimeSpan PollInterval { get; set; } = TimeSpan.FromSeconds(5);
 
-    /// <summary><para type="description">Seconds to wait in all.</para></summary>
+    /// <summary><para type="description">How long to wait in all, such as 30m; a bare number is seconds. 30 minutes when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 86400)]
-    public int TimeoutSec { get; set; } = 1800;
+    [Alias("TimeoutSec")]
+    [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 86400)]
+    public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(1800);
 
     /// <inheritdoc/>
     protected override void ProcessRecord()
@@ -80,7 +84,7 @@ public sealed class StartNBTafLiteTaskCommand : NetBrainTafLiteCmdlet
         };
         if (Wait)
         {
-            TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
+            TimeSpan poll = PollInterval, timeout = Timeout;
             _ = TryWrite(ct => lite.RunAndWaitAsync(run, poll, timeout, ct), Endpoint);
         }
         else

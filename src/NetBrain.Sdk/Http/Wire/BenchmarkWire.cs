@@ -48,7 +48,22 @@ internal sealed record BenchmarkTaskRequest(
     IReadOnlyList<BenchmarkPluginStageWire>? PluginExecPoints)
 {
     /// <summary>Writes <paramref name="task"/>; the R13 fields only when <paramref name="withR13Fields"/>.</summary>
-    public static BenchmarkTaskRequest From(NetBrainBenchmarkTaskDefinition task, string? newName, bool withR13Fields) => new(
+    public static BenchmarkTaskRequest From(NetBrainBenchmarkTaskDefinition task, string? newName, bool withR13Fields)
+    {
+        if (withR13Fields && task.PluginStages is { } checkedStages)
+        {
+            foreach (NetBrainBenchmarkPluginStage? stage in checkedStages)
+            {
+                if (stage is null || string.IsNullOrWhiteSpace(stage.ExecutionPoint) || stage.Plugins is not { Count: > 0 })
+                    throw new ArgumentException("Every plugin stage needs its ExecutionPoint and at least one plugin.", nameof(task));
+                if (stage.Plugins.Any(static p => string.IsNullOrWhiteSpace(p?.Path)))
+                    throw new ArgumentException("Every plugin of a stage needs its Path.", nameof(task));
+            }
+        }
+        return Create(task, newName, withR13Fields);
+    }
+
+    private static BenchmarkTaskRequest Create(NetBrainBenchmarkTaskDefinition task, string? newName, bool withR13Fields) => new(
         task.Name,
         newName,
         task.Description,

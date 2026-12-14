@@ -28,6 +28,7 @@ public sealed class StartNBPathCalculationCommand : NetBrainServerCmdlet
 
     /// <summary><para type="description">The source's gateway, from Resolve-NBGateway; resolved for -Source when left out.</para></summary>
     [Parameter(ValueFromPipeline = true)]
+    [NetBrainRecordTransformation(typeof(NetBrainPathGateway))]
     public NetBrainPathGateway? Gateway { get; set; }
 
     /// <summary><para type="description">The source port, for TCP or UDP.</para></summary>
@@ -54,6 +55,7 @@ public sealed class StartNBPathCalculationCommand : NetBrainServerCmdlet
 
     /// <summary><para type="description">The advanced settings, such as @{ L3ActivePath = $true; ContinueWhenDeniedByAcl = $true } (R10.1 and later).</para></summary>
     [Parameter]
+    [NetBrainRecordTransformation(typeof(NetBrainPathOptions))]
     public NetBrainPathOptions? Option { get; set; }
 
     /// <summary><para type="description">The routing scheme (R10.1 and later).</para></summary>
@@ -72,12 +74,14 @@ public sealed class StartNBPathCalculationCommand : NetBrainServerCmdlet
     [Parameter]
     [Alias("PollIntervalSec")]
     [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 3600)]
     public TimeSpan PollInterval { get; set; } = TimeSpan.FromSeconds(2);
 
     /// <summary><para type="description">How long to wait in all, such as 30m; a bare number is seconds. 10 minutes when left out.</para></summary>
     [Parameter]
     [Alias("TimeoutSec")]
     [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 86400)]
     public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(600);
 
     /// <inheritdoc/>

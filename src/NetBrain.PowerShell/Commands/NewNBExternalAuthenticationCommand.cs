@@ -63,6 +63,7 @@ public sealed class NewNBExternalAuthenticationCommand : NetBrainServerCmdlet
 
     /// <summary><para type="description">Which server attribute fills each account field.</para></summary>
     [Parameter]
+    [NetBrainRecordTransformation(typeof(NetBrainExternalAttributeMapping))]
     public NetBrainExternalAttributeMapping[]? AttributeMapping { get; set; }
 
     /// <summary><para type="description">An account of the server for NetBrain to test the configuration with.</para></summary>

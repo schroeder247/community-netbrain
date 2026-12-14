@@ -22,22 +22,26 @@ public sealed class StartNBBenchmarkTaskCommand : NetBrainServerCmdlet
     [Parameter]
     public SwitchParameter Wait { get; set; }
 
-    /// <summary><para type="description">Seconds between state checks while waiting.</para></summary>
+    /// <summary><para type="description">How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 10 seconds when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 3600)]
-    public int PollIntervalSec { get; set; } = 10;
+    [Alias("PollIntervalSec")]
+    [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 3600)]
+    public TimeSpan PollInterval { get; set; } = TimeSpan.FromSeconds(10);
 
-    /// <summary><para type="description">Seconds to wait in all.</para></summary>
+    /// <summary><para type="description">How long to wait in all, such as 30m; a bare number is seconds. 4 hours when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 604800)]
-    public int TimeoutSec { get; set; } = 14400;
+    [Alias("TimeoutSec")]
+    [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 604800)]
+    public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(14400);
 
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
         if (!ShouldProcess(Name, "Run benchmark task")) return;
         if (Wait)
-            _ = TryWrite(ct => Service.Benchmark.RunAndWaitAsync(Name, TimeSpan.FromSeconds(PollIntervalSec), TimeSpan.FromSeconds(TimeoutSec), ct), Name);
+            _ = TryWrite(ct => Service.Benchmark.RunAndWaitAsync(Name, PollInterval, Timeout, ct), Name);
         else
             _ = TryRun(ct => Service.Benchmark.StartAsync(Name, ct), Name);
     }

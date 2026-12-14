@@ -26,15 +26,19 @@ public sealed class UninstallNBDownloadLibraryCommand : NetBrainR13Cmdlet
     [Parameter]
     public SwitchParameter Wait { get; set; }
 
-    /// <summary><para type="description">Seconds between state checks while waiting.</para></summary>
+    /// <summary><para type="description">How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 10 seconds when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 3600)]
-    public int PollIntervalSec { get; set; } = 10;
+    [Alias("PollIntervalSec")]
+    [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 3600)]
+    public TimeSpan PollInterval { get; set; } = TimeSpan.FromSeconds(10);
 
-    /// <summary><para type="description">Seconds to wait in all.</para></summary>
+    /// <summary><para type="description">How long to wait in all, such as 30m; a bare number is seconds. 2 hours when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 86400)]
-    public int TimeoutSec { get; set; } = 7200;
+    [Alias("TimeoutSec")]
+    [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 86400)]
+    public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(7200);
 
     /// <inheritdoc/>
     protected override void ProcessRecord()
@@ -44,7 +48,7 @@ public sealed class UninstallNBDownloadLibraryCommand : NetBrainR13Cmdlet
         string[]? tasks = TaskId;
         if (!ShouldProcess(id, tasks is null ? "Uninstall the library" : "Uninstall tasks " + string.Join(", ", tasks))) return;
         bool wait = Wait;
-        TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
+        TimeSpan poll = PollInterval, timeout = Timeout;
         _ = TryRun(async ct =>
         {
             var started = await r13.DownloadLibraries.UninstallAsync(id, tasks, ct).ConfigureAwait(false);

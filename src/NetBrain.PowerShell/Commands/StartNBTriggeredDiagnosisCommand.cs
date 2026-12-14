@@ -64,12 +64,14 @@ public sealed class StartNBTriggeredDiagnosisCommand : NetBrainTafCmdlet
     [Parameter]
     [Alias("PollIntervalSec")]
     [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 3600)]
     public TimeSpan PollInterval { get; set; } = TimeSpan.FromSeconds(5);
 
     /// <summary><para type="description">How long to wait in all, such as 30m; a bare number is seconds. 30 minutes when left out.</para></summary>
     [Parameter]
     [Alias("TimeoutSec")]
     [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 86400)]
     public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(1800);
 
     /// <inheritdoc/>

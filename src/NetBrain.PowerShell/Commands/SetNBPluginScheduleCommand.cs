@@ -59,7 +59,7 @@ public sealed class SetNBPluginScheduleCommand : NetBrainR13Cmdlet
 
     /// <summary><para type="description">The times of day, such as '08:00'.</para></summary>
     [Parameter(Mandatory = true)]
-    public TimeSpan[] At { get; set; } = [];
+    public TimeOnly[] At { get; set; } = [];
 
     /// <summary><para type="description">Every how many hours, days or weeks.</para></summary>
     [Parameter]
@@ -91,8 +91,8 @@ public sealed class SetNBPluginScheduleCommand : NetBrainR13Cmdlet
                 NetBrainPluginFrequencyType.Hourly => NetBrainPluginFrequency.Hourly(Every, One()),
                 NetBrainPluginFrequencyType.Daily => NetBrainPluginFrequency.Daily(Every, At),
                 NetBrainPluginFrequencyType.Weekly => NetBrainPluginFrequency.Weekly(Every, DayOfWeek ?? throw new PSArgumentException("A weekly task needs -DayOfWeek."), At),
-                NetBrainPluginFrequencyType.Monthly => NetBrainPluginFrequency.Monthly(Month ?? throw new PSArgumentException("A monthly task needs -Month."),
-                    DayOfMonth ?? throw new PSArgumentException("A monthly task needs -DayOfMonth."), At),
+                NetBrainPluginFrequencyType.Monthly => NetBrainPluginFrequency.Monthly(DayOfMonth ?? throw new PSArgumentException("A monthly task needs -DayOfMonth."),
+                    Month ?? throw new PSArgumentException("A monthly task needs -Month."), At),
                 _ => throw new PSArgumentException("Unknown frequency " + Frequency + "."),
             };
             schedule = NetBrainPluginSchedule.Starting(DateOnly.FromDateTime(StartDate), TimeZone, frequency, EndDate is { } end ? DateOnly.FromDateTime(end) : null);
@@ -118,5 +118,5 @@ public sealed class SetNBPluginScheduleCommand : NetBrainR13Cmdlet
         _ = TryWrite(ct => r13.Plugins.SetScheduleTaskAsync(task, ct), Name);
     }
 
-    private TimeSpan One() => At.Length == 1 ? At[0] : throw new PSArgumentException("A once or hourly task takes one -At time.");
+    private TimeOnly One() => At.Length == 1 ? At[0] : throw new PSArgumentException("A once or hourly task takes one -At time.");
 }

@@ -36,7 +36,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
--Name moves those tenants; -SourceController moves every tenant of that controller or group. NetBrain's success: false is written as an error.
+-Name moves those tenants; -SourceController moves every tenant of that controller or group. NetBrain's success: false is written as a NetBrainRefused error.
 
 ## EXAMPLES
 

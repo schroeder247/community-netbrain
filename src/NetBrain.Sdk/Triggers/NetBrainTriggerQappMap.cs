@@ -32,6 +32,8 @@ public sealed record NetBrainTriggerQappMap : NetBrainTriggerMap
     {
         if (Repeat is < 1) throw new ArgumentOutOfRangeException(nameof(Repeat), Repeat, "A Qapp runs at least once.");
         if (RepeatInterval is { } every && every <= TimeSpan.Zero) throw new ArgumentOutOfRangeException(nameof(RepeatInterval), every, "The interval must be positive.");
+        if (Thresholds?.Any(static p => string.IsNullOrWhiteSpace(p?.Name)) == true || InputVariables?.Any(static p => string.IsNullOrWhiteSpace(p?.Name)) == true)
+            throw new ArgumentException("Name every Qapp parameter.", nameof(Thresholds));
         TriggerFrequencyWire? frequency = Repeat switch
         {
             null => null,

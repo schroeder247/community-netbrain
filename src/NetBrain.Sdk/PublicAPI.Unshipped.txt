@@ -129,8 +129,8 @@ Community.NetBrain.Aam.NetBrainAamPathDefinition.SourcePort.init -> void
 Community.NetBrain.Aam.NetBrainAamPathOptions
 Community.NetBrain.Aam.NetBrainAamPathOptions.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamPathOptions!
 Community.NetBrain.Aam.NetBrainAamPathOptions.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
-Community.NetBrain.Aam.NetBrainAamPathOptions.CalculateL3ActivePath.get -> bool?
-Community.NetBrain.Aam.NetBrainAamPathOptions.CalculateL3ActivePath.init -> void
+Community.NetBrain.Aam.NetBrainAamPathOptions.L3ActivePath.get -> bool?
+Community.NetBrain.Aam.NetBrainAamPathOptions.L3ActivePath.init -> void
 Community.NetBrain.Aam.NetBrainAamPathOptions.ContinueWhenDeniedByAcl.get -> bool?
 Community.NetBrain.Aam.NetBrainAamPathOptions.ContinueWhenDeniedByAcl.init -> void
 Community.NetBrain.Aam.NetBrainAamPathOptions.ContinueWhenDeniedByPolicy.get -> bool?
@@ -1120,8 +1120,8 @@ Community.NetBrain.Devices.NetBrainDeviceQuery.PageSize.get -> int
 Community.NetBrain.Devices.NetBrainDeviceQuery.Where(System.Linq.Expressions.Expression<System.Func<Community.NetBrain.Devices.NetBrainDevice!, bool>!>! predicate) -> Community.NetBrain.Devices.NetBrainDeviceQuery!
 Community.NetBrain.Devices.NetBrainDeviceQuery.WithAllAttributes() -> Community.NetBrain.Devices.NetBrainDeviceQuery!
 Community.NetBrain.Devices.NetBrainDeviceQuery.WithAttribute(string! name, string! value) -> Community.NetBrain.Devices.NetBrainDeviceQuery!
-Community.NetBrain.Devices.NetBrainDeviceQuery.WithHostname(params System.Collections.Generic.IReadOnlyList<string!>! hostnames) -> Community.NetBrain.Devices.NetBrainDeviceQuery!
-Community.NetBrain.Devices.NetBrainDeviceQuery.WithManagementIp(params System.Collections.Generic.IReadOnlyList<System.Net.IPAddress!>! addresses) -> Community.NetBrain.Devices.NetBrainDeviceQuery!
+Community.NetBrain.Devices.NetBrainDeviceQuery.WithHostname(params string![]! hostnames) -> Community.NetBrain.Devices.NetBrainDeviceQuery!
+Community.NetBrain.Devices.NetBrainDeviceQuery.WithManagementIp(params System.Net.IPAddress![]! addresses) -> Community.NetBrain.Devices.NetBrainDeviceQuery!
 Community.NetBrain.Devices.NetBrainDeviceQuery.WithPageSize(int size) -> Community.NetBrain.Devices.NetBrainDeviceQuery!
 Community.NetBrain.Devices.NetBrainDevicesClient
 Community.NetBrain.Devices.NetBrainDevicesClient.NetBrainDevicesClient() -> void
@@ -2466,7 +2466,7 @@ Community.NetBrain.Plugins.NetBrainPluginFrequency.Interval.init -> void
 Community.NetBrain.Plugins.NetBrainPluginFrequency.Months.get -> System.Collections.Generic.IReadOnlyList<int>!
 Community.NetBrain.Plugins.NetBrainPluginFrequency.Months.init -> void
 Community.NetBrain.Plugins.NetBrainPluginFrequency.NetBrainPluginFrequency() -> void
-Community.NetBrain.Plugins.NetBrainPluginFrequency.StartTime.get -> System.TimeSpan?
+Community.NetBrain.Plugins.NetBrainPluginFrequency.StartTime.get -> System.TimeOnly?
 Community.NetBrain.Plugins.NetBrainPluginFrequency.StartTime.init -> void
 Community.NetBrain.Plugins.NetBrainPluginFrequency.TimeRanges.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Plugins.NetBrainPluginTimeRange!>!
 Community.NetBrain.Plugins.NetBrainPluginFrequency.TimeRanges.init -> void
@@ -2541,11 +2541,11 @@ Community.NetBrain.Plugins.NetBrainPluginsClient
 Community.NetBrain.Plugins.NetBrainPluginsClient.NetBrainPluginsClient() -> void
 Community.NetBrain.Plugins.NetBrainPluginTimeRange
 Community.NetBrain.Plugins.NetBrainPluginTimeRange.<Clone>$() -> Community.NetBrain.Plugins.NetBrainPluginTimeRange!
-Community.NetBrain.Plugins.NetBrainPluginTimeRange.End.get -> System.TimeSpan?
+Community.NetBrain.Plugins.NetBrainPluginTimeRange.End.get -> System.TimeOnly?
 Community.NetBrain.Plugins.NetBrainPluginTimeRange.End.init -> void
 Community.NetBrain.Plugins.NetBrainPluginTimeRange.Equals(Community.NetBrain.Plugins.NetBrainPluginTimeRange? other) -> bool
 Community.NetBrain.Plugins.NetBrainPluginTimeRange.NetBrainPluginTimeRange() -> void
-Community.NetBrain.Plugins.NetBrainPluginTimeRange.Start.get -> System.TimeSpan
+Community.NetBrain.Plugins.NetBrainPluginTimeRange.Start.get -> System.TimeOnly
 Community.NetBrain.Plugins.NetBrainPluginTimeRange.Start.init -> void
 Community.NetBrain.Plugins.NetBrainScheduledPlugin
 Community.NetBrain.Plugins.NetBrainScheduledPlugin.<Clone>$() -> Community.NetBrain.Plugins.NetBrainScheduledPlugin!
@@ -5085,10 +5085,10 @@ static Community.NetBrain.Benchmark.NetBrainBenchmarkPluginStage.operator ==(Com
 static Community.NetBrain.Benchmark.NetBrainBenchmarkRun.operator !=(Community.NetBrain.Benchmark.NetBrainBenchmarkRun? left, Community.NetBrain.Benchmark.NetBrainBenchmarkRun? right) -> bool
 static Community.NetBrain.Benchmark.NetBrainBenchmarkRun.operator ==(Community.NetBrain.Benchmark.NetBrainBenchmarkRun? left, Community.NetBrain.Benchmark.NetBrainBenchmarkRun? right) -> bool
 static Community.NetBrain.Benchmark.NetBrainBenchmarkScope.AllDevices.get -> Community.NetBrain.Benchmark.NetBrainBenchmarkScope!
-static Community.NetBrain.Benchmark.NetBrainBenchmarkScope.DeviceGroups(params System.Collections.Generic.IReadOnlyList<string!>! paths) -> Community.NetBrain.Benchmark.NetBrainBenchmarkScope!
+static Community.NetBrain.Benchmark.NetBrainBenchmarkScope.DeviceGroups(params string![]! paths) -> Community.NetBrain.Benchmark.NetBrainBenchmarkScope!
 static Community.NetBrain.Benchmark.NetBrainBenchmarkScope.operator !=(Community.NetBrain.Benchmark.NetBrainBenchmarkScope? left, Community.NetBrain.Benchmark.NetBrainBenchmarkScope? right) -> bool
 static Community.NetBrain.Benchmark.NetBrainBenchmarkScope.operator ==(Community.NetBrain.Benchmark.NetBrainBenchmarkScope? left, Community.NetBrain.Benchmark.NetBrainBenchmarkScope? right) -> bool
-static Community.NetBrain.Benchmark.NetBrainBenchmarkScope.Sites(params System.Collections.Generic.IReadOnlyList<Community.NetBrain.Sites.NetBrainSitePath>! paths) -> Community.NetBrain.Benchmark.NetBrainBenchmarkScope!
+static Community.NetBrain.Benchmark.NetBrainBenchmarkScope.Sites(params Community.NetBrain.Sites.NetBrainSitePath[]! paths) -> Community.NetBrain.Benchmark.NetBrainBenchmarkScope!
 static Community.NetBrain.Benchmark.NetBrainBenchmarkTableResult.operator !=(Community.NetBrain.Benchmark.NetBrainBenchmarkTableResult? left, Community.NetBrain.Benchmark.NetBrainBenchmarkTableResult? right) -> bool
 static Community.NetBrain.Benchmark.NetBrainBenchmarkTableResult.operator ==(Community.NetBrain.Benchmark.NetBrainBenchmarkTableResult? left, Community.NetBrain.Benchmark.NetBrainBenchmarkTableResult? right) -> bool
 static Community.NetBrain.Benchmark.NetBrainBenchmarkTaskDefinition.operator !=(Community.NetBrain.Benchmark.NetBrainBenchmarkTaskDefinition? left, Community.NetBrain.Benchmark.NetBrainBenchmarkTaskDefinition? right) -> bool
@@ -5206,13 +5206,13 @@ static Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog.operator !=(Communi
 static Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog.operator ==(Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog? left, Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog? right) -> bool
 static Community.NetBrain.Discovery.NetBrainDiscoveryResult.operator !=(Community.NetBrain.Discovery.NetBrainDiscoveryResult? left, Community.NetBrain.Discovery.NetBrainDiscoveryResult? right) -> bool
 static Community.NetBrain.Discovery.NetBrainDiscoveryResult.operator ==(Community.NetBrain.Discovery.NetBrainDiscoveryResult? left, Community.NetBrain.Discovery.NetBrainDiscoveryResult? right) -> bool
-static Community.NetBrain.Discovery.NetBrainDiscoverySchedule.Daily(int days, params System.Collections.Generic.IReadOnlyList<System.TimeOnly>! at) -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule!
+static Community.NetBrain.Discovery.NetBrainDiscoverySchedule.Daily(int days, params System.TimeOnly[]! at) -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule!
 static Community.NetBrain.Discovery.NetBrainDiscoverySchedule.Hourly(int hours, System.TimeOnly from) -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule!
-static Community.NetBrain.Discovery.NetBrainDiscoverySchedule.Monthly(int dayOfMonth, System.Collections.Generic.IReadOnlyList<int>! months, System.TimeOnly at) -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule!
+static Community.NetBrain.Discovery.NetBrainDiscoverySchedule.Monthly(int dayOfMonth, int[]! months, System.TimeOnly at) -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule!
 static Community.NetBrain.Discovery.NetBrainDiscoverySchedule.Once(System.TimeOnly at) -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule!
 static Community.NetBrain.Discovery.NetBrainDiscoverySchedule.operator !=(Community.NetBrain.Discovery.NetBrainDiscoverySchedule? left, Community.NetBrain.Discovery.NetBrainDiscoverySchedule? right) -> bool
 static Community.NetBrain.Discovery.NetBrainDiscoverySchedule.operator ==(Community.NetBrain.Discovery.NetBrainDiscoverySchedule? left, Community.NetBrain.Discovery.NetBrainDiscoverySchedule? right) -> bool
-static Community.NetBrain.Discovery.NetBrainDiscoverySchedule.Weekly(int weeks, System.Collections.Generic.IReadOnlyList<System.DayOfWeek>! weekdays, System.TimeOnly at) -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule!
+static Community.NetBrain.Discovery.NetBrainDiscoverySchedule.Weekly(int weeks, System.DayOfWeek[]! weekdays, System.TimeOnly at) -> Community.NetBrain.Discovery.NetBrainDiscoverySchedule!
 static Community.NetBrain.Discovery.NetBrainDiscoverySeed.operator !=(Community.NetBrain.Discovery.NetBrainDiscoverySeed? left, Community.NetBrain.Discovery.NetBrainDiscoverySeed? right) -> bool
 static Community.NetBrain.Discovery.NetBrainDiscoverySeed.operator ==(Community.NetBrain.Discovery.NetBrainDiscoverySeed? left, Community.NetBrain.Discovery.NetBrainDiscoverySeed? right) -> bool
 static Community.NetBrain.Discovery.NetBrainDiscoveryTask.operator !=(Community.NetBrain.Discovery.NetBrainDiscoveryTask? left, Community.NetBrain.Discovery.NetBrainDiscoveryTask? right) -> bool
@@ -5340,13 +5340,13 @@ static Community.NetBrain.Plugins.NetBrainPluginDefinition.operator !=(Community
 static Community.NetBrain.Plugins.NetBrainPluginDefinition.operator ==(Community.NetBrain.Plugins.NetBrainPluginDefinition? left, Community.NetBrain.Plugins.NetBrainPluginDefinition? right) -> bool
 static Community.NetBrain.Plugins.NetBrainPluginFile.operator !=(Community.NetBrain.Plugins.NetBrainPluginFile? left, Community.NetBrain.Plugins.NetBrainPluginFile? right) -> bool
 static Community.NetBrain.Plugins.NetBrainPluginFile.operator ==(Community.NetBrain.Plugins.NetBrainPluginFile? left, Community.NetBrain.Plugins.NetBrainPluginFile? right) -> bool
-static Community.NetBrain.Plugins.NetBrainPluginFrequency.Daily(int every, params System.Collections.Generic.IReadOnlyList<System.TimeSpan>! at) -> Community.NetBrain.Plugins.NetBrainPluginFrequency!
-static Community.NetBrain.Plugins.NetBrainPluginFrequency.Hourly(int every, System.TimeSpan from) -> Community.NetBrain.Plugins.NetBrainPluginFrequency!
-static Community.NetBrain.Plugins.NetBrainPluginFrequency.Monthly(System.Collections.Generic.IEnumerable<int>! months, int day, params System.Collections.Generic.IReadOnlyList<System.TimeSpan>! at) -> Community.NetBrain.Plugins.NetBrainPluginFrequency!
-static Community.NetBrain.Plugins.NetBrainPluginFrequency.Once(System.TimeSpan at) -> Community.NetBrain.Plugins.NetBrainPluginFrequency!
+static Community.NetBrain.Plugins.NetBrainPluginFrequency.Daily(int days, params System.TimeOnly[]! at) -> Community.NetBrain.Plugins.NetBrainPluginFrequency!
+static Community.NetBrain.Plugins.NetBrainPluginFrequency.Hourly(int hours, System.TimeOnly from) -> Community.NetBrain.Plugins.NetBrainPluginFrequency!
+static Community.NetBrain.Plugins.NetBrainPluginFrequency.Monthly(int dayOfMonth, int[]! months, params System.TimeOnly[]! at) -> Community.NetBrain.Plugins.NetBrainPluginFrequency!
+static Community.NetBrain.Plugins.NetBrainPluginFrequency.Once(System.TimeOnly at) -> Community.NetBrain.Plugins.NetBrainPluginFrequency!
 static Community.NetBrain.Plugins.NetBrainPluginFrequency.operator !=(Community.NetBrain.Plugins.NetBrainPluginFrequency? left, Community.NetBrain.Plugins.NetBrainPluginFrequency? right) -> bool
 static Community.NetBrain.Plugins.NetBrainPluginFrequency.operator ==(Community.NetBrain.Plugins.NetBrainPluginFrequency? left, Community.NetBrain.Plugins.NetBrainPluginFrequency? right) -> bool
-static Community.NetBrain.Plugins.NetBrainPluginFrequency.Weekly(int every, System.Collections.Generic.IEnumerable<System.DayOfWeek>! days, params System.Collections.Generic.IReadOnlyList<System.TimeSpan>! at) -> Community.NetBrain.Plugins.NetBrainPluginFrequency!
+static Community.NetBrain.Plugins.NetBrainPluginFrequency.Weekly(int weeks, System.DayOfWeek[]! weekdays, params System.TimeOnly[]! at) -> Community.NetBrain.Plugins.NetBrainPluginFrequency!
 static Community.NetBrain.Plugins.NetBrainPluginGroup.operator !=(Community.NetBrain.Plugins.NetBrainPluginGroup? left, Community.NetBrain.Plugins.NetBrainPluginGroup? right) -> bool
 static Community.NetBrain.Plugins.NetBrainPluginGroup.operator ==(Community.NetBrain.Plugins.NetBrainPluginGroup? left, Community.NetBrain.Plugins.NetBrainPluginGroup? right) -> bool
 static Community.NetBrain.Plugins.NetBrainPluginLogEntry.operator !=(Community.NetBrain.Plugins.NetBrainPluginLogEntry? left, Community.NetBrain.Plugins.NetBrainPluginLogEntry? right) -> bool

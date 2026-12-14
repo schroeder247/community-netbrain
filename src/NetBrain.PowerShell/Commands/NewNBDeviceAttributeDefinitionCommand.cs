@@ -37,6 +37,7 @@ public sealed class NewNBDeviceAttributeDefinitionCommand : NetBrainServerCmdlet
 
     /// <summary><para type="description">The columns of a Table attribute: [Community.NetBrain.Devices.NetBrainAttributeColumn] objects.</para></summary>
     [Parameter]
+    [NetBrainRecordTransformation(typeof(NetBrainAttributeColumn))]
     public NetBrainAttributeColumn[]? Column { get; set; }
 
     /// <summary><para type="description">Indexes the attribute for NetBrain's full-scope search.</para></summary>

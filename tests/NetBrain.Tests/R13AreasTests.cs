@@ -170,7 +170,7 @@ public sealed class R13AreasTests
             TimeZone = "Eastern Standard Time",
             Start = new DateTimeOffset(2026, 10, 20, 4, 0, 0, TimeSpan.Zero),
             HasEndDate = false,
-            Frequency = NetBrainPluginFrequency.Weekly(1, [DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Friday], TimeSpan.FromHours(8)),
+            Frequency = NetBrainPluginFrequency.Weekly(1, [DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Friday], new TimeOnly(8, 0)),
         };
 
         await plugins.SetScheduleTaskAsync(new()
@@ -188,10 +188,10 @@ public sealed class R13AreasTests
         Assert.Equal(("2026-10-20", "2026-10-20T04:00:00Z"), (body.GetProperty("schedule").GetProperty("startDate").GetString(), body.GetProperty("schedule").GetProperty("start").GetString()));
         Assert.False(body.GetProperty("schedule").TryGetProperty("endDate", out _) || body.GetProperty("schedule").TryGetProperty("end", out _));
         Assert.False(body.TryGetProperty("lastExecId", out _));
-        Assert.Equal(("e1", NetBrainPluginFrequencyType.Weekly, TimeSpan.FromHours(8)), (read.LastExecId, read.Schedule!.Frequency!.Type, read.Schedule.Frequency.TimeRanges.Single().Start));
+        Assert.Equal(("e1", NetBrainPluginFrequencyType.Weekly, new TimeOnly(8, 0)), (read.LastExecId, read.Schedule!.Frequency!.Type, read.Schedule.Frequency.TimeRanges.Single().Start));
         Assert.Equal([DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Friday], read.Schedule.Frequency.WeekDays);
         Assert.Equal("{\"type\":5,\"byMonth\":{\"month\":[1,4,7,10],\"day\":15,\"timeRange\":[{\"startTime\":28800}]}}",
-            JsonSerializer.Serialize(NetBrainPluginFrequency.Monthly([1, 4, 7, 10], 15, TimeSpan.FromHours(8)), typeof(NetBrainPluginFrequency), Http.PluginsJsonContext.Default));
+            JsonSerializer.Serialize(NetBrainPluginFrequency.Monthly(15, [1, 4, 7, 10], new TimeOnly(8, 0)), typeof(NetBrainPluginFrequency), Http.PluginsJsonContext.Default));
     }
 
     [Fact]
@@ -201,12 +201,12 @@ public sealed class R13AreasTests
         // only the IANA id, Windows only its own. The overload that takes the zone works anywhere.
         TimeZoneInfo newYork = TimeZoneInfo.TryFindSystemTimeZoneById("America/New_York", out TimeZoneInfo? iana) ? iana
             : TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
-        NetBrainPluginSchedule schedule = NetBrainPluginSchedule.Starting(new DateOnly(2026, 1, 1), newYork, "Eastern Standard Time", NetBrainPluginFrequency.Daily(1, TimeSpan.FromHours(8)), new DateOnly(2026, 7, 1));
+        NetBrainPluginSchedule schedule = NetBrainPluginSchedule.Starting(new DateOnly(2026, 1, 1), newYork, "Eastern Standard Time", NetBrainPluginFrequency.Daily(1, new TimeOnly(8, 0)), new DateOnly(2026, 7, 1));
 
         Assert.Equal((new DateOnly(2026, 1, 1), "Eastern Standard Time", new DateOnly(2026, 7, 1), true), (schedule.StartDate, schedule.TimeZone, schedule.EndDate, schedule.HasEndDate!.Value));
         Assert.Equal(new DateTimeOffset(2026, 1, 1, 5, 0, 0, TimeSpan.Zero), schedule.Start);
         Assert.Equal(new DateTimeOffset(2026, 7, 1, 4, 0, 0, TimeSpan.Zero), schedule.End);
-        Assert.Throws<ArgumentOutOfRangeException>(() => NetBrainPluginFrequency.Daily(0, TimeSpan.FromHours(8)));
+        Assert.Throws<ArgumentOutOfRangeException>(() => NetBrainPluginFrequency.Daily(0, new TimeOnly(8, 0)));
     }
 
     [Fact]

@@ -24,7 +24,7 @@ public sealed record NetBrainAamPathOptions
 
     /// <summary>Gets whether to calculate the layer 3 active path (default: no).</summary>
     [JsonPropertyName("calcL3ActivePath")]
-    public bool? CalculateL3ActivePath { get; init; }
+    public bool? L3ActivePath { get; init; }
 
     /// <summary>Gets whether to use commands with arguments (default: no); sent as the examples spell it.</summary>
     [JsonPropertyName("useCommandsWithArguments")]

@@ -28,15 +28,19 @@ public sealed class StartNBChangeTaskCommand : NetBrainServerCmdlet
     [Parameter]
     public SwitchParameter Wait { get; set; }
 
-    /// <summary><para type="description">Seconds between state checks while waiting.</para></summary>
+    /// <summary><para type="description">How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 10 seconds when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 3600)]
-    public int PollIntervalSec { get; set; } = 10;
+    [Alias("PollIntervalSec")]
+    [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 3600)]
+    public TimeSpan PollInterval { get; set; } = TimeSpan.FromSeconds(10);
 
-    /// <summary><para type="description">Seconds to wait in all.</para></summary>
+    /// <summary><para type="description">How long to wait in all, such as 30m; a bare number is seconds. 1 hour when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 86400)]
-    public int TimeoutSec { get; set; } = 3600;
+    [Alias("TimeoutSec")]
+    [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 86400)]
+    public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(3600);
 
     /// <inheritdoc/>
     protected override void ProcessRecord()
@@ -53,7 +57,7 @@ public sealed class StartNBChangeTaskCommand : NetBrainServerCmdlet
         NetBrainR12ChangeManagementClient cm = r12.ChangeManagement;
         if (Wait)
         {
-            TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
+            TimeSpan poll = PollInterval, timeout = Timeout;
             _ = TryWrite(ct => cm.RunAndWaitAsync(runbookId, ttl, poll, timeout, ct), runbookId);
         }
         else

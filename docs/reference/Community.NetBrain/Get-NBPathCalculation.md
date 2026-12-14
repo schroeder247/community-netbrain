@@ -242,7 +242,7 @@ Represents a path calculation's state (`result.resultCode`, R10 and later).
 
 ## NOTES
 
-Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
+Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollInterval for at most -Timeout.
 
 On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.
 

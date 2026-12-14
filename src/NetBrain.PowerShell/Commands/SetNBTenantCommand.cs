@@ -37,6 +37,7 @@ public sealed class SetNBTenantCommand : NetBrainServerCmdlet
 
     /// <summary><para type="description">A whole new licence (R10.1 and later); -Module and -NetworkTechnology change its amounts.</para></summary>
     [Parameter]
+    [NetBrainRecordTransformation(typeof(NetBrainLicenseInfo))]
     public NetBrainLicenseInfo? License { get; set; }
 
     /// <summary><para type="description">A new count of licence nodes (7.1 to R10.0a).</para></summary>

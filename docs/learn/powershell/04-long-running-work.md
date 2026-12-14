@@ -17,11 +17,12 @@ Get-NBDiscoveryResult 'Nightly core'
 
 ## Start and wait
 
-`-Wait` follows the task to its end and writes its results. `-PollIntervalSec` sets how often it checks and
-`-TimeoutSec` how long it waits in all:
+`-Wait` follows the task to its end and writes its results. `-PollInterval` sets how often it checks and `-Timeout`
+how long it waits in all. Both take a duration such as `30s`, `30m`, `1h 30m` or `00:30:00`; a bare number is
+seconds, so scripts written for the older `-PollIntervalSec` and `-TimeoutSec` names, which still bind, keep working:
 
 ```powershell
-Start-NBDiscoveryTask 'Nightly core' -Wait -TimeoutSec 3600
+Start-NBDiscoveryTask 'Nightly core' -Wait -Timeout 1h
 Start-NBBenchmarkTask 'Daily benchmark' -Wait
 Start-NBTopologyBuild Layer2 -Wait
 ```
@@ -50,7 +51,7 @@ Get-NBSiteDevice 'My Network/Lab/Rack 1' | Start-NBDeviceTune -Wait
 ## Exercises
 
 1. Run a discovery task without `-Wait`, check its state twice, then read what it found.
-2. Run the same task with `-Wait -TimeoutSec 5` and read the error when the wait runs out.
+2. Run the same task with `-Wait -Timeout 5s` and read the error when the wait runs out.
 3. Calculate a path between two lab addresses and list its hops.
 4. Tune the devices of a lab site and find any that failed to log in.
 

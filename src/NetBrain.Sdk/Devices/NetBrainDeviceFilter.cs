@@ -3,7 +3,9 @@
 using System.Collections;
 using System.Globalization;
 using System.Linq.Expressions;
+using System.Net;
 using System.Reflection;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.Devices;
 
@@ -51,7 +53,7 @@ internal static class NetBrainDeviceFilter
         return Strip(field) switch
         {
             MemberExpression { Member.Name: nameof(NetBrainDevice.Hostname) } m when m.Expression == device => query.WithHostname(text),
-            MemberExpression { Member.Name: nameof(NetBrainDevice.ManagementIp) } m when m.Expression == device => query.WithManagementIp(text),
+            MemberExpression { Member.Name: nameof(NetBrainDevice.ManagementIp) } m when m.Expression == device => query.WithManagementIp(Address(Evaluate(value), equal)),
             MemberExpression m when m.Expression == device && s_attributes.TryGetValue(m.Member.Name, out string? attribute) => query.WithAttribute(attribute, text),
             MethodCallExpression { Method.Name: nameof(NetBrainDevice.GetAttribute) } call when call.Object == device =>
                 query.WithAttribute(Text(Evaluate(call.Arguments[0])) ?? throw new NotSupportedException("An attribute name cannot be null."), text),
@@ -69,10 +71,13 @@ internal static class NetBrainDeviceFilter
         return Strip(item) switch
         {
             MemberExpression { Member.Name: nameof(NetBrainDevice.Hostname) } m when m.Expression == device => query.WithHostname(texts),
-            MemberExpression { Member.Name: nameof(NetBrainDevice.ManagementIp) } m when m.Expression == device => query.WithManagementIp(texts),
+            MemberExpression { Member.Name: nameof(NetBrainDevice.ManagementIp) } m when m.Expression == device => query.WithManagementIp([.. values.Cast<object?>().Select(v => Address(v, call))]),
             _ => throw new NotSupportedException("'" + call + "' cannot be sent to NetBrain. " + Supported),
         };
     }
+
+    private static IPAddress Address(object? value, Expression node) => value as IPAddress ?? NetBrainValues.Address(Text(value))
+        ?? throw new NotSupportedException("'" + node + "' compares the management address with something that is not an address. " + Supported);
 
     private static Expression Strip(Expression node) => node is UnaryExpression { NodeType: ExpressionType.Convert } convert ? Strip(convert.Operand) : node;
 

@@ -3,6 +3,7 @@
 using System.Collections;
 using System.Globalization;
 using System.Management.Automation;
+using System.Net;
 using Community.NetBrain.Devices;
 
 namespace Community.NetBrain.PowerShell.Commands;
@@ -23,7 +24,7 @@ public sealed class GetNBDeviceCommand : NetBrainServerCmdlet
     /// <summary><para type="description">Management IP addresses to match.</para></summary>
     [Parameter(ValueFromPipelineByPropertyName = true)]
     [Alias("Ip", "MgmtIp")]
-    public string[]? ManagementIp { get; set; }
+    public IPAddress[]? ManagementIp { get; set; }
 
     /// <summary><para type="description">Attribute values to match, all of them.</para></summary>
     [Parameter]

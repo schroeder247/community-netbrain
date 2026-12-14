@@ -3,7 +3,14 @@
 namespace Community.NetBrain.Devices;
 
 /// <summary>Represents the front server that reaches a device.</summary>
-/// <param name="Hostname">The device, as asked.</param>
-/// <param name="Alias">The front server's alias.</param>
-/// <param name="IpOrHostname">The front server's IP address or hostname.</param>
-public sealed record NetBrainDeviceFrontServer(string Hostname, string? Alias, string? IpOrHostname);
+public sealed record NetBrainDeviceFrontServer
+{
+    /// <summary>Gets the device, as asked.</summary>
+    public string Hostname { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets the front server's alias.</summary>
+    public string? Alias { get; init; }
+
+    /// <summary>Gets the front server's IP address or hostname.</summary>
+    public string? IpOrHostname { get; init; }
+}

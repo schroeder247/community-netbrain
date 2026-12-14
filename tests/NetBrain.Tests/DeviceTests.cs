@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Globalization;
 using Community.NetBrain.Devices;
+using Community.NetBrain.Sites;
 using Community.NetBrain.Services;
 using Xunit;
 
@@ -54,7 +55,7 @@ public sealed class DeviceTests
         fake.On("GET", "/V1/CMDB/Devices", _ => FakeNetBrain.Ok(Devices(1, 1)));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
-        string site = "My Network/HQ";
+        NetBrainSitePath site = new("My Network/HQ");
         string[] core = ["core1", "core2"];
 
         await service.Devices.EnumerateAsync(d => d.Vendor == "Cisco" && d.Site == site && core.Contains(d.Hostname) && d.GetAttribute("owner") == "noc", Ct).ToListAsync(Ct);
@@ -83,7 +84,7 @@ public sealed class DeviceTests
 
         List<NetBrainDevice> devices = await (await client.GetServiceAsync(Ct)).Devices.EnumerateAsync(cancellationToken: Ct).ToListAsync(Ct);
 
-        Assert.Equal(("old", "Cisco Switch", "10.1.1.1"), (devices[0].Hostname, devices[0].DeviceType, devices[0].ManagementAddress?.ToString()));
+        Assert.Equal(("old", "Cisco Switch", "10.1.1.1"), (devices[0].Hostname, devices[0].DeviceType, devices[0].ManagementIp?.ToString()));
         Assert.Equal(new DateTimeOffset(2022, 10, 21, 13, 27, 16, TimeSpan.Zero), devices[0].FirstDiscovered);
         Assert.Equal(("new", "Arista Switch", "XYZ"), (devices[1].Hostname, devices[1].DeviceType, devices[1].SerialNumber));
         Assert.Null(devices[1].ManagementIp);

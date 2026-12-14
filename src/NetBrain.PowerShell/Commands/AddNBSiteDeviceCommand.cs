@@ -18,7 +18,7 @@ public sealed class AddNBSiteDeviceCommand : NetBrainSiteCmdlet
     /// <summary><para type="description">The site's full path, such as 'My Network/EMEA/Berlin'.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true, ParameterSetName = "ByPath")]
     [Alias("SitePath")]
-    public string Path { get; set; } = string.Empty;
+    public NetBrainSitePath Path { get; set; }
 
     /// <summary><para type="description">The site's id.</para></summary>
     [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, ParameterSetName = "ById")]

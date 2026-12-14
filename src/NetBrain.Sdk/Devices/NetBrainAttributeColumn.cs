@@ -3,10 +3,14 @@
 namespace Community.NetBrain.Devices;
 
 /// <summary>Represents one column of a table-type customized attribute.</summary>
-/// <param name="Name">The column's name, shown as its header.</param>
-/// <param name="DataType">The column's data type.</param>
-public sealed record NetBrainAttributeColumn(string Name, NetBrainAttributeDataType DataType)
+public sealed record NetBrainAttributeColumn
 {
+    /// <summary>Gets the column's name, shown as its header.</summary>
+    public required string Name { get; init; }
+
+    /// <summary>Gets the column's data type.</summary>
+    public required NetBrainAttributeDataType DataType { get; init; }
+
     /// <summary>Gets the column's display name; <see langword="null"/> for none.</summary>
     public string? DisplayName { get; init; }
 

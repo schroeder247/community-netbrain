@@ -18,7 +18,7 @@ public sealed class NewNBSiteCommand : NetBrainSiteCmdlet
     /// <summary><para type="description">The new sites' full paths, such as 'My Network/EMEA/Berlin'.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ValueFromPipeline = true, ValueFromPipelineByPropertyName = true)]
     [Alias("SitePath")]
-    public string[] Path { get; set; } = [];
+    public NetBrainSitePath[] Path { get; set; } = [];
 
     /// <summary><para type="description">Creates container sites, which hold other sites, instead of leaf sites.</para></summary>
     [Parameter]
@@ -27,9 +27,9 @@ public sealed class NewNBSiteCommand : NetBrainSiteCmdlet
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
-        foreach (string path in Path)
+        foreach (NetBrainSitePath path in Path)
         {
-            if (ShouldProcess(path, Container.IsPresent ? "Create container site" : "Create leaf site")) _sites.Add(new NetBrainSiteDefinition(path, Container.IsPresent));
+            if (ShouldProcess(path.ToString(), Container.IsPresent ? "Create container site" : "Create leaf site")) _sites.Add(new NetBrainSiteDefinition { Path = path, IsContainer = Container.IsPresent });
         }
     }
 

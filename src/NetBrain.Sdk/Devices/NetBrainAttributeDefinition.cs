@@ -7,10 +7,14 @@ namespace Community.NetBrain.Devices;
 /// (<see cref="NetBrainDevicesClient.CreateAttributeAsync"/>), of interfaces or of modules. Set its values afterwards
 /// with the area's <c>SetAttributeAsync</c>.
 /// </summary>
-/// <param name="Name">The attribute's name, as calls name it (case-sensitive).</param>
-/// <param name="DataType">The attribute's data type.</param>
-public sealed record NetBrainAttributeDefinition(string Name, NetBrainAttributeDataType DataType)
+public sealed record NetBrainAttributeDefinition
 {
+    /// <summary>Gets the attribute's name, as calls name it (case-sensitive).</summary>
+    public required string Name { get; init; }
+
+    /// <summary>Gets the attribute's data type.</summary>
+    public required NetBrainAttributeDataType DataType { get; init; }
+
     /// <summary>Gets the name NetBrain's user interface shows; <see langword="null"/> shows <see cref="Name"/>.</summary>
     public string? DisplayName { get; init; }
 

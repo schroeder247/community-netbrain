@@ -14,7 +14,8 @@ internal static class ReadingData
     {
         #region filter
         // The predicate becomes NetBrain's own filter: nothing is fetched to be thrown away.
-        await foreach (NetBrainDevice device in netbrain.Devices.EnumerateAsync(d => d.Vendor == "Cisco" && d.Site == "My Network/US/HQ"))
+        NetBrainSitePath hq = new("My Network/US/HQ");
+        await foreach (NetBrainDevice device in netbrain.Devices.EnumerateAsync(d => d.Vendor == "Cisco" && d.Site == hq))
         {
             Console.WriteLine($"{device.Hostname} {device.ManagementIp}");
         }

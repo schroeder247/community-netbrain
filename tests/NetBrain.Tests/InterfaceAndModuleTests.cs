@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using System.Text.Json;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Interfaces;
@@ -40,8 +41,9 @@ public sealed class InterfaceAndModuleTests
         Assert.Equal(["ipIntfs"], call.QueryValues("interfaceType"));
         Assert.Empty(call.QueryValues("interfaceName"));
         Assert.Equal(["Ethernet1/0", "Ethernet1/1"], interfaces.Select(i => i.Name));
-        Assert.Equal(("CA-TOR-SW2", "up/up", "aabb.cc00.0101", "5"), (interfaces[0].Hostname, interfaces[0].Status, interfaces[0].MacAddress, interfaces[0].GetAttribute("mibIndex")));
-        Assert.Equal(["10.8.3.2/30"], interfaces[0].Ipv4Addresses);
+        Assert.Equal(("CA-TOR-SW2", "up/up", "AABBCC000101", "5"), (interfaces[0].Hostname, interfaces[0].Status, interfaces[0].MacAddress?.ToString(), interfaces[0].GetAttribute("mibIndex")));
+        Assert.Equal(["10.8.3.2/30"], interfaces[0].Ipv4Addresses.Select(a => a.ToString()));
+        Assert.Equal(IPNetwork.Parse("10.8.3.0/30"), interfaces[0].Ipv4Addresses[0].Network);
         Assert.Equal("uplink", interfaces[1].Description);
     }
 
@@ -82,7 +84,7 @@ public sealed class InterfaceAndModuleTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainInterfacesClient interfaces = (await client.GetServiceAsync(Ct)).Interfaces;
 
-        await interfaces.CreateAttributeAsync(NetBrainInterfaceType.GreVpn, new NetBrainAttributeDefinition("circuitId", NetBrainAttributeDataType.Text), Ct);
+        await interfaces.CreateAttributeAsync(NetBrainInterfaceType.GreVpn, new NetBrainAttributeDefinition { Name = "circuitId", DataType = NetBrainAttributeDataType.Text }, Ct);
         await interfaces.DeleteAttributeAsync(NetBrainInterfaceType.Ipv6, "circuitId", Ct);
 
         JsonElement body = JsonElement.Parse(fake.Calls("POST", "/V1/CMDB/Interfaces/Attributes").Single().Body);

@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Management.Automation;
+using System.Net;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Services;
 
@@ -21,7 +22,7 @@ public sealed class GetNBDeviceDataTableCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The device's management IP address.</para></summary>
     [Parameter(ValueFromPipelineByPropertyName = true)]
     [Alias("Ip", "MgmtIp")]
-    public string? ManagementIp { get; set; }
+    public IPAddress? ManagementIp { get; set; }
 
     /// <summary><para type="description">The table: routeTable, arpTable, macTable, cdpTable, stpTable, bgpNbrTable or an NCT table's name.</para></summary>
     [Parameter(Mandatory = true, Position = 1)]
@@ -41,8 +42,8 @@ public sealed class GetNBDeviceDataTableCommand : NetBrainServerCmdlet
     protected override void ProcessRecord()
     {
         if (Require<NetBrainR12Service>("Get-NBDeviceDataTable") is not { } r12) return;
-        NetBrainDeviceTableQuery query = new(Table) { Hostname = Hostname, ManagementIp = ManagementIp, Vrf = Vrf, SubTableName = SubTable };
-        _ = TryWriteEach(async ct => Rows(await r12.Devices.GetTableDataAsync(query, ct).ConfigureAwait(false)), target: Hostname ?? ManagementIp);
+        NetBrainDeviceTableQuery query = new() { TableName = Table, Hostname = Hostname, ManagementIp = ManagementIp, Vrf = Vrf, SubTableName = SubTable };
+        _ = TryWriteEach(async ct => Rows(await r12.Devices.GetTableDataAsync(query, ct).ConfigureAwait(false)), target: Hostname ?? ManagementIp?.ToString());
     }
 
     private static IReadOnlyList<PSObject> Rows(NetBrainDeviceDataTable table)

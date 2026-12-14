@@ -1,6 +1,5 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
-using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Community.NetBrain.Devices;
@@ -42,17 +41,14 @@ internal sealed class DeviceWire
     {
         Id = Id ?? string.Empty,
         Hostname = Name ?? Hostname ?? string.Empty,
-        ManagementIp = string.IsNullOrEmpty(ManagementIp) ? null : ManagementIp,
+        ManagementIp = NetBrainValues.Address(ManagementIp),
         DeviceType = SubTypeName ?? DeviceTypeName,
-        FirstDiscovered = Time(FirstDiscoveryTime ?? FirstDiscoverTime),
-        LastDiscovered = Time(LastDiscoveryTime ?? LastDiscoverTime),
+        FirstDiscovered = NetBrainValues.Moment(FirstDiscoveryTime ?? FirstDiscoverTime),
+        LastDiscovered = NetBrainValues.Moment(LastDiscoveryTime ?? LastDiscoverTime),
         Attributes = Rest is null
             ? new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase)
             : new Dictionary<string, JsonElement>(Rest, StringComparer.OrdinalIgnoreCase),
     };
-
-    private static DateTimeOffset? Time(string? text) =>
-        DateTimeOffset.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out DateTimeOffset value) ? value : null;
 }
 
 internal sealed class DevicesEnvelope : NetBrainEnvelope

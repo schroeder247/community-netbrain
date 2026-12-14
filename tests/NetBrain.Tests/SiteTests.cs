@@ -45,7 +45,7 @@ public sealed class SiteTests
         FakeNetBrain.Recorded call = fake.Calls("GET", "/V1/CMDB/Sites/SiteInfo").Single();
         Assert.Equal(["My Network"], call.QueryValues("sitePath"));
         Assert.Empty(call.QueryValues("siteId"));
-        Assert.Equal(("root-1", "My Network", "My Network", NetBrainSiteType.Root, true), (site.Id, site.Path, site.Name, site.Type, site.IsContainer));
+        Assert.Equal(("root-1", "My Network", "My Network", NetBrainSiteType.Root, true), (site.Id, site.Path.ToString(), site.Name, site.Type, site.IsContainer));
         Assert.Equal(["c-1", "c-2"], site.ChildIds!);
         Assert.Equal("noc", site.AdditionalProperties["owner"].GetString());
     }
@@ -77,7 +77,7 @@ public sealed class SiteTests
         IReadOnlyList<NetBrainSite> sites = await (await ServiceAsync(client)).Sites.GetChildSitesAsync(NetBrainSiteSelector.ById("root-1"), Ct);
 
         Assert.Equal(["root-1"], fake.Calls("GET", "/V1/CMDB/Sites/ChildSites").Single().QueryValues("siteId"));
-        Assert.Equal(["My Network/C0/L4", "My Network/C0"], sites.Select(s => s.Path));
+        Assert.Equal(["My Network/C0/L4", "My Network/C0"], sites.Select(s => s.Path.ToString()));
         Assert.Equal([NetBrainSiteType.Leaf, NetBrainSiteType.Container], sites.Select(s => s.Type!.Value));
         Assert.Equal(["l-4"], sites[1].ChildIds!);
     }
@@ -94,7 +94,7 @@ public sealed class SiteTests
 
         Assert.Equal(["My Network/EMEA/Berlin"], fake.Calls("GET", "/V1/CMDB/Sites/Devices").Single().QueryValues("sitePath"));
         NetBrainDevice device = Assert.Single(devices);
-        Assert.Equal(("d-1", "ber-core1", "10.1.1.1", "Cisco Router"), (device.Id, device.Hostname, device.ManagementIp, device.DeviceType));
+        Assert.Equal(("d-1", "ber-core1", "10.1.1.1", "Cisco Router"), (device.Id, device.Hostname, device.ManagementIp?.ToString(), device.DeviceType));
     }
 
     [Fact]
@@ -109,7 +109,7 @@ public sealed class SiteTests
         bool committed;
         await using (NetBrainSiteTransaction transaction = await sites.BeginTransactionAsync(cancellationToken: Ct))
         {
-            await sites.CreateLeafAsync("My Network/EMEA/Berlin", Ct);
+            await sites["My Network/EMEA/Berlin"].CreateLeafAsync(Ct);
             await sites.AddDevicesAsync(NetBrainSiteSelector.ByPath("My Network/EMEA/Berlin"), ["ber-core1"], Ct);
             await transaction.CommitAsync(rebuildSite: true, Ct);
             committed = transaction.IsCommitted && !transaction.IsOpen;
@@ -169,7 +169,7 @@ public sealed class SiteTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainSitesClient sites = (await ServiceAsync(client)).Sites;
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => sites.CreateLeafAsync("My Network/A", Ct));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => sites["My Network/A"].CreateLeafAsync(Ct));
         await using (NetBrainSiteTransaction transaction = await sites.BeginTransactionAsync(cancellationToken: Ct))
         {
             await transaction.CommitAsync(cancellationToken: Ct);
@@ -272,8 +272,8 @@ public sealed class SiteTests
 
         await using (NetBrainSiteTransaction transaction = await sites.BeginTransactionAsync(cancellationToken: Ct))
         {
-            await sites.CreateAsync([new("My Network/EU", true), new("My Network/EU/Paris", false)], Ct);
-            await sites.CreateContainerAsync("My Network/APAC", Ct);
+            await sites.CreateAsync([new() { Path = new("My Network/EU"), IsContainer = true }, new() { Path = new("My Network/EU/Paris"), IsContainer = false }], Ct);
+            await sites.CreateContainerAsync(new NetBrainSitePath("My Network/APAC"), Ct);
             await sites.DeleteAsync(NetBrainSiteSelector.ByPath("My Network/Old"), Ct);
             await transaction.CommitAsync(cancellationToken: Ct);
         }
@@ -346,7 +346,7 @@ public sealed class SiteTests
         NetBrainSiteProperties properties = await r11.Sites.GetPropertiesAsync(NetBrainSiteSelector.ByPath("My Network/EMEA/Berlin"), Ct);
 
         Assert.Equal(["true"], fake.Calls("GET", "/V1/CMDB/Sites/SiteInfo").Single().QueryValues("property"));
-        Assert.Equal(("My Network/EMEA/Berlin", "s-7", "Berlin", "EMEA", "Alexanderplatz 1"), (properties.SitePath, properties.SiteId, properties.Name, properties.Region, properties.Location));
+        Assert.Equal(("My Network/EMEA/Berlin", "s-7", "Berlin", "EMEA", "Alexanderplatz 1"), (properties.SitePath.ToString(), properties.SiteId, properties.Name, properties.Region, properties.Location));
         Assert.Equal((40, 8, "Regional Office"), (properties.EmployeeCount!.Value, properties.DeviceCount!.Value, properties.SiteType));
         Assert.Null(properties.ContactName);
         Assert.Equal("core", properties.CustomizedInfo!["tags"].GetString());
@@ -359,7 +359,7 @@ public sealed class SiteTests
         fake.On("PUT", "/V1/CMDB/Sites/SiteInfo", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
         NetBrainR11Service r11 = await client.GetServiceAsync<NetBrainR11Service>(Ct);
-        NetBrainSiteProperties read = new() { SitePath = "My Network/Elsewhere", Name = "Berlin", DeviceCount = 8, Region = "EMEA", Location = "Alexanderplatz 1", EmployeeCount = 40 };
+        NetBrainSiteProperties read = new() { SitePath = new("My Network/Elsewhere"), Name = "Berlin", DeviceCount = 8, Region = "EMEA", Location = "Alexanderplatz 1", EmployeeCount = 40 };
 
         await r11.Sites.SetPropertiesAsync(NetBrainSiteSelector.ByPath("My Network/EMEA/Berlin"), read with { Region = "Europe" }, NetBrainSiteType.Leaf, Ct);
 
@@ -378,11 +378,15 @@ public sealed class SiteTests
         fake.On("PUT", "/V1/CMDB/Sites/Leaf/DynamicSearch", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainR11Service r11 = await client.GetServiceAsync<NetBrainR11Service>(Ct);
-        NetBrainSiteDynamicSearch search = new("A and B",
-        [
-            new() { Schema = "subType", Operator = NetBrainSiteSearchOperator.Matches, Expression = "rootType" },
-            new() { Schema = "hasEIGRPConfig", Operator = NetBrainSiteSearchOperator.Matches, Expression = "False", FieldType = NetBrainSiteSearchFieldType.TrueOrFalse },
-        ]);
+        NetBrainSiteDynamicSearch search = new()
+        {
+            Expression = "A and B",
+            Conditions =
+            [
+                new() { Schema = "subType", Operator = NetBrainSiteSearchOperator.Matches, Expression = "rootType" },
+                new() { Schema = "hasEIGRPConfig", Operator = NetBrainSiteSearchOperator.Matches, Expression = "False", FieldType = NetBrainSiteSearchFieldType.TrueOrFalse },
+            ],
+        };
 
         await Assert.ThrowsAsync<InvalidOperationException>(() => r11.Sites.SetDynamicSearchAsync(NetBrainSiteSelector.ById("s-7"), search, Ct));
         await using (NetBrainSiteTransaction transaction = await r11.Sites.BeginTransactionAsync(cancellationToken: Ct))

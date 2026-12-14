@@ -16,7 +16,7 @@ public sealed class GetNBSiteCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The site's full path, such as 'My Network/EMEA/Berlin'.</para></summary>
     [Parameter(Position = 0, ValueFromPipeline = true, ValueFromPipelineByPropertyName = true, ParameterSetName = "ByPath")]
     [Alias("SitePath")]
-    public string Path { get; set; } = "My Network";
+    public NetBrainSitePath Path { get; set; } = NetBrainSitePath.Root;
 
     /// <summary><para type="description">The site's id.</para></summary>
     [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, ParameterSetName = "ById")]

@@ -56,8 +56,10 @@ public sealed class NewNBDeviceAttributeDefinitionCommand : NetBrainServerCmdlet
     {
         string of = ParameterSetName switch { "Interface" => InterfaceType + " interfaces", "Module" => "modules", _ => "devices" };
         if (!ShouldProcess(Name, "Add attribute of " + of)) return;
-        NetBrainAttributeDefinition attribute = new(Name, DataType)
+        NetBrainAttributeDefinition attribute = new()
         {
+            Name = Name,
+            DataType = DataType,
             DisplayName = DisplayName,
             DeviceTypes = DeviceType,
             ItemDataType = ItemDataType,

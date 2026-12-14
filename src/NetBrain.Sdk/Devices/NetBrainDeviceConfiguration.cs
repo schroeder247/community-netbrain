@@ -3,7 +3,14 @@
 namespace Community.NetBrain.Devices;
 
 /// <summary>Represents a device's configuration as NetBrain last retrieved it.</summary>
-/// <param name="Hostname">The device.</param>
-/// <param name="Configuration">The full configuration text.</param>
-/// <param name="RetrievedAt">When NetBrain last updated it, where the server says.</param>
-public sealed record NetBrainDeviceConfiguration(string Hostname, string Configuration, DateTimeOffset? RetrievedAt);
+public sealed record NetBrainDeviceConfiguration
+{
+    /// <summary>Gets the device.</summary>
+    public string Hostname { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets the full configuration text.</summary>
+    public string Configuration { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets when NetBrain last updated it, where the server says.</summary>
+    public DateTimeOffset? RetrievedAt { get; init; }
+}

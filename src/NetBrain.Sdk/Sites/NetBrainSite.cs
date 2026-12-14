@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.Sites;
 
@@ -16,18 +17,12 @@ public sealed record NetBrainSite
 
     /// <summary>Gets the site's full path, such as <c>My Network/EMEA/Berlin</c>.</summary>
     [JsonPropertyName("sitePath")]
-    public string Path { get; init => field = value ?? string.Empty; } = string.Empty;
+    [JsonConverter(typeof(SitePathConverter))]
+    public NetBrainSitePath Path { get; init; }
 
     /// <summary>Gets the last part of <see cref="Path"/>, the site's own name.</summary>
     [JsonIgnore]
-    public string Name
-    {
-        get
-        {
-            string path = Path.TrimEnd('/');
-            return path[(path.AsSpan().LastIndexOf('/') + 1)..];
-        }
-    }
+    public string Name => Path.Name;
 
     /// <summary>Gets whether the site is the root, a container or a leaf; <see langword="null"/> when the server did not say.</summary>
     [JsonPropertyName("siteType")]

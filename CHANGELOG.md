@@ -45,6 +45,10 @@ These follow ADR 0009 (docs/adr/0009-typed-bcl-fluent-api.md) and break 0.1.0-al
   `NetBrainUnsuccessful`.
 - **A licence lists its modules once**, in `Modules`, whichever field the server used; `Module` and `AllModules` are
   gone.
+- **`NetBrainClient.SetWorkingDomainAsync` takes a tenant name and an optional domain name**, looked up once (an id
+  still matches first); `SetWorkingDomainIdAsync` takes ids without a lookup.
+- **`NetBrainPathRequest.SourceGateway` is optional**: left out, `StartAsync` and `RunAndWaitAsync` use the first gateway
+  NetBrain resolves for the source, and log which.
 - **Schedules**: plugin frequencies take times of day as `TimeOnly` and name their arguments as discovery schedules do
   (`Monthly(dayOfMonth, months, at)`); every `params` parameter and the schedules' day and month lists are arrays, which
   PowerShell binds. `Set-NBPluginSchedule -At` takes times of day: text such as `'08:00'` binds, a `TimeSpan` no longer
@@ -57,6 +61,11 @@ These follow ADR 0009 (docs/adr/0009-typed-bcl-fluent-api.md) and break 0.1.0-al
   (`AddHealthChecks().AddNetBrain()`); docs/guides/dotnet/host.md.
 - **Handles**: `client.Devices["core1"]`, `Sites["My Network/HQ"]` and a handle for each object read by key, made
   without a call, with `GetAsync`, `FindAsync` and the object's own calls.
+- **Lookups by name**: `Tenants.GetByNameAsync` and `FindByNameAsync`, and a tenant's domains by name
+  (`GetDomainByNameAsync`, `FindDomainByNameAsync`, also on the tenant handle); the module's tenant and domain lookups
+  use them.
+- **Paths without a gateway lookup**: `Paths.ResolveGatewaysAsync(source)`, `StartAsync(source, destination)` and, from
+  R11, `RunAndWaitAsync(source, destination)`; `Sites.BeginTransactionAsync(cancellationToken)`.
 - **Durations in the module**: every wait, timeout, time limit and time to live takes `90s`, `30m`, `1h 30m`,
   `00:30:00` or a bare number in the parameter's unit, and checks its range when bound; the old `…Sec`, `…Minutes` and
   `…Hours` names stay as aliases.

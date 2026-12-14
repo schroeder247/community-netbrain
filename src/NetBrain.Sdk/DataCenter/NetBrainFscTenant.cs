@@ -3,6 +3,11 @@
 namespace Community.NetBrain.DataCenter;
 
 /// <summary>A tenant a Front Server or Front Server Controller serves.</summary>
-/// <param name="Id">The tenant's id.</param>
-/// <param name="Name">The tenant's name.</param>
-public sealed record NetBrainFscTenant(string? Id, string? Name);
+public sealed record NetBrainFscTenant
+{
+    /// <summary>Gets the tenant's id.</summary>
+    public string? Id { get; init; }
+
+    /// <summary>Gets the tenant's name.</summary>
+    public string? Name { get; init; }
+}

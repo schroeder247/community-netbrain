@@ -47,8 +47,12 @@ public sealed class NewNBDiscoveryTaskCommand : NetBrainServerCmdlet
         if (!ShouldProcess(Name, "Create discovery task")) return;
         DateOnly start = DateOnly.FromDateTime(StartDate ?? TimeProvider.System.GetLocalNow().DateTime);
         DateOnly end = EndDate is { } e ? DateOnly.FromDateTime(e) : start.AddYears(1);
-        NetBrainDiscoveryTaskDefinition task = new(Name, start, end, Schedule!)
+        NetBrainDiscoveryTaskDefinition task = new()
         {
+            Name = Name,
+            StartDate = start,
+            EndDate = end,
+            Schedule = Schedule!,
             Description = Description,
             Enabled = Disabled ? false : null,
             FrontServers = FrontServer,

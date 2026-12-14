@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using System.Text.Json;
 
 namespace Community.NetBrain.DeviceSettings;
@@ -13,8 +14,8 @@ public sealed record NetBrainDeviceSettings
     /// <summary>Gets the device's hostname.</summary>
     public string Hostname { get; init => field = value ?? string.Empty; } = string.Empty;
 
-    /// <summary>Gets the management IP.</summary>
-    public string? ManagementIp { get; init; }
+    /// <summary>Gets the management IP address, or <see langword="null"/> when the server sent none or not an address.</summary>
+    public IPAddress? ManagementIp { get; init; }
 
     /// <summary>Gets the front server's name (NetBrain's <c>ApplianceId</c>).</summary>
     public string? FrontServer { get; init; }

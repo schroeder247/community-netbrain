@@ -37,7 +37,7 @@ public sealed class SetNBNetworkDefinitionCommand : NetBrainR12Cmdlet
     protected override void ProcessRecord()
     {
         if (R12("Set-NBNetworkDefinition") is not { } r12) return;
-        NetBrainNetworkDefinitionSpec definition = new(DeviceType, Driver, IpRange) { IsRegex = Regex.IsPresent ? true : null };
+        NetBrainNetworkDefinitionSpec definition = new() { DeviceTypeName = DeviceType, DriverName = Driver, IpAddressRange = IpRange, IsRegex = Regex.IsPresent ? true : null };
         string id = Id;
         if (!ShouldProcess(id, "update the Network Definition")) return;
         _ = TryRun(async ct => Check(await r12.NetworkDefinitions.UpdateAsync(id, definition, ct).ConfigureAwait(false), "update the Network Definition", id), id);

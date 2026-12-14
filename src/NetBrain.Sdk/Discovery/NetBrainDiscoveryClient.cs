@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Globalization;
+using System.Net;
 using Community.NetBrain.Http;
 using Community.NetBrain.Http.Wire;
 
@@ -25,12 +26,48 @@ public class NetBrainDiscoveryClient
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
 
+    /// <summary>Gets a handle on the discovery task named <paramref name="task"/>; no call is made until one of its methods is.</summary>
+    /// <param name="task">The task's id or name.</param>
+    /// <returns>The handle.</returns>
+    public virtual NetBrainDiscoveryTaskClient this[string task]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(task);
+            return new NetBrainDiscoveryTaskClient(this, task);
+        }
+    }
+
     /// <summary>Answers every discovery task.</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The tasks.</returns>
     public virtual Task<IReadOnlyList<NetBrainDiscoveryTask>> ListAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/Discovery/Tasks"), NetBrainJsonContext.Default.DiscoveryTasksEnvelope,
             static reply => (IReadOnlyList<NetBrainDiscoveryTask>)(reply.Tasks ?? []), cancellationToken);
+
+    /// <summary>Answers the discovery task whose id or name is <paramref name="task"/>, from <see cref="ListAsync"/>.</summary>
+    /// <param name="task">The task's id or exact name.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The task.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain lists no task with that id or name.</exception>
+    public virtual async Task<NetBrainDiscoveryTask> GetAsync(string task, CancellationToken cancellationToken = default) =>
+        await FindAsync(task, cancellationToken).ConfigureAwait(false)
+        ?? throw new NetBrainNotFoundException("NetBrain lists no discovery task with the id or name '" + task + "'.");
+
+    /// <summary>
+    /// Answers the discovery task whose id or name is <paramref name="task"/>, from <see cref="ListAsync"/>, or
+    /// <see langword="null"/> when NetBrain lists none.
+    /// </summary>
+    /// <param name="task">The task's id or exact name.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The task, or <see langword="null"/>.</returns>
+    public virtual async Task<NetBrainDiscoveryTask?> FindAsync(string task, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(task);
+        IReadOnlyList<NetBrainDiscoveryTask> tasks = await ListAsync(cancellationToken).ConfigureAwait(false);
+        return tasks.FirstOrDefault(t => string.Equals(t.Id, task, StringComparison.Ordinal))
+            ?? tasks.FirstOrDefault(t => string.Equals(t.Name, task, StringComparison.Ordinal));
+    }
 
     /// <summary>Creates a scheduled discovery task.</summary>
     /// <param name="task">The task.</param>
@@ -98,6 +135,18 @@ public class NetBrainDiscoveryClient
         return Transport.SendAsync(request, cancellationToken);
     }
 
+    /// <summary>Adds seed addresses to a task, to be reached with the network settings NetBrain has.</summary>
+    /// <param name="task">The task's id or name.</param>
+    /// <param name="managementIps">The devices' management addresses, or (R12.3 and later) subnets such as <c>10.1.4.0/24</c>.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The call's completion.</returns>
+    public virtual Task AddSeedsAsync(string task, IReadOnlyList<string> managementIps, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(managementIps);
+        if (managementIps.Any(string.IsNullOrWhiteSpace)) throw new ArgumentException("A seed address cannot be empty.", nameof(managementIps));
+        return AddSeedsAsync(task, [.. managementIps.Select(static ip => new NetBrainDiscoverySeed { ManagementIp = ip })], cancellationToken);
+    }
+
     /// <summary>Removes seed addresses from a task.</summary>
     /// <param name="task">The task's id or name.</param>
     /// <param name="managementIps">The addresses to remove: at least one.</param>
@@ -139,25 +188,25 @@ public class NetBrainDiscoveryClient
 
     /// <summary>Answers what the task's last run found.</summary>
     /// <param name="task">The task's id or name.</param>
-    /// <param name="managementIps">Only these addresses, or <see langword="null"/> for all.</param>
+    /// <param name="managementIps">Only these devices' management addresses, or <see langword="null"/> for all.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>One result per address.</returns>
-    public virtual Task<IReadOnlyList<NetBrainDiscoveryResult>> GetResultsAsync(string task, IReadOnlyList<string>? managementIps = null, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainDiscoveryResult>> GetResultsAsync(string task, IReadOnlyList<IPAddress>? managementIps = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(task);
-        return Transport.SendAsync(NetBrainRequest.Get(TaskPath + "/Results").Route("task", task).Query("ips", managementIps),
+        return Transport.SendAsync(NetBrainRequest.Get(TaskPath + "/Results").Route("task", task).Query("ips", Texts(managementIps)),
             NetBrainJsonContext.Default.DiscoveryResultsEnvelope, static reply => (IReadOnlyList<NetBrainDiscoveryResult>)(reply.Devices ?? []), cancellationToken);
     }
 
     /// <summary>Answers the live access log of the task's devices.</summary>
     /// <param name="task">The task's id or name.</param>
-    /// <param name="managementIps">Only these addresses, or <see langword="null"/> for all.</param>
+    /// <param name="managementIps">Only these devices' management addresses, or <see langword="null"/> for all.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>One log per device.</returns>
-    public virtual Task<IReadOnlyList<NetBrainDiscoveryLiveLog>> GetLiveAccessLogAsync(string task, IReadOnlyList<string>? managementIps = null, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainDiscoveryLiveLog>> GetLiveAccessLogAsync(string task, IReadOnlyList<IPAddress>? managementIps = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(task);
-        return Transport.SendAsync(NetBrainRequest.Get(TaskPath + "/LiveAccessLog").Route("task", task).Query("ips", managementIps),
+        return Transport.SendAsync(NetBrainRequest.Get(TaskPath + "/LiveAccessLog").Route("task", task).Query("ips", Texts(managementIps)),
             NetBrainJsonContext.Default.LiveLogsEnvelope, static reply => (IReadOnlyList<NetBrainDiscoveryLiveLog>)(reply.LiveLogs ?? []), cancellationToken);
     }
 
@@ -212,4 +261,6 @@ public class NetBrainDiscoveryClient
             await pause.ConfigureAwait(false);
         }
     }
+
+    private static IEnumerable<string>? Texts(IReadOnlyList<IPAddress>? addresses) => addresses?.Select(static a => a.ToString());
 }

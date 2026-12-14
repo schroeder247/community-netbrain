@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -14,13 +15,17 @@ public sealed record NetBrainFrontServerController
     /// <summary>Gets its group's name, or its own unique name when it is not in a group.</summary>
     public string? GroupName { get; init; }
 
-    /// <summary>Gets its address.</summary>
-    public string? Ip { get; init; }
+    /// <summary>Gets its IP address, or <see langword="null"/> when the server sent none or not an address.</summary>
+    public IPAddress? Ip { get; init; }
 
     /// <summary>Gets its port.</summary>
     public int? Port { get; init; }
 
-    /// <summary>Gets its timeout, as NetBrain sends it (a time in the table, a number in the examples).</summary>
+    /// <summary>Gets its timeout, as NetBrain sends it.</summary>
+    /// <remarks>
+    /// Text: the table types it a date and time and the examples answer <c>5</c>, and no page names its unit
+    /// (R12.3a/Data Center Operation/Get Front Server Controller List.md:60, :80).
+    /// </remarks>
     public string? Timeout { get; init; }
 
     /// <summary>Gets its description (<c>desc</c>).</summary>

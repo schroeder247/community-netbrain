@@ -1,21 +1,24 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.Discovery;
 
 /// <summary>Represents what discovery found at one address (<c>GET /V1/CMDB/Discovery/Tasks/{task}/Results</c>).</summary>
 public sealed record NetBrainDiscoveryResult
 {
-    /// <summary>Gets the management IP address.</summary>
+    /// <summary>Gets the device's management IP address, or <see langword="null"/> when the server sent none or not an address.</summary>
     [JsonPropertyName("mgmtIP")]
-    public string ManagementIp { get; init => field = value ?? string.Empty; } = string.Empty;
+    [JsonConverter(typeof(AddressConverter))]
+    public IPAddress? ManagementIp { get; init; }
 
     /// <summary>Gets the domain the device belongs to.</summary>
     public string? DomainId { get; init; }
 
-    /// <summary>Gets the address the device was discovered from.</summary>
+    /// <summary>Gets where the device was discovered from, as NetBrain words it, such as <c>Scan 10.1.1.1/32</c>.</summary>
     public string? Source { get; init; }
 
     /// <summary>Gets the hostname.</summary>

@@ -1795,6 +1795,7 @@ Community.NetBrain.NetBrainApiErrorKind.InvalidToken = 5 -> Community.NetBrain.N
 Community.NetBrain.NetBrainApiErrorKind.LoginFailed = 4 -> Community.NetBrain.NetBrainApiErrorKind
 Community.NetBrain.NetBrainApiErrorKind.NotEnabled = 8 -> Community.NetBrain.NetBrainApiErrorKind
 Community.NetBrain.NetBrainApiErrorKind.NotFound = 2 -> Community.NetBrain.NetBrainApiErrorKind
+Community.NetBrain.NetBrainApiErrorKind.NotSupported = 10 -> Community.NetBrain.NetBrainApiErrorKind
 Community.NetBrain.NetBrainApiErrorKind.Permission = 6 -> Community.NetBrain.NetBrainApiErrorKind
 Community.NetBrain.NetBrainApiErrorKind.ServerError = 9 -> Community.NetBrain.NetBrainApiErrorKind
 Community.NetBrain.NetBrainApiErrorKind.Unknown = 0 -> Community.NetBrain.NetBrainApiErrorKind
@@ -1832,6 +1833,7 @@ Community.NetBrain.NetBrainClientBuilder.WithEndpoint(System.Uri! endpoint) -> C
 Community.NetBrain.NetBrainClientBuilder.WithLogin(string! userName, string! password, string? authenticationServer = null) -> Community.NetBrain.NetBrainClientBuilder!
 Community.NetBrain.NetBrainClientBuilder.WithLogin(System.Net.NetworkCredential! credential, string? authenticationServer = null) -> Community.NetBrain.NetBrainClientBuilder!
 Community.NetBrain.NetBrainClientBuilder.WithMaxRetries(int retries) -> Community.NetBrain.NetBrainClientBuilder!
+Community.NetBrain.NetBrainClientBuilder.WithReleaseCheck(bool enabled = true) -> Community.NetBrain.NetBrainClientBuilder!
 Community.NetBrain.NetBrainClientBuilder.WithServiceVersion(Community.NetBrain.NetBrainServiceVersion version) -> Community.NetBrain.NetBrainClientBuilder!
 Community.NetBrain.NetBrainClientBuilder.WithTimeout(System.TimeSpan timeout) -> Community.NetBrain.NetBrainClientBuilder!
 Community.NetBrain.NetBrainClientBuilder.WithTokenUser(string! token) -> Community.NetBrain.NetBrainClientBuilder!
@@ -1840,6 +1842,8 @@ Community.NetBrain.NetBrainClientOptions.AllowUnencryptedCredentials.get -> bool
 Community.NetBrain.NetBrainClientOptions.AllowUnencryptedCredentials.set -> void
 Community.NetBrain.NetBrainClientOptions.ApplicationName.get -> string?
 Community.NetBrain.NetBrainClientOptions.ApplicationName.set -> void
+Community.NetBrain.NetBrainClientOptions.CheckRelease.get -> bool
+Community.NetBrain.NetBrainClientOptions.CheckRelease.set -> void
 Community.NetBrain.NetBrainClientOptions.Credential.get -> Community.NetBrain.NetBrainCredential?
 Community.NetBrain.NetBrainClientOptions.Credential.set -> void
 Community.NetBrain.NetBrainClientOptions.DomainId.get -> string?
@@ -1882,6 +1886,7 @@ Community.NetBrain.NetBrainProductVersion.GitVersion.init -> void
 Community.NetBrain.NetBrainProductVersion.NetBrainProductVersion() -> void
 Community.NetBrain.NetBrainProductVersion.ProductVersion.get -> string!
 Community.NetBrain.NetBrainProductVersion.ProductVersion.init -> void
+Community.NetBrain.NetBrainProductVersion.Release.get -> string?
 Community.NetBrain.NetBrainProductVersion.ServiceVersion.get -> Community.NetBrain.NetBrainServiceVersion?
 Community.NetBrain.NetBrainProductVersion.SoftwareVersion.get -> string?
 Community.NetBrain.NetBrainProductVersion.SoftwareVersion.init -> void
@@ -5622,6 +5627,7 @@ virtual Community.NetBrain.Services.NetBrainService.Maps.get -> Community.NetBra
 virtual Community.NetBrain.Services.NetBrainService.Modules.get -> Community.NetBrain.Modules.NetBrainModulesClient!
 virtual Community.NetBrain.Services.NetBrainService.NetworkSettings.get -> Community.NetBrain.NetworkSettings.NetBrainNetworkSettingsClient!
 virtual Community.NetBrain.Services.NetBrainService.Paths.get -> Community.NetBrain.Paths.NetBrainPathsClient!
+virtual Community.NetBrain.Services.NetBrainService.Release.get -> string?
 virtual Community.NetBrain.Services.NetBrainService.Roles.get -> Community.NetBrain.Users.NetBrainRolesClient!
 virtual Community.NetBrain.Services.NetBrainService.SendAsync(System.Net.Http.HttpMethod! method, string! path, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string!, string!>>? query = null, System.Text.Json.Nodes.JsonNode? body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Text.Json.JsonElement>!
 virtual Community.NetBrain.Services.NetBrainService.SharedDeviceSettings.get -> Community.NetBrain.DeviceSettings.NetBrainSharedDeviceSettingsClient!

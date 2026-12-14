@@ -9,6 +9,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **Calls checked against the server's exact release**: every call, typed or not, is refused before it is sent when
+  the release the server reports is older than the first that documents the endpoint, such as an ADT call on R12.0
+  (`NetBrainApiException`, kind `NotSupported`, naming that release; log event 1013). `NetBrainService.Release` and
+  `NetBrainProductVersion.Release` name the server's documentation release; `WithReleaseCheck(false)` turns the check
+  off. A pinned family is still checked by family only.
 - **Neighbors and the One-IP table on every family**: `GetNeighborsAsync` and `EnumerateOneIpTableAsync` move from
   `NetBrainR12TopologyClient` to `NetBrainTopologyClient`, in the `version=1` form NetBrain documents from 8.01; the
   One-IP table is asked for once on 8.x, which has no paging, and paged by index from R10.1. `Get-NBNeighbor` and

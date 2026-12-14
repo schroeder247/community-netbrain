@@ -34,4 +34,10 @@ public enum NetBrainApiErrorKind
 
     /// <summary>The server failed (793000, 793001).</summary>
     ServerError,
+
+    /// <summary>
+    /// The server's release does not document the call, so it was refused before it was sent; the message names the
+    /// first release that documents it.
+    /// </summary>
+    NotSupported,
 }

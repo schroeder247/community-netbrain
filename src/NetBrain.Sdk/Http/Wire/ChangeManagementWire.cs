@@ -48,8 +48,8 @@ internal sealed class ScheduleEnvelope : NetBrainEnvelope
         ScheduledTaskId = ScheduledTaskId,
         Scheduler = Scheduler,
         ScheduledTaskStatus = ScheduledTaskStatus,
-        ExecutionTime = ExecutionTime,
-        DoNotExecuteAfter = DoNotExecuteAfter,
+        ExecutionTime = NetBrainValues.Moment(ExecutionTime),
+        DoNotExecuteAfter = NetBrainValues.Moment(DoNotExecuteAfter),
         Status = Status,
         Extra = Rest,
     };

@@ -3,8 +3,17 @@
 namespace Community.NetBrain.TafLite;
 
 /// <summary>A map a Network Intent drew.</summary>
-/// <param name="Id">The map's id.</param>
-/// <param name="Name">The map's name.</param>
-/// <param name="Url">The map's URL, relative to the server as NetBrain sends it.</param>
-/// <param name="Type">The map's kind, such as <c>Intent Map</c> or <c>External Map</c>.</param>
-public sealed record NetBrainIntentMap(string? Id, string? Name, Uri? Url, string? Type);
+public sealed record NetBrainIntentMap
+{
+    /// <summary>Gets the map's id.</summary>
+    public string? Id { get; init; }
+
+    /// <summary>Gets the map's name.</summary>
+    public string? Name { get; init; }
+
+    /// <summary>Gets the map's URL, relative to the server as NetBrain sends it.</summary>
+    public Uri? Url { get; init; }
+
+    /// <summary>Gets the map's kind, such as <see cref="NetBrainIntentMapType.IntentMap"/>; <see langword="default"/> when NetBrain sent none.</summary>
+    public NetBrainIntentMapType Type { get; init; }
+}

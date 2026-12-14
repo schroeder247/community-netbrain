@@ -14,8 +14,8 @@ public sealed record NetBrainAssessmentAsset
     /// <summary>Gets the asset's name, such as <c>NTP</c>.</summary>
     public string? Name { get; init; }
 
-    /// <summary>Gets the asset's kind: <c>AF</c> (assessment feature) or <c>AR</c> (assessment rule).</summary>
-    public string? Type { get; init; }
+    /// <summary>Gets the asset's kind: <see cref="NetBrainAssessmentAssetType.AssessmentFeature"/> or <see cref="NetBrainAssessmentAssetType.AssessmentRule"/>; <see langword="default"/> when NetBrain sent none.</summary>
+    public NetBrainAssessmentAssetType Type { get; init; }
 
     /// <summary>Gets an AR's AF.</summary>
     public string? ParentId { get; init; }
@@ -26,8 +26,8 @@ public sealed record NetBrainAssessmentAsset
     /// <summary>Gets the version installed in the domain, if any.</summary>
     public string? LocalVersion { get; init; }
 
-    /// <summary>Gets the asset's library status, such as <c>ToBeInstalled</c>, <c>Installed</c>, <c>ToBeUpdated</c> or <c>Ignored</c>.</summary>
-    public string? Status { get; init; }
+    /// <summary>Gets the asset's library status, such as <see cref="NetBrainAssessmentAssetStatus.Installed"/>; <see langword="default"/> when the library gives none.</summary>
+    public NetBrainAssessmentAssetStatus Status { get; init; }
 
     /// <summary>Gets where its relevant devices come from.</summary>
     public NetBrainAssessmentScope? RelevantDeviceScope { get; init; }

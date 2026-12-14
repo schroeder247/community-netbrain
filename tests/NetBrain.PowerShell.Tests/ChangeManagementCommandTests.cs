@@ -95,6 +95,38 @@ public sealed class ChangeManagementCommandTests
         Assert.Equal((NetBrainChangeTaskStatus.Finished, false), (state.Status, Assert.Single(state.Nodes).ChangesFailed));
     }
 
+    [Theory]
+    [InlineData("2h", 120)]
+    [InlineData("90", 90)]
+    [InlineData("01:30:00", 90)]
+    public async Task A_time_to_live_is_a_duration_and_a_bare_number_is_minutes(string ttl, int minutes)
+    {
+        using ModuleServer server = new();
+        server.Answer("POST", "/V3/CM/Execute", "\"taskId\":\"ex-1\"");
+        await using NetBrainClient client = Client(server, NetBrainServiceVersion.R12);
+        using SmaPowerShell start = Command("Start-NBChangeTask", await ConnectAsync(client));
+        start.AddParameter("RunbookId", "r-1").AddParameter("TimeToLive", ttl).AddParameter("Confirm", false);
+
+        await InvokeAsync(start);
+
+        Assert.False(start.HadErrors, string.Join("; ", start.Streams.Error));
+        Assert.Equal(minutes, JsonElement.Parse(server.Body("POST", "/V3/CM/Execute")).GetProperty("ttl-in-minutes").GetInt32());
+    }
+
+    [Fact]
+    public async Task A_time_to_live_of_a_minute_or_less_is_refused_before_anything_is_sent()
+    {
+        using ModuleServer server = new();
+        await using NetBrainClient client = Client(server, NetBrainServiceVersion.R12);
+        using SmaPowerShell start = Command("Start-NBChangeTask", await ConnectAsync(client));
+        start.AddParameter("RunbookId", "r-1").AddParameter("TimeToLive", "45s").AddParameter("Confirm", false);
+
+        await InvokeAsync(start);
+
+        Assert.Equal("TimeToLiveTooShort,Community.NetBrain.PowerShell.Commands.StartNBChangeTaskCommand", Assert.Single(start.Streams.Error).FullyQualifiedErrorId);
+        Assert.Empty(server.Calls("POST", "/V3/CM/Execute"));
+    }
+
     [Fact]
     public async Task Deleting_a_schedule_or_a_task_asks_for_confirmation_at_high_impact()
     {

@@ -96,6 +96,6 @@ public sealed record NetBrainPluginFrequency
     {
         ArgumentNullException.ThrowIfNull(at);
         if (at.Count == 0) throw new ArgumentException("Name at least one time.", nameof(at));
-        return [.. at.Distinct().Select(t => new NetBrainPluginTimeRange(Day(t)))];
+        return [.. at.Distinct().Select(t => new NetBrainPluginTimeRange { Start = Day(t) })];
     }
 }

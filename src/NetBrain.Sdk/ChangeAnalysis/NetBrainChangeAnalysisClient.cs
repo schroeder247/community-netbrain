@@ -50,7 +50,7 @@ public class NetBrainChangeAnalysisClient
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(taskId);
         return Transport.SendAsync(NetBrainRequest.Get(Tasks + "/{taskId}/Status").Route("taskId", taskId), ChangeAnalysisJsonContext.Default.ChangeAnalysisStatusEnvelope,
-            reply => new NetBrainChangeAnalysisExportStatus(taskId, reply.FileTotal ?? 0, reply.FileProcessed ?? 0), cancellationToken);
+            reply => new NetBrainChangeAnalysisExportStatus { TaskId = taskId, FileTotal = reply.FileTotal ?? 0, FileProcessed = reply.FileProcessed ?? 0 }, cancellationToken);
     }
 
     /// <summary>Downloads an export's report to <paramref name="destination"/> (<c>GET /V1/CMDB/ChangeAnalysis/Export/Tasks/{taskId}/Download</c>).</summary>

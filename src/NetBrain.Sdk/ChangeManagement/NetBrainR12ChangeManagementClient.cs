@@ -25,6 +25,18 @@ public class NetBrainR12ChangeManagementClient : NetBrainChangeManagementClient
     {
     }
 
+    /// <summary>Gets a handle on the Change Management task of <paramref name="runbookId"/>; no call is made until one of its methods is.</summary>
+    /// <param name="runbookId">The task's runbook id.</param>
+    /// <returns>The handle.</returns>
+    public virtual NetBrainChangeTaskClient this[string runbookId]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(runbookId);
+            return new NetBrainChangeTaskClient(this, runbookId);
+        }
+    }
+
     /// <summary>Creates a Change Management task (<c>POST /V3/CM</c>).</summary>
     /// <param name="task">The task.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -43,7 +55,7 @@ public class NetBrainR12ChangeManagementClient : NetBrainChangeManagementClient
             [.. task.ChangeNodes.Select(static n => new ChangeNodeRequest(n.NodeName, n.Configlet, n.ConfigletTemplate, n.Rollback, n.RollbackTemplate, n.Devices))],
             task.SingleVariables is null && task.TableVariables is null ? null : new(task.SingleVariables, task.TableVariables));
         return Transport.SendAsync(NetBrainRequest.Post(TaskPath).Body(body, ChangeManagementJsonContext.Default.ChangeTaskRequest), ChangeManagementJsonContext.Default.ChangeTaskCreatedEnvelope,
-            static reply => new NetBrainChangeTaskCreated(reply.RunbookId ?? string.Empty, Url(reply.RunbookUrl)), cancellationToken);
+            static reply => new NetBrainChangeTaskCreated { RunbookId = reply.RunbookId ?? string.Empty, RunbookUrl = Url(reply.RunbookUrl) }, cancellationToken);
     }
 
     /// <summary>Runs a Change Management task now (<c>POST /V3/CM/Execute</c>).</summary>
@@ -110,12 +122,20 @@ public class NetBrainR12ChangeManagementClient : NetBrainChangeManagementClient
     /// <param name="runbookId">The task's runbook id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The task.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain has no such task (<see cref="NetBrainApiErrorKind.NotFound"/>), or refused.</exception>
     public virtual Task<NetBrainChangeTask> GetTaskAsync(string runbookId, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(runbookId);
         return Transport.SendAsync(NetBrainRequest.Get(TaskPath + "/{runbookId}").Route("runbookId", runbookId), ChangeManagementJsonContext.Default.ChangeTaskEnvelope,
             static reply => reply.ToTask(), cancellationToken);
     }
+
+    /// <summary>Answers a Change Management task, or <see langword="null"/> when NetBrain says it has none of that runbook id.</summary>
+    /// <param name="runbookId">The task's runbook id.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The task, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainChangeTask?> FindTaskAsync(string runbookId, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetTaskAsync(runbookId, cancellationToken));
 
     /// <summary>Deletes a Change Management task (<c>DELETE /V3/CM/{runbookId}</c>).</summary>
     /// <param name="runbookId">The task's runbook id.</param>

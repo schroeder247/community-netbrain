@@ -42,12 +42,21 @@ public class NetBrainFilesClient
     /// <param name="folderPath">The folder's path.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The folder's id.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain answered no folder id for the path.</exception>
     public virtual Task<string> GetFolderIdAsync(string folderPath, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(folderPath);
         return Transport.SendAsync(NetBrainRequest.Post("/V1/CMDB/Files/GetFolderIdByFolderPath").Body(new FolderPathRequest(folderPath), FilesJsonContext.Default.FolderPathRequest),
-            FilesJsonContext.Default.FolderIdEnvelope, reply => reply.FolderId ?? throw new NetBrainNotFoundException("NetBrain answered no folder id for '" + folderPath + "'."), cancellationToken);
+            FilesJsonContext.Default.FolderIdEnvelope,
+            reply => string.IsNullOrEmpty(reply.FolderId) ? throw new NetBrainNotFoundException("NetBrain answered no folder id for '" + folderPath + "'.") : reply.FolderId, cancellationToken);
     }
+
+    /// <summary>Answers a folder's id by its path, or <see langword="null"/> when NetBrain has no folder there (R11.1b and later).</summary>
+    /// <param name="folderPath">The folder's path, such as <c>Public/OpenTopo</c>.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The folder's id, or <see langword="null"/>.</returns>
+    public virtual Task<string?> FindFolderIdAsync(string folderPath, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetFolderIdAsync(folderPath, cancellationToken));
 
     /// <summary>Lists the files in a folder, by its path (<c>POST /V1/CMDB/Files/BinaryFiles/GetAllFilesByFolderPath</c>, R11.1b and later).</summary>
     /// <param name="folderPath">The folder's path, such as <c>Public/OpenTopo</c>.</param>

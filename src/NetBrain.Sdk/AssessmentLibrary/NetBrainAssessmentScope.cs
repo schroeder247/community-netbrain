@@ -3,6 +3,11 @@
 namespace Community.NetBrain.AssessmentLibrary;
 
 /// <summary>Where an assessment asset's relevant devices come from.</summary>
-/// <param name="Type"><c>AllNetwork</c>, <c>FeatureDefinition</c> or <c>ReferenceCluster</c>.</param>
-/// <param name="Id">The feature definition's or reference cluster's id, if any.</param>
-public sealed record NetBrainAssessmentScope(string? Type, string? Id);
+public sealed record NetBrainAssessmentScope
+{
+    /// <summary>Gets where they come from, such as <see cref="NetBrainAssessmentScopeType.AllNetwork"/>; <see langword="default"/> when NetBrain sent none.</summary>
+    public NetBrainAssessmentScopeType Type { get; init; }
+
+    /// <summary>Gets the feature definition's or reference cluster's id, if any.</summary>
+    public string? Id { get; init; }
+}

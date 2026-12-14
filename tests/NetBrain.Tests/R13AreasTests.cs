@@ -38,11 +38,15 @@ public sealed class R13AreasTests
         NetBrainDownloadLibrariesClient libraries = (await R13Async(client)).DownloadLibraries;
 
         NetBrainDownloadLibrary library = Assert.Single(await libraries.GetLibrariesAsync("Cisco Assessment Library", Ct));
-        IReadOnlyList<string> started = await libraries.InstallAsync(library.Id!, ["6a01", "6a01"], Ct);
-        IReadOnlyList<NetBrainDownloadTask> tasks = await libraries.WaitAsync(library.Id!, cancellationToken: Ct);
-        NetBrainDownloadUninstall uninstall = await libraries.UninstallAsync(library.Id!, cancellationToken: Ct);
+        int before = fake.Requests.Count;
+        NetBrainDownloadLibraryClient handle = libraries[library.Id!];
+        Assert.Equal((before, "5f1c"), (fake.Requests.Count, handle.ToString()));
+        IReadOnlyList<string> started = await handle.InstallAsync(["6a01", "6a01"], Ct);
+        IReadOnlyList<NetBrainDownloadTask> tasks = await handle.WaitAsync(cancellationToken: Ct);
+        NetBrainDownloadUninstall uninstall = await handle.UninstallAsync(cancellationToken: Ct);
 
-        Assert.Equal(new DateTime(2026, 9, 30, 8, 0, 0), library.PublishTime);
+        Assert.Equal(new DateTimeOffset(2026, 9, 30, 8, 0, 0, TimeSpan.Zero), library.PublishTime);
+        Assert.Throws<ArgumentException>(() => libraries[" "]);
         Assert.Equal("Cisco Assessment Library", fake.Calls("GET", Libraries).Single().QueryValues("name").Single());
         Assert.Equal(["6a01"], started);
         Assert.Equal("{\"taskIds\":[\"6a01\"]}", fake.Calls("POST", Libraries + "/5f1c/Install").Single().Body);
@@ -75,10 +79,11 @@ public sealed class R13AreasTests
         string taskId = await library.GenerateAsync(new() { Selection = new() { AfIds = ["af1"] }, RunMemberIntent = false, ImportAIInsight = true }, Ct);
         NetBrainAssessmentTask ended = await library.WaitAsync(taskId, cancellationToken: Ct);
 
-        Assert.Equal(("NTP", "ToBeUpdated", 12, "AllNetwork", "FeatureDefinition"), (af.Name, af.Status, af.RelevantDeviceCount!.Value, af.RelevantDeviceScope!.Type, af.Children.Single().RelevantDeviceScope!.Type));
+        Assert.Equal(("NTP", NetBrainAssessmentAssetType.AssessmentFeature, NetBrainAssessmentAssetStatus.ToBeUpdated, 12), (af.Name, af.Type, af.Status, af.RelevantDeviceCount!.Value));
+        Assert.Equal((NetBrainAssessmentScopeType.AllNetwork, NetBrainAssessmentScopeType.FeatureDefinition), (af.RelevantDeviceScope!.Type, af.Children.Single().RelevantDeviceScope!.Type));
         Assert.Equal(["1.0", "2.0"], fake.Calls("GET", "/V1/GES/Assessment-Library/Assets").Single().QueryValues("libraryVersions"));
         Assert.Equal("{\"afIds\":[\"af1\"],\"runMemberIntent\":false,\"importAIInsight\":true}", fake.Calls("POST", "/V1/GES/Assessment-Library/Generate").Single().Body);
-        Assert.Equal(("CompletedWithWarning", true), (ended.Status, ended.IsEnded));
+        Assert.Equal((NetBrainAssessmentTaskStatus.CompletedWithWarning, true), (ended.Status, ended.IsEnded));
         Assert.Equal(3, polls);
     }
 
@@ -122,16 +127,19 @@ public sealed class R13AreasTests
         await using NetBrainClient client = fake.Builder().UseTimeProvider(time).WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainPluginsClient plugins = (await R13Async(client)).Plugins;
 
-        NetBrainPlugin saved = await plugins.SetPluginAsync(new("6f1c", "my_plugin")
+        NetBrainPlugin saved = await plugins.SetPluginAsync(new()
         {
+            Id = "6f1c",
+            Name = "my_plugin",
             ParentPath = "/My Plugins/APIPlugins",
             Description = "by API",
             InputEnabled = true,
             InputSample = "x",
-            Files = [new("main.py", "def run(input): return True")]
+            Files = [new() { Name = "main.py", Content = "def run(input): return True" }],
         }, Ct);
-        NetBrainPlugin read = await plugins.GetPluginByPathAsync(saved.Path!, Ct);
-        (string executionId, NetBrainPluginRunStatus status) = await plugins.RunAndWaitAsync(read.Path!, "hello", cancellationToken: Ct);
+        NetBrainPluginClient handle = plugins[saved.Path!];
+        NetBrainPlugin read = await handle.GetAsync(Ct);
+        (string executionId, NetBrainPluginRunStatus status) = await handle.RunAndWaitAsync("hello", cancellationToken: Ct);
         NetBrainPluginLogEntry entry = Assert.Single(await plugins.GetRunLogAsync(executionId, Ct));
 
         Assert.Equal("{\"parentPath\":\"/My Plugins/APIPlugins\",\"pluginInfo\":{\"id\":\"6f1c\",\"name\":\"my_plugin\",\"description\":{\"content\":\"by API\"},\"input\":{\"enabled\":true,\"sample\":\"x\"},"
@@ -141,7 +149,8 @@ public sealed class R13AreasTests
         Assert.Equal("{\"path\":\"My Plugins/APIPlugins/my_plugin?domainId=d1\",\"input\":\"hello\"}", fake.Calls("POST", "/V1/CMDB/Plugin/Run").Single().Body);
         Assert.Equal(("8565", NetBrainPluginRunStatus.CompletedWithError), (executionId, status));
         Assert.Equal((NetBrainPluginLogLevel.Error, "boom", "Traceback"), (entry.Level!.Value, entry.Message, entry.ErrorDetails));
-        await Assert.ThrowsAsync<ArgumentException>(() => plugins.SetPluginAsync(new("x", "y") { Files = [new("a.py", "")] }, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => plugins.SetPluginAsync(new() { Id = "x", Name = "y", Files = [new() { Name = "a.py" }] }, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => plugins.SetPluginAsync(new() { Id = "x", Name = "y", ParentPath = "/My Plugins", Files = [new() { Content = "x" }] }, Ct));
     }
 
     [Fact]
@@ -157,19 +166,27 @@ public sealed class R13AreasTests
         NetBrainPluginsClient plugins = (await R13Async(client)).Plugins;
         NetBrainPluginSchedule schedule = new()
         {
-            StartDate = "2026-10-20",
+            StartDate = new DateOnly(2026, 10, 20),
             TimeZone = "Eastern Standard Time",
             Start = new DateTimeOffset(2026, 10, 20, 4, 0, 0, TimeSpan.Zero),
             EnableEnd = false,
             Frequency = NetBrainPluginFrequency.Weekly(1, [DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Friday], TimeSpan.FromHours(8)),
         };
 
-        await plugins.SetScheduleTaskAsync(new() { Id = "43c5", Name = "Daily Health Check", Schedule = schedule, PluginGroup = new() { Plugins = [new("My Plugins/my_plugin?domainId=d1") { Enabled = true }] } }, Ct);
+        await plugins.SetScheduleTaskAsync(new()
+        {
+            Id = "43c5",
+            Name = "Daily Health Check",
+            Schedule = schedule,
+            PluginGroup = new() { Plugins = [new() { Path = "My Plugins/my_plugin?domainId=d1", Enabled = true }] },
+        }, Ct);
         NetBrainSchedulePluginTask read = await plugins.GetScheduleTaskAsync("43c5", Ct);
 
         JsonElement body = JsonElement.Parse(fake.Calls("POST", "/V1/CMDB/SchedulePlugin").Single().Body);
         Assert.Equal("{\"type\":4,\"byWeek\":{\"interval\":1,\"day\":[1,3,5],\"timeRange\":[{\"startTime\":28800}]}}", body.GetProperty("schedule").GetProperty("frequency").GetRawText());
         Assert.True(body.GetProperty("enabled").GetBoolean());
+        Assert.Equal(("2026-10-20", "2026-10-20T04:00:00+00:00"), (body.GetProperty("schedule").GetProperty("startDate").GetString(), body.GetProperty("schedule").GetProperty("start").GetString()));
+        Assert.False(body.GetProperty("schedule").TryGetProperty("endDate", out _) || body.GetProperty("schedule").TryGetProperty("end", out _));
         Assert.False(body.TryGetProperty("lastExecId", out _));
         Assert.Equal(("e1", NetBrainPluginFrequencyType.Weekly, TimeSpan.FromHours(8)), (read.LastExecId, read.Schedule!.Frequency!.Type, read.Schedule.Frequency.TimeRanges.Single().Start));
         Assert.Equal([DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Friday], read.Schedule.Frequency.WeekDays);
@@ -186,7 +203,7 @@ public sealed class R13AreasTests
             : TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
         NetBrainPluginSchedule schedule = NetBrainPluginSchedule.Starting(new DateOnly(2026, 1, 1), newYork, "Eastern Standard Time", NetBrainPluginFrequency.Daily(1, TimeSpan.FromHours(8)), new DateOnly(2026, 7, 1));
 
-        Assert.Equal(("2026-01-01", "Eastern Standard Time", "2026-07-01", true), (schedule.StartDate, schedule.TimeZone, schedule.EndDate, schedule.EnableEnd!.Value));
+        Assert.Equal((new DateOnly(2026, 1, 1), "Eastern Standard Time", new DateOnly(2026, 7, 1), true), (schedule.StartDate, schedule.TimeZone, schedule.EndDate, schedule.EnableEnd!.Value));
         Assert.Equal(new DateTimeOffset(2026, 1, 1, 5, 0, 0, TimeSpan.Zero), schedule.Start);
         Assert.Equal(new DateTimeOffset(2026, 7, 1, 4, 0, 0, TimeSpan.Zero), schedule.End);
         Assert.Throws<ArgumentOutOfRangeException>(() => NetBrainPluginFrequency.Daily(0, TimeSpan.FromHours(8)));
@@ -202,5 +219,75 @@ public sealed class R13AreasTests
         await Assert.ThrowsAnyAsync<ArgumentException>(async () => await plugins.SetScheduleTaskAsync(new() { Name = "Daily Health Check" }, Ct));
 
         Assert.Empty(fake.Calls("POST", "/V1/CMDB/SchedulePlugin"));
+    }
+
+    [Fact]
+    public async Task A_plugin_or_a_scheduled_task_NetBrain_says_it_has_not_is_null_to_Find_and_an_error_to_Get()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Plugin", _ => FakeNetBrain.Refuse(791006, "Plugin does not exist."));
+        fake.On("GET", "/V1/CMDB/SchedulePlugin", _ => FakeNetBrain.Refuse(791006, "SchedulePlugin does not exist."));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainPluginsClient plugins = (await R13Async(client)).Plugins;
+        int before = fake.Requests.Count;
+
+        NetBrainPluginClient ghost = plugins["My Plugins/ghost?domainId=d1"];
+
+        Assert.Equal((before, "My Plugins/ghost?domainId=d1"), (fake.Requests.Count, ghost.ToString()));
+        Assert.Throws<ArgumentException>(() => plugins[""]);
+        Assert.Null(await ghost.FindAsync(Ct));
+        Assert.Null(await plugins.FindPluginAsync("p-0", Ct));
+        Assert.Null(await plugins.FindScheduleTaskAsync("st-0", Ct));
+        NetBrainApiException refused = await Assert.ThrowsAsync<NetBrainApiException>(() => ghost.GetAsync(Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotFound, refused.Kind);
+        Assert.Equal(["My Plugins/ghost?domainId=d1"], fake.Calls("GET", "/V1/CMDB/Plugin")[0].QueryValues("path"));
+        Assert.Equal(["p-0"], fake.Calls("GET", "/V1/CMDB/Plugin")[1].QueryValues("id"));
+    }
+
+    [Fact]
+    public async Task An_assessment_task_NetBrain_does_not_show_is_null_to_Find_and_an_unknown_state_is_kept()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/GES/Assessment-Library/Tasks/gone/Status", _ => FakeNetBrain.Refuse(791006, "Task gone does not exist."));
+        fake.On("GET", "/V1/GES/Assessment-Library/Tasks/t-1/Status", _ => FakeNetBrain.Ok("\"taskId\":\"t-1\",\"status\":\"Paused\""));
+        fake.On("GET", "/V1/GES/Assessment-Library/Tasks/t-2/Status", _ => FakeNetBrain.Ok("\"taskId\":\"t-2\",\"status\":\"\""));
+        fake.On("GET", "/V1/GES/Assessment-Library/Assets", _ => FakeNetBrain.Ok("\"assets\":[{\"id\":\"af2\",\"type\":\"af\",\"status\":\"Retired\",\"relevantDeviceScope\":{}}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainAssessmentLibraryClient library = (await R13Async(client)).AssessmentLibrary;
+
+        Assert.Null(await library.FindTaskAsync("gone", Ct));
+        await Assert.ThrowsAsync<NetBrainApiException>(() => library.GetTaskAsync("gone", Ct));
+        NetBrainAssessmentTask paused = await library.GetTaskAsync("t-1", Ct);
+        NetBrainAssessmentTask none = await library.GetTaskAsync("t-2", Ct);
+        NetBrainAssessmentAsset asset = Assert.Single(await library.GetAssetsAsync(cancellationToken: Ct));
+
+        Assert.Equal(("Paused", true), (paused.Status.ToString(), paused.IsEnded));
+        Assert.Equal((default, false), (none.Status, none.IsEnded));
+        Assert.Equal((NetBrainAssessmentAssetType.AssessmentFeature, "af"), (asset.Type, asset.Type.ToString()));
+        Assert.Equal(("Retired", default), (asset.Status.ToString(), asset.RelevantDeviceScope!.Type));
+    }
+
+    [Fact]
+    public async Task A_plugin_schedule_s_days_and_moments_and_a_log_s_and_library_s_times_are_read_leniently()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/SchedulePlugin", _ => FakeNetBrain.Ok("\"schedulePlugin\":{\"id\":\"st-1\",\"schedule\":{\"startDate\":\"2026-1-1\",\"timeZone\":\"Eastern Standard Time\","
+            + "\"start\":\"2026-01-01T05:00:00Z\",\"enableEnd\":true,\"endDate\":\"\",\"end\":\"\"}}"));
+        fake.On("GET", "/V1/CMDB/Plugin/Log/e-1", _ => FakeNetBrain.Ok("\"logs\":[{\"id\":\"l1\",\"level\":1,\"time\":\"2026-11-27T16:03:21.846Z\"},{\"id\":\"l2\",\"level\":9,\"time\":\"\"}]"));
+        fake.On("GET", Libraries, _ => FakeNetBrain.Ok("\"libraries\":[{\"id\":\"l-1\",\"publishTime\":\"\"}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainR13Service r13 = await R13Async(client);
+
+        NetBrainPluginSchedule schedule = (await r13.Plugins.GetScheduleTaskAsync("st-1", Ct)).Schedule!;
+        IReadOnlyList<NetBrainPluginLogEntry> log = await r13.Plugins.GetRunLogAsync("e-1", Ct);
+        NetBrainDownloadLibrary library = Assert.Single(await r13.DownloadLibraries.GetLibrariesAsync(cancellationToken: Ct));
+
+        Assert.Equal((new DateOnly(2026, 1, 1), new DateTimeOffset(2026, 1, 1, 5, 0, 0, TimeSpan.Zero)), (schedule.StartDate, schedule.Start));
+        Assert.Null(schedule.EndDate);
+        Assert.Null(schedule.End);
+        Assert.Equal(new DateTimeOffset(2026, 11, 27, 16, 3, 21, 846, TimeSpan.Zero), log[0].Time);
+        Assert.Null(log[1].Time);
+        Assert.Equal((NetBrainPluginLogLevel)9, log[1].Level);
+        Assert.Null(library.PublishTime);
     }
 }

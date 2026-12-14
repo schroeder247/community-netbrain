@@ -119,9 +119,9 @@ public sealed class ServiceVersionTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
         string r13Only = NetBrainClient.Catalog.Endpoints.First(e => e.ServiceVersions.SequenceEqual([NetBrainServiceVersion.R13]) && !e.Path.Contains('{', StringComparison.Ordinal)).Path;
-        string method = NetBrainClient.Catalog.Endpoints.First(e => e.Path == r13Only).Method;
+        HttpMethod method = NetBrainClient.Catalog.Endpoints.First(e => e.Path == r13Only).Method;
 
-        await Assert.ThrowsAsync<NetBrainVersionException>(() => service.SendAsync(new HttpMethod(method), r13Only, cancellationToken: Ct));
+        await Assert.ThrowsAsync<NetBrainVersionException>(() => service.SendAsync(method, r13Only, cancellationToken: Ct));
         Assert.Empty(fake.Requests);
     }
 
@@ -136,7 +136,7 @@ public sealed class ServiceVersionTests
 
         Assert.Equal("g1", reply.GetProperty("deviceGroups")[0].GetProperty("id").GetString());
         Assert.Equal([NetBrainServiceVersion.V8, NetBrainServiceVersion.R11, NetBrainServiceVersion.R12, NetBrainServiceVersion.R13],
-            NetBrainClient.Catalog.Endpoints.Single(e => e.Method == "GET" && e.Path == "/V1/CMDB/DeviceGroups").ServiceVersions);
+            NetBrainClient.Catalog.Endpoints.Single(e => e.Method == HttpMethod.Get && e.Path == "/V1/CMDB/DeviceGroups").ServiceVersions);
         Assert.DoesNotContain(NetBrainClient.Catalog.Endpoints, e => e.Path.StartsWith("/V1/CMDB/DeviceGroups/{groupname}", StringComparison.OrdinalIgnoreCase));
     }
 

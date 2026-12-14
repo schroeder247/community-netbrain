@@ -113,7 +113,7 @@ public sealed class SetNBPluginScheduleCommand : NetBrainR13Cmdlet
             Enabled = !Disabled,
             Description = Description,
             Schedule = schedule,
-            PluginGroup = new() { IsParallel = Parallel ? true : null, Plugins = [.. PluginPath.Select(p => new NetBrainScheduledPlugin(p) { Input = input, Enabled = true })] },
+            PluginGroup = new() { IsParallel = Parallel ? true : null, Plugins = [.. PluginPath.Select(p => new NetBrainScheduledPlugin { Path = p, Input = input, Enabled = true })] },
         };
         _ = TryWrite(ct => r13.Plugins.SetScheduleTaskAsync(task, ct), Name);
     }

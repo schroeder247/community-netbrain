@@ -37362,7 +37362,7 @@ Start-NBBenchmarkTask 'Nightly core' -Wait
       <command:noun>NBChangeTask</command:noun>
     </command:details>
     <maml:description>
-      <maml:para>Writes the execution's id, for Get-NBChangeTaskExecution; with -Wait, follows it and writes its last state once it finishes or stops. -TimeToLiveMinutes bounds the execution on the server (a day when left out).</maml:para>
+      <maml:para>Writes the execution's id, for Get-NBChangeTaskExecution; with -Wait, follows it and writes its last state once it finishes or stops. -TimeToLive bounds the execution on the server (a day when left out): 90m, 2h, 01:30:00, or a number of minutes.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -37375,12 +37375,12 @@ Start-NBBenchmarkTask 'Nightly core' -Wait
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>TimeToLiveMinutes</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="TimeToLiveMinutes">
+          <maml:name>TimeToLive</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">timespan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Nullable`1[System.Int32]</maml:name>
+            <maml:name>System.Nullable`1[System.TimeSpan]</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
@@ -37480,14 +37480,14 @@ Start-NBBenchmarkTask 'Nightly core' -Wait
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>TimeToLiveMinutes</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="TimeToLiveMinutes">
+        <maml:name>TimeToLive</maml:name>
         <maml:description>
-          <maml:para>Minutes the execution may take on the server, more than one.</maml:para>
+          <maml:para>How long the execution may take on the server, more than a minute: 90m, 2h, 01:30:00, or a number of minutes.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.Int32]</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.TimeSpan]</command:parameterValue>
         <dev:type>
-          <maml:name>System.Nullable`1[System.Int32]</maml:name>
+          <maml:name>System.Nullable`1[System.TimeSpan]</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">

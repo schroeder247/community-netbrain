@@ -50,15 +50,16 @@ internal static partial class NetBrainValues
         !string.IsNullOrWhiteSpace(text) && IPNetwork.TryParse(text.Trim(), out IPNetwork network) ? network : null;
 
     /// <summary>
-    /// A moment in any documented form: ISO 8601, <c>1/25/2019 2:31:35 PM</c>, <c>1/2/3000,12:00:00 AM</c>, or a Unix time
-    /// in seconds or milliseconds; text without a zone is UTC.
+    /// A moment in any documented form: ISO 8601, <c>1/25/2019 2:31:35 PM</c>, <c>1/2/3000,12:00:00 AM</c>, git's
+    /// <c>Mon Oct 14 15:34:19 2019 +0800</c>, or a Unix time in seconds or milliseconds; text without a zone is UTC.
     /// </summary>
     public static DateTimeOffset? Moment(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return null;
         string trimmed = CommaBeforeTime().Replace(text.Trim(), " ");
         if (long.TryParse(trimmed, NumberStyles.None, CultureInfo.InvariantCulture, out long unix)) return Moment(unix);
-        return DateTimeOffset.TryParse(trimmed, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out DateTimeOffset moment) ? moment : null;
+        if (DateTimeOffset.TryParse(trimmed, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out DateTimeOffset moment)) return moment;
+        return DateTimeOffset.TryParseExact(trimmed, "ddd MMM d HH:mm:ss yyyy zzz", CultureInfo.InvariantCulture, DateTimeStyles.AllowInnerWhite, out moment) ? moment : null;
     }
 
     /// <summary>A Unix time in seconds, or in milliseconds when it is too large to be seconds; zero or less is none.</summary>

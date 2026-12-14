@@ -3,6 +3,11 @@
 namespace Community.NetBrain.ChangeManagement;
 
 /// <summary>Represents a Change Management task just created: its runbook's id and URL.</summary>
-/// <param name="RunbookId">The runbook's id, which names the task to the other calls.</param>
-/// <param name="RunbookUrl">The runbook's URL in NetBrain.</param>
-public sealed record NetBrainChangeTaskCreated(string RunbookId, Uri? RunbookUrl);
+public sealed record NetBrainChangeTaskCreated
+{
+    /// <summary>Gets the runbook's id, which names the task to the other calls.</summary>
+    public string RunbookId { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets the runbook's URL in NetBrain.</summary>
+    public Uri? RunbookUrl { get; init; }
+}

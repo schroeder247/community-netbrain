@@ -3,12 +3,20 @@
 namespace Community.NetBrain.Discovery;
 
 /// <summary>Represents a scheduled discovery task to create or change.</summary>
-/// <param name="Name">The task name.</param>
-/// <param name="StartDate">The first day it may run.</param>
-/// <param name="EndDate">The last day it may run; after <paramref name="StartDate"/>.</param>
-/// <param name="Schedule">When it runs.</param>
-public sealed record NetBrainDiscoveryTaskDefinition(string Name, DateOnly StartDate, DateOnly EndDate, NetBrainDiscoverySchedule Schedule)
+public sealed record NetBrainDiscoveryTaskDefinition
 {
+    /// <summary>Gets the task name.</summary>
+    public required string Name { get; init; }
+
+    /// <summary>Gets the first day it may run.</summary>
+    public required DateOnly StartDate { get; init; }
+
+    /// <summary>Gets the last day it may run; after <see cref="StartDate"/>.</summary>
+    public required DateOnly EndDate { get; init; }
+
+    /// <summary>Gets when it runs.</summary>
+    public required NetBrainDiscoverySchedule Schedule { get; init; }
+
     /// <summary>Gets the description.</summary>
     public string? Description { get; init; }
 

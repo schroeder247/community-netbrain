@@ -1,5 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
+
 namespace Community.NetBrain.DeviceSettings;
 
 /// <summary>
@@ -14,6 +16,6 @@ public sealed record NetBrainDeviceSettingsQuery
     /// <summary>Gets the devices by hostname.</summary>
     public IReadOnlyList<string>? Hostnames { get; init; }
 
-    /// <summary>Gets the devices by management IP.</summary>
-    public IReadOnlyList<string>? ManagementIps { get; init; }
+    /// <summary>Gets the devices by management IP address.</summary>
+    public IReadOnlyList<IPAddress>? ManagementIps { get; init; }
 }

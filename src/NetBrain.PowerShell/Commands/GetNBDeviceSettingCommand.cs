@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Management.Automation;
+using System.Net;
 using Community.NetBrain.DeviceSettings;
 
 namespace Community.NetBrain.PowerShell.Commands;
@@ -19,9 +20,9 @@ public sealed class GetNBDeviceSettingCommand : NetBrainServerCmdlet
     [Parameter(Position = 0, ValueFromPipeline = true, ValueFromPipelineByPropertyName = true)]
     public string[]? Hostname { get; set; }
 
-    /// <summary><para type="description">The devices by management IP.</para></summary>
+    /// <summary><para type="description">The devices by management IP address.</para></summary>
     [Parameter]
-    public string[]? ManagementIp { get; set; }
+    public IPAddress[]? ManagementIp { get; set; }
 
     /// <summary><para type="description">Which settings: All (the default), Cli, Snmp or ApiServers.</para></summary>
     [Parameter]

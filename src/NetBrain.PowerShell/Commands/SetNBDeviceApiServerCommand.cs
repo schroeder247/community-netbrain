@@ -35,7 +35,7 @@ public sealed class SetNBDeviceApiServerCommand : NetBrainDeviceSettingCmdlet
         }
         NetBrainDeviceKey device = Device;
         if (!ShouldProcess(device.ToString(), Clear ? "Take the API server of " + Plugin + " away" : "Use API server " + ApiServer + " for " + Plugin)) return;
-        NetBrainApiServerAssignment[] servers = [new(Plugin, Clear ? null : ApiServer)];
+        NetBrainApiServerAssignment[] servers = [new() { Plugin = Plugin, Server = Clear ? null : ApiServer }];
         NetBrainSharedDeviceSettingsClient settings = Service.SharedDeviceSettings;
         _ = TryRun(ct => settings.UpdateApiServersAsync(device, servers, ct), device.ToString());
     }

@@ -50,7 +50,7 @@ public class NetBrainModulesClient
             .Query("moduleName", moduleName)
             .Query("attributeName", string.IsNullOrWhiteSpace(attributeName) ? null : attributeName);
         return Transport.SendAsync(request, DeviceDataJsonContext.Default.ModuleAttributesEnvelope,
-            reply => new NetBrainDeviceModule(reply.Hostname ?? hostname, moduleName, ToAttributes(reply, moduleName)), cancellationToken);
+            reply => new NetBrainDeviceModule { Hostname = reply.Hostname ?? hostname, Name = moduleName, Attributes = ToAttributes(reply, moduleName) }, cancellationToken);
     }
 
     /// <summary>Sets one attribute of a module (<c>PUT /V1/CMDB/Modules/Attributes</c>).</summary>

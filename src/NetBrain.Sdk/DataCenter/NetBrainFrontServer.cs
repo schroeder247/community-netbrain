@@ -1,7 +1,9 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.DataCenter;
 
@@ -11,8 +13,9 @@ public sealed record NetBrainFrontServer
     /// <summary>Gets the Front Server's id, its name.</summary>
     public string? Id { get; init; }
 
-    /// <summary>Gets the Front Server's address.</summary>
-    public string? Ip { get; init; }
+    /// <summary>Gets the Front Server's IP address, or <see langword="null"/> when the server sent none or not an address.</summary>
+    [JsonConverter(typeof(AddressConverter))]
+    public IPAddress? Ip { get; init; }
 
     /// <summary>Gets the Front Server's host name.</summary>
     public string? Alias { get; init; }
@@ -20,7 +23,8 @@ public sealed record NetBrainFrontServer
     /// <summary>Gets whether it is registered.</summary>
     public bool? Registered { get; init; }
 
-    /// <summary>Gets when it was registered.</summary>
+    /// <summary>Gets when it was registered, or <see langword="null"/> when the server sent none or not a time.</summary>
+    [JsonConverter(typeof(MomentConverter))]
     public DateTimeOffset? RegisteredTime { get; init; }
 
     /// <summary>Gets its tenant (<c>tenantInfo</c>).</summary>

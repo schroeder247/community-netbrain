@@ -6687,12 +6687,12 @@ Get-NBConnection -Current
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-NBDataCenterStatus</maml:name>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>TimeoutSec</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="TimeoutSec">
+          <maml:name>Timeout</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">TimeSpan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Nullable`1[System.Int32]</maml:name>
+            <maml:name>System.Nullable`1[System.TimeSpan]</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
@@ -6716,14 +6716,14 @@ Get-NBConnection -Current
           <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>TimeoutSec</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="TimeoutSec">
+        <maml:name>Timeout</maml:name>
         <maml:description>
-          <maml:para>Seconds NetBrain may take to tell (NetBrain's default is 30).</maml:para>
+          <maml:para>How long NetBrain may take to tell: 45s, 2m, or a number of seconds, sent in whole seconds (NetBrain's default is 30 seconds).</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.Int32]</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.TimeSpan]</command:parameterValue>
         <dev:type>
-          <maml:name>System.Nullable`1[System.Int32]</maml:name>
+          <maml:name>System.Nullable`1[System.TimeSpan]</maml:name>
         </dev:type>
       </command:parameter>
     </command:parameters>
@@ -16931,12 +16931,12 @@ New-NBAwsAccount 123456789012 'AWS lab' -FrontServer netbrainfs -AccessKeyId AKI
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>TimeLimitMinutes</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="TimeLimitMinutes">
+          <maml:name>TimeLimit</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">TimeSpan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Nullable`1[System.Int32]</maml:name>
+            <maml:name>System.Nullable`1[System.TimeSpan]</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
@@ -17241,14 +17241,14 @@ New-NBAwsAccount 123456789012 'AWS lab' -FrontServer netbrainfs -AccessKeyId AKI
           <maml:name>System.Nullable`1[System.DateTime]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>TimeLimitMinutes</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="TimeLimitMinutes">
+        <maml:name>TimeLimit</maml:name>
         <maml:description>
-          <maml:para>How many minutes it may retrieve data before it stops.</maml:para>
+          <maml:para>How long it may retrieve data before it stops: 90m, 2h or 01:30:00, or a number of minutes; sent in whole minutes.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.Int32]</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.TimeSpan]</command:parameterValue>
         <dev:type>
-          <maml:name>System.Nullable`1[System.Int32]</maml:name>
+          <maml:name>System.Nullable`1[System.TimeSpan]</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
@@ -28583,12 +28583,12 @@ Get-NBAzureAccount -Name 'Azure prod' | Set-NBAzureAccount -ExcludedVirtualNetwo
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>TimeLimitMinutes</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="TimeLimitMinutes">
+          <maml:name>TimeLimit</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">TimeSpan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Nullable`1[System.Int32]</maml:name>
+            <maml:name>System.Nullable`1[System.TimeSpan]</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
@@ -28912,14 +28912,14 @@ Get-NBAzureAccount -Name 'Azure prod' | Set-NBAzureAccount -ExcludedVirtualNetwo
           <maml:name>System.Nullable`1[System.DateTime]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>TimeLimitMinutes</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="TimeLimitMinutes">
+        <maml:name>TimeLimit</maml:name>
         <maml:description>
-          <maml:para>How many minutes it may retrieve data before it stops.</maml:para>
+          <maml:para>How long it may retrieve data before it stops: 90m, 2h or 01:30:00, or a number of minutes; sent in whole minutes.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.Int32]</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.TimeSpan]</command:parameterValue>
         <dev:type>
-          <maml:name>System.Nullable`1[System.Int32]</maml:name>
+          <maml:name>System.Nullable`1[System.TimeSpan]</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
@@ -29641,12 +29641,12 @@ Set-NBCliLoginCredential (Get-Credential netops) -IncludeLocked
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>TimeoutSec</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="TimeoutSec">
+          <maml:name>Timeout</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">TimeSpan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Int32</maml:name>
+            <maml:name>System.TimeSpan</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
@@ -29703,14 +29703,14 @@ Set-NBCliLoginCredential (Get-Credential netops) -IncludeLocked
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>TimeoutSec</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="TimeoutSec">
+        <maml:name>Timeout</maml:name>
         <maml:description>
-          <maml:para>Seconds the switch may take.</maml:para>
+          <maml:para>How long the switch may take: 45s, 2m, or a number of seconds, sent in whole seconds; 30 seconds when left out.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
         <dev:type>
-          <maml:name>System.Int32</maml:name>
+          <maml:name>System.TimeSpan</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">

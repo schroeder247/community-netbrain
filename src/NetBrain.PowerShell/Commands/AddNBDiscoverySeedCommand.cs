@@ -53,8 +53,9 @@ public sealed class AddNBDiscoverySeedCommand : NetBrainServerCmdlet
     protected override void ProcessRecord()
     {
         if (!ShouldProcess(Task, "Add seeds " + string.Join(", ", ManagementIp))) return;
-        NetBrainDiscoverySeed[] seeds = [.. ManagementIp.Select(ip => new NetBrainDiscoverySeed(ip)
+        NetBrainDiscoverySeed[] seeds = [.. ManagementIp.Select(ip => new NetBrainDiscoverySeed
         {
+            ManagementIp = ip,
             CliType = CliType,
             UserName = Credential?.UserName,
             Password = Credential?.GetNetworkCredential().Password,

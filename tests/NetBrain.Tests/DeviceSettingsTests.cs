@@ -33,7 +33,9 @@ public sealed class DeviceSettingsTests
                 "advenced_setting":{"ForceTimeout":600,"SSH_key_setting":{"checkSSHFingerprint":false,"SSHFingerprintKey":""}}},
               "SNMP_setting":{"roString":"public","rwString":"private","snmpPort":161,"snmpVersion":2,"retrieve_CPU":"1.3.6.1","UseCustomizedManagementIp":false,"v3":""},
               "API_setting":[{"API_plugin":"ServiceNow API Adapter","API_server":{"name":"ServiceNow1750","front_server":"fs2"}}]},
-              {"HostName":"US-BOS-R2","Locked_liveAccess":false}]
+              {"HostName":"US-BOS-R2","ManageIp":"","Locked_liveAccess":false,
+              "SNMP_setting":{"UseCustomizedManagementIp":true,"CustomizedManagementIp":{"ManageIp":"10.8.2.53","LiveStatus":1}}},
+              {"HostName":"US-BOS-R3","SNMP_setting":{"CustomizedManagementIp":{"ManageIp":"n/a"}}}]
             """));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
@@ -41,7 +43,7 @@ public sealed class DeviceSettingsTests
         await foreach (NetBrainDeviceSettings s in (await client.GetServiceAsync(Ct)).SharedDeviceSettings.EnumerateAsync(cancellationToken: Ct)) all.Add(s);
 
         NetBrainDeviceSettings r1 = all[0];
-        Assert.Equal(("US-BOS-R1", "10.8.1.51", "netbrainfs", 1), (r1.Hostname, r1.ManagementIp, r1.FrontServer, r1.LiveStatus));
+        Assert.Equal(("US-BOS-R1", IPAddress.Parse("10.8.1.51"), "netbrainfs", 1), (r1.Hostname, r1.ManagementIp, r1.FrontServer, r1.LiveStatus));
         Assert.Equal((false, true, false, true), (r1.Locked, r1.ManagementIpLocked, r1.FrontServerLocked, r1.LiveAccessLocked));
         Assert.Equal(("Direct Access", "SSH", 22, "netbrain"), (r1.Cli!.Mode, r1.Cli.AccessMode, r1.Cli.Port, r1.Cli.Username));
         Assert.Equal(("US-BOS-R1#", "User:", 600, false), (r1.Cli.PrivilegePrompt, r1.Cli.PrivilegeLoginPrompt, r1.Cli.ForceTimeout, r1.Cli.CheckSshFingerprint));
@@ -50,6 +52,8 @@ public sealed class DeviceSettingsTests
         NetBrainApiServerAssignment api = Assert.Single(r1.ApiServers!);
         Assert.Equal(("ServiceNow API Adapter", "ServiceNow1750", "fs2"), (api.Plugin, api.Server, api.FrontServer));
         Assert.Equal(false, all[1].LiveAccessLocked);
+        Assert.Equal(((IPAddress?)null, IPAddress.Parse("10.8.2.53")), (all[1].ManagementIp, all[1].Snmp!.CustomizedManagementIp!.ManagementIp));
+        Assert.Null(all[2].Snmp!.CustomizedManagementIp!.ManagementIp);
         FakeNetBrain.Recorded call = Assert.Single(fake.Calls("GET", Settings));
         Assert.Equal((0, "100"), (Skip(call), call.QueryValues("limit")[0]));
     }
@@ -82,7 +86,7 @@ public sealed class DeviceSettingsTests
 
         List<string> names = [];
         await foreach (NetBrainDeviceSettings s in (await client.GetServiceAsync(Ct)).SharedDeviceSettings.EnumerateAsync(
-            new() { Section = NetBrainDeviceSettingsSection.Cli, Hostnames = ["core1", "core2", "nosuch"], ManagementIps = ["10.9.9.9"] }, Ct)) names.Add(s.Hostname);
+            new() { Section = NetBrainDeviceSettingsSection.Cli, Hostnames = ["core1", "core2", "nosuch"], ManagementIps = [IPAddress.Parse("10.9.9.9")] }, Ct)) names.Add(s.Hostname);
 
         Assert.Equal(["core1", "core2", "edge9"], names);
         IReadOnlyList<FakeNetBrain.Recorded> calls = fake.Calls("GET", Settings + "/CLISetting");
@@ -128,10 +132,10 @@ public sealed class DeviceSettingsTests
             ReadCommunity = "public",
             SnmpId = "engine-1",
             UseCustomizedManagementIp = true,
-            CustomizedManagementIp = new() { ManagementIp = "10.1.1.1", ReadCommunity = "ro-2", LiveStatus = 1 },
+            CustomizedManagementIp = new() { ManagementIp = IPAddress.Parse("10.1.1.1"), ReadCommunity = "ro-2", LiveStatus = 1 },
         };
 
-        await (await client.GetServiceAsync(Ct)).SharedDeviceSettings.UpdateSnmpAsync(new NetBrainDeviceKey("US-BOS-R1", "10.8.1.51"), change, Ct);
+        await (await client.GetServiceAsync(Ct)).SharedDeviceSettings.UpdateSnmpAsync(new NetBrainDeviceKey { Hostname = "US-BOS-R1", ManagementIp = IPAddress.Parse("10.8.1.51") }, change, Ct);
 
         Assert.Equal("{\"HostName\":\"US-BOS-R1\",\"ManageIp\":\"10.8.1.51\",\"SNMP_setting\":{\"roString\":\"public\",\"UseCustomizedManagementIp\":true,"
             + "\"CustomizedManagementIp\":{\"ManageIp\":\"10.1.1.1\",\"LiveStatus\":1,\"ro\":\"ro-2\"}}}",
@@ -148,14 +152,14 @@ public sealed class DeviceSettingsTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
         NetBrainSharedDeviceSettingsClient settings = (await client.GetServiceAsync(Ct)).SharedDeviceSettings;
 
-        await settings.UpdateBasicAsync(NetBrainDeviceKey.ByManagementIp("10.8.1.51"), new() { FrontServer = "fs2", ManagementIpLocked = true, LiveAccessLocked = false }, Ct);
-        await settings.UpdateApiServersAsync(NetBrainDeviceKey.ByHostname("aws-vpc1"), [new("AWS API", "aws-prod"), new("Azure API", null)], Ct);
+        await settings.UpdateBasicAsync(NetBrainDeviceKey.ByManagementIp(IPAddress.Parse("10.8.1.51")), new() { FrontServer = "fs2", ManagementIpLocked = true, LiveAccessLocked = false }, Ct);
+        await settings.UpdateApiServersAsync(NetBrainDeviceKey.ByHostname("aws-vpc1"), [new() { Plugin = "AWS API", Server = "aws-prod" }, new() { Plugin = "Azure API", Server = null }], Ct);
 
         Assert.Equal("{\"ManageIp\":\"10.8.1.51\",\"ApplianceId\":\"fs2\",\"Locked_manageIp\":true,\"Locked_cli_snmp_api\":false}",
             fake.Calls("PUT", Settings + "/BasicSetting").Single().Body);
         Assert.Equal("{\"HostName\":\"aws-vpc1\",\"API_setting\":[{\"API_plugin\":\"AWS API\",\"API_server\":{\"name\":\"aws-prod\"}},{\"API_plugin\":\"Azure API\",\"API_server\":{\"name\":null}}]}",
             fake.Calls("PUT", Settings + "/APIServerSetting").Single().Body);
-        await Assert.ThrowsAsync<ArgumentException>(() => settings.UpdateBasicAsync(new NetBrainDeviceKey(null, " "), new(), Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => settings.UpdateBasicAsync(new NetBrainDeviceKey { Hostname = " " }, new(), Ct));
         await Assert.ThrowsAsync<ArgumentException>(() => settings.UpdateApiServersAsync(NetBrainDeviceKey.ByHostname("x"), [], Ct));
     }
 }

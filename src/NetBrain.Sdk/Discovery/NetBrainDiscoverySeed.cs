@@ -9,9 +9,16 @@ namespace Community.NetBrain.Discovery;
 /// Represents a seed to add to a discovery task: a device's management address or a subnet, and optionally how to reach
 /// it. The passwords and the SNMP community are secrets: they are sent, never printed (<see cref="ToString"/> leaves them out).
 /// </summary>
-/// <param name="ManagementIp">The device's management IP address, or a subnet.</param>
-public sealed record NetBrainDiscoverySeed([property: JsonPropertyName("mgmtIP")] string ManagementIp)
+public sealed record NetBrainDiscoverySeed
 {
+    /// <summary>Gets the device's management IP address, or (R12.3 and later) a subnet such as <c>10.1.4.0/24</c>.</summary>
+    /// <remarks>
+    /// Text, not an <see cref="System.Net.IPAddress"/>: from R12.3 NetBrain takes an address or a subnet with a prefix of
+    /// 22 to 32 here (R12.3/Discovery Task Management/Add Seed IPs to Discovery Task API.md:30).
+    /// </remarks>
+    [JsonPropertyName("mgmtIP")]
+    public required string ManagementIp { get; init; }
+
     /// <summary>Gets how to reach the device's command line; <see langword="null"/> discovers over SNMP.</summary>
     public NetBrainCliType? CliType { get; init; }
 

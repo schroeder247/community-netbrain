@@ -20,12 +20,44 @@ public class NetBrainDeviceGroupsClient
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
 
+    /// <summary>Gets a handle on the device group <paramref name="groupId"/>; no call is made until one of its methods is.</summary>
+    /// <param name="groupId">The group's id.</param>
+    /// <returns>The handle.</returns>
+    public virtual NetBrainDeviceGroupClient this[string groupId]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(groupId);
+            return new NetBrainDeviceGroupClient(this, groupId);
+        }
+    }
+
     /// <summary>Answers every device group the user can see.</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The groups.</returns>
     public virtual Task<IReadOnlyList<NetBrainDeviceGroup>> ListAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/DeviceGroups"), NetBrainJsonContext.Default.DeviceGroupsEnvelope,
             static reply => (IReadOnlyList<NetBrainDeviceGroup>)(reply.DeviceGroups ?? []), cancellationToken);
+
+    /// <summary>Answers the device group <paramref name="groupId"/>, from <see cref="ListAsync"/>.</summary>
+    /// <param name="groupId">The group's id.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The group.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain lists no group the user can see with that id.</exception>
+    public virtual async Task<NetBrainDeviceGroup> GetAsync(string groupId, CancellationToken cancellationToken = default) =>
+        await FindAsync(groupId, cancellationToken).ConfigureAwait(false)
+        ?? throw new NetBrainNotFoundException("NetBrain lists no device group with the id '" + groupId + "'.");
+
+    /// <summary>Answers the device group <paramref name="groupId"/>, from <see cref="ListAsync"/>, or <see langword="null"/> when NetBrain lists none the user can see.</summary>
+    /// <param name="groupId">The group's id.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The group, or <see langword="null"/>.</returns>
+    public virtual async Task<NetBrainDeviceGroup?> FindAsync(string groupId, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(groupId);
+        IReadOnlyList<NetBrainDeviceGroup> groups = await ListAsync(cancellationToken).ConfigureAwait(false);
+        return groups.FirstOrDefault(g => string.Equals(g.Id, groupId, StringComparison.Ordinal));
+    }
 
     /// <summary>Creates a device group.</summary>
     /// <param name="name">The group's name or full path, such as <c>Shared Device Groups/Core</c>.</param>

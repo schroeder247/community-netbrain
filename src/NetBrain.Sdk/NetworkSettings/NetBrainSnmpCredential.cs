@@ -8,9 +8,11 @@ namespace Community.NetBrain.NetworkSettings;
 /// Represents an SNMP credential to add or change: a v1/v2c read community string, or (version 3) a v3 user. The
 /// community string is sent, never printed.
 /// </summary>
-/// <param name="Alias">The credential's alias, which names it.</param>
-public sealed record NetBrainSnmpCredential(string Alias)
+public sealed record NetBrainSnmpCredential
 {
+    /// <summary>Gets the credential's alias, which names it.</summary>
+    public required string Alias { get; init; }
+
     /// <summary>Gets the SNMP version: 1 for v1 and v2c, 3 for v3, as NetBrain numbers them.</summary>
     public int? Version { get; init; }
 

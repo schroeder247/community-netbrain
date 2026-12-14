@@ -56,7 +56,7 @@ internal sealed class DeviceSettingsWire
     public NetBrainDeviceSettings ToSettings() => new()
     {
         Hostname = HostName ?? string.Empty,
-        ManagementIp = ManageIp,
+        ManagementIp = NetBrainValues.Address(ManageIp),
         FrontServer = ApplianceId,
         Locked = Flag(Locked),
         ManagementIpLocked = Flag(LockedManageIp),
@@ -65,7 +65,7 @@ internal sealed class DeviceSettingsWire
         LiveStatus = LiveStatus,
         Cli = Cli?.ToSettings(),
         Snmp = Snmp,
-        ApiServers = Api is null ? null : [.. Api.Select(static a => new NetBrainApiServerAssignment(a.Plugin ?? string.Empty, a.Server?.Name) { FrontServer = a.Server?.FrontServer })],
+        ApiServers = Api is null ? null : [.. Api.Select(static a => new NetBrainApiServerAssignment { Plugin = a.Plugin ?? string.Empty, Server = a.Server?.Name, FrontServer = a.Server?.FrontServer })],
         AdditionalProperties = Rest is null ? System.Collections.ObjectModel.ReadOnlyDictionary<string, JsonElement>.Empty : new System.Collections.ObjectModel.ReadOnlyDictionary<string, JsonElement>(Rest),
     };
 

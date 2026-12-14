@@ -1960,6 +1960,10 @@ Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.Hostname.get -> string
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.Hostname.set -> void
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.ManagementIp.get -> string?
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.ManagementIp.set -> void
+Community.NetBrain.PowerShell.NetBrainDurationTransformationAttribute
+Community.NetBrain.PowerShell.NetBrainDurationTransformationAttribute.NetBrainDurationTransformationAttribute() -> void
+Community.NetBrain.PowerShell.NetBrainDurationTransformationAttribute.NetBrainDurationTransformationAttribute(int secondsPerUnit) -> void
+Community.NetBrain.PowerShell.NetBrainDurationTransformationAttribute.SecondsPerUnit.get -> int
 Community.NetBrain.PowerShell.NetBrainModule
 Community.NetBrain.PowerShell.NetBrainModule.NetBrainModule() -> void
 Community.NetBrain.PowerShell.NetBrainModule.OnImport() -> void
@@ -2037,4 +2041,5 @@ Community.NetBrain.PowerShell.NetBrainTafCmdlet.TenantId.set -> void
 Community.NetBrain.PowerShell.NetBrainTafLiteCmdlet
 override Community.NetBrain.PowerShell.NetBrainConnection.ToString() -> string!
 override Community.NetBrain.PowerShell.NetBrainConnectionTransformationAttribute.Transform(System.Management.Automation.EngineIntrinsics! engineIntrinsics, object? inputData) -> object?
+override Community.NetBrain.PowerShell.NetBrainDurationTransformationAttribute.Transform(System.Management.Automation.EngineIntrinsics! engineIntrinsics, object? inputData) -> object?
 override Community.NetBrain.PowerShell.NetBrainRecordTransformationAttribute.Transform(System.Management.Automation.EngineIntrinsics! engineIntrinsics, object? inputData) -> object?

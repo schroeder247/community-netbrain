@@ -153,12 +153,15 @@ No tag holds a user, a token, a host name or a value from a reply.
 reads the product version. Healthy reports the family and version, and any failure is the registration's failure
 status with the error kind.
 
-### 10. Queries are fluent, and streams are the BCL's
+### 10. Short overloads for main scenarios, and streams are the BCL's
 
-Queries stay immutable records with `With…` methods, and every method that takes one gains an overload taking
-`Func<TQuery, TQuery>`, as fathom's configure delegates do: `EnumerateAsync(q => q.WithPageSize(50).IgnoringCase())`.
-The device filter keeps compiling a lambda to NetBrain's filter. Everything after a stream is LINQ over
-`IAsyncEnumerable<T>`, from .NET 10's `System.Linq.AsyncEnumerable`, and no SDK type wraps a stream.
+A query or request stays an immutable record. Where a method's main scenario sets one or two of its members, the
+method gains an overload taking just those, as the Azure guidelines suggest, so the scenario needs no `new`: a device
+handle's `GetDataAsync(NetBrainDeviceDataKind.CommandOutput, command: "show version")`. No overload takes a
+`Func<TQuery, TQuery>`: beside the device filter's lambda over `NetBrainDevice`, a second lambda overload makes the
+compiler report a mistyped filter against the wrong type. The device filter keeps compiling a lambda to NetBrain's
+filter. Everything after a stream is LINQ over `IAsyncEnumerable<T>`, from .NET 10's `System.Linq.AsyncEnumerable`,
+and no SDK type wraps a stream.
 
 ## Rejected
 
@@ -169,14 +172,19 @@ The device filter keeps compiling a lambda to NetBrain's filter. Everything afte
   ceremony at every call and catches no mistake the server doesn't.
 - **Strict reads.** Failing a reply over one oddly written timestamp, against a server these tests have never seen,
   costs a caller every other field.
-- **Mutable query classes for `Action<TQuery>` lambdas**, as community-zabbix has. Its queries are generated with
-  setters; these are immutable records whose `With…` methods already chain, so a `Func` keeps one shape.
+- **Lambda overloads over a query**, `Action<TQuery>` over mutable queries as community-zabbix has, or
+  `Func<TQuery, TQuery>` as fathom's configure delegates are. Its queries are generated with setters; these are
+  immutable records, and a second lambda overload beside the device filter turns a typo into an error about the wrong
+  type.
 
 ## Consequences
 
 - Every change here breaks 0.1.0-alpha.1 callers; the CHANGELOG lists each under **Breaking**.
 - PowerShell binds text to `IPAddress`, `IPNetwork`, `PhysicalAddress`, `NetBrainSitePath` and the extensible enums
   through their `Parse` methods, so admins keep typing `10.0.0.1` and `My Network/HQ`. A cmdlet's duration parameter
-  takes a `TimeSpan`, and a bare number means seconds: PowerShell alone would read `300` as 300 ticks.
+  takes a `TimeSpan` through `NetBrainDurationTransformation`: `90s`, `30m` and `00:30:00` work, and a bare number is
+  in the unit NetBrain uses for that value, named in the help; PowerShell alone would read `300` as 300 ticks.
+- A cmdlet parameter that a piped record fills by property name has that property's type, or PowerShell binds the
+  whole record's text before it tries the name.
 - A reply value the SDK can't parse is `null`; the raw reply is still available through `NetBrainService.SendAsync`
   and `Invoke-NBApi`.

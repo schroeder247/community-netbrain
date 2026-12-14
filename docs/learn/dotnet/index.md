@@ -18,5 +18,7 @@ and questions to check yourself. Every code sample on these pages is compiled wi
 NuGet yet: reference `src/NetBrain.Sdk/NetBrain.Sdk.csproj` from your project, or `dotnet pack` it into a local
 feed and add `Community.NetBrain.Sdk` from there.
 
-When you finish, the [how-to guides](../../guides/dotnet/index.md) cover single tasks, and the
-[API reference](../../../api/index.md) documents every type.
+When you finish, the [how-to guides](../../guides/dotnet/index.md) cover single tasks,
+[How it works](../../concepts/index.md) explains the design, [Advanced .NET](../../advanced/dotnet/index.md) goes
+deeper, and the [API reference](../../../api/index.md) documents every type. If you also script in PowerShell, the
+[PowerShell path](../powershell/index.md) has the same five lessons for the module.

@@ -4,6 +4,10 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
 
 In this lesson you make a change and handle what NetBrain says when it refuses.
 
+> [!NOTE]
+> Scripting in PowerShell instead? The same lesson for the module is [3. Change things safely](../powershell/03-change-safely.md).
+> The ideas behind this lesson: [Refusals and errors](../../concepts/refusals.md), [Secrets and logs](../../concepts/secrets-and-logs.md).
+
 ## Refusals by kind
 
 [!code-csharp[](../../../samples/NetBrain.Samples/ErrorsAndChanges.cs#refusals)]

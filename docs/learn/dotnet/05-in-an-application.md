@@ -5,6 +5,10 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
 In this lesson you register clients with dependency injection, turn on logging, test code that uses the SDK, and call
 an endpoint the SDK has no method for.
 
+> [!NOTE]
+> Scripting in PowerShell instead? The same lesson for the module is [5. Automate](../powershell/05-automate.md).
+> The ideas behind this lesson: [Sessions and sign-in](../../concepts/sessions.md), [Secrets and logs](../../concepts/secrets-and-logs.md), [The endpoint catalog](../../concepts/endpoint-catalog.md).
+
 ## Dependency injection
 
 [!code-csharp[](../../../samples/NetBrain.Samples/Production.cs#di)]
@@ -70,5 +74,9 @@ library or a fake server.
 That the endpoint is documented for the server's release family, by the catalog built from NetBrain's documentation.
 </details>
 
-You have finished the path. The [how-to guides](../../guides/dotnet/index.md) cover single tasks, and
-[How it works](../../concepts/index.md) explains the design.
+You have finished the path. From here:
+
+- the [how-to guides](../../guides/dotnet/index.md) cover single tasks;
+- [How it works](../../concepts/index.md) explains the design;
+- [Advanced .NET](../../advanced/dotnet/index.md) covers the builders, LINQ, release families and the HTTP pipeline
+  in depth.

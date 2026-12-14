@@ -31,6 +31,7 @@ public sealed class SetNBSiteDynamicSearchCommand : NetBrainSiteCmdlet
 
     /// <summary><para type="description">The conditions.</para></summary>
     [Parameter(Mandatory = true, Position = 2)]
+    [NetBrainRecordTransformation(typeof(NetBrainSiteSearchCondition))]
     public NetBrainSiteSearchCondition[] Condition { get; set; } = [];
 
     /// <inheritdoc/>

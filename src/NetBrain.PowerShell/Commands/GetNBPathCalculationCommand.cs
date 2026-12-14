@@ -38,12 +38,14 @@ public sealed class GetNBPathCalculationCommand : NetBrainServerCmdlet
     [Parameter(ParameterSetName = OverviewSet)]
     [Alias("PollIntervalSec")]
     [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 3600)]
     public TimeSpan PollInterval { get; set; } = TimeSpan.FromSeconds(2);
 
     /// <summary><para type="description">How long to wait in all, such as 30m; a bare number is seconds. 10 minutes when left out.</para></summary>
     [Parameter(ParameterSetName = OverviewSet)]
     [Alias("TimeoutSec")]
     [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 86400)]
     public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(600);
 
     /// <inheritdoc/>

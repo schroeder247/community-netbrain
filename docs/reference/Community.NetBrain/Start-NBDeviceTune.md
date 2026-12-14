@@ -19,8 +19,8 @@ Tunes devices' access: has NetBrain try reaching them by ping, SNMP, CLI login a
 ### __AllParameterSets
 
 ```
-Start-NBDeviceTune [[-Hostname] <string[]>] [-Check <string[]>] [-Wait] [-PollIntervalSec <int>]
- [-TimeoutSec <int>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Start-NBDeviceTune [[-Hostname] <string[]>] [-Check <string[]>] [-Wait] [-PollInterval <timespan>]
+ [-Timeout <timespan>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -135,15 +135,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -PollIntervalSec
+### -PollInterval
 
-Seconds between state checks while waiting.
+How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 5 seconds when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- PollIntervalSec
 ParameterSets:
 - Name: (All)
   Position: Named
@@ -156,15 +157,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -TimeoutSec
+### -Timeout
 
-Seconds to wait in all.
+How long to wait in all, such as 30m; a bare number is seconds. 1 hour when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- TimeoutSec
 ParameterSets:
 - Name: (All)
   Position: Named
@@ -245,7 +247,7 @@ Represents how tuning one device went: each check's outcome as NetBrain words it
 
 Supports -WhatIf and -Confirm.
 
-Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
+Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollInterval for at most -Timeout.
 
 ## RELATED LINKS
 

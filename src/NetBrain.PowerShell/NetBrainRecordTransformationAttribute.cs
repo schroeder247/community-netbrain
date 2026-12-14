@@ -1,27 +1,30 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Collections;
+using System.Globalization;
 using System.Management.Automation;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using Community.NetBrain.Users;
 
 namespace Community.NetBrain.PowerShell;
 
 /// <summary>
-/// Lets a parameter that takes the SDK's tenant access (<see cref="NetBrainUserTenantAccess"/>) or external groups
-/// (<see cref="NetBrainExternalGroup"/>) take hashtables, nested lists included: PowerShell makes a record from a
-/// hashtable through its setters, but cannot turn an array into the <see cref="IReadOnlyList{T}"/> the records hold.
-/// A group parameter also takes the groups Find-NBExternalGroup writes.
+/// Lets a parameter that takes one of the SDK's records take hashtables, nested records and lists included: PowerShell
+/// makes a record from a hashtable through its setters, but cannot turn an array into the <see cref="IReadOnlyList{T}"/>
+/// the records hold, and skips their required members. A key the record does not have is refused, so a misspelt one is
+/// not dropped, and a required member left out is named. A group parameter also takes the groups Find-NBExternalGroup
+/// writes. One input gives one record; an array or list gives an array.
 /// </summary>
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field)]
 public sealed class NetBrainRecordTransformationAttribute : ArgumentTransformationAttribute
 {
     /// <summary>Initializes the transformation for a parameter of <paramref name="recordType"/> items.</summary>
-    /// <param name="recordType"><see cref="NetBrainUserTenantAccess"/> or <see cref="NetBrainExternalGroup"/>.</param>
+    /// <param name="recordType">A record of the SDK that has a parameterless constructor.</param>
     public NetBrainRecordTransformationAttribute(Type recordType)
     {
         ArgumentNullException.ThrowIfNull(recordType);
-        if (recordType != typeof(NetBrainUserTenantAccess) && recordType != typeof(NetBrainExternalGroup))
-            throw new ArgumentException("Not a record this transformation makes: " + recordType.Name + ".", nameof(recordType));
+        if (!IsRecord(recordType)) throw new ArgumentException("Not a record of the SDK this transformation makes: " + recordType.Name + ".", nameof(recordType));
         RecordType = recordType;
     }
 
@@ -29,9 +32,85 @@ public sealed class NetBrainRecordTransformationAttribute : ArgumentTransformati
     public Type RecordType { get; }
 
     /// <inheritdoc/>
-    public override object? Transform(EngineIntrinsics engineIntrinsics, object? inputData) => inputData is null ? null
-        : RecordType == typeof(NetBrainUserTenantAccess) ? (object)Items(inputData).Select(Tenant).ToArray()
-        : Items(inputData).Select(Group).ToArray();
+    public override object? Transform(EngineIntrinsics engineIntrinsics, object? inputData)
+    {
+        if (inputData is null) return null;
+        if (Unwrap(inputData) is IDictionary or string || Unwrap(inputData) is not IEnumerable) return One(RecordType, inputData);
+        object[] items = [.. Items(inputData).Select(i => One(RecordType, i))];
+        Array typed = Array.CreateInstance(RecordType, items.Length);
+        items.CopyTo(typed, 0);
+        return typed;
+    }
+
+    private static object One(Type type, object item) =>
+        type == typeof(NetBrainUserTenantAccess) ? Tenant(item)
+        : type == typeof(NetBrainExternalGroup) ? Group(item)
+        : Build(type, item);
+
+    /// <summary>Makes any other record from a hashtable through its settable properties.</summary>
+    private static object Build(Type type, object item)
+    {
+        object value = Unwrap(item);
+        if (type.IsInstanceOfType(value)) return value;
+        if (value is not IDictionary map) throw Unexpected(Describe(type), value);
+        Dictionary<string, PropertyInfo> settable = type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+            .Where(static p => p.SetMethod is { IsPublic: true } && p.GetIndexParameters().Length == 0)
+            .ToDictionary(static p => p.Name, StringComparer.OrdinalIgnoreCase);
+        object record = Activator.CreateInstance(type)!;
+        HashSet<string> given = new(StringComparer.OrdinalIgnoreCase);
+        foreach (DictionaryEntry entry in map)
+        {
+            string name = LanguagePrimitives.ConvertTo<string>(entry.Key);
+            if (!settable.TryGetValue(name, out PropertyInfo? property))
+                throw new ArgumentTransformationMetadataException("A " + Describe(type) + " has no field '" + name + "'; it has " + string.Join(", ", settable.Keys.Order(StringComparer.Ordinal)) + ".");
+            try
+            {
+                property.SetValue(record, Convert(entry.Value, property.PropertyType));
+            }
+            catch (Exception e) when (e is TargetInvocationException { InnerException: ArgumentException } or ArgumentException or PSInvalidCastException)
+            {
+                Exception cause = e is TargetInvocationException { InnerException: { } inner } ? inner : e;
+                throw new ArgumentTransformationMetadataException("A " + Describe(type) + "'s " + property.Name + ": " + cause.Message, cause);
+            }
+            given.Add(property.Name);
+        }
+        foreach (PropertyInfo required in settable.Values.Where(static p => p.IsDefined(typeof(RequiredMemberAttribute), false)))
+        {
+            if (!given.Contains(required.Name)) throw new ArgumentTransformationMetadataException("A " + Describe(type) + " needs its " + required.Name + ".");
+        }
+        return record;
+    }
+
+    private static object? Convert(object? value, Type type)
+    {
+        value = value is PSObject wrapped ? wrapped.BaseObject : value;
+        if (value is null) return null;
+        if (type != typeof(string) && ItemType(type) is { } itemType)
+        {
+            object?[] items = [.. Items(value).Select(i => Convert(i, itemType))];
+            Array typed = Array.CreateInstance(itemType, items.Length);
+            items.CopyTo(typed, 0);
+            return typed;
+        }
+        Type plain = Nullable.GetUnderlyingType(type) ?? type;
+        if (IsRecord(plain) && value is IDictionary) return One(plain, value);
+        return LanguagePrimitives.ConvertTo(value, type, CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>The items' type of an array or of a list interface an array implements.</summary>
+    private static Type? ItemType(Type type)
+    {
+        if (type.IsArray) return type.GetElementType();
+        if (!type.IsGenericType) return null;
+        Type definition = type.GetGenericTypeDefinition();
+        return definition == typeof(IEnumerable<>) || definition == typeof(IReadOnlyList<>) || definition == typeof(IReadOnlyCollection<>)
+            || definition == typeof(IList<>) || definition == typeof(ICollection<>) ? type.GetGenericArguments()[0] : null;
+    }
+
+    private static bool IsRecord(Type type) =>
+        type.IsClass && !type.IsAbstract && type.Assembly == typeof(NetBrainClient).Assembly && type.GetConstructor(Type.EmptyTypes) is not null;
+
+    private static string Describe(Type type) => type.Name.StartsWith("NetBrain", StringComparison.Ordinal) ? type.Name["NetBrain".Length..] : type.Name;
 
     private static NetBrainUserTenantAccess Tenant(object item) => Unwrap(item) switch
     {

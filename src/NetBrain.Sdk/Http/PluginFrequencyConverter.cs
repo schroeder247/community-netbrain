@@ -31,12 +31,12 @@ internal sealed class PluginFrequencyConverter : JsonConverter<NetBrainPluginFre
         {
             Type = type,
             Interval = Int(body, "interval"),
-            StartTime = Int(body, "startTime") is { } s ? TimeSpan.FromSeconds(s) : null,
+            StartTime = Time(Int(body, "startTime")),
             TimeRanges = body.TryGetProperty("timeRange", out JsonElement ranges) && ranges.ValueKind == JsonValueKind.Array
                 ? [.. ranges.EnumerateArray().Where(r => r.ValueKind == JsonValueKind.Object).Select(r => new NetBrainPluginTimeRange
                 {
-                    Start = TimeSpan.FromSeconds(Int(r, "startTime") ?? 0),
-                    End = Int(r, "endTime") is { } e ? TimeSpan.FromSeconds(e) : null,
+                    Start = Time(Int(r, "startTime")) ?? TimeOnly.MinValue,
+                    End = Time(Int(r, "endTime")),
                 })]
                 : [],
             WeekDays = type == NetBrainPluginFrequencyType.Weekly && body.TryGetProperty("day", out JsonElement days) && days.ValueKind == JsonValueKind.Array
@@ -59,13 +59,13 @@ internal sealed class PluginFrequencyConverter : JsonConverter<NetBrainPluginFre
         {
             case NetBrainPluginFrequencyType.Once:
                 writer.WriteStartObject("runOnce");
-                writer.WriteNumber("startTime", Seconds(value.StartTime ?? TimeSpan.Zero));
+                writer.WriteNumber("startTime", Seconds(value.StartTime ?? TimeOnly.MinValue));
                 writer.WriteEndObject();
                 break;
             case NetBrainPluginFrequencyType.Hourly:
                 writer.WriteStartObject("byHour");
                 writer.WriteNumber("interval", value.Interval ?? 1);
-                writer.WriteNumber("startTime", Seconds(value.StartTime ?? TimeSpan.Zero));
+                writer.WriteNumber("startTime", Seconds(value.StartTime ?? TimeOnly.MinValue));
                 writer.WriteEndObject();
                 break;
             case NetBrainPluginFrequencyType.Daily:
@@ -111,7 +111,10 @@ internal sealed class PluginFrequencyConverter : JsonConverter<NetBrainPluginFre
         writer.WriteEndArray();
     }
 
-    private static int Seconds(TimeSpan time) => (int)time.TotalSeconds;
+    private static int Seconds(TimeOnly time) => (int)time.ToTimeSpan().TotalSeconds;
+
+    // Seconds after midnight, as NetBrain sends them; a value outside a day reads as no time.
+    private static TimeOnly? Time(int? seconds) => seconds is >= 0 and < 86400 ? TimeOnly.FromTimeSpan(TimeSpan.FromSeconds(seconds.Value)) : null;
 
     private static int? Int(JsonElement element, string name) =>
         element.TryGetProperty(name, out JsonElement value) && value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out int n) ? n : null;

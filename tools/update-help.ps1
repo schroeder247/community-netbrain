@@ -160,10 +160,21 @@ $helpObjects = foreach ($command in $commands) {
             [pscustomobject]@{ Type = $parameter.ParameterType; Text = "-$($parameter.Name) takes it from the pipeline $($how -join ' or ')." }
         }
     }
+    # The input types are those the parameters bind: a type no parameter takes any more is dropped, a new one added.
+    $bound = @($bindings | ForEach-Object {
+        $type = if ([Nullable]::GetUnderlyingType($_.Type)) { [Nullable]::GetUnderlyingType($_.Type) } else { $_.Type }
+        [pscustomobject]@{ Type = $type; Text = $_.Text } })
+    $takes = { param($typeName) @($bound | Where-Object { $_.Type.FullName -eq $typeName -or $_.Type.Name -eq $typeName -or "$($_.Type)" -eq $typeName }) }
+    if ($bound) {
+        foreach ($stale in @($commandHelp.Inputs | Where-Object { -not (& $takes $_.Typename) })) { [void]$commandHelp.Inputs.Remove($stale) }
+        foreach ($type in @($bound.Type | Select-Object -Unique)) {
+            if (-not @($commandHelp.Inputs | Where-Object { (& $takes $_.Typename) -and @(& $takes $_.Typename)[0].Type -eq $type })) {
+                $commandHelp.Inputs.Add([Microsoft.PowerShell.PlatyPS.Model.InputOutput]::new($type.FullName, ''))
+            }
+        }
+    }
     foreach ($inputType in $commandHelp.Inputs) {
-        $taking = @($bindings | Where-Object {
-            $type = if ([Nullable]::GetUnderlyingType($_.Type)) { [Nullable]::GetUnderlyingType($_.Type) } else { $_.Type }
-            $type.FullName -eq $inputType.Typename -or $type.Name -eq $inputType.Typename -or "$type" -eq $inputType.Typename })
+        $taking = & $takes $inputType.Typename
         $inputType.Description = if ($taking) { ($taking.Text | Select-Object -Unique) -join ' ' } else { 'Taken from the pipeline by the parameters marked so in PARAMETERS.' }
     }
     if ($commandHelp.Notes -match '\{\{') { $commandHelp.Notes = '' }

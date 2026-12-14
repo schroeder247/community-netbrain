@@ -21,6 +21,7 @@ public sealed class SetNBDataCenterStatusCommand : NetBrainR12Cmdlet
     [Parameter]
     [Alias("TimeoutSec")]
     [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 86400)]
     public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(30);
 
     /// <inheritdoc/>

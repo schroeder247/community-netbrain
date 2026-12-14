@@ -19,8 +19,8 @@ Runs a plugin once, as Debug Run does (R13).
 ### __AllParameterSets
 
 ```
-Start-NBPlugin [-Path] <string> [[-Input] <string>] [-Wait] [-PollIntervalSec <int>]
- [-TimeoutSec <int>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Start-NBPlugin [-Path] <string> [[-Input] <string>] [-Wait] [-PollInterval <timespan>]
+ [-Timeout <timespan>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -127,15 +127,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -PollIntervalSec
+### -PollInterval
 
-Seconds between state checks while waiting.
+How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 3 seconds when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- PollIntervalSec
 ParameterSets:
 - Name: (All)
   Position: Named
@@ -148,15 +149,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -TimeoutSec
+### -Timeout
 
-Seconds to wait in all.
+How long to wait in all, such as 30m; a bare number is seconds. 10 minutes when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- TimeoutSec
 ParameterSets:
 - Name: (All)
   Position: Named
@@ -233,7 +235,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 Supports -WhatIf and -Confirm.
 
-Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
+Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollInterval for at most -Timeout.
 
 On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.
 

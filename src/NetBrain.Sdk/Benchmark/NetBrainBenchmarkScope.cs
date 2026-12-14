@@ -31,22 +31,22 @@ public sealed record NetBrainBenchmarkScope
     /// <c>Shared Device Groups/</c>, <c>My Device Groups/</c> and <c>System Device Groups/</c>), such as <c>Public/Core</c>.
     /// </param>
     /// <returns>The scope.</returns>
-    public static NetBrainBenchmarkScope DeviceGroups(params IReadOnlyList<string> paths) => new(NetBrainBenchmarkScopeType.DeviceGroups, Check(paths));
+    public static NetBrainBenchmarkScope DeviceGroups(params string[] paths) => new(NetBrainBenchmarkScopeType.DeviceGroups, Check(paths));
 
     /// <summary>Creates the scope of the devices of some sites.</summary>
     /// <param name="paths">The sites' full paths, such as <c>My Network/US/Boston</c>.</param>
     /// <returns>The scope.</returns>
-    public static NetBrainBenchmarkScope Sites(params IReadOnlyList<NetBrainSitePath> paths)
+    public static NetBrainBenchmarkScope Sites(params NetBrainSitePath[] paths)
     {
         ArgumentNullException.ThrowIfNull(paths);
         if (paths.Any(static p => p.IsEmpty)) throw new ArgumentException("The empty path names no site.", nameof(paths));
         return new(NetBrainBenchmarkScopeType.Sites, Check([.. paths.Select(static p => p.ToString())]));
     }
 
-    private static IReadOnlyList<string> Check(IReadOnlyList<string> paths)
+    private static IReadOnlyList<string> Check(string[] paths)
     {
         ArgumentNullException.ThrowIfNull(paths);
-        if (paths.Count == 0 || paths.Any(string.IsNullOrWhiteSpace)) throw new ArgumentException("Name at least one path, none of them empty.", nameof(paths));
+        if (paths.Length == 0 || paths.Any(string.IsNullOrWhiteSpace)) throw new ArgumentException("Name at least one path, none of them empty.", nameof(paths));
         return [.. paths];
     }
 }

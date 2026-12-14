@@ -28,8 +28,8 @@ $ErrorActionPreference = 'Stop'
 Start-Transcript ./logs/nightly-$(Get-Date -Format yyyyMMdd).log
 try {
     Connect-NBServer netbrain.example.com -ClientCredential (Get-Secret -Name NetBrainJob) -Tenant 'Initial Tenant' -Domain Production -Verbose
-    Start-NBDiscoveryTask 'Nightly core' -Wait -TimeoutSec 7200 | Export-Csv ./found.csv -NoTypeInformation
-    Start-NBBenchmarkTask 'Daily benchmark' -Wait -TimeoutSec 7200
+    Start-NBDiscoveryTask 'Nightly core' -Wait -Timeout 2h | Export-Csv ./found.csv -NoTypeInformation
+    Start-NBBenchmarkTask 'Daily benchmark' -Wait -Timeout 2h
 }
 finally {
     Disconnect-NBServer

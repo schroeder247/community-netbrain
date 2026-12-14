@@ -22,7 +22,7 @@ Runs the Network Intent columns of an ADT view added to TAF Lite, by its endpoin
 Start-NBTafLiteTask [-Endpoint] <string> -PassKey <securestring> [-FilterDevice <string[]>]
  [-IntentColumn <string[]>] [-RowFilter <IDictionary>] [-RawData]
  [-DataSource <NetBrainTafLiteDataSource>] [-MaxIntentColumns <int>] [-Wait]
- [-PollIntervalSec <int>] [-TimeoutSec <int>] [-Connection <NetBrainConnection>] [-WhatIf]
+ [-PollInterval <timespan>] [-Timeout <timespan>] [-Connection <NetBrainConnection>] [-WhatIf]
  [-Confirm] [<CommonParameters>]
 ```
 
@@ -215,15 +215,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -PollIntervalSec
+### -PollInterval
 
-Seconds between state checks while waiting.
+How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 5 seconds when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- PollIntervalSec
 ParameterSets:
 - Name: (All)
   Position: Named
@@ -278,15 +279,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -TimeoutSec
+### -Timeout
 
-Seconds to wait in all.
+How long to wait in all, such as 30m; a bare number is seconds. 30 minutes when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- TimeoutSec
 ParameterSets:
 - Name: (All)
   Position: Named
@@ -363,7 +365,7 @@ A TAF Lite task's state and the Network Intents it ran.
 
 Supports -WhatIf and -Confirm.
 
-Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
+Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollInterval for at most -Timeout.
 
 Takes secrets only as a PSCredential or SecureString, and never writes them to output or logs.
 

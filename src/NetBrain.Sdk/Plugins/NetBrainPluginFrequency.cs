@@ -7,7 +7,7 @@ namespace Community.NetBrain.Plugins;
 
 /// <summary>
 /// How often a scheduled plugin task runs: build one with <see cref="Once"/>, <see cref="Hourly"/>, <see cref="Daily"/>,
-/// <see cref="Weekly"/> or <see cref="Monthly"/>. Times are after local midnight in the schedule's time zone.
+/// <see cref="Weekly"/> or <see cref="Monthly"/>. Times are times of day in the schedule's time zone.
 /// </summary>
 [JsonConverter(typeof(PluginFrequencyConverter))]
 public sealed record NetBrainPluginFrequency
@@ -19,7 +19,7 @@ public sealed record NetBrainPluginFrequency
     public int? Interval { get; init; }
 
     /// <summary>Gets the time a once or hourly task starts at.</summary>
-    public TimeSpan? StartTime { get; init; }
+    public TimeOnly? StartTime { get; init; }
 
     /// <summary>Gets the times a daily, weekly or monthly task runs at.</summary>
     public IReadOnlyList<NetBrainPluginTimeRange> TimeRanges { get; init => field = value ?? []; } = [];
@@ -34,49 +34,49 @@ public sealed record NetBrainPluginFrequency
     public int? DayOfMonth { get; init; }
 
     /// <summary>Runs once, at a time of day.</summary>
-    /// <param name="at">The time, after local midnight.</param>
+    /// <param name="at">The time of day.</param>
     /// <returns>The frequency.</returns>
-    public static NetBrainPluginFrequency Once(TimeSpan at) => new() { Type = NetBrainPluginFrequencyType.Once, StartTime = Day(at) };
+    public static NetBrainPluginFrequency Once(TimeOnly at) => new() { Type = NetBrainPluginFrequencyType.Once, StartTime = at };
 
     /// <summary>Runs every few hours, from a time of day.</summary>
-    /// <param name="every">Every how many hours.</param>
-    /// <param name="from">The first time, after local midnight.</param>
+    /// <param name="hours">Every how many hours.</param>
+    /// <param name="from">The first time of a day.</param>
     /// <returns>The frequency.</returns>
-    public static NetBrainPluginFrequency Hourly(int every, TimeSpan from) => new() { Type = NetBrainPluginFrequencyType.Hourly, Interval = Positive(every), StartTime = Day(from) };
+    public static NetBrainPluginFrequency Hourly(int hours, TimeOnly from) => new() { Type = NetBrainPluginFrequencyType.Hourly, Interval = Positive(hours), StartTime = from };
 
     /// <summary>Runs every few days, at times of day.</summary>
-    /// <param name="every">Every how many days.</param>
-    /// <param name="at">The times, after local midnight.</param>
+    /// <param name="days">Every how many days.</param>
+    /// <param name="at">The times of day.</param>
     /// <returns>The frequency.</returns>
-    public static NetBrainPluginFrequency Daily(int every, params IReadOnlyList<TimeSpan> at) =>
-        new() { Type = NetBrainPluginFrequencyType.Daily, Interval = Positive(every), TimeRanges = Ranges(at) };
+    public static NetBrainPluginFrequency Daily(int days, params TimeOnly[] at) =>
+        new() { Type = NetBrainPluginFrequencyType.Daily, Interval = Positive(days), TimeRanges = Ranges(at) };
 
     /// <summary>Runs on days of the week, every few weeks, at times of day.</summary>
-    /// <param name="every">Every how many weeks.</param>
-    /// <param name="days">The days.</param>
-    /// <param name="at">The times, after local midnight.</param>
+    /// <param name="weeks">Every how many weeks.</param>
+    /// <param name="weekdays">The days of the week.</param>
+    /// <param name="at">The times of day.</param>
     /// <returns>The frequency.</returns>
-    public static NetBrainPluginFrequency Weekly(int every, IEnumerable<DayOfWeek> days, params IReadOnlyList<TimeSpan> at)
+    public static NetBrainPluginFrequency Weekly(int weeks, DayOfWeek[] weekdays, params TimeOnly[] at)
     {
-        ArgumentNullException.ThrowIfNull(days);
-        List<DayOfWeek> list = [.. days.Distinct()];
-        if (list.Count == 0) throw new ArgumentException("Name at least one day.", nameof(days));
-        return new() { Type = NetBrainPluginFrequencyType.Weekly, Interval = Positive(every), WeekDays = list, TimeRanges = Ranges(at) };
+        ArgumentNullException.ThrowIfNull(weekdays);
+        List<DayOfWeek> list = [.. weekdays.Distinct()];
+        if (list.Count == 0) throw new ArgumentException("Name at least one day.", nameof(weekdays));
+        return new() { Type = NetBrainPluginFrequencyType.Weekly, Interval = Positive(weeks), WeekDays = list, TimeRanges = Ranges(at) };
     }
 
     /// <summary>Runs on a day of some months, at times of day.</summary>
+    /// <param name="dayOfMonth">The day of the month, 1 to 31.</param>
     /// <param name="months">The months, 1 to 12.</param>
-    /// <param name="day">The day of the month, 1 to 31.</param>
-    /// <param name="at">The times, after local midnight.</param>
+    /// <param name="at">The times of day.</param>
     /// <returns>The frequency.</returns>
-    public static NetBrainPluginFrequency Monthly(IEnumerable<int> months, int day, params IReadOnlyList<TimeSpan> at)
+    public static NetBrainPluginFrequency Monthly(int dayOfMonth, int[] months, params TimeOnly[] at)
     {
         ArgumentNullException.ThrowIfNull(months);
         List<int> list = [.. months.Distinct()];
         if (list.Count == 0 || list.Any(m => m is < 1 or > 12)) throw new ArgumentException("Name months from 1 to 12.", nameof(months));
-        ArgumentOutOfRangeException.ThrowIfLessThan(day, 1);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(day, 31);
-        return new() { Type = NetBrainPluginFrequencyType.Monthly, Months = list, DayOfMonth = day, TimeRanges = Ranges(at) };
+        ArgumentOutOfRangeException.ThrowIfLessThan(dayOfMonth, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(dayOfMonth, 31);
+        return new() { Type = NetBrainPluginFrequencyType.Monthly, Months = list, DayOfMonth = dayOfMonth, TimeRanges = Ranges(at) };
     }
 
     private static int Positive(int every)
@@ -85,17 +85,10 @@ public sealed record NetBrainPluginFrequency
         return every;
     }
 
-    private static TimeSpan Day(TimeSpan at)
-    {
-        ArgumentOutOfRangeException.ThrowIfLessThan(at, TimeSpan.Zero);
-        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(at, TimeSpan.FromDays(1));
-        return at;
-    }
-
-    private static List<NetBrainPluginTimeRange> Ranges(IReadOnlyList<TimeSpan> at)
+    private static List<NetBrainPluginTimeRange> Ranges(TimeOnly[] at)
     {
         ArgumentNullException.ThrowIfNull(at);
-        if (at.Count == 0) throw new ArgumentException("Name at least one time.", nameof(at));
-        return [.. at.Distinct().Select(t => new NetBrainPluginTimeRange { Start = Day(t) })];
+        if (at.Length == 0) throw new ArgumentException("Name at least one time.", nameof(at));
+        return [.. at.Distinct().Select(t => new NetBrainPluginTimeRange { Start = t })];
     }
 }

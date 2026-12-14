@@ -55,7 +55,7 @@ Invoke-NBApi /V1/CMDB/Sites/ChildSites `
 Commands that list stream their results as NetBrain pages them, so `Select-Object -First 10` stops after ten. Most
 commands take their subject from the pipeline, by value or by property name: `Get-NBSite 'My Network/HQ' -Recurse |
 Get-NBSiteDevice`. Commands that start long work (discovery, benchmarks, path calculations, installs) return at once
-with the task, or follow it to the end with `-Wait`, bounded by `-TimeoutSec`.
+with the task, or follow it to the end with `-Wait`, bounded by `-Timeout` (a duration such as `2h`).
 
 ### Changes, secrets and output
 

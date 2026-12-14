@@ -57,6 +57,7 @@ public sealed class InvokeNBTriggerCommand : NetBrainServerCmdlet
     [Parameter]
     [Alias("MaxWaitingHours")]
     [NetBrainDurationTransformation(3600)]
+    [NetBrainDurationRange(1, 31536000)]
     public TimeSpan? MaxWaiting { get; set; }
 
     /// <summary><para type="description">How the map opens: a NetBrainTriggerDeviceMap, NetBrainTriggerSiteMap, NetBrainTriggerExistingMap, NetBrainTriggerPathMap, NetBrainTriggerEmptyMap, NetBrainTriggerLegacyContextMap, NetBrainTriggerAciContextMap, NetBrainTriggerQappMap or NetBrainTriggerDevicesMap.</para></summary>

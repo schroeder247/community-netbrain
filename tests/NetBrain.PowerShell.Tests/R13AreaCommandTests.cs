@@ -116,10 +116,10 @@ public sealed class R13AreaCommandTests
         NetBrainConnection connection = await ConnectAsync(client);
         using SmaPowerShell weekly = Command("Set-NBPluginSchedule", connection);
         weekly.AddParameter("Name", "Health").AddParameter("PluginPath", new[] { "My Plugins/p?domainId=d1" }).AddParameter("TimeZone", "UTC")
-            .AddParameter("StartDate", new DateTime(2026, 1, 1)).AddParameter("Frequency", "Weekly").AddParameter("At", new[] { TimeSpan.FromHours(8) }).AddParameter("Confirm", false);
+            .AddParameter("StartDate", new DateTime(2026, 1, 1)).AddParameter("Frequency", "Weekly").AddParameter("At", new[] { "08:00" }).AddParameter("Confirm", false);
         using SmaPowerShell zone = Command("Set-NBPluginSchedule", connection);
         zone.AddParameter("Name", "Health").AddParameter("PluginPath", new[] { "My Plugins/p?domainId=d1" }).AddParameter("TimeZone", "No Such Standard Time")
-            .AddParameter("StartDate", new DateTime(2026, 1, 1)).AddParameter("Frequency", "Daily").AddParameter("At", new[] { TimeSpan.FromHours(8) }).AddParameter("Confirm", false);
+            .AddParameter("StartDate", new DateTime(2026, 1, 1)).AddParameter("Frequency", "Daily").AddParameter("At", new[] { "08:00" }).AddParameter("Confirm", false);
 
         await InvokeAsync(weekly);
         await InvokeAsync(zone);

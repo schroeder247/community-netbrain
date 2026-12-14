@@ -423,7 +423,7 @@ docs/adr/0006-powershell-views.md). Ids, secrets and raw payloads stay on the ob
         </TableHeaders>
         <TableRowEntries><TableRowEntry><TableColumnItems>
           <TableColumnItem><PropertyName>Ip</PropertyName></TableColumnItem>
-          <TableColumnItem><PropertyName>Mac</PropertyName></TableColumnItem>
+          <TableColumnItem><ScriptBlock>if ($null -ne $_.Mac) { ($_.Mac.GetAddressBytes() | ForEach-Object { $_.ToString('X2') }) -join ':' }</ScriptBlock></TableColumnItem>
           <TableColumnItem><PropertyName>DeviceName</PropertyName></TableColumnItem>
           <TableColumnItem><PropertyName>InterfaceName</PropertyName></TableColumnItem>
           <TableColumnItem><PropertyName>SwitchName</PropertyName></TableColumnItem>

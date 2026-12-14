@@ -29,7 +29,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-To fail over, deactivate the active data center through its own web API server, then activate the backup through the backup's. NetBrain's success: false is written as an error.
+To fail over, deactivate the active data center through its own web API server, then activate the backup through the backup's. NetBrain's success: false is written as a NetBrainRefused error.
 
 ## EXAMPLES
 

@@ -31,6 +31,8 @@ internal sealed record AttributeDefinitionRequest(
             throw new ArgumentException("A list attribute needs its ItemDataType.", nameof(definition));
         if (definition.DataType == NetBrainAttributeDataType.Table && definition.Columns is not { Count: > 0 })
             throw new ArgumentException("A table attribute needs at least one column.", nameof(definition));
+        if (definition.DataType == NetBrainAttributeDataType.Table && definition.Columns!.Any(static c => string.IsNullOrWhiteSpace(c?.Name)))
+            throw new ArgumentException("Name every column of a table attribute.", nameof(definition));
         IReadOnlyList<AttributeColumnWire>? columns = definition.DataType == NetBrainAttributeDataType.Table
             ? [.. definition.Columns!.Select(c => new AttributeColumnWire(c.Name, c.DisplayName, Name(c.DataType), c.IsKey))]
             : null;

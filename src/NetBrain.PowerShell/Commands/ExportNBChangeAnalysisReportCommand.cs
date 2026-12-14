@@ -33,15 +33,19 @@ public sealed class ExportNBChangeAnalysisReportCommand : NetBrainServerCmdlet
     [Parameter(Mandatory = true)]
     public string Path { get; set; } = string.Empty;
 
-    /// <summary><para type="description">Seconds between progress checks.</para></summary>
+    /// <summary><para type="description">How long to pause between progress checks, such as 30s; a bare number is seconds. 3 seconds when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 3600)]
-    public int PollIntervalSec { get; set; } = 3;
+    [Alias("PollIntervalSec")]
+    [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 3600)]
+    public TimeSpan PollInterval { get; set; } = TimeSpan.FromSeconds(3);
 
-    /// <summary><para type="description">Seconds to wait in all.</para></summary>
+    /// <summary><para type="description">How long to wait in all, such as 30m; a bare number is seconds. 30 minutes when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 86400)]
-    public int TimeoutSec { get; set; } = 1800;
+    [Alias("TimeoutSec")]
+    [NetBrainDurationTransformation]
+    [NetBrainDurationRange(1, 86400)]
+    public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(1800);
 
     /// <inheritdoc/>
     protected override void ProcessRecord()
@@ -50,7 +54,7 @@ public sealed class ExportNBChangeAnalysisReportCommand : NetBrainServerCmdlet
         if (!ShouldProcess(target, "Export a Change Analysis report")) return;
         NetBrainChangeAnalysisExport report = new() { Start = Moment(Start), End = Moment(End), DataTypes = DataType, DeviceIds = DeviceId ?? [] };
         NetBrainChangeAnalysisClient analysis = Service.ChangeAnalysis;
-        TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
+        TimeSpan poll = PollInterval, timeout = Timeout;
         _ = TryWrite(ct => NetBrainFileSave.SetAsync(target, "ChangeAnalysisReport.zip", (stream, c) => analysis.ExportAsync(report, stream, poll, timeout, c), ct), target);
     }
 

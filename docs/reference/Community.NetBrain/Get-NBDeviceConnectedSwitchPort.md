@@ -95,10 +95,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### System.String
-
-Taken from the pipeline by the parameters marked so in PARAMETERS.
-
 ### System.Net.IPAddress
 
 -Ip takes it from the pipeline by property name (Ip, MgmtIp, ManagementIp).

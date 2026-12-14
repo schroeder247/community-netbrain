@@ -42,6 +42,7 @@ public abstract class NetBrainBenchmarkTaskCmdlet : NetBrainServerCmdlet
     [Parameter]
     [Alias("TimeLimitMinutes")]
     [NetBrainDurationTransformation(60)]
+    [NetBrainDurationRange(1, 31536000)]
     public TimeSpan? TimeLimit { get; set; }
 
     /// <summary><para type="description">Customized CLI commands whose output it retrieves.</para></summary>
@@ -90,6 +91,7 @@ public abstract class NetBrainBenchmarkTaskCmdlet : NetBrainServerCmdlet
 
     /// <summary><para type="description">The Analysis Plugins it runs, by stage (R13): [Community.NetBrain.Benchmark.NetBrainBenchmarkPluginStage] objects.</para></summary>
     [Parameter]
+    [NetBrainRecordTransformation(typeof(NetBrainBenchmarkPluginStage))]
     public NetBrainBenchmarkPluginStage[]? PluginStage { get; set; }
 
     /// <summary>Answers the task the parameters describe, with <paramref name="schedule"/>.</summary>
@@ -100,9 +102,7 @@ public abstract class NetBrainBenchmarkTaskCmdlet : NetBrainServerCmdlet
         StartDate = StartDate is { } start ? DateOnly.FromDateTime(start) : null,
         Schedule = schedule,
         Scope = Scope(),
-        TimeLimit = TimeLimit is { } limit && (limit <= TimeSpan.Zero || limit > TimeSpan.FromDays(365))
-            ? throw new PSArgumentException("-TimeLimit must be more than nothing and at most a year.")
-            : TimeLimit,
+        TimeLimit = TimeLimit,
         CliCommands = CliCommand,
         BuildIpv4Layer3Topology = Flag(nameof(BuildIpv4L3Topology), BuildIpv4L3Topology),
         BuildIpv6Layer3Topology = Flag(nameof(BuildIpv6L3Topology), BuildIpv6L3Topology),

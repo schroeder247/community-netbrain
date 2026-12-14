@@ -195,7 +195,7 @@ HelpMessage: ''
 
 ### -Option
 
-Advanced options, as a hashtable: DebugMode, CalcWhenDeniedByAcl, CalcWhenDeniedByPolicy, CalcL3ActivePath, UseCommandsWithArguments, EnablePathFixup, ExpertSettings, UseSettingType.
+Advanced options, as a hashtable: DebugMode, ContinueWhenDeniedByAcl, ContinueWhenDeniedByPolicy, CalculateL3ActivePath, UseCommandsWithArguments, EnablePathFixup, ExpertSettings, UseSettingType.
 
 ```yaml
 Type: System.Collections.IDictionary

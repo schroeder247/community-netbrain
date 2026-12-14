@@ -8,7 +8,7 @@ namespace Community.NetBrain.TafLite;
 /// A TAF Lite run: the ADT view's endpoint and pass key, which rows and Network Intent columns to run, and how.
 /// The pass key is a credential: <see cref="ToString"/> leaves it out.
 /// </summary>
-public sealed record NetBrainTafLiteRun
+public sealed record NetBrainTafLiteRunRequest
 {
     /// <summary>Gets the endpoint NetBrain made when the ADT view was added to TAF Lite, such as <c>T100007</c>.</summary>
     public required string Endpoint { get; init; }

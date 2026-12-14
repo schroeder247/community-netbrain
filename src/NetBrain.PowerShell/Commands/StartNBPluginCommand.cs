@@ -48,7 +48,7 @@ public sealed class StartNBPluginCommand : NetBrainR13Cmdlet
         {
             (string id, NetBrainPluginRunStatus status) = wait
                 ? await plugins.RunAndWaitAsync(path, input, poll, timeout, ct).ConfigureAwait(false)
-                : (await plugins.RunAsync(path, input, cancellationToken: ct).ConfigureAwait(false), NetBrainPluginRunStatus.NoStart);
+                : (await plugins.StartAsync(path, input, cancellationToken: ct).ConfigureAwait(false), NetBrainPluginRunStatus.NoStart);
             NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(GetNBPluginRunCommand.Run(id, status)));
         }, path);
     }

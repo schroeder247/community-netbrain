@@ -3,7 +3,7 @@
 namespace Community.NetBrain.AssessmentLibrary;
 
 /// <summary>Which installed assessment assets to uninstall: local versions or library versions (not both), and/or assessment features; at least one, so nothing is removed by accident.</summary>
-public sealed record NetBrainAssessmentUninstall
+public sealed record NetBrainAssessmentUninstallRequest
 {
     /// <summary>Gets the installed (local) versions.</summary>
     public IReadOnlyList<string> LocalVersions { get; init => field = value ?? []; } = [];

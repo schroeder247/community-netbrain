@@ -6,7 +6,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Moves tenants, with their Front Servers, to another Front Server Controller or group (R12 and later).</para>
-/// <para type="description">-Name moves those tenants; -SourceController moves every tenant of that controller or group. NetBrain's success: false is written as an error.</para>
+/// <para type="description">-Name moves those tenants; -SourceController moves every tenant of that controller or group. NetBrain's success: false is written as a NetBrainRefused error.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Move, "NBTenant", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High, DefaultParameterSetName = "ByName")]
 [OutputType(typeof(void))]
@@ -34,11 +34,11 @@ public sealed class MoveNBTenantCommand : NetBrainR12Cmdlet
         {
             string source = SourceController;
             if (!ShouldProcess(source, "Move every tenant to " + target)) return;
-            _ = TryRun(async ct => Check(await r12.DataCenter.TransferTenantsAsync(source, target, ct).ConfigureAwait(false), "move the tenants", source), source);
+            _ = TryRun(ct => r12.DataCenter.TransferTenantsAsync(source, target, ct), source);
             return;
         }
         string[] names = Name;
         if (!ShouldProcess(string.Join(", ", names), "Move to " + target)) return;
-        _ = TryRun(async ct => Check(await r12.DataCenter.MigrateTenantsAsync(names, target, ct).ConfigureAwait(false), "move the tenants", target), target);
+        _ = TryRun(ct => r12.DataCenter.MigrateTenantsAsync(names, target, ct), target);
     }
 }

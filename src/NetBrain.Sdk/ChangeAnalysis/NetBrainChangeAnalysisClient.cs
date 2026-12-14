@@ -85,7 +85,7 @@ public class NetBrainChangeAnalysisClient
         {
             NetBrainChangeAnalysisExportStatus status = await GetExportStatusAsync(taskId, cancellationToken).ConfigureAwait(false);
             NetBrainLog.ChangeAnalysisPolled(Transport.Logger, taskId, status.FileProcessed, status.FileTotal);
-            if (status.IsDone) break;
+            if (status.IsCompleted) break;
             await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"Change Analysis export '{taskId}' had processed {status.FileProcessed} of {status.FileTotal} files after {limit}."), cancellationToken).ConfigureAwait(false);
         }
         return await DownloadAsync(taskId, destination, cancellationToken).ConfigureAwait(false);

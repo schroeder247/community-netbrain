@@ -7,7 +7,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Creates a Network Definition: a device type and driver for the devices in an address range (R12.3 and later).</para>
-/// <para type="description">-IpRange takes an address or a range such as 172.24.31.0-172.24.32.0; -Regex matches it as a regular expression. NetBrain's success: false is written as an error.</para>
+/// <para type="description">-IpRange takes an address or a range such as 172.24.31.0-172.24.32.0; -Regex matches it as a regular expression. NetBrain's success: false is written as a NetBrainRefused error.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.New, "NBNetworkDefinition", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
 [OutputType(typeof(void))]
@@ -36,6 +36,6 @@ public sealed class NewNBNetworkDefinitionCommand : NetBrainR12Cmdlet
         NetBrainNetworkDefinitionSpec definition = new() { DeviceTypeName = DeviceType, DriverName = Driver, IpAddressRange = IpRange, IsRegex = Regex.IsPresent ? true : null };
         string range = IpRange;
         if (!ShouldProcess(range, "create the Network Definition")) return;
-        _ = TryRun(async ct => Check(await r12.NetworkDefinitions.CreateAsync(definition, ct).ConfigureAwait(false), "create the Network Definition", range), range);
+        _ = TryRun(ct => r12.NetworkDefinitions.CreateAsync(definition, ct), range);
     }
 }

@@ -28,7 +28,7 @@ public sealed class NetworkDefinitionAndDataCenterCommandTests
 
         Assert.Equal(("bf94", "2"), (((NetBrainNetworkDefinition)Assert.Single(definitions).BaseObject).Id, ((NetBrainNetworkDefinition)definitions[0].BaseObject).DeviceType));
         Assert.Equal("{\"devSubTypeName\":\"Cisco Router\",\"devDriverName\":\"Cisco Router\",\"ipAddrRange\":\"10.0.0.0-10.0.0.255\",\"isRegx\":true}", server.Body("POST", "/V1/network-definition"));
-        Assert.Equal("NetBrainUnsuccessful", Assert.Single(create.Streams.Error).FullyQualifiedErrorId.Split(',')[0]);
+        Assert.Equal("NetBrainRefused.Unknown", Assert.Single(create.Streams.Error).FullyQualifiedErrorId.Split(',')[0]);
     }
 
     [Fact]

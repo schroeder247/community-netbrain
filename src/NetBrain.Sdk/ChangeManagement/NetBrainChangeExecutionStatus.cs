@@ -3,7 +3,7 @@
 namespace Community.NetBrain.ChangeManagement;
 
 /// <summary>Represents a Change Management task execution's state, as NetBrain numbers it.</summary>
-public enum NetBrainChangeTaskStatus
+public enum NetBrainChangeExecutionStatus
 {
     /// <summary>Waiting to run.</summary>
     Waiting = 0,

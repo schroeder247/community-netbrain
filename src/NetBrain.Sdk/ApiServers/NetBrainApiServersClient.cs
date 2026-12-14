@@ -30,7 +30,7 @@ public class NetBrainApiServersClient
     /// <summary>Lists the API servers configured in the domain (<c>GET /V1/CMDB/APIServers</c>, R10.0a and later).</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The API servers.</returns>
-    public virtual Task<IReadOnlyList<NetBrainApiServer>> GetApiServersAsync(CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainApiServer>> GetAllAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/APIServers"), ApiServersJsonContext.Default.ApiServersEnvelope,
             static reply => (IReadOnlyList<NetBrainApiServer>)[.. (reply.ApiServers ?? []).Select(s => { s.Extra?.Remove("password"); return s; })], cancellationToken);
 
@@ -40,7 +40,7 @@ public class NetBrainApiServersClient
     /// <param name="password">The new password.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>A task that completes when NetBrain has them.</returns>
-    public virtual Task SetCredentialAsync(string serverName, string username, string password, CancellationToken cancellationToken = default)
+    public virtual Task UpdateCredentialAsync(string serverName, string username, string password, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(serverName);
         ArgumentException.ThrowIfNullOrWhiteSpace(username);
@@ -81,7 +81,7 @@ public class NetBrainApiServersClient
     /// <param name="account">The account, key-based or role-based.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The new API server's id.</returns>
-    public virtual Task<string> AddAwsAccountAsync(NetBrainAwsAccountDefinition account, CancellationToken cancellationToken = default)
+    public virtual Task<string> CreateAwsAccountAsync(NetBrainAwsAccountDefinition account, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(account);
         ArgumentException.ThrowIfNullOrWhiteSpace(account.AccountId, nameof(account));

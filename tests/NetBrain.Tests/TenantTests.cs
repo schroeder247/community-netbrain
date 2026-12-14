@@ -17,7 +17,7 @@ public sealed class TenantTests
 
     private static NetBrainLicenseInfo License() => new()
     {
-        Modules = [new NetBrainLicenseItem { Name = "Foundation", Amount = 100, MaximumAmount = 500 }, new NetBrainLicenseItem { Name = "Change Management", Amount = 10, Enable = false }],
+        Modules = [new NetBrainLicenseItem { Name = "Foundation", Amount = 100, MaximumAmount = 500 }, new NetBrainLicenseItem { Name = "Change Management", Amount = 10, Enabled = false }],
         NetworkTechs = [new NetBrainLicenseItem { Name = "Cisco ACI", Amount = 5, MinimumAmount = 2 }],
     };
 
@@ -50,7 +50,7 @@ public sealed class TenantTests
         fake.On("PUT", "/V3/CMDB/Domains", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
         NetBrainTenantsClient tenants = (await client.GetServiceAsync(Ct)).Tenants;
-        NetBrainLicenseInfo foundation = new() { Module = [new NetBrainLicenseItem { Name = "Foundation", Amount = 20 }] };
+        NetBrainLicenseInfo foundation = new() { Modules = [new NetBrainLicenseItem { Name = "Foundation", Amount = 20 }] };
 
         await tenants.UpdateAsync("t-9", new NetBrainTenantDefinition { Name = "Lab 2", License = foundation }, Ct);
         string domainId = await tenants.CreateDomainAsync("t-9", new NetBrainDomainDefinition { Name = "Core", License = foundation }, Ct);
@@ -167,15 +167,15 @@ public sealed class TenantTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainTenantsClient tenants = (await client.GetServiceAsync(Ct)).Tenants;
 
-        await tenants.AssignUsersAsync("t-1", [new NetBrainTenantUserAssignment { UserName = "alice", IsTenantAdmin = true }, new NetBrainTenantUserAssignment { UserName = "bob" }], Ct);
-        await tenants.AssignDomainUsersAsync(null, [new NetBrainDomainUserAssignment { UserName = "bob", Roles = [NetBrainDomainRole.Engineer, NetBrainDomainRole.NetworkChangeCreator] }], Ct);
+        await tenants.AddUsersAsync("t-1", [new NetBrainTenantUserAssignment { UserName = "alice", IsTenantAdmin = true }, new NetBrainTenantUserAssignment { UserName = "bob" }], Ct);
+        await tenants.AddDomainUsersAsync(null, [new NetBrainDomainUserAssignment { UserName = "bob", Roles = [NetBrainDomainRole.Engineer, NetBrainDomainRole.NetworkChangeCreator] }], Ct);
         await tenants.RemoveDomainUsersAsync("d-7", ["bob", "carol"], Ct);
 
         Assert.Equal("{\"tenantId\":\"t-1\",\"users\":[{\"userName\":\"alice\",\"isTenantAdmin\":true},{\"userName\":\"bob\"}]}", fake.Calls("POST", "/V1/CMDB/Tenants/Users").Single().Body);
         Assert.Equal("{\"users\":[{\"userName\":\"bob\",\"roles\":[7,9]}]}", fake.Calls("POST", "/V1/CMDB/Domains/Users").Single().Body);
         Assert.Equal("{\"domainId\":\"d-7\",\"users\":[\"bob\",\"carol\"]}", fake.Calls("PUT", "/V1/CMDB/Domains/Users").Single().Body);
         await Assert.ThrowsAsync<ArgumentException>(() => tenants.RemoveDomainUsersAsync("d-7", [], Ct));
-        await Assert.ThrowsAsync<ArgumentException>(() => tenants.AssignUsersAsync("t-1", [new NetBrainTenantUserAssignment { UserName = " " }], Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => tenants.AddUsersAsync("t-1", [new NetBrainTenantUserAssignment { UserName = " " }], Ct));
     }
 
     [Fact]
@@ -194,9 +194,9 @@ public sealed class TenantTests
         NetBrainLicenseInfo tenant = await tenants.GetLicenseTemplateAsync(Ct);
         NetBrainLicenseInfo domain = await tenants.GetDomainLicenseTemplateAsync("t-9", Ct);
 
-        Assert.Equal(["Foundation"], tenant.AllModules.Select(m => m.Name));
+        Assert.Equal(["Foundation"], tenant.Modules.Select(m => m.Name));
         Assert.Equal(["Cisco ACI", "WAP"], tenant.NetworkTechs!.Select(t => t.Name));
-        Assert.Equal(("Foundation", 0), (Assert.Single(domain.AllModules).Name, domain.AllModules[0].Amount));
+        Assert.Equal(("Foundation", 0), (Assert.Single(domain.Modules).Name, domain.Modules[0].Amount));
     }
 
     [Fact]
@@ -291,7 +291,7 @@ public sealed class TenantTests
 
         NetBrainLicenseItem wap = Assert.Single(licence.NetworkTechs!);
         Assert.Equal((200000, 180000, "In Use"), (wap.MaximumAmount, wap.AvailableAmount, wap.Status));
-        NetBrainLicenseItem foundation = Assert.Single(licence.AllModules);
+        NetBrainLicenseItem foundation = Assert.Single(licence.Modules);
         Assert.Null(foundation.AvailableAmount);
         Assert.Equal(178945, foundation.AdditionalProperties["available_amount"].GetInt32());
     }
@@ -367,7 +367,7 @@ public sealed class TenantTests
         fake.On("PUT", "/V3/CMDB/Domains", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
         NetBrainTenantsClient tenants = (await client.GetServiceAsync(Ct)).Tenants;
-        NetBrainLicenseInfo foundation = new() { Module = [new NetBrainLicenseItem { Name = "Foundation", Amount = 20 }] };
+        NetBrainLicenseInfo foundation = new() { Modules = [new NetBrainLicenseItem { Name = "Foundation", Amount = 20 }] };
         int before = fake.Requests.Count;
 
         NetBrainTenantClient lab = tenants["t-9"];
@@ -378,7 +378,7 @@ public sealed class TenantTests
         Assert.Equal("Lab", (await lab.GetAsync(Ct)).Name);
         Assert.Equal("d-1", Assert.Single(await lab.GetDomainsAsync(Ct)).Id);
         await lab.UpdateAsync(new NetBrainTenantDefinition { Name = "Lab 2", License = foundation }, Ct);
-        await lab.AssignUsersAsync([new NetBrainTenantUserAssignment { UserName = "alice" }], Ct);
+        await lab.AddUsersAsync([new NetBrainTenantUserAssignment { UserName = "alice" }], Ct);
         Assert.Equal("d-2", await lab.CreateDomainAsync(new NetBrainDomainDefinition { Name = "Edge", License = foundation }, Ct));
         await lab.UpdateDomainAsync("d-2", new NetBrainDomainDefinition { Name = "Edge 2", License = foundation }, Ct);
         await lab.DeleteAsync(Ct);

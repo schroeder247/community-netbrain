@@ -250,7 +250,7 @@ docs/adr/0006-powershell-views.md). Ids, secrets and raw payloads stay on the ob
       <TableControl>
         <TableHeaders>
           <TableColumnHeader><Label>Name</Label></TableColumnHeader>
-          <TableColumnHeader><Label>Enable</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Enabled</Label></TableColumnHeader>
           <TableColumnHeader><Label>CurrentStatus</Label></TableColumnHeader>
           <TableColumnHeader><Label>LastStatus</Label></TableColumnHeader>
           <TableColumnHeader><Label>Frequency</Label></TableColumnHeader>
@@ -258,7 +258,7 @@ docs/adr/0006-powershell-views.md). Ids, secrets and raw payloads stay on the ob
         </TableHeaders>
         <TableRowEntries><TableRowEntry><TableColumnItems>
           <TableColumnItem><PropertyName>Name</PropertyName></TableColumnItem>
-          <TableColumnItem><PropertyName>Enable</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Enabled</PropertyName></TableColumnItem>
           <TableColumnItem><PropertyName>CurrentStatus</PropertyName></TableColumnItem>
           <TableColumnItem><PropertyName>LastStatus</PropertyName></TableColumnItem>
           <TableColumnItem><PropertyName>Frequency</PropertyName></TableColumnItem>
@@ -742,8 +742,8 @@ docs/adr/0006-powershell-views.md). Ids, secrets and raw payloads stay on the ob
       <Name>NetBrainLicenseInfo</Name>
       <ViewSelectedBy><TypeName>Community.NetBrain.Tenants.NetBrainLicenseInfo</TypeName></ViewSelectedBy>
       <ListControl><ListEntries><ListEntry><ListItems>
-        <ListItem><Label>Modules</Label><ScriptBlock>($_.AllModules | ForEach-Object { if ($null -ne $_.AvailableAmount) { "$($_.Name) $($_.AvailableAmount) of $($_.MaximumAmount) free" } else { "$($_.Name) $($_.Amount)$(if ($_.Enable -eq $false) { ' (disabled)' })" } }) -join ', '</ScriptBlock></ListItem>
-        <ListItem><Label>NetworkTechnologies</Label><ScriptBlock>($_.NetworkTechs | ForEach-Object { if ($null -ne $_.AvailableAmount) { "$($_.Name) $($_.AvailableAmount) of $($_.MaximumAmount) free" } else { "$($_.Name) $($_.Amount)$(if ($_.Enable -eq $false) { ' (disabled)' })" } }) -join ', '</ScriptBlock></ListItem>
+        <ListItem><Label>Modules</Label><ScriptBlock>($_.Modules | ForEach-Object { if ($null -ne $_.AvailableAmount) { "$($_.Name) $($_.AvailableAmount) of $($_.MaximumAmount) free" } else { "$($_.Name) $($_.Amount)$(if ($_.Enabled -eq $false) { ' (disabled)' })" } }) -join ', '</ScriptBlock></ListItem>
+        <ListItem><Label>NetworkTechnologies</Label><ScriptBlock>($_.NetworkTechs | ForEach-Object { if ($null -ne $_.AvailableAmount) { "$($_.Name) $($_.AvailableAmount) of $($_.MaximumAmount) free" } else { "$($_.Name) $($_.Amount)$(if ($_.Enabled -eq $false) { ' (disabled)' })" } }) -join ', '</ScriptBlock></ListItem>
       </ListItems></ListEntry></ListEntries></ListControl>
     </View>
     <View>
@@ -1432,8 +1432,8 @@ docs/adr/0006-powershell-views.md). Ids, secrets and raw payloads stay on the ob
       </TableControl>
     </View>
     <View>
-      <Name>NetBrainDownloadUninstall</Name>
-      <ViewSelectedBy><TypeName>Community.NetBrain.DownloadLibraries.NetBrainDownloadUninstall</TypeName></ViewSelectedBy>
+      <Name>NetBrainDownloadUninstallResult</Name>
+      <ViewSelectedBy><TypeName>Community.NetBrain.DownloadLibraries.NetBrainDownloadUninstallResult</TypeName></ViewSelectedBy>
       <TableControl>
         <TableHeaders>
           <TableColumnHeader><Label>Uninstalling</Label></TableColumnHeader>
@@ -1479,7 +1479,7 @@ docs/adr/0006-powershell-views.md). Ids, secrets and raw payloads stay on the ob
         </TableHeaders>
         <TableRowEntries><TableRowEntry><TableColumnItems>
           <TableColumnItem><PropertyName>Status</PropertyName></TableColumnItem>
-          <TableColumnItem><PropertyName>IsEnded</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>IsCompleted</PropertyName></TableColumnItem>
         </TableColumnItems></TableRowEntry></TableRowEntries>
       </TableControl>
     </View>

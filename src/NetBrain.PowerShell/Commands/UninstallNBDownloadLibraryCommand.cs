@@ -10,7 +10,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 /// <para type="description">-TaskId uninstalls only those tasks; every installed task when left out. Tasks that depend on them are not checked. Writes the tasks being uninstalled and those skipped; with -Wait, waits until the library is idle and writes its tasks.</para>
 /// </summary>
 [Cmdlet(VerbsLifecycle.Uninstall, "NBDownloadLibrary", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
-[OutputType(typeof(NetBrainDownloadUninstall), typeof(NetBrainDownloadTask))]
+[OutputType(typeof(NetBrainDownloadUninstallResult), typeof(NetBrainDownloadTask))]
 public sealed class UninstallNBDownloadLibraryCommand : NetBrainR13Cmdlet
 {
     /// <summary><para type="description">The library's id.</para></summary>

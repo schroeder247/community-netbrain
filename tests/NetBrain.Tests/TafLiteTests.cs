@@ -30,7 +30,7 @@ public sealed class TafLiteTests
             return FakeNetBrain.Ok("\"taskId\":\"ef97\",\"status\":" + states.Dequeue() + ",\"statusMessage\":\"x\",\"intents\":[{\"id\":\"ni-1\",\"name\":\"NI2\",\"resultId\":\"r-1\",\"hasAlert\":true}]");
         });
         await using NetBrainClient client = fake.Builder().UseTimeProvider(time).WithServiceVersion(NetBrainServiceVersion.R13).Build();
-        NetBrainTafLiteRun run = new()
+        NetBrainTafLiteRunRequest run = new()
         {
             Endpoint = "T100007",
             PassKey = "TAFLite!secret",

@@ -26,7 +26,8 @@ public sealed record NetBrainLicenseItem
     public int MaximumAmount { get; init; }
 
     /// <summary>Gets whether the item is enabled, where the server says.</summary>
-    public bool? Enable { get; init; }
+    [JsonPropertyName("enable")]
+    public bool? Enabled { get; init; }
 
     /// <summary>
     /// Gets the amount the system has left to assign (R10.1 and later's License Node Information). Read from

@@ -16,14 +16,15 @@ public sealed record NetBrainAamPathOptions
 
     /// <summary>Gets whether to go on when an ACL denies the path (default: no).</summary>
     [JsonPropertyName("calcWhenDeniedByACL")]
-    public bool? CalcWhenDeniedByAcl { get; init; }
+    public bool? ContinueWhenDeniedByAcl { get; init; }
 
     /// <summary>Gets whether to go on when a policy denies the path (default: yes).</summary>
-    public bool? CalcWhenDeniedByPolicy { get; init; }
+    [JsonPropertyName("calcWhenDeniedByPolicy")]
+    public bool? ContinueWhenDeniedByPolicy { get; init; }
 
     /// <summary>Gets whether to calculate the layer 3 active path (default: no).</summary>
     [JsonPropertyName("calcL3ActivePath")]
-    public bool? CalcL3ActivePath { get; init; }
+    public bool? CalculateL3ActivePath { get; init; }
 
     /// <summary>Gets whether to use commands with arguments (default: no); sent as the examples spell it.</summary>
     [JsonPropertyName("useCommandsWithArguments")]

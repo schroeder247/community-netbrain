@@ -19,7 +19,7 @@ public sealed record NetBrainTenantDefinition
     /// <summary>
     /// Gets the licence per module and network technology (R10.1 and later, where NetBrain requires it). A template to
     /// fill in comes from <c>NetBrainR11TenantsClient.GetLicenseTemplateAsync</c>; only names and amounts (and a module's
-    /// <see cref="NetBrainLicenseItem.Enable"/>) are sent.
+    /// <see cref="NetBrainLicenseItem.Enabled"/>) are sent.
     /// </summary>
     public NetBrainLicenseInfo? License { get; init; }
 

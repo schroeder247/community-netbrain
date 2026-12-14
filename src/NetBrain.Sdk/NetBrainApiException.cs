@@ -1,6 +1,8 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Globalization;
+using Community.NetBrain.Http;
+using Microsoft.Extensions.Logging;
 
 namespace Community.NetBrain;
 
@@ -73,6 +75,15 @@ public sealed class NetBrainApiException : Exception
             ? string.Create(CultureInfo.InvariantCulture, $"NetBrain refused {method} {path}: {statusCode} {statusDescription}")
             : string.Create(CultureInfo.InvariantCulture, $"NetBrain answered {method} {path} with HTTP {httpStatus}.");
         return new NetBrainApiException(what.TrimEnd(), statusCode, statusDescription, httpStatus, method, path);
+    }
+
+    /// <summary>Creates the exception for a change NetBrain answered with <c>success: false</c>, and logs it as a refusal.</summary>
+    internal static NetBrainApiException Unsuccessful(ILogger logger, NetBrainRequest request)
+    {
+        string method = request.Method.Method;
+        NetBrainLog.Refused(logger, method, request.Template, 0, "success: false", Classify(0, 200));
+        return new NetBrainApiException(string.Create(CultureInfo.InvariantCulture, $"NetBrain answered {method} {request.Template} with success: false."),
+            0, "success: false", 200, method, request.Template);
     }
 
     internal static NetBrainApiErrorKind Classify(int statusCode, int httpStatus) => statusCode switch

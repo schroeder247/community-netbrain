@@ -81,7 +81,7 @@ public class NetBrainAdtClient
     /// <param name="table">The name, folder and columns.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The new table, with its id.</returns>
-    public virtual Task<NetBrainAdtTable> CreateTableAsync(NetBrainAdtNewTable table, CancellationToken cancellationToken = default)
+    public virtual Task<NetBrainAdtTable> CreateTableAsync(NetBrainAdtTableDefinition table, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(table);
         ArgumentException.ThrowIfNullOrWhiteSpace(table.Name, nameof(table));

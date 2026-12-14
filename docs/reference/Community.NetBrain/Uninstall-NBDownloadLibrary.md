@@ -229,7 +229,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### Community.NetBrain.DownloadLibraries.NetBrainDownloadUninstall
+### Community.NetBrain.DownloadLibraries.NetBrainDownloadUninstallResult
 
 What an uninstall started on.
 

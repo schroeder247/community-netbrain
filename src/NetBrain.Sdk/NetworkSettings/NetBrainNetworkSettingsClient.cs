@@ -30,7 +30,7 @@ public class NetBrainNetworkSettingsClient
     /// <param name="settings">The settings, each named by a new alias.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
-    public virtual Task AddAsync(NetBrainNetworkSettingsChange settings, CancellationToken cancellationToken = default) =>
+    public virtual Task CreateAsync(NetBrainNetworkSettingsChange settings, CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Post(SettingsPath).Body(Body(settings), NetworkSettingsJsonContext.Default.NetworkSettingsRequest), cancellationToken);
 
     /// <summary>Changes network settings named by their aliases; what is <see langword="null"/> is not sent (<c>PUT /V1/CMDB/NetworkSettings</c>).</summary>

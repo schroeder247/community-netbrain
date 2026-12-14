@@ -55,7 +55,7 @@ public sealed class AamTests
         fake.On("DELETE", Path + "/1d23", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainAamClient aam = await AamAsync(client);
-        NetBrainAamPathDefinition definition = new() { Name = "p1", Source = "172.24.10.10", Destination = "BJ-R3", ProtocolKeyword = "IPv4", DestinationPort = "443", Options = new() { UseCommandsWithArguments = true, CalcWhenDeniedByAcl = false } };
+        NetBrainAamPathDefinition definition = new() { Name = "p1", Source = "172.24.10.10", Destination = "BJ-R3", ProtocolKeyword = "IPv4", DestinationPort = "443", Options = new() { UseCommandsWithArguments = true, ContinueWhenDeniedByAcl = false } };
 
         NetBrainAamPath added = Assert.Single(await aam.AddPathsAsync("ddc7", [definition], cancellationToken: Ct));
         NetBrainAamPath byId = await aam.GetPathAsync("1d23", Ct);

@@ -27,6 +27,6 @@ public sealed class SaveNBDownloadCommand : NetBrainTafLiteCmdlet
         string target = GetUnresolvedProviderPathFromPSPath(Path);
         if (!ShouldProcess(target, "Save the download")) return;
         string ticket = DownloadTicketId;
-        _ = TryWrite(ct => NetBrainFileSave.SaveAsync(target, NetBrainFileSave.Name(ticket, ".zip"), (stream, c) => lite.DownloadAsync(ticket, stream, c), ct), target);
+        _ = TryWrite(ct => NetBrainFileSave.SetAsync(target, NetBrainFileSave.Name(ticket, ".zip"), (stream, c) => lite.DownloadAsync(ticket, stream, c), ct), target);
     }
 }

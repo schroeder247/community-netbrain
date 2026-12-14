@@ -16,7 +16,7 @@ internal static class NetBrainLicenseParameters
     public static NetBrainLicenseInfo? Merge(NetBrainLicenseInfo? current, IDictionary? modules, IDictionary? networkTechnologies)
     {
         if (modules is null && networkTechnologies is null) return current;
-        List<NetBrainLicenseItem> moduleItems = [.. current?.AllModules ?? []];
+        List<NetBrainLicenseItem> moduleItems = [.. current?.Modules ?? []];
         Apply(moduleItems, modules);
         List<NetBrainLicenseItem>? techItems = current?.NetworkTechs is { } techs ? [.. techs] : null;
         if (networkTechnologies is not null) Apply(techItems ??= [], networkTechnologies);

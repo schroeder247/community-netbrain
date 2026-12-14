@@ -50,8 +50,8 @@ public class NetBrainPluginClient
     /// <param name="executionId">An id to give the run; NetBrain makes one when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The run's id.</returns>
-    public virtual Task<string> RunAsync(string? input = null, string? executionId = null, CancellationToken cancellationToken = default) =>
-        Plugins.RunAsync(Path, input, executionId, cancellationToken);
+    public virtual Task<string> StartAsync(string? input = null, string? executionId = null, CancellationToken cancellationToken = default) =>
+        Plugins.StartAsync(Path, input, executionId, cancellationToken);
 
     /// <summary>Runs the plugin once and waits for the run to finish.</summary>
     /// <param name="input">The text its <c>run(input)</c> gets, if any.</param>

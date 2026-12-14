@@ -142,7 +142,7 @@ public sealed class TenantCommandTests
         PSObject[] output = await InvokeAsync(shell);
 
         Assert.False(shell.HadErrors, string.Join("; ", shell.Streams.Error));
-        Assert.Equal("Foundation", Assert.Single(Assert.IsType<NetBrainLicenseInfo>(Assert.Single(output).BaseObject).AllModules).Name);
+        Assert.Equal("Foundation", Assert.Single(Assert.IsType<NetBrainLicenseInfo>(Assert.Single(output).BaseObject).Modules).Name);
     }
 
     [Fact]

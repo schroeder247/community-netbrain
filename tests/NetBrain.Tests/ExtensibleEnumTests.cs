@@ -42,8 +42,8 @@ public sealed class ExtensibleEnumTests
         Assert.Equal("Paused", paused.ToString());
         Assert.True(paused == new NetBrainAssessmentTaskStatus("PAUSED") && paused != NetBrainAssessmentTaskStatus.Running);
         Assert.Equal(paused.GetHashCode(), new NetBrainAssessmentTaskStatus("paused").GetHashCode());
-        Assert.True(paused.IsEnded);
-        Assert.False(NetBrainAssessmentTaskStatus.Parse("running").IsEnded);
+        Assert.True(paused.IsCompleted);
+        Assert.False(NetBrainAssessmentTaskStatus.Parse("running").IsCompleted);
         Assert.Equal(paused, Parse<NetBrainAssessmentTaskStatus>("Paused"));
     }
 
@@ -54,7 +54,7 @@ public sealed class ExtensibleEnumTests
         Assert.Equal((default, string.Empty), (none, default(NetBrainAssessmentAssetStatus).ToString()));
         Assert.Throws<FormatException>(() => NetBrainIntentMapType.Parse(""));
         Assert.Throws<ArgumentException>(() => new NetBrainTemplateColumnType(" "));
-        Assert.False(default(NetBrainAssessmentTaskStatus).IsEnded);
+        Assert.False(default(NetBrainAssessmentTaskStatus).IsCompleted);
     }
 
     [Fact]

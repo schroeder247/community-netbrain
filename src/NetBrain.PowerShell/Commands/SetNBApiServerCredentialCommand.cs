@@ -27,6 +27,6 @@ public sealed class SetNBApiServerCredentialCommand : NetBrainServerCmdlet
         string server = ServerName;
         if (!ShouldProcess(server, "Change the API server's credential")) return;
         string username = Credential.UserName, password = Credential.GetNetworkCredential().Password;
-        _ = TryRun(ct => Service.ApiServers.SetCredentialAsync(server, username, password, ct), server);
+        _ = TryRun(ct => Service.ApiServers.UpdateCredentialAsync(server, username, password, ct), server);
     }
 }

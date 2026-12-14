@@ -43,7 +43,7 @@ public sealed class R13AreasTests
         Assert.Equal((before, "5f1c"), (fake.Requests.Count, handle.ToString()));
         IReadOnlyList<string> started = await handle.InstallAsync(["6a01", "6a01"], Ct);
         IReadOnlyList<NetBrainDownloadTask> tasks = await handle.WaitAsync(cancellationToken: Ct);
-        NetBrainDownloadUninstall uninstall = await handle.UninstallAsync(cancellationToken: Ct);
+        NetBrainDownloadUninstallResult uninstall = await handle.UninstallAsync(cancellationToken: Ct);
 
         Assert.Equal(new DateTimeOffset(2026, 9, 30, 8, 0, 0, TimeSpan.Zero), library.PublishTime);
         Assert.Throws<ArgumentException>(() => libraries[" "]);
@@ -83,7 +83,7 @@ public sealed class R13AreasTests
         Assert.Equal((NetBrainAssessmentScopeType.AllNetwork, NetBrainAssessmentScopeType.FeatureDefinition), (af.RelevantDeviceScope!.Type, af.Children.Single().RelevantDeviceScope!.Type));
         Assert.Equal(["1.0", "2.0"], fake.Calls("GET", "/V1/GES/Assessment-Library/Assets").Single().QueryValues("libraryVersions"));
         Assert.Equal("{\"afIds\":[\"af1\"],\"runMemberIntent\":false,\"importAIInsight\":true}", fake.Calls("POST", "/V1/GES/Assessment-Library/Generate").Single().Body);
-        Assert.Equal((NetBrainAssessmentTaskStatus.CompletedWithWarning, true), (ended.Status, ended.IsEnded));
+        Assert.Equal((NetBrainAssessmentTaskStatus.CompletedWithWarning, true), (ended.Status, ended.IsCompleted));
         Assert.Equal(3, polls);
     }
 
@@ -169,7 +169,7 @@ public sealed class R13AreasTests
             StartDate = new DateOnly(2026, 10, 20),
             TimeZone = "Eastern Standard Time",
             Start = new DateTimeOffset(2026, 10, 20, 4, 0, 0, TimeSpan.Zero),
-            EnableEnd = false,
+            HasEndDate = false,
             Frequency = NetBrainPluginFrequency.Weekly(1, [DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Friday], TimeSpan.FromHours(8)),
         };
 
@@ -203,7 +203,7 @@ public sealed class R13AreasTests
             : TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
         NetBrainPluginSchedule schedule = NetBrainPluginSchedule.Starting(new DateOnly(2026, 1, 1), newYork, "Eastern Standard Time", NetBrainPluginFrequency.Daily(1, TimeSpan.FromHours(8)), new DateOnly(2026, 7, 1));
 
-        Assert.Equal((new DateOnly(2026, 1, 1), "Eastern Standard Time", new DateOnly(2026, 7, 1), true), (schedule.StartDate, schedule.TimeZone, schedule.EndDate, schedule.EnableEnd!.Value));
+        Assert.Equal((new DateOnly(2026, 1, 1), "Eastern Standard Time", new DateOnly(2026, 7, 1), true), (schedule.StartDate, schedule.TimeZone, schedule.EndDate, schedule.HasEndDate!.Value));
         Assert.Equal(new DateTimeOffset(2026, 1, 1, 5, 0, 0, TimeSpan.Zero), schedule.Start);
         Assert.Equal(new DateTimeOffset(2026, 7, 1, 4, 0, 0, TimeSpan.Zero), schedule.End);
         Assert.Throws<ArgumentOutOfRangeException>(() => NetBrainPluginFrequency.Daily(0, TimeSpan.FromHours(8)));
@@ -261,8 +261,8 @@ public sealed class R13AreasTests
         NetBrainAssessmentTask none = await library.GetTaskAsync("t-2", Ct);
         NetBrainAssessmentAsset asset = Assert.Single(await library.GetAssetsAsync(cancellationToken: Ct));
 
-        Assert.Equal(("Paused", true), (paused.Status.ToString(), paused.IsEnded));
-        Assert.Equal((default, false), (none.Status, none.IsEnded));
+        Assert.Equal(("Paused", true), (paused.Status.ToString(), paused.IsCompleted));
+        Assert.Equal((default, false), (none.Status, none.IsCompleted));
         Assert.Equal((NetBrainAssessmentAssetType.AssessmentFeature, "af"), (asset.Type, asset.Type.ToString()));
         Assert.Equal(("Retired", default), (asset.Status.ToString(), asset.RelevantDeviceScope!.Type));
     }

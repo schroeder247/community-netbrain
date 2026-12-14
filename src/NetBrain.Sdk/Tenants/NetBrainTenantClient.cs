@@ -11,7 +11,7 @@ namespace Community.NetBrain.Tenants;
 /// <code>
 /// NetBrainTenantClient lab = netbrain.Tenants[tenantId];
 /// IReadOnlyList&lt;NetBrainDomain&gt; domains = await lab.GetDomainsAsync();
-/// await lab.AssignUsersAsync([new NetBrainTenantUserAssignment { UserName = "jdoe" }]);
+/// await lab.AddUsersAsync([new NetBrainTenantUserAssignment { UserName = "jdoe" }]);
 /// </code>
 /// </example>
 public class NetBrainTenantClient
@@ -69,8 +69,8 @@ public class NetBrainTenantClient
     /// <param name="users">The users, and whether each administers the tenant.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>A task that completes when NetBrain has given it.</returns>
-    public virtual Task AssignUsersAsync(IReadOnlyList<NetBrainTenantUserAssignment> users, CancellationToken cancellationToken = default) =>
-        Tenants.AssignUsersAsync(TenantId, users, cancellationToken);
+    public virtual Task AddUsersAsync(IReadOnlyList<NetBrainTenantUserAssignment> users, CancellationToken cancellationToken = default) =>
+        Tenants.AddUsersAsync(TenantId, users, cancellationToken);
 
     /// <summary>Creates a domain in the tenant.</summary>
     /// <param name="domain">The domain, with its licence (or, in the 8.x family, its node count).</param>

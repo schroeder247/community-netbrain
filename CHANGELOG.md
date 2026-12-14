@@ -66,7 +66,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   URL), passes on the ticket's approval state, and from 8.02 schedules an approved runbook and reads, moves and deletes
   its scheduled task, by runbook or by ticket, in UTC; `NetBrainR12Service.ChangeManagement` (R12.3 and later) creates a
   change task from configlets or script templates with its template variables, executes it with an optional time to
-  live, reads the execution of each Define Change node, and `ExecuteAndWaitAsync` follows it to the end. Cmdlets
+  live, reads the execution of each Define Change node, and `RunAndWaitAsync` follows it to the end. Cmdlets
   `Connect-NBChangeTicket`, `Set-NBChangeApproval`, `New-`, `Get-`, `Set-` and `Remove-NBChangeSchedule`, `New-`,
   `Start-`, `Get-` and `Remove-NBChangeTask` and `Get-NBChangeTaskExecution`. Reviewed defects NB-API-071 (the
   scheduled task path spelled three ways on each page), NB-API-072 and NB-API-073, 73 in all.

@@ -100,7 +100,7 @@ public sealed class SetNBExternalAuthenticationCommand : NetBrainServerCmdlet
                 Enabled = enabled ?? current.Enabled,
                 Server = server,
             };
-            await client.SaveAsync(changed, testUser, testPassword, ct).ConfigureAwait(false);
+            await client.SetAsync(changed, testUser, testPassword, ct).ConfigureAwait(false);
         }, name);
     }
 }

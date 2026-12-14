@@ -82,8 +82,8 @@ public sealed class DeviceAccessPolicyTests
 
         IReadOnlyList<string> held = await policies.GetUserPoliciesAsync("jdoe", "AD", Ct);
         NetBrainUserReference holder = Assert.Single(await policies.GetPolicyUsersAsync("Boston", Ct));
-        await policies.SetUserPoliciesAsync("jdoe", [], cancellationToken: Ct);
-        await policies.AssignUserPoliciesAsync("jdoe", ["Boston"], "AD", Ct);
+        await policies.ReplaceUserPoliciesAsync("jdoe", [], cancellationToken: Ct);
+        await policies.AddUserPoliciesAsync("jdoe", ["Boston"], "AD", Ct);
         await policies.RemoveUserPoliciesAsync("jdoe", ["Denver"], Ct);
 
         Assert.Equal(["Boston", "Denver"], held);

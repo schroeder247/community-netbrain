@@ -95,6 +95,6 @@ public sealed class NewNBExternalAuthenticationCommand : NetBrainServerCmdlet
         };
         string? testUser = TestCredential?.UserName, testPassword = TestCredential?.GetNetworkCredential().Password;
         NetBrainExternalAuthenticationClient client = r12.ExternalAuthentication;
-        _ = TryRun(ct => client.SaveAsync(configuration, testUser, testPassword, ct), Name);
+        _ = TryRun(ct => client.SetAsync(configuration, testUser, testPassword, ct), Name);
     }
 }

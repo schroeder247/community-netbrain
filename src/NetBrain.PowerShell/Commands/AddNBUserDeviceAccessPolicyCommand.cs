@@ -34,6 +34,6 @@ public sealed class AddNBUserDeviceAccessPolicyCommand : NetBrainServerCmdlet
         string? server = AuthenticationServer;
         string[] policies = Policy;
         NetBrainDeviceAccessPoliciesClient client = Service.DeviceAccessPolicies;
-        _ = TryRun(ct => client.AssignUserPoliciesAsync(userName, policies, server, ct), userName);
+        _ = TryRun(ct => client.AddUserPoliciesAsync(userName, policies, server, ct), userName);
     }
 }

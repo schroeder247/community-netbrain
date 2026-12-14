@@ -26,8 +26,8 @@ public sealed class ApiServersTests
         await using NetBrainClient client = fake.Builder(logging).WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainApiServersClient servers = (await client.GetServiceAsync(Ct)).ApiServers;
 
-        NetBrainApiServer server = Assert.Single(await servers.GetApiServersAsync(Ct));
-        await servers.SetCredentialAsync("ServiceNow Lab", "svc-netbrain", "Sn0w-s3cret!", Ct);
+        NetBrainApiServer server = Assert.Single(await servers.GetAllAsync(Ct));
+        await servers.UpdateCredentialAsync("ServiceNow Lab", "svc-netbrain", "Sn0w-s3cret!", Ct);
 
         Assert.Equal(("ServiceNow Lab", "lab", "FS1", "testFS(192.168.28.123)", 0), (server.ServerName, server.Description, server.FrontServerAndGroupName, server.FrontServerInfo, server.DeviceCount!.Value));
         Assert.False(server.AdditionalProperties.ContainsKey("password"));
@@ -64,8 +64,8 @@ public sealed class ApiServersTests
             SessionName = "NetbrainMonitor",
         };
 
-        string id = await servers.AddAwsAccountAsync(keys, Ct);
-        await servers.AddAwsAccountAsync(role, Ct);
+        string id = await servers.CreateAwsAccountAsync(keys, Ct);
+        await servers.CreateAwsAccountAsync(role, Ct);
 
         Assert.Equal("b928", id);
         Assert.Equal("{\"accountId\":\"111111111111\",\"name\":\"AWS API TEST\",\"AccessMethod\":\"KeyBased\",\"AWS_SERVER_PUBLIC_KEY\":\"AKIA1\",\"AWS_SERVER_SECRET_KEY\":\"wJalr-s3cret\",\"frontServerAndGroupId\":\"netbrainfs\"}",
@@ -73,9 +73,9 @@ public sealed class ApiServersTests
         Assert.Equal("{\"accountId\":\"222222222222\",\"name\":\"AWS ROLE\",\"AccessMethod\":\"RoleBased\",\"RoleName\":\"Monitor\",\"ExternalId\":\"ext-1\",\"SessionName\":\"NetbrainMonitor\",\"frontServerAndGroupId\":\"netbrainfs\"}",
             fake.Calls("POST", Aws)[1].Body);
         Assert.DoesNotContain("s3cret", keys.ToString(), StringComparison.Ordinal);
-        await Assert.ThrowsAsync<ArgumentException>(() => servers.AddAwsAccountAsync(role with { ExternalId = null }, Ct));
-        await Assert.ThrowsAsync<ArgumentException>(() => servers.AddAwsAccountAsync(keys with { SecretAccessKey = null }, Ct));
-        await Assert.ThrowsAsync<ArgumentException>(() => servers.AddAwsAccountAsync(keys with { AccessMethod = default }, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => servers.CreateAwsAccountAsync(role with { ExternalId = null }, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => servers.CreateAwsAccountAsync(keys with { SecretAccessKey = null }, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => servers.CreateAwsAccountAsync(keys with { AccessMethod = default }, Ct));
         Assert.Equal(2, fake.Calls("POST", Aws).Count);
     }
 

@@ -6,7 +6,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Activates or deactivates the data center the connected web API server belongs to (R12 and later).</para>
-/// <para type="description">To fail over, deactivate the active data center through its own web API server, then activate the backup through the backup's. NetBrain's success: false is written as an error.</para>
+/// <para type="description">To fail over, deactivate the active data center through its own web API server, then activate the backup through the backup's. NetBrain's success: false is written as a NetBrainRefused error.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Set, "NBDataCenterStatus", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
 [OutputType(typeof(void))]
@@ -31,6 +31,6 @@ public sealed class SetNBDataCenterStatusCommand : NetBrainR12Cmdlet
         string what = activate ? "activate the data center" : "deactivate the data center";
         if (!ShouldProcess(Server.Name, what)) return;
         TimeSpan timeout = Timeout;
-        _ = TryRun(async ct => Check(await (activate ? r12.DataCenter.ActivateAsync(timeout, ct) : r12.DataCenter.DeactivateAsync(timeout, ct)).ConfigureAwait(false), what, null));
+        _ = TryRun(ct => activate ? r12.DataCenter.ActivateAsync(timeout, ct) : r12.DataCenter.DeactivateAsync(timeout, ct));
     }
 }

@@ -32,7 +32,7 @@ public class NetBrainTafLiteClient
     /// <param name="run">The endpoint, pass key, rows and columns.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The task's id, for <see cref="GetStatusAsync"/>.</returns>
-    public virtual Task<string> RunAsync(NetBrainTafLiteRun run, CancellationToken cancellationToken = default)
+    public virtual Task<string> StartAsync(NetBrainTafLiteRunRequest run, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(run);
         ArgumentException.ThrowIfNullOrWhiteSpace(run.Endpoint, nameof(run));
@@ -45,7 +45,7 @@ public class NetBrainTafLiteClient
 
     /// <summary>Answers a TAF Lite task's state and the Network Intents it ran (<c>POST /V3/TAF/Lite/result</c>).</summary>
     /// <param name="endpoint">The ADT view's endpoint.</param>
-    /// <param name="taskId">The id <see cref="RunAsync"/> answered.</param>
+    /// <param name="taskId">The id <see cref="StartAsync"/> answered.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The state, and each intent's result id once the task is finished.</returns>
     public virtual Task<NetBrainTafLiteStatus> GetStatusAsync(string endpoint, string taskId, CancellationToken cancellationToken = default)
@@ -63,13 +63,13 @@ public class NetBrainTafLiteClient
     /// <param name="cancellationToken">Cancels the wait (the task goes on on the server).</param>
     /// <returns>The finished task's intents, with their result ids.</returns>
     /// <exception cref="TimeoutException">The task was not finished after <paramref name="timeout"/>.</exception>
-    public virtual async Task<NetBrainTafLiteStatus> RunAndWaitAsync(NetBrainTafLiteRun run, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    public virtual async Task<NetBrainTafLiteStatus> RunAndWaitAsync(NetBrainTafLiteRunRequest run, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(run);
         TimeSpan interval = pollInterval ?? TimeSpan.FromSeconds(5);
         TimeSpan limit = timeout ?? TimeSpan.FromMinutes(30);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
-        string taskId = await RunAsync(run, cancellationToken).ConfigureAwait(false);
+        string taskId = await StartAsync(run, cancellationToken).ConfigureAwait(false);
         TimeProvider time = Transport.Time;
         using NetBrainPoll poll = new(interval, limit, time);
         while (true)

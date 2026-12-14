@@ -3,7 +3,7 @@
 namespace Community.NetBrain.Adt;
 
 /// <summary>A manual ADT to create: its name, the folder it goes in, and its columns (static data types only).</summary>
-public sealed record NetBrainAdtNewTable
+public sealed record NetBrainAdtTableDefinition
 {
     /// <summary>Gets the table's name.</summary>
     public required string Name { get; init; }

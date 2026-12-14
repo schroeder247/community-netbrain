@@ -65,7 +65,7 @@ public class NetBrainAssessmentLibraryClient
     /// <param name="selection">Which assets: at least one selector, and not both kinds of version.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The task's id, for <see cref="WaitAsync"/>.</returns>
-    public virtual Task<string> UninstallAsync(NetBrainAssessmentUninstall selection, CancellationToken cancellationToken = default)
+    public virtual Task<string> UninstallAsync(NetBrainAssessmentUninstallRequest selection, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(selection);
         if (selection.LocalVersions.Count > 0 && selection.LibraryVersions.Count > 0)
@@ -128,7 +128,7 @@ public class NetBrainAssessmentLibraryClient
                 task = null;
             }
             NetBrainLog.AssessmentTaskPolled(Transport.Logger, taskId, task?.Status.ToString() ?? "not visible yet");
-            if (task is { IsEnded: true }) return task;
+            if (task is { IsCompleted: true }) return task;
             await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"Assessment Library task '{taskId}' was still {task?.Status.ToString() ?? "not visible"} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }

@@ -152,8 +152,8 @@ public class NetBrainBenchmarkClient
             {
                 IReadOnlyList<NetBrainBenchmarkRun> runs = await GetRunsAsync(task, cancellationToken).ConfigureAwait(false);
                 NetBrainBenchmarkRun? run = runs.LastOrDefault(r => !earlier.Contains(r.RunId));
-                if (run is { IsFinished: true } || (run is null && (seenRunning || polls >= 3)))
-                    return Outcome(task, run ?? new NetBrainBenchmarkRun { Status = status, IsFinished = true }, status);
+                if (run is { IsCompleted: true } || (run is null && (seenRunning || polls >= 3)))
+                    return Outcome(task, run ?? new NetBrainBenchmarkRun { Status = status, IsCompleted = true }, status);
             }
             await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"Benchmark task '{task}' was still {status} after {limit}."), cancellationToken).ConfigureAwait(false);
         }

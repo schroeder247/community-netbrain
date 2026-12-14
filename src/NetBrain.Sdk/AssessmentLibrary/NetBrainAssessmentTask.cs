@@ -12,5 +12,5 @@ public sealed record NetBrainAssessmentTask
     public NetBrainAssessmentTaskStatus Status { get; init; }
 
     /// <summary>Gets whether the task has ended: any state but <see cref="NetBrainAssessmentTaskStatus.NotStart"/>, <see cref="NetBrainAssessmentTaskStatus.Running"/> and none.</summary>
-    public bool IsEnded => Status.IsEnded;
+    public bool IsCompleted => Status.IsCompleted;
 }

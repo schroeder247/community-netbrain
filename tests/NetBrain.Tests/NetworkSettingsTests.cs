@@ -36,7 +36,7 @@ public sealed class NetworkSettingsTests
             PrivateKey = new() { Alias = "rsa", KeyName = "RSA2048.ppk", KeyContent = "KEY-CONTENT", Passphrase = "phrase" },
         };
 
-        await (await client.GetServiceAsync(Ct)).NetworkSettings.AddAsync(change, Ct);
+        await (await client.GetServiceAsync(Ct)).NetworkSettings.CreateAsync(change, Ct);
 
         Assert.Equal(
             "{\"telnetInfo\":{\"alias\":\"core\",\"userName\":\"netbrain\",\"password\":\"t3lnet\",\"cliMode\":0},"

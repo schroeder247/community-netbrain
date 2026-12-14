@@ -8,7 +8,7 @@ namespace Community.NetBrain.Users;
 /// <summary>
 /// Represents an external authentication configuration (R12.3 and later): an AD or LDAP server NetBrain signs users in
 /// against, named by its alias. Read one with <see cref="NetBrainExternalAuthenticationClient.GetAsync"/>, change it
-/// with <c>with</c> and save it with <see cref="NetBrainExternalAuthenticationClient.SaveAsync"/>.
+/// with <c>with</c> and save it with <see cref="NetBrainExternalAuthenticationClient.SetAsync"/>.
 /// </summary>
 public sealed record NetBrainExternalAuthentication
 {

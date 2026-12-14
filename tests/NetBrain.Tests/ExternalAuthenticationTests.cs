@@ -118,7 +118,7 @@ public sealed class ExternalAuthenticationTests
             },
         };
 
-        await (await client.GetServiceAsync<NetBrainR12Service>(Ct)).ExternalAuthentication.SaveAsync(configuration, "tester", "t3st-secret", Ct);
+        await (await client.GetServiceAsync<NetBrainR12Service>(Ct)).ExternalAuthentication.SetAsync(configuration, "tester", "t3st-secret", Ct);
 
         JsonElement body = Json(fake.Calls("POST", Documented + "/SaveExternalAuth").Single().Body);
         Assert.False(body.TryGetProperty("id", out _));

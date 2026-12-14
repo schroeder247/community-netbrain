@@ -9,7 +9,7 @@ namespace Community.NetBrain.ChangeManagement;
 /// <example>
 /// <code>
 /// NetBrainChangeTaskClient change = r12.ChangeManagement[created.RunbookId];
-/// NetBrainChangeExecution execution = await change.ExecuteAndWaitAsync(timeToLive: TimeSpan.FromHours(2));
+/// NetBrainChangeExecution execution = await change.RunAndWaitAsync(timeToLive: TimeSpan.FromHours(2));
 /// </code>
 /// </example>
 public class NetBrainChangeTaskClient
@@ -51,8 +51,8 @@ public class NetBrainChangeTaskClient
     /// <param name="timeToLive">How long the execution may take, in whole minutes, more than one; a day when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The execution's id.</returns>
-    public virtual Task<string> ExecuteAsync(TimeSpan? timeToLive = null, CancellationToken cancellationToken = default) =>
-        ChangeManagement.ExecuteAsync(RunbookId, timeToLive, cancellationToken);
+    public virtual Task<string> StartAsync(TimeSpan? timeToLive = null, CancellationToken cancellationToken = default) =>
+        ChangeManagement.StartAsync(RunbookId, timeToLive, cancellationToken);
 
     /// <summary>Runs the task now, waits for the execution to finish or stop and answers its last state.</summary>
     /// <param name="timeToLive">How long the execution may take on the server; a day when <see langword="null"/>.</param>
@@ -61,8 +61,8 @@ public class NetBrainChangeTaskClient
     /// <param name="cancellationToken">Cancels the wait (the execution goes on on the server).</param>
     /// <returns>The execution's last state.</returns>
     /// <exception cref="TimeoutException">The execution had neither finished nor stopped within <paramref name="timeout"/>.</exception>
-    public virtual Task<NetBrainChangeExecution> ExecuteAndWaitAsync(TimeSpan? timeToLive = null, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default) =>
-        ChangeManagement.ExecuteAndWaitAsync(RunbookId, timeToLive, pollInterval, timeout, cancellationToken);
+    public virtual Task<NetBrainChangeExecution> RunAndWaitAsync(TimeSpan? timeToLive = null, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default) =>
+        ChangeManagement.RunAndWaitAsync(RunbookId, timeToLive, pollInterval, timeout, cancellationToken);
 
     /// <summary>Deletes the task.</summary>
     /// <param name="cancellationToken">Cancels the call.</param>

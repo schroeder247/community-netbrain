@@ -49,7 +49,7 @@ Ranked by how often a user meets the problem, then by how much it costs to chang
 5. **Dependency injection that reads configuration.** `AddNetBrainClient` takes only a builder callback. Fix: an
    overload that binds `NetBrainClientOptions` from an `IConfiguration` section (secrets from user-secrets or a vault),
    and registrations for `INetBrainService` and each family's service interface, resolved once per client. The
-   interfaces themselves are step 3 of [sdk-coverage.md](sdk-coverage.md), taken on here.
+   interfaces themselves are step 3 of the coverage plan (`docs/sdk-coverage.md`, PR #5), taken on here.
 6. **Builder verbs.** `With*` sets a value, `Use*` plugs in a service; `SkipCertificateCheck` and
    `AllowUnencryptedCredentials` are neither. Fix: `WithCertificateCheck(bool)`-style or a single
    `ConfigureTransport(...)`, decided when 5 lands.

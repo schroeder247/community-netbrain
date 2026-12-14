@@ -122,7 +122,7 @@ HelpMessage: ''
 
 ### -Hostname
 
-Hostnames to match. A name with wildcards (core*) is matched without regard to case on the devices NetBrain lists for the other parameters, so it reads every device of the domain unless -ManagementIp or -Filter narrows them.
+Hostnames to match, also piped in as strings (Find-NBDevice core | Get-NBDevice). A name with wildcards (core*) is matched without regard to case on the devices NetBrain lists for the other parameters, so it reads every device of the domain unless -ManagementIp or -Filter narrows them.
 
 ```yaml
 Type: System.String[]
@@ -134,7 +134,7 @@ ParameterSets:
 - Name: (All)
   Position: 0
   IsRequired: false
-  ValueFromPipeline: false
+  ValueFromPipeline: true
   ValueFromPipelineByPropertyName: true
   ValueFromRemainingArguments: false
 DontShow: false
@@ -218,7 +218,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### System.String[]
 
--Hostname takes it from the pipeline by property name (Hostname, Name). -ManagementIp takes it from the pipeline by property name (ManagementIp, Ip, MgmtIp).
+-Hostname takes it from the pipeline by value or by property name (Hostname, Name). -ManagementIp takes it from the pipeline by property name (ManagementIp, Ip, MgmtIp).
 
 ## OUTPUTS
 

@@ -83,7 +83,7 @@ public sealed class FilesAndReportsCommandTests
         using SmaPowerShell logs = Command("Get-NBAuditLog", connection);
         logs.AddParameter("Start", new DateTime(2025, 8, 28, 14, 0, 0, DateTimeKind.Utc)).AddParameter("End", new DateTime(2025, 8, 28, 16, 0, 0, DateTimeKind.Utc)).AddParameter("Module", new[] { "Login" });
         using SmaPowerShell find = Command("Find-NBDevice", connection);
-        find.AddParameter("Keyword", "bj").AddParameter("Limit", 10);
+        find.AddParameter("Keyword", "bj").AddParameter("First", 10UL);
         using SmaPowerShell old = Command("Find-NBDevice", await ConnectAsync(r11));
         old.AddParameter("Keyword", "bj");
 

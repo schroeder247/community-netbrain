@@ -200,6 +200,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **`Find-NBDevice` pages the PowerShell way.** `-First` and `-Skip` (`SupportsPaging`) replace `-Limit` and `-Index`,
+  and without `-First` every match is written, 100 a call. `Get-NBDevice -Hostname` now takes strings from the
+  pipeline, so `Find-NBDevice core | Get-NBDevice` reads the devices found.
+
 - **One exception for every refusal.** `NetBrainVersionException` and `NetBrainNotFoundException` are gone: a call the
   server's release lacks is `NetBrainApiException` with `Kind` `NotSupported`, and a name that matches nothing has
   `Kind` `NotFound`, so one `catch` with a `when` on `Kind` handles every failure NetBrain or the SDK reports. The new

@@ -15,8 +15,8 @@ namespace Community.NetBrain.PowerShell.Commands;
 [OutputType(typeof(NetBrainDevice))]
 public sealed class GetNBDeviceCommand : NetBrainServerCmdlet
 {
-    /// <summary><para type="description">Hostnames to match. A name with wildcards (core*) is matched without regard to case on the devices NetBrain lists for the other parameters, so it reads every device of the domain unless -ManagementIp or -Filter narrows them.</para></summary>
-    [Parameter(Position = 0, ValueFromPipelineByPropertyName = true)]
+    /// <summary><para type="description">Hostnames to match, also piped in as strings (Find-NBDevice core | Get-NBDevice). A name with wildcards (core*) is matched without regard to case on the devices NetBrain lists for the other parameters, so it reads every device of the domain unless -ManagementIp or -Filter narrows them.</para></summary>
+    [Parameter(Position = 0, ValueFromPipeline = true, ValueFromPipelineByPropertyName = true)]
     [SupportsWildcards]
     [Alias("Name")]
     public string[]? Hostname { get; set; }

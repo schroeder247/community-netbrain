@@ -7,8 +7,61 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Breaking
+
+These follow ADR 0009 (docs/adr/0009-typed-bcl-fluent-api.md) and break 0.1.0-alpha.1 callers.
+
+- **Values have the BCL's types**: addresses are `IPAddress`, MACs `PhysicalAddress`, networks `IPNetwork`, moments
+  `DateTimeOffset`, days `DateOnly`, times of day `TimeOnly` and durations `TimeSpan`, on records, method parameters and
+  cmdlet parameters alike; site paths are `NetBrainSitePath` and interface addresses `NetBrainInterfaceAddress`. A reply
+  value that does not parse reads as `null`; moments are written in UTC with `Z`. Ids and host-or-address fields stay
+  `string`.
+- **Documented value sets are extensible enums** (readonly structs over NetBrain's text) that compare ignoring case; an
+  empty one means none.
+- **Every public record is nominal**: positional constructors are gone. Build records with object initializers in C#
+  and hashtables in PowerShell; a record read from JSON has no `required` member.
+- **`GetAsync` throws `NetBrainNotFoundException`** where it answered `null`; `FindAsync` beside it answers `null`.
+- **`AddNetBrainClient` returns an `INetBrainClientBuilder`**, whose `With…` verbs are extension members shared by the
+  standalone builder; options are validated (`NetBrainClientOptionsValidator`), at start-up when asked.
+- **Verbs mean what the BCL's do**: `ListAsync` is `GetAllAsync` (Interfaces and Modules: `GetNamesAsync`; Files:
+  `GetAllByPathAsync`; Tenants: `GetDomainsAsync`; network settings: `GetTelnetLoginsAsync`); Audit Logs and Network
+  Definitions stream through `EnumerateAsync`; `DataCenter.SwitchAsync(bool)` is `ActivateAsync` and
+  `DeactivateAsync`; submit-only `RunAsync` and `ExecuteAsync` are `StartAsync` (Plugins, a plugin, TAF Lite, Change
+  Management) and `ExecuteAndWaitAsync` is `RunAndWaitAsync`; `ExternalAuthentication.SaveAsync` is `SetAsync`;
+  `NetworkSettings.AddAsync` and `ApiServers.AddAwsAccountAsync` are `CreateAsync` and `CreateAwsAccountAsync`;
+  `ApiServers.GetApiServersAsync` is `GetAllAsync` and `SetCredentialAsync` `UpdateCredentialAsync`;
+  `AssignUserPoliciesAsync`, `SetUserPoliciesAsync`, `AssignDomainUsersAsync` and `AssignUsersAsync` are
+  `AddUserPoliciesAsync`, `ReplaceUserPoliciesAsync`, `AddDomainUsersAsync` and `AddUsersAsync`.
+- **Request and result types say so**: `NetBrainTafLiteRunRequest`, `NetBrainAssessmentUninstallRequest`,
+  `NetBrainDownloadUninstallResult`, `NetBrainAdtTableDefinition` and `NetBrainChangeExecutionStatus` replace
+  `NetBrainTafLiteRun`, `NetBrainAssessmentUninstall`, `NetBrainDownloadUninstall`, `NetBrainAdtNewTable` and
+  `NetBrainChangeTaskStatus`.
+- **Booleans read as statements**: `Enabled` (discovery tasks, licence items), `HasEndDate` (plugin schedules),
+  `IsCompleted` (benchmark runs, assessment tasks, change analysis exports), `ContinueWhenDeniedByAcl`,
+  `ContinueWhenDeniedByPolicy` and `L3ActivePath` (AAM path options, and the AAM cmdlets' -Option keys) and
+  `LiveUsesBaselineConfig`; NetBrain's field names on the wire are unchanged.
+- **Writes never answer a `bool`**: Network Definition and Data Center writes that NetBrain answers with
+  `success: false` throw `NetBrainApiException`, and the cmdlets report a `NetBrainRefused` error instead of
+  `NetBrainUnsuccessful`.
+- **A licence lists its modules once**, in `Modules`, whichever field the server used; `Module` and `AllModules` are
+  gone.
+- **Schedules**: plugin frequencies take times of day as `TimeOnly` and name their arguments as discovery schedules do
+  (`Monthly(dayOfMonth, months, at)`); every `params` parameter and the schedules' day and month lists are arrays, which
+  PowerShell binds. `Set-NBPluginSchedule -At` takes times of day: text such as `'08:00'` binds, a `TimeSpan` no longer
+  does.
+
 ### Added
 
+- **Hosting**: `AddNetBrainClient(name)` with `Bind(IConfiguration)`, validated options and `ValidateOnStart`, metrics
+  on the `Community.NetBrain` meter (request duration, sign-ins, active sessions) and a health check
+  (`AddHealthChecks().AddNetBrain()`); docs/guides/dotnet/host.md.
+- **Handles**: `client.Devices["core1"]`, `Sites["My Network/HQ"]` and a handle for each object read by key, made
+  without a call, with `GetAsync`, `FindAsync` and the object's own calls.
+- **Durations in the module**: every wait, timeout, time limit and time to live takes `90s`, `30m`, `1h 30m`,
+  `00:30:00` or a bare number in the parameter's unit, and checks its range when bound; the old `…Sec`, `…Minutes` and
+  `…Hours` names stay as aliases.
+- **Records from hashtables**: every cmdlet parameter that takes a record builds it from a hashtable, nested records
+  and lists included, refusing a misspelt key and naming a required one left out.
 - **25 more reviewed defects** in docs/upstream-defects.md (NB-API-034 to NB-API-058: sites, paths, triggers, device
   attributes, users, roles and external authentication), 58 in all.
 
@@ -194,6 +247,15 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **The help's schedule examples run**: PowerShell could not bind `Daily(1, '02:30')` to a C# `params` collection.
+- **A site piped by property name** binds its typed path, not the whole site's text.
+- **Tune results and audit logs stop on a repeated first page**, which looped for ever.
+- **The module paces its output**: a producer waits once 100 objects are queued for the pipeline.
+- **Records are checked before they are sent**: a table attribute's columns, a benchmark plugin stage and its plugins,
+  and a Qapp's parameters each need a name.
+- **Help** lists only the input types the parameters bind, drops a removed parameter's section, and its notes and
+  examples use the duration parameters.
+- **The OneIp view shows a MAC with colons.**
 - **Commands stop their work when a later command ends the pipeline.** `Get-NBDevice | Select-Object -First 3` went
   on reading pages in the background, and with `-SessionPerCommand` signed in again after signing out; the work is now
   cancelled and awaited however the pipeline ends.

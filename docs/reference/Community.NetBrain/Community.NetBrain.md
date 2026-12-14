@@ -13,7 +13,7 @@ title: Community.NetBrain Module
 
 ## Description
 
-NetBrain from PowerShell, 7.1 to R13: a command for every area of the NetBrain REST API, from devices, sites and paths to tenants, automation and plugins, and every documented endpoint through Invoke-NBApi. Provided "as is", without warranty of any kind: use at your own risk. This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain is a trademark of NetBrain Technologies, Inc.
+NetBrain from PowerShell, 7.1 to R13: a command for every area of the NetBrain REST API, from devices, sites and paths to tenants, automation and plugins, and every documented endpoint through Invoke-NBApi. Provided "as is", without warranty of any kind: use at your own risk. This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain, Qapp and Smart CLI are trademarks or registered trademarks of NetBrain Technologies, Inc.
 
 ## Community.NetBrain
 

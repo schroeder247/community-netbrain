@@ -1,5 +1,8 @@
 <!-- This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0 -->
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+SPDX-FileCopyrightText: 2026 Community NetBrain contributors
+SPDX-License-Identifier: MPL-2.0 -->
 # Community NetBrain
 
 A C# SDK and a PowerShell module for the NetBrain REST API, with one service per NetBrain release family (8.x, R11,
@@ -33,8 +36,8 @@ Use it to:
 - read topology (neighbors and the One-IP table on R12 and later);
 - call **every documented endpoint** of your server's release, typed or not, with a version check before it is sent.
 
-This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain is a trademark of
-NetBrain Technologies, Inc.
+This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain, Qapp and Smart CLI
+are trademarks or registered trademarks of NetBrain Technologies, Inc.
 
 > [!WARNING]
 > Provided "as is", without warranty of any kind: use at your own risk. Status: alpha (0.1.0-alpha.1).
@@ -153,5 +156,9 @@ Coming from the earlier `NetBrain.Api` module: [docs/MIGRATING.md](docs/MIGRATIN
 
 ## License
 
-[MPL-2.0](LICENSE). NetBrain's documentation is not part of this repository: it carries no licence, so the tooling
-fetches it at pinned commits and keeps only facts (methods, paths, field names). See [docs/LEGAL.md](docs/LEGAL.md).
+[MPL-2.0](LICENSE): every file states its licence and copyright, and `reuse lint` checks it
+([REUSE 3.3](https://reuse.software/spec-3.3/)). Provided "as is", without warranty of any kind: use at your own risk.
+The PowerShell module carries third-party assemblies under their own licences, reproduced in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). NetBrain's documentation is not part of this repository: it carries
+no licence, so the tooling fetches it at pinned commits and keeps only facts (methods, paths, field names). The license,
+the trademark notice and the disclaimer of warranty are explained in [docs/LEGAL.md](docs/LEGAL.md).

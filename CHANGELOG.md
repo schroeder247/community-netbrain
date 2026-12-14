@@ -1,5 +1,8 @@
 <!-- This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0 -->
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+SPDX-FileCopyrightText: 2026 Community NetBrain contributors
+SPDX-License-Identifier: MPL-2.0 -->
 # Changelog
 
 All notable changes are recorded here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format; versions
@@ -258,6 +261,16 @@ These follow ADR 0009 (docs/adr/0009-typed-bcl-fluent-api.md) and break 0.1.0-al
 
 ### Changed
 
+- **Every file states its license the REUSE way** ([REUSE 3.3](https://reuse.software/spec-3.3/)): the MPL's Exhibit A
+  notice word for word, with `SPDX-FileCopyrightText` and `SPDX-License-Identifier` lines; `REUSE.toml` covers the
+  files that take no comment, `LICENSES/` holds each license text, and `reuse lint` is a CI gate. The old header put
+  the SPDX identifier mid-line, where SPDX tools don't read it: `reuse lint` found license information in none of the
+  files.
+- **Legal notices**: docs/LEGAL.md explains the license, the third-party components, NetBrain's documentation, the
+  trademark notice and the disclaimer of warranty (with the MPL's sections 6 and 7 verbatim); the trademark notice
+  names the NetBrain marks the project uses (NetBrain, Qapp, Smart CLI); the about topic, README, package and module
+  carry the warranty and trademark notices; CONTRIBUTING.md states the license of contributions; the module's
+  `LicenseUri` is the repository's LICENSE.
 - **The public API files are listed once**: the analyzer package adds `PublicAPI.Shipped.txt` and
   `PublicAPI.Unshipped.txt` itself, and `Directory.Build.targets` listed them a second time.
 - **Default PowerShell views for every record a command writes**: 81 views, up from 6, each choosing its columns for
@@ -272,6 +285,10 @@ These follow ADR 0009 (docs/adr/0009-typed-bcl-fluent-api.md) and break 0.1.0-al
 
 ### Fixed
 
+- **The module carries the licenses of what it ships**: its folder holds `LICENSE` and `THIRD-PARTY-NOTICES.md`, which
+  now reproduces the MIT and BSD-3-Clause texts and the notices the 33 Microsoft.Extensions, Polly and RateLimiting
+  assemblies carry, as their licenses require; `tools/update-notices.py` renders it from what the module ships and CI
+  checks it. The NuGet package carries `LICENSE` beside the notices.
 - **The help's schedule examples run**: PowerShell could not bind `Daily(1, '02:30')` to a C# `params` collection.
 - **A site piped by property name** binds its typed path, not the whole site's text.
 - **Tune results and audit logs stop on a repeated first page**, which looped for ever.

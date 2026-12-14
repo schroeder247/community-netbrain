@@ -1,5 +1,8 @@
 # This Source Code Form is subject to the terms of the Mozilla Public
-# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+# SPDX-FileCopyrightText: 2026 Community NetBrain contributors
+# SPDX-License-Identifier: MPL-2.0
 name: CI
 
 # The gates in CONTRIBUTING.md, on every push to main and every pull request: the build and both test suites on Linux
@@ -53,6 +56,10 @@ jobs:
           cache-dependency-path: '**/packages.lock.json'
       - run: dotnet restore NetBrain.slnx
       - run: dotnet build NetBrain.slnx --configuration ${{ env.BUILD_CONFIGURATION }} --no-restore -warnaserror
+      # The notices reproduce the licences of every assembly the module folder carries, read from the build just made.
+      - name: The third-party notices match what the module ships
+        if: runner.os == 'Linux'
+        run: python3 -I tools/update-notices.py --check --configuration ${{ env.BUILD_CONFIGURATION }}
       # Whitespace only: the build already fails on every style and analyzer rule (warnings as errors).
       - if: runner.os == 'Linux'
         run: dotnet format whitespace NetBrain.slnx --verify-no-changes --no-restore
@@ -110,8 +117,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false   # no step pushes, so the token is not kept in .git/config
-      # ubuntu-latest has shellcheck.
+      # ubuntu-latest has shellcheck, and pipx for the REUSE tool (https://reuse.software), pinned here.
       - run: shellcheck tools/*.sh
+      - name: Every file states its licence and copyright (REUSE 3.3)
+        run: pipx run --spec reuse==6.3.0 reuse lint
       - name: The endpoint catalog matches NetBrain's pinned docs
         run: tools/regenerate-catalog.sh --check
       - name: The log event reference matches the SDK's [LoggerMessage] declarations

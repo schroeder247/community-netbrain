@@ -79,6 +79,19 @@ TROUBLESHOOTING
     project's upstream defects report lists them and how the module works around
     each.
 
+LICENSE, WARRANTY AND TRADEMARK
+    Community.NetBrain is open-source software under the Mozilla Public License
+    2.0; the module folder carries the LICENSE and THIRD-PARTY-NOTICES.md, the
+    licences and notices of the assemblies it ships. It is provided "as is",
+    without warranty of any kind: use it at your own risk. Commands that create,
+    change, delete or start work act on the NetBrain server you are connected
+    to, and through its tasks on your network devices: try a script against a
+    lab or a non-production domain first, with -WhatIf.
+
+    This project is not affiliated with, endorsed by or sponsored by NetBrain
+    Technologies, Inc. NetBrain, Qapp and Smart CLI are trademarks or registered
+    trademarks of NetBrain Technologies, Inc.
+
 SEE ALSO
     - Connect-NBServer
     - Get-NBApiEndpoint

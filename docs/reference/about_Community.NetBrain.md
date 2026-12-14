@@ -1,5 +1,8 @@
 <!-- This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0 -->
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+SPDX-FileCopyrightText: 2026 Community NetBrain contributors
+SPDX-License-Identifier: MPL-2.0 -->
 # about_Community.NetBrain
 
 ## SYNOPSIS
@@ -73,6 +76,16 @@ written as a warning and an error, which carries NetBrain's status code and its 
 or `InvalidToken`.
 NetBrain's documentation has many defects; the project's upstream defects report lists them and how the module works
 around each.
+
+### License, warranty and trademark
+
+Community.NetBrain is open-source software under the Mozilla Public License 2.0; the module folder carries the
+`LICENSE` and `THIRD-PARTY-NOTICES.md`, the licences and notices of the assemblies it ships. It is provided "as is",
+without warranty of any kind: use it at your own risk. Commands that create, change, delete or start work act on the
+NetBrain server you are connected to, and through its tasks on your network devices: try a script against a lab or a
+non-production domain first, with `-WhatIf`.
+
+This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain, Qapp and Smart CLI are trademarks or registered trademarks of NetBrain Technologies, Inc.
 
 ## SEE ALSO
 

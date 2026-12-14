@@ -1,0 +1,33 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+# SPDX-FileCopyrightText: 2026 Community NetBrain contributors
+# SPDX-License-Identifier: MPL-2.0
+#
+# Licence information for the files that cannot carry a comment, or that a generator rewrites whole; every other file
+# carries the header itself. `reuse lint` (REUSE Specification 3.3, https://reuse.software/spec-3.3/) checks that
+# every file in the repository is covered, in CI and in CONTRIBUTING.md's gates.
+version = 1
+
+[[annotations]]
+path = [
+    # JSON and lock files, which take no comment.
+    "**/*.json",
+    "**/packages.lock.json",
+    # Plain lists the analyzers and API tools read whole.
+    "ApiCompatExcludedAttributes.txt",
+    "**/BannedSymbols.txt",
+    "**/PublicAPI.Shipped.txt",
+    "**/PublicAPI.Unshipped.txt",
+    # Generated: the endpoint catalog and defect tables (tools/regenerate-catalog.sh), facts read from NetBrain's docs
+    # in this project's own arrangement, with none of their text (docs/LEGAL.md).
+    "docs/*.csv",
+    # Generated: the cmdlet reference pages (tools/update-help.ps1) begin with YAML front matter, which must come first,
+    # and the MAML and about-topic text Get-Help reads take no comment.
+    "docs/reference/Community.NetBrain/*.md",
+    "src/NetBrain.PowerShell/en-US/*.xml",
+    "src/NetBrain.PowerShell/en-US/*.help.txt",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Community NetBrain contributors"
+SPDX-License-Identifier = "MPL-2.0"

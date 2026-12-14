@@ -1,5 +1,8 @@
 # This Source Code Form is subject to the terms of the Mozilla Public
-# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+# SPDX-FileCopyrightText: 2026 Community NetBrain contributors
+# SPDX-License-Identifier: MPL-2.0
 @{
     RootModule           = 'Community.NetBrain.PowerShell.dll'
     ModuleVersion        = '0.1.0'
@@ -7,7 +10,7 @@
     Author               = 'Community NetBrain contributors'
     CompanyName          = 'Community NetBrain contributors'
     Copyright            = 'Copyright (c) 2026 Community NetBrain contributors'
-    Description          = 'NetBrain from PowerShell, 7.1 to R13: a command for every area of the NetBrain REST API, from devices, sites and paths to tenants, automation and plugins, and every documented endpoint through Invoke-NBApi. Provided "as is", without warranty of any kind: use at your own risk. This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain is a trademark of NetBrain Technologies, Inc.'
+    Description          = 'NetBrain from PowerShell, 7.1 to R13: a command for every area of the NetBrain REST API, from devices, sites and paths to tenants, automation and plugins, and every documented endpoint through Invoke-NBApi. Provided "as is", without warranty of any kind: use at your own risk. This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain, Qapp and Smart CLI are trademarks or registered trademarks of NetBrain Technologies, Inc.'
     PowerShellVersion    = '7.6'
     CompatiblePSEditions = @('Core')
     CmdletsToExport      = @(
@@ -232,7 +235,7 @@
         PSData = @{
             Prerelease = 'alpha1'
             Tags       = @('NetBrain', 'Network', 'Automation', 'PSEdition_Core', 'Windows', 'Linux', 'MacOS')
-            LicenseUri = 'https://mozilla.org/MPL/2.0/'
+            LicenseUri = 'https://github.com/schroeder247/community-netbrain/blob/main/LICENSE'
             ProjectUri = 'https://github.com/schroeder247/community-netbrain'
         }
     }

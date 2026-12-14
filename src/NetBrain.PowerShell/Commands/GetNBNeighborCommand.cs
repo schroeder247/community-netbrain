@@ -7,8 +7,8 @@ using Community.NetBrain.Topology;
 namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
-/// <para type="synopsis">Gets devices' neighbor connections by topology (R12 and later).</para>
-/// <para type="description">Layer 3 and layer 2 when -TopologyType is left out.</para>
+/// <para type="synopsis">Gets devices' neighbor connections by topology.</para>
+/// <para type="description">Layer 3 and layer 2 when -TopologyType is left out. NetBrain documents this call from 8.01; -ExcludeSharedLink needs R12 or later.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBNeighbor")]
 [OutputType(typeof(NetBrainNeighbor))]
@@ -24,6 +24,10 @@ public sealed class GetNBNeighborCommand : NetBrainServerCmdlet
     [Parameter]
     public NetBrainTopologyType[]? TopologyType { get; set; }
 
+    /// <summary><para type="description">Leaves out the neighbors on the same link in the same medium (R12 and later).</para></summary>
+    [Parameter]
+    public SwitchParameter ExcludeSharedLink { get; set; }
+
     /// <inheritdoc/>
     protected override void ProcessRecord() => _hostnames.AddRange(Hostname);
 
@@ -31,8 +35,13 @@ public sealed class GetNBNeighborCommand : NetBrainServerCmdlet
     protected override void EndProcessing()
     {
         // Piped devices are asked for in one call, as NetBrain takes many hostnames at once.
-        if (_hostnames.Count > 0 && Require<NetBrainR12Service>("Get-NBNeighbor") is { } r12)
-            _ = TryWriteEach(ct => r12.Topology.GetNeighborsAsync(_hostnames, TopologyType, ct), target: Server);
+        if (_hostnames.Count > 0)
+        {
+            if (!ExcludeSharedLink.IsPresent)
+                _ = TryWriteEach(ct => Service.Topology.GetNeighborsAsync(_hostnames, TopologyType, ct), target: Server);
+            else if (Require<NetBrainR12Service>("Get-NBNeighbor -ExcludeSharedLink") is { } r12)
+                _ = TryWriteEach(ct => r12.Topology.GetNeighborsAsync(_hostnames, TopologyType, excludeSharedLinks: true, ct), target: Server);
+        }
         base.EndProcessing();
     }
 }

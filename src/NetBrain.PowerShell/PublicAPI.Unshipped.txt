@@ -431,6 +431,12 @@ Community.NetBrain.PowerShell.Commands.GetNBDeviceTuneResultCommand.Hostname.get
 Community.NetBrain.PowerShell.Commands.GetNBDeviceTuneResultCommand.Hostname.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDeviceTuneResultCommand.TaskId.get -> string!
 Community.NetBrain.PowerShell.Commands.GetNBDeviceTuneResultCommand.TaskId.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDiscoveryLiveLogCommand
+Community.NetBrain.PowerShell.Commands.GetNBDiscoveryLiveLogCommand.GetNBDiscoveryLiveLogCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBDiscoveryLiveLogCommand.ManagementIp.get -> string![]?
+Community.NetBrain.PowerShell.Commands.GetNBDiscoveryLiveLogCommand.ManagementIp.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDiscoveryLiveLogCommand.Task.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBDiscoveryLiveLogCommand.Task.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand.GetNBDiscoveryResultCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand.ManagementIp.get -> string![]?
@@ -540,6 +546,8 @@ Community.NetBrain.PowerShell.Commands.GetNBLicenseTemplateCommand.GetNBLicenseT
 Community.NetBrain.PowerShell.Commands.GetNBLicenseTemplateCommand.Tenant.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBLicenseTemplateCommand.Tenant.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand
+Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.ExcludeSharedLink.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.ExcludeSharedLink.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.GetNBNeighborCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.Hostname.get -> string![]!
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.Hostname.set -> void

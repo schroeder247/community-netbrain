@@ -1,8 +1,10 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Community.NetBrain.Http;
+using Community.NetBrain.Http.Wire;
 
 namespace Community.NetBrain.Topology;
 
@@ -10,13 +12,18 @@ namespace Community.NetBrain.Topology;
 public class NetBrainTopologyClient
 {
     private readonly NetBrainTransport? _transport;
+    private readonly bool _pagesOneIpTable;
 
     /// <summary>Initializes a client for a mock, which overrides the members it uses.</summary>
     protected NetBrainTopologyClient()
     {
     }
 
-    internal NetBrainTopologyClient(NetBrainTransport transport) => _transport = transport;
+    internal NetBrainTopologyClient(NetBrainTransport transport, bool pagesOneIpTable = true)
+    {
+        _transport = transport;
+        _pagesOneIpTable = pagesOneIpTable;
+    }
 
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
@@ -113,6 +120,119 @@ public class NetBrainTopologyClient
             if (time.GetElapsedTime(started) >= limit)
                 throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Topology build {taskId} was still {state} after {limit}."));
             await pause.ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>The most devices Get Device Neighbors answers per call (10 to 100; 50 when not asked).</summary>
+    private const int NeighborPage = 100;
+
+    /// <summary>
+    /// Answers the neighbor connections of devices in the given topologies
+    /// (<c>GET /V1/CMDB/Topology/Devices/Neighbors</c>, in the <c>version=1</c> form NetBrain documents from 8.01).
+    /// </summary>
+    /// <param name="hostnames">The devices.</param>
+    /// <param name="types">
+    /// The topologies; <see cref="NetBrainTopologyType.Layer3"/> and <see cref="NetBrainTopologyType.Layer2"/> when empty.
+    /// <see cref="NetBrainTopologyType.Layer2Overlay"/> is documented from R12.
+    /// </param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>One entry per connection.</returns>
+    /// <remarks>
+    /// NetBrain answers this call a page of devices at a time: 50 unless <c>limit</c> asks for up to 100, the rest from
+    /// <c>skip</c> on (R12/Topology Management/Get Device Neighbors by Topology Type API.md:60-61; the same table is in
+    /// 8.01 to R11.1b's Version_1 page). Servers older than 8.01 know only the <c>version=0</c> form. So the
+    /// devices are asked for 100 at a time, and each such call is paged on, <c>skip</c> advanced by the devices answered,
+    /// until every device asked for is answered, or a page is empty or brings no device not answered already (a name
+    /// NetBrain does not know, or a server that ignores <c>skip</c>).
+    /// </remarks>
+    public virtual Task<IReadOnlyList<NetBrainNeighbor>> GetNeighborsAsync(IReadOnlyList<string> hostnames, IReadOnlyList<NetBrainTopologyType>? types = null, CancellationToken cancellationToken = default) =>
+        NeighborsAsync(hostnames, types, null, cancellationToken);
+
+    private protected async Task<IReadOnlyList<NetBrainNeighbor>> NeighborsAsync(IReadOnlyList<string> hostnames, IReadOnlyList<NetBrainTopologyType>? types, bool? filterBus, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(hostnames);
+        if (hostnames.Count == 0) throw new ArgumentException("Name at least one device.", nameof(hostnames));
+        IReadOnlyList<NetBrainTopologyType> topologies = types is { Count: > 0 } ? types : [NetBrainTopologyType.Layer3, NetBrainTopologyType.Layer2];
+        string[] topoTypes = [.. topologies.Select(t => ((int)t).ToString(System.Globalization.CultureInfo.InvariantCulture))];
+        List<NetBrainNeighbor> neighbors = [];
+        foreach (string[] batch in hostnames.Chunk(NeighborPage))
+        {
+            HashSet<string> answered = new(StringComparer.OrdinalIgnoreCase);
+            int asked = batch.Distinct(StringComparer.OrdinalIgnoreCase).Count();
+            for (int skip = 0; ;)
+            {
+                // NetBrain takes repeated parameters (hostname=a&hostname=b); a JSON array in the query fails with HTTP 500.
+                NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/Topology/Devices/Neighbors")
+                    .Query("hostname", batch)
+                    .Query("topoType", topoTypes)
+                    .Query("version", "1")
+                    .Query("skip", skip)
+                    .Query("limit", NeighborPage)
+                    .Query("filterBus", filterBus);
+                List<NeighborEntryWire> page = await Transport.SendAsync(request, NetBrainJsonContext.Default.NeighborsEnvelope,
+                    static reply => reply.Topology ?? [], cancellationToken).ConfigureAwait(false);
+                bool more = false;
+                foreach (NeighborEntryWire entry in page)
+                {
+                    string hostname = entry.Hostname ?? string.Empty;
+                    if (!answered.Add(hostname)) continue;
+                    more = true;
+                    foreach (NeighborWire neighbor in entry.Neighbors ?? [])
+                    {
+                        neighbors.Add(new NetBrainNeighbor(hostname, neighbor.Interface, neighbor.Media, neighbor.Topology,
+                            neighbor.ConnectedDevice?.Device, neighbor.ConnectedDevice?.Interface));
+                    }
+                }
+                if (!more || answered.Count >= asked) break;
+                skip += page.Count;
+            }
+        }
+        return neighbors;
+    }
+
+    /// <summary>
+    /// Lists One-IP table rows matching <paramref name="query"/> (<c>GET /V1/CMDB/Topology/OneIPTable</c>), a page at a
+    /// time as the caller reads.
+    /// </summary>
+    /// <param name="query">What to match.</param>
+    /// <param name="cancellationToken">Cancels the listing.</param>
+    /// <returns>The rows.</returns>
+    /// <remarks>
+    /// R12.1 and later page by cursor, R10.1 to R12 by index (<c>beginIndex</c> and <c>count</c>). The 8.x releases
+    /// document no paging: they are asked once and answer every matching row.
+    /// </remarks>
+    public virtual IAsyncEnumerable<NetBrainOneIpEntry> EnumerateOneIpTableAsync(NetBrainOneIpQuery query, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        return OneIpPagesAsync(query, cancellationToken);
+    }
+
+    private async IAsyncEnumerable<NetBrainOneIpEntry> OneIpPagesAsync(NetBrainOneIpQuery query, [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        string? after = null;
+        int? begin = null;
+        while (true)
+        {
+            NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/Topology/OneIPTable")
+                .Query("ip", query.Ip).Query("lan", query.LanSegment).Query("mac", query.Mac).Query("switch_name", query.SwitchName)
+                .Query("dns", query.Dns).Query("source", query.Source);
+            if (_pagesOneIpTable) request = request.Query("count", query.PageSize).Query("afterId", after).Query("beginIndex", begin);
+            OneIpEnvelope page = await Transport.SendAsync(request, NetBrainJsonContext.Default.OneIpEnvelope, static reply => reply, cancellationToken).ConfigureAwait(false);
+            List<NetBrainOneIpEntry> entries = page.Entries ?? [];
+            foreach (NetBrainOneIpEntry entry in entries) yield return entry;
+            if (!_pagesOneIpTable) yield break;
+            if (page.Paging is { } paging)
+            {
+                // R12.1 and later page by cursor.
+                if (paging is not { HasMore: true, NextAfterId: { Length: > 0 } next } || string.Equals(next, after, StringComparison.Ordinal)) yield break;
+                after = next;
+            }
+            else
+            {
+                // R10.1 to R12.0 have no cursor and answer no paging block: a full page means more, from the next index.
+                if (entries.Count < query.PageSize) yield break;
+                begin = (begin ?? 0) + entries.Count;
+            }
         }
     }
 

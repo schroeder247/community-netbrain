@@ -122,6 +122,18 @@ public sealed class NetBrainClientBuilder
         return this;
     }
 
+    /// <summary>
+    /// Sets whether a call the server's release does not document is refused before it is sent; on by default. Turn it
+    /// off for a server running a hotfix that serves calls its release's documentation does not have yet.
+    /// </summary>
+    /// <param name="enabled"><see langword="false"/> to send every call and let NetBrain answer.</param>
+    /// <returns>This builder.</returns>
+    public NetBrainClientBuilder WithReleaseCheck(bool enabled = true)
+    {
+        _options.CheckRelease = enabled;
+        return this;
+    }
+
     /// <summary>Sets how often a read that failed transiently is tried again; writes are never retried.</summary>
     /// <param name="retries">The count, 0 to 10; 3 by default.</param>
     /// <returns>This builder.</returns>
@@ -281,6 +293,7 @@ public sealed class NetBrainClientBuilder
             AllowUnencryptedCredentials = _options.AllowUnencryptedCredentials,
             Timeout = _options.Timeout,
             MaxRetries = _options.MaxRetries,
+            CheckRelease = _options.CheckRelease,
             ApplicationName = _options.ApplicationName,
         };
     }

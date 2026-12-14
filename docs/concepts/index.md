@@ -28,8 +28,10 @@ out. Scheduled jobs use OAuth client credentials, which make no session, or sign
 
 The project reads NetBrain's REST documentation of every release, pinned by commit, into a catalog of each
 endpoint and the releases that document it ([endpoints by release](../api-versions.md)). The catalog ships inside the
-SDK: `SendAsync` and `Invoke-NBApi` check a call against it before sending, so a call your server's release does not
-document is refused here rather than by an obscure error there. ([ADR 0003](../adr/0003-upstream-pinning.md))
+SDK: every call, typed or sent with `SendAsync` and `Invoke-NBApi`, is checked against the release your server
+reports before it is sent, so a call that release does not document is refused here (kind NotSupported, naming the
+release that added it) rather than by an obscure error there. `WithReleaseCheck(false)` turns the check off for a
+server running ahead of its documentation. ([ADR 0003](../adr/0003-upstream-pinning.md))
 
 ## NetBrain's own documentation
 
@@ -47,7 +49,7 @@ and line.
 Every NetBrain reply carries a status code, 790200 for success, and NetBrain sends refusals with HTTP 200 as often
 as with an HTTP error. The SDK reads the code on every reply and turns a refusal into `NetBrainApiException` with a
 **kind** (Validation, NotFound, AlreadyExists, LoginFailed, InvalidToken, Permission, Busy, NotEnabled,
-ServerError); PowerShell errors carry the same kind in their id, such as `NetBrainRefused.Permission`.
+ServerError, and NotSupported for a call refused before sending); PowerShell errors carry the same kind in their id, such as `NetBrainRefused.Permission`.
 
 ## Secrets and logs
 

@@ -267,6 +267,20 @@ docs/adr/0006-powershell-views.md). Ids, secrets and raw payloads stay on the ob
       </TableControl>
     </View>
     <View>
+      <Name>NetBrainDiscoveryLiveLog</Name>
+      <ViewSelectedBy><TypeName>Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>ManagementIp</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Log</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><Wrap/><TableColumnItems>
+          <TableColumnItem><PropertyName>ManagementIp</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Log</PropertyName></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
       <Name>NetBrainDiscoveryResult</Name>
       <ViewSelectedBy><TypeName>Community.NetBrain.Discovery.NetBrainDiscoveryResult</TypeName></ViewSelectedBy>
       <TableControl>

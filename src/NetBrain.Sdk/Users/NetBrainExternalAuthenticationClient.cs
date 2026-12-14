@@ -129,7 +129,7 @@ public class NetBrainExternalAuthenticationClient
     /// <param name="cancellationToken">Cancels the listing.</param>
     /// <returns>The groups.</returns>
     /// <remarks>NetBrain's table names a group's distinguished name <c>paths</c>; its example, which this follows, <c>path</c>.</remarks>
-    public virtual IAsyncEnumerable<NetBrainExternalGroupMatch> SearchGroupsAsync(NetBrainAuthenticationType type, NetBrainExternalServer server, string? keyword = null, CancellationToken cancellationToken = default)
+    public virtual IAsyncEnumerable<NetBrainExternalGroupMatch> EnumerateGroupsAsync(NetBrainAuthenticationType type, NetBrainExternalServer server, string? keyword = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(server);
         ArgumentException.ThrowIfNullOrWhiteSpace(server.Address, nameof(server));

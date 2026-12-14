@@ -34,7 +34,7 @@ public class NetBrainSearchClient
     /// page holds fewer than asked, is empty, or begins as the one before it did (a server that ignores <c>index</c>).
     /// Take what you need with the stream's operators (<c>Take</c>, <c>Skip</c>); reading stops asking NetBrain.
     /// </remarks>
-    public virtual IAsyncEnumerable<string> SearchDevicesAsync(string keyword, CancellationToken cancellationToken = default)
+    public virtual IAsyncEnumerable<string> EnumerateDevicesAsync(string keyword, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(keyword);
         return SearchPagesAsync(keyword, cancellationToken);

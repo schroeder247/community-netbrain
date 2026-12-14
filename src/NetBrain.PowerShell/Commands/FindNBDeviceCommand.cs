@@ -26,6 +26,6 @@ public sealed class FindNBDeviceCommand : NetBrainServerCmdlet
         if (PagingParameters.IncludeTotalCount) WriteObject(PagingParameters.NewTotalCount(0, 0.0));
         int skip = (int)Math.Min(PagingParameters.Skip, int.MaxValue);
         int first = (int)Math.Min(PagingParameters.First, int.MaxValue);
-        _ = TryStream(ct => r12.Search.SearchDevicesAsync(keyword, ct).Skip(skip).Take(first), keyword);
+        _ = TryStream(ct => r12.Search.EnumerateDevicesAsync(keyword, ct).Skip(skip).Take(first), keyword);
     }
 }

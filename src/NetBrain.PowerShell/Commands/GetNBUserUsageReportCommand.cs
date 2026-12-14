@@ -7,7 +7,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Gets how NetBrain's users used it: a line per user, or with -UserName a line per session of one user.</para>
-/// <para type="description">Every tenant, domain and time unless narrowed. NetBrain writes the times as text in US form without a zone; they are passed on as it writes them.</para>
+/// <para type="description">Every tenant, domain and time unless narrowed. NetBrain writes the times in US form without a zone, which are read as UTC, and the durations as 9h 40m 34s, which are read as TimeSpan values.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBUserUsageReport", DefaultParameterSetName = SummarySet)]
 [OutputType(typeof(NetBrainUserUsage), typeof(NetBrainUserSession))]

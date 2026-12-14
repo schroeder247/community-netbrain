@@ -62,9 +62,9 @@ public sealed class SetNBUserCommand : NetBrainServerCmdlet
     [Alias("IsSystemAdmin")]
     public SwitchParameter SystemAdmin { get; set; }
 
-    /// <summary><para type="description">When the account expires, in the form the server takes.</para></summary>
+    /// <summary><para type="description">When the account expires, such as (Get-Date).AddDays(90); a time without a zone is local.</para></summary>
     [Parameter]
-    public string? DeactivatedTime { get; set; }
+    public DateTime? DeactivatedTime { get; set; }
 
     /// <summary><para type="description">The tenants the user can reach, as for New-NBUser.</para></summary>
     [Parameter]
@@ -77,8 +77,12 @@ public sealed class SetNBUserCommand : NetBrainServerCmdlet
         if (!ShouldProcess(Name, "Update user")) return;
         string name = Name;
         string? server = AuthenticationServer, email = Email, firstName = FirstName, lastName = LastName;
-        NetBrainUserDefinition change = new(name, email ?? string.Empty, firstName ?? string.Empty, lastName ?? string.Empty)
+        NetBrainUserDefinition change = new()
         {
+            UserName = name,
+            Email = email ?? string.Empty,
+            FirstName = firstName ?? string.Empty,
+            LastName = lastName ?? string.Empty,
             Password = Password is null ? null : new NetworkCredential(string.Empty, Password).Password,
             AuthenticationServer = server,
             PhoneNumber = PhoneNumber,
@@ -86,7 +90,7 @@ public sealed class SetNBUserCommand : NetBrainServerCmdlet
             Description = Description,
             AllowChangePassword = MyInvocation.BoundParameters.ContainsKey(nameof(AllowCredentialChange)) ? AllowCredentialChange.IsPresent : null,
             IsSystemAdmin = MyInvocation.BoundParameters.ContainsKey(nameof(SystemAdmin)) ? SystemAdmin.IsPresent : null,
-            DeactivatedTime = DeactivatedTime,
+            DeactivatedTime = DeactivatedTime is { } expires ? new DateTimeOffset(expires) : null,
             Tenants = Tenant,
         };
         NetBrainUsersClient users = Service.Users;
@@ -95,8 +99,7 @@ public sealed class SetNBUserCommand : NetBrainServerCmdlet
             NetBrainUserDefinition user = change;
             if (email is null || firstName is null || lastName is null)
             {
-                NetBrainUser current = await users.GetAsync(name, server, ct).ConfigureAwait(false)
-                    ?? throw new NetBrainNotFoundException("NetBrain has no user named '" + name + "'.");
+                NetBrainUser current = await users.GetAsync(name, server, ct).ConfigureAwait(false);
                 user = change with { Email = email ?? current.Email ?? string.Empty, FirstName = firstName ?? current.FirstName ?? string.Empty, LastName = lastName ?? current.LastName ?? string.Empty };
             }
             await users.UpdateAsync(user, ct).ConfigureAwait(false);

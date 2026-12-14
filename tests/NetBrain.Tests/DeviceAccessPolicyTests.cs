@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Community.NetBrain.Sites;
 using Community.NetBrain.Users;
 using Xunit;
 
@@ -20,8 +21,8 @@ public sealed class DeviceAccessPolicyTests
         NetBrainDeviceAccessPoliciesClient policies = (await client.GetServiceAsync(Ct)).DeviceAccessPolicies;
 
         NetBrainDeviceAccessPolicy listed = Assert.Single(await policies.ListAsync(Ct));
-        NetBrainDeviceAccessPolicy? named = await policies.GetAsync("boston", Ct);
-        NetBrainDeviceAccessPolicy? other = await policies.GetAsync("Denver", Ct);
+        NetBrainDeviceAccessPolicy? named = await policies.FindAsync("boston", Ct);
+        NetBrainDeviceAccessPolicy? other = await policies.FindAsync("Denver", Ct);
 
         Assert.Equal([NetBrainDeviceAccessPrivilege.ViewData, NetBrainDeviceAccessPrivilege.ExecuteNetworkChange], listed.Privileges);
         Assert.Equal(NetBrainDeviceAccessScopeType.Sites, listed.Scope?.Type);
@@ -40,15 +41,18 @@ public sealed class DeviceAccessPolicyTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainDeviceAccessPoliciesClient policies = (await client.GetServiceAsync(Ct)).DeviceAccessPolicies;
 
-        await policies.CreateAsync(new NetBrainDeviceAccessPolicyDefinition("All", [NetBrainDeviceAccessPrivilege.ViewData]), Ct);
-        await policies.UpdateAsync(new NetBrainDeviceAccessPolicyDefinition("Boston", [NetBrainDeviceAccessPrivilege.ViewData]) { SitePaths = ["My Network/Boston"] }, "Boston NOC", Ct);
+        await policies.CreateAsync(new NetBrainDeviceAccessPolicyDefinition { Name = "All", Privileges = [NetBrainDeviceAccessPrivilege.ViewData] }, Ct);
+        await policies.UpdateAsync(new NetBrainDeviceAccessPolicyDefinition { Name = "Boston", Privileges = [NetBrainDeviceAccessPrivilege.ViewData], SitePaths = [new NetBrainSitePath("My Network/Boston")] }, "Boston NOC", Ct);
         ArgumentException both = await Assert.ThrowsAsync<ArgumentException>(() => policies.CreateAsync(
-            new NetBrainDeviceAccessPolicyDefinition("Both", [NetBrainDeviceAccessPrivilege.ViewData]) { SiteIds = ["s1"], SitePaths = ["My Network/A"] }, Ct));
+            new NetBrainDeviceAccessPolicyDefinition { Name = "Both", Privileges = [NetBrainDeviceAccessPrivilege.ViewData], SiteIds = ["s1"], SitePaths = [new NetBrainSitePath("My Network/A")] }, Ct));
 
         Assert.Equal("{\"name\":\"All\",\"privileges\":[1],\"scope\":{\"type\":0}}", fake.Calls("POST", "/V1/CMDB/DeviceAccessPolicy").Single().Body);
         Assert.Equal("{\"name\":\"Boston\",\"newName\":\"Boston NOC\",\"privileges\":[1],\"scope\":{\"type\":1,\"items\":[{\"sitePath\":\"My Network/Boston\"}]}}",
             fake.Calls("PUT", "/V1/CMDB/DeviceAccessPolicy").Single().Body);
         Assert.Equal("policy", both.ParamName);
+        await Assert.ThrowsAsync<ArgumentException>(() => policies.CreateAsync(
+            new NetBrainDeviceAccessPolicyDefinition { Name = "None", Privileges = [NetBrainDeviceAccessPrivilege.ViewData], SitePaths = [default] }, Ct));
+        Assert.Single(fake.Calls("POST", "/V1/CMDB/DeviceAccessPolicy"));
     }
 
     [Fact]
@@ -90,5 +94,34 @@ public sealed class DeviceAccessPolicyTests
         Assert.Equal("{\"authenticationServer\":\"AD\",\"userName\":\"jdoe\",\"policies\":[\"Boston\"]}", fake.Calls("POST", "/V1/CMDB/UserDeviceAccessPolicy/AssignDeviceAccessPolicies").Single().Body);
         Assert.Equal("{\"userName\":\"jdoe\",\"policies\":[\"Denver\"]}", fake.Calls("DELETE", "/V1/CMDB/UserDeviceAccessPolicy").Single().Body);
         await Assert.ThrowsAsync<ArgumentException>(() => policies.RemoveUserPoliciesAsync("jdoe", [], Ct));
+    }
+
+    [Fact]
+    public async Task A_policy_handle_makes_no_call_until_asked_and_then_names_its_policy()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/DeviceAccessPolicy", r => r.QueryValues("name") is ["Ghost"]
+            ? FakeNetBrain.Ok("\"policies\":[]")
+            : FakeNetBrain.Ok("\"policies\":[{\"id\":\"p1\",\"name\":\"Boston\"}]"));
+        fake.On("GET", "/V1/CMDB/UserDeviceAccessPolicy/UsersOfDeviceAccessPolicy", _ => FakeNetBrain.Ok("\"users\":[{\"username\":\"jdoe\",\"authenticationServer\":\"NetBrain\"}]"));
+        fake.On("DELETE", "/V1/CMDB/DeviceAccessPolicy/Boston", _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainDeviceAccessPoliciesClient policies = (await client.GetServiceAsync(Ct)).DeviceAccessPolicies;
+        int before = fake.Requests.Count;
+
+        NetBrainDeviceAccessPolicyClient boston = policies["Boston"];
+
+        Assert.Equal(before, fake.Requests.Count);
+        Assert.Equal(("Boston", "Boston"), (boston.Name, boston.ToString()));
+        Assert.Throws<ArgumentException>(() => policies[" "]);
+        Assert.Equal("p1", (await boston.GetAsync(Ct)).Id);
+        Assert.Equal("p1", (await boston.FindAsync(Ct))?.Id);
+        Assert.Equal("jdoe", Assert.Single(await boston.GetPolicyUsersAsync(Ct)).UserName);
+        await boston.DeleteAsync(Ct);
+        Assert.Null(await policies["Ghost"].FindAsync(Ct));
+        NetBrainNotFoundException missing = await Assert.ThrowsAsync<NetBrainNotFoundException>(() => policies["Ghost"].GetAsync(Ct));
+        Assert.Contains("Ghost", missing.Message, StringComparison.Ordinal);
+        Assert.Equal(["Boston"], fake.Calls("GET", "/V1/CMDB/UserDeviceAccessPolicy/UsersOfDeviceAccessPolicy").Single().QueryValues("name"));
+        Assert.Single(fake.Calls("DELETE", "/V1/CMDB/DeviceAccessPolicy/Boston"));
     }
 }

@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.Users;
 
@@ -16,14 +17,17 @@ public sealed record NetBrainUserUsage
     [JsonPropertyName("ofLogins")]
     public long Logins { get; init; }
 
-    /// <summary>Gets the first sign-in, as the server writes it (its examples use a US date and time without a zone).</summary>
-    public string? FirstLoginTime { get; init; }
+    /// <summary>Gets the first sign-in; NetBrain's examples write a US date and time without a zone, which is read as UTC.</summary>
+    [JsonConverter(typeof(MomentConverter))]
+    public DateTimeOffset? FirstLoginTime { get; init; }
 
-    /// <summary>Gets the last sign-out, as the server writes it.</summary>
-    public string? LastLogoutTime { get; init; }
+    /// <summary>Gets the last sign-out, read as <see cref="FirstLoginTime"/> is.</summary>
+    [JsonConverter(typeof(MomentConverter))]
+    public DateTimeOffset? LastLogoutTime { get; init; }
 
-    /// <summary>Gets the time spent signed in, as the server writes it (such as <c>99h 57m 37s</c>).</summary>
-    public string? TotalOnlineTime { get; init; }
+    /// <summary>Gets the time spent signed in (NetBrain writes <c>99h 57m 37s</c>).</summary>
+    [JsonConverter(typeof(DurationConverter))]
+    public TimeSpan? TotalOnlineTime { get; init; }
 
     /// <summary>Gets how many sign-ins failed for want of a seat licence (<c>ofLoginFailureDueToSeatLicense</c>).</summary>
     [JsonPropertyName("ofLoginFailureDueToSeatLicense")]

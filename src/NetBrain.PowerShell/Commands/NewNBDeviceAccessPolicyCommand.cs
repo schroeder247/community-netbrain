@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Management.Automation;
+using Community.NetBrain.Sites;
 using Community.NetBrain.Users;
 
 namespace Community.NetBrain.PowerShell.Commands;
@@ -36,14 +37,16 @@ public sealed class NewNBDeviceAccessPolicyCommand : NetBrainServerCmdlet
 
     /// <summary><para type="description">The paths of the sites whose devices the policy covers, such as 'My Network/Boston'.</para></summary>
     [Parameter(Mandatory = true, ParameterSetName = SitePathSet)]
-    public string[] SitePath { get; set; } = [];
+    public NetBrainSitePath[] SitePath { get; set; } = [];
 
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
         if (!ShouldProcess(Name, "Create device access policy")) return;
-        NetBrainDeviceAccessPolicyDefinition policy = new(Name, Privilege)
+        NetBrainDeviceAccessPolicyDefinition policy = new()
         {
+            Name = Name,
+            Privileges = Privilege,
             Description = Description,
             SiteIds = ParameterSetName == SiteIdSet ? SiteId : null,
             SitePaths = ParameterSetName == SitePathSet ? SitePath : null,

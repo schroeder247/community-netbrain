@@ -61,12 +61,21 @@ public class NetBrainApiServersClient
     /// <param name="id">The API server's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The account, without its secret.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain answered no account.</exception>
+    /// <exception cref="NetBrainApiException">NetBrain refused, for one with 793404 (<see cref="NetBrainApiErrorKind.NotFound"/>) when it has no account with that id.</exception>
     public virtual Task<NetBrainAwsAccount> GetAwsAccountAsync(string id, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         return Transport.SendAsync(NetBrainRequest.Get(Aws + "/{id}").Route("id", id), ApiServersJsonContext.Default.AwsAccountEnvelope,
             reply => reply.Account ?? throw new NetBrainNotFoundException("NetBrain answered no AWS account '" + id + "'."), cancellationToken);
     }
+
+    /// <summary>Answers an AWS account by its API server id, or <see langword="null"/> when NetBrain has none with that id.</summary>
+    /// <param name="id">The API server's id.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The account, without its secret, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainAwsAccount?> FindAwsAccountAsync(string id, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetAwsAccountAsync(id, cancellationToken));
 
     /// <summary>Adds an AWS account (<c>POST /V1/CMDB/ApiServers/AWSAccounts</c>).</summary>
     /// <param name="account">The account, key-based or role-based.</param>
@@ -78,13 +87,15 @@ public class NetBrainApiServersClient
         ArgumentException.ThrowIfNullOrWhiteSpace(account.AccountId, nameof(account));
         ArgumentException.ThrowIfNullOrWhiteSpace(account.Name, nameof(account));
         ArgumentException.ThrowIfNullOrWhiteSpace(account.FrontServerAndGroupId, nameof(account));
-        bool keys = account.AccessMethod == NetBrainAwsAccessMethod.KeyBased;
+        if (account.AccessMethod == default) throw new ArgumentException("Name the access method: KeyBased or RoleBased.", nameof(account));
+        bool keys = account.AccessMethod == NetBrainAwsAccessMethod.KeyBased, role = account.AccessMethod == NetBrainAwsAccessMethod.RoleBased;
         if (keys && (string.IsNullOrWhiteSpace(account.AccessKeyId) || string.IsNullOrEmpty(account.SecretAccessKey)))
             throw new ArgumentException("Key-based access needs AccessKeyId and SecretAccessKey.", nameof(account));
-        if (!keys && (string.IsNullOrWhiteSpace(account.RoleName) || string.IsNullOrWhiteSpace(account.ExternalId)))
+        if (role && (string.IsNullOrWhiteSpace(account.RoleName) || string.IsNullOrWhiteSpace(account.ExternalId)))
             throw new ArgumentException("Role-based access needs RoleName and ExternalId.", nameof(account));
+        // An access method NetBrain's page does not list is sent with whatever the caller gave.
         AwsAccountRequest body = new(account.AccountId, account.Name, account.Description, account.AccessMethod.ToString(),
-            keys ? account.AccessKeyId : null, keys ? account.SecretAccessKey : null, keys ? null : account.RoleName, keys ? null : account.ExternalId, keys ? null : account.SessionName,
+            role ? null : account.AccessKeyId, role ? null : account.SecretAccessKey, keys ? null : account.RoleName, keys ? null : account.ExternalId, keys ? null : account.SessionName,
             account.FrontServerAndGroupId);
         return Transport.SendAsync(NetBrainRequest.Post(Aws).Body(body, ApiServersJsonContext.Default.AwsAccountRequest), ApiServersJsonContext.Default.CreatedIdEnvelope,
             static reply => reply.Id ?? throw new InvalidDataException("NetBrain added the AWS account but answered no id."), cancellationToken);

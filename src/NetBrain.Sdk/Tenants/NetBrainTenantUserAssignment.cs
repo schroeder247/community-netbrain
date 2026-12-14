@@ -3,9 +3,11 @@
 namespace Community.NetBrain.Tenants;
 
 /// <summary>Represents a user to give access to a tenant, and whether they administer it.</summary>
-/// <param name="UserName">The user's name.</param>
-public sealed record NetBrainTenantUserAssignment(string UserName)
+public sealed record NetBrainTenantUserAssignment
 {
+    /// <summary>Gets the user's name.</summary>
+    public required string UserName { get; init; }
+
     /// <summary>Gets whether the user is made the tenant's administrator; NetBrain's default when <see langword="null"/>.</summary>
     public bool? IsTenantAdmin { get; init; }
 }

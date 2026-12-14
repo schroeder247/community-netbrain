@@ -59,8 +59,9 @@ public sealed class SetNBDomainPropertyCommand : NetBrainServerCmdlet
         _ = TryRun(async ct =>
         {
             NetBrainDomain current = await NetBrainTenantLookup.FindDomainAsync(tenants, tenant, wanted, ct).ConfigureAwait(false);
-            NetBrainDomainDefinition changed = new(NewName ?? current.Name)
+            NetBrainDomainDefinition changed = new()
             {
+                Name = NewName ?? current.Name,
                 Description = Description ?? current.Description,
                 License = NetBrainLicenseParameters.Merge(License ?? current.LicenseInfo, Module, NetworkTechnology),
                 MaximumNodes = MaximumNodes,

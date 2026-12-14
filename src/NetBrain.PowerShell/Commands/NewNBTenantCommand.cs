@@ -77,7 +77,7 @@ public sealed class NewNBTenantCommand : NetBrainServerCmdlet
             TenantData = Database(TenantDataServer, TenantDataReplicaSet, TenantDataCredential),
             LiveData = Database(LiveDataServer, LiveDataReplicaSet, LiveDataCredential),
         };
-        NetBrainTenantDefinition tenant = new(Name) { Description = Description, License = license, MaximumNodes = MaximumNodes, DatabaseOptions = databases };
+        NetBrainTenantDefinition tenant = new() { Name = Name, Description = Description, License = license, MaximumNodes = MaximumNodes, DatabaseOptions = databases };
         NetBrainTenantsClient tenants = Service.Tenants;
         _ = TryWrite(async ct =>
         {

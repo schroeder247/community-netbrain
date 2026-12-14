@@ -300,13 +300,14 @@ Community.NetBrain.ApiServers.NetBrainApiServer.Username.init -> void
 Community.NetBrain.ApiServers.NetBrainApiServersClient
 Community.NetBrain.ApiServers.NetBrainApiServersClient.NetBrainApiServersClient() -> void
 Community.NetBrain.ApiServers.NetBrainAwsAccessMethod
-Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.KeyBased = 0 -> Community.NetBrain.ApiServers.NetBrainAwsAccessMethod
-Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.RoleBased = 1 -> Community.NetBrain.ApiServers.NetBrainAwsAccessMethod
+Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.Equals(Community.NetBrain.ApiServers.NetBrainAwsAccessMethod other) -> bool
+Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.NetBrainAwsAccessMethod() -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.NetBrainAwsAccessMethod(string! value) -> void
 Community.NetBrain.ApiServers.NetBrainAwsAccount
 Community.NetBrain.ApiServers.NetBrainAwsAccount.<Clone>$() -> Community.NetBrain.ApiServers.NetBrainAwsAccount!
 Community.NetBrain.ApiServers.NetBrainAwsAccount.AccessKeyId.get -> string?
 Community.NetBrain.ApiServers.NetBrainAwsAccount.AccessKeyId.init -> void
-Community.NetBrain.ApiServers.NetBrainAwsAccount.AccessMethod.get -> string?
+Community.NetBrain.ApiServers.NetBrainAwsAccount.AccessMethod.get -> Community.NetBrain.ApiServers.NetBrainAwsAccessMethod
 Community.NetBrain.ApiServers.NetBrainAwsAccount.AccessMethod.init -> void
 Community.NetBrain.ApiServers.NetBrainAwsAccount.AccountId.get -> string?
 Community.NetBrain.ApiServers.NetBrainAwsAccount.AccountId.init -> void
@@ -335,7 +336,6 @@ Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.AccessMethod.get -> C
 Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.AccessMethod.init -> void
 Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.AccountId.get -> string!
 Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.AccountId.init -> void
-Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.Deconstruct(out string! AccountId, out string! Name, out string! FrontServerAndGroupId, out Community.NetBrain.ApiServers.NetBrainAwsAccessMethod AccessMethod) -> void
 Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.Description.get -> string?
 Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.Description.init -> void
 Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.Equals(Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition? other) -> bool
@@ -345,7 +345,7 @@ Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.FrontServerAndGroupId
 Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.FrontServerAndGroupId.init -> void
 Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.Name.get -> string!
 Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.Name.init -> void
-Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.NetBrainAwsAccountDefinition(string! AccountId, string! Name, string! FrontServerAndGroupId, Community.NetBrain.ApiServers.NetBrainAwsAccessMethod AccessMethod) -> void
+Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.NetBrainAwsAccountDefinition() -> void
 Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.RoleName.get -> string?
 Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.RoleName.init -> void
 Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.SecretAccessKey.get -> string?
@@ -2855,13 +2855,12 @@ Community.NetBrain.TafLite.NetBrainTafLiteTaskStatus.Pending = 0 -> Community.Ne
 Community.NetBrain.TafLite.NetBrainTafLiteTaskStatus.Running = 1 -> Community.NetBrain.TafLite.NetBrainTafLiteTaskStatus
 Community.NetBrain.Tenants.NetBrainAutomationResource
 Community.NetBrain.Tenants.NetBrainAutomationResource.<Clone>$() -> Community.NetBrain.Tenants.NetBrainAutomationResource!
-Community.NetBrain.Tenants.NetBrainAutomationResource.Deconstruct(out string! Type, out string! SourcePath) -> void
 Community.NetBrain.Tenants.NetBrainAutomationResource.DestinationFolder.get -> string?
 Community.NetBrain.Tenants.NetBrainAutomationResource.DestinationFolder.init -> void
 Community.NetBrain.Tenants.NetBrainAutomationResource.Equals(Community.NetBrain.Tenants.NetBrainAutomationResource? other) -> bool
 Community.NetBrain.Tenants.NetBrainAutomationResource.ImportRelatedResources.get -> bool?
 Community.NetBrain.Tenants.NetBrainAutomationResource.ImportRelatedResources.init -> void
-Community.NetBrain.Tenants.NetBrainAutomationResource.NetBrainAutomationResource(string! Type, string! SourcePath) -> void
+Community.NetBrain.Tenants.NetBrainAutomationResource.NetBrainAutomationResource() -> void
 Community.NetBrain.Tenants.NetBrainAutomationResource.Overwrite.get -> bool?
 Community.NetBrain.Tenants.NetBrainAutomationResource.Overwrite.init -> void
 Community.NetBrain.Tenants.NetBrainAutomationResource.SourceIsFolder.get -> bool?
@@ -2907,7 +2906,6 @@ Community.NetBrain.Tenants.NetBrainDomain.TenantId.get -> string!
 Community.NetBrain.Tenants.NetBrainDomain.TenantId.init -> void
 Community.NetBrain.Tenants.NetBrainDomainDefinition
 Community.NetBrain.Tenants.NetBrainDomainDefinition.<Clone>$() -> Community.NetBrain.Tenants.NetBrainDomainDefinition!
-Community.NetBrain.Tenants.NetBrainDomainDefinition.Deconstruct(out string! Name) -> void
 Community.NetBrain.Tenants.NetBrainDomainDefinition.Description.get -> string?
 Community.NetBrain.Tenants.NetBrainDomainDefinition.Description.init -> void
 Community.NetBrain.Tenants.NetBrainDomainDefinition.Equals(Community.NetBrain.Tenants.NetBrainDomainDefinition? other) -> bool
@@ -2917,7 +2915,7 @@ Community.NetBrain.Tenants.NetBrainDomainDefinition.MaximumNodes.get -> int?
 Community.NetBrain.Tenants.NetBrainDomainDefinition.MaximumNodes.init -> void
 Community.NetBrain.Tenants.NetBrainDomainDefinition.Name.get -> string!
 Community.NetBrain.Tenants.NetBrainDomainDefinition.Name.init -> void
-Community.NetBrain.Tenants.NetBrainDomainDefinition.NetBrainDomainDefinition(string! Name) -> void
+Community.NetBrain.Tenants.NetBrainDomainDefinition.NetBrainDomainDefinition() -> void
 Community.NetBrain.Tenants.NetBrainDomainLicenseNodes
 Community.NetBrain.Tenants.NetBrainDomainLicenseNodes.<Clone>$() -> Community.NetBrain.Tenants.NetBrainDomainLicenseNodes!
 Community.NetBrain.Tenants.NetBrainDomainLicenseNodes.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -2961,9 +2959,8 @@ Community.NetBrain.Tenants.NetBrainDomainRole.None = 0 -> Community.NetBrain.Ten
 Community.NetBrain.Tenants.NetBrainDomainRole.PowerUser = 6 -> Community.NetBrain.Tenants.NetBrainDomainRole
 Community.NetBrain.Tenants.NetBrainDomainUserAssignment
 Community.NetBrain.Tenants.NetBrainDomainUserAssignment.<Clone>$() -> Community.NetBrain.Tenants.NetBrainDomainUserAssignment!
-Community.NetBrain.Tenants.NetBrainDomainUserAssignment.Deconstruct(out string! UserName) -> void
 Community.NetBrain.Tenants.NetBrainDomainUserAssignment.Equals(Community.NetBrain.Tenants.NetBrainDomainUserAssignment? other) -> bool
-Community.NetBrain.Tenants.NetBrainDomainUserAssignment.NetBrainDomainUserAssignment(string! UserName) -> void
+Community.NetBrain.Tenants.NetBrainDomainUserAssignment.NetBrainDomainUserAssignment() -> void
 Community.NetBrain.Tenants.NetBrainDomainUserAssignment.Roles.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainDomainRole>?
 Community.NetBrain.Tenants.NetBrainDomainUserAssignment.Roles.init -> void
 Community.NetBrain.Tenants.NetBrainDomainUserAssignment.UserName.get -> string!
@@ -3098,6 +3095,8 @@ Community.NetBrain.Tenants.NetBrainTenant.LicenseInfo.init -> void
 Community.NetBrain.Tenants.NetBrainTenant.Name.get -> string!
 Community.NetBrain.Tenants.NetBrainTenant.Name.init -> void
 Community.NetBrain.Tenants.NetBrainTenant.NetBrainTenant() -> void
+Community.NetBrain.Tenants.NetBrainTenantClient
+Community.NetBrain.Tenants.NetBrainTenantClient.NetBrainTenantClient() -> void
 Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions
 Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.<Clone>$() -> Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions!
 Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.Equals(Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions? other) -> bool
@@ -3110,7 +3109,6 @@ Community.NetBrain.Tenants.NetBrainTenantDefinition
 Community.NetBrain.Tenants.NetBrainTenantDefinition.<Clone>$() -> Community.NetBrain.Tenants.NetBrainTenantDefinition!
 Community.NetBrain.Tenants.NetBrainTenantDefinition.DatabaseOptions.get -> Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions?
 Community.NetBrain.Tenants.NetBrainTenantDefinition.DatabaseOptions.init -> void
-Community.NetBrain.Tenants.NetBrainTenantDefinition.Deconstruct(out string! Name) -> void
 Community.NetBrain.Tenants.NetBrainTenantDefinition.Description.get -> string?
 Community.NetBrain.Tenants.NetBrainTenantDefinition.Description.init -> void
 Community.NetBrain.Tenants.NetBrainTenantDefinition.Equals(Community.NetBrain.Tenants.NetBrainTenantDefinition? other) -> bool
@@ -3120,7 +3118,7 @@ Community.NetBrain.Tenants.NetBrainTenantDefinition.MaximumNodes.get -> int?
 Community.NetBrain.Tenants.NetBrainTenantDefinition.MaximumNodes.init -> void
 Community.NetBrain.Tenants.NetBrainTenantDefinition.Name.get -> string!
 Community.NetBrain.Tenants.NetBrainTenantDefinition.Name.init -> void
-Community.NetBrain.Tenants.NetBrainTenantDefinition.NetBrainTenantDefinition(string! Name) -> void
+Community.NetBrain.Tenants.NetBrainTenantDefinition.NetBrainTenantDefinition() -> void
 Community.NetBrain.Tenants.NetBrainTenantLicenseNodes
 Community.NetBrain.Tenants.NetBrainTenantLicenseNodes.<Clone>$() -> Community.NetBrain.Tenants.NetBrainTenantLicenseNodes!
 Community.NetBrain.Tenants.NetBrainTenantLicenseNodes.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -3144,11 +3142,10 @@ Community.NetBrain.Tenants.NetBrainTenantsClient
 Community.NetBrain.Tenants.NetBrainTenantsClient.NetBrainTenantsClient() -> void
 Community.NetBrain.Tenants.NetBrainTenantUserAssignment
 Community.NetBrain.Tenants.NetBrainTenantUserAssignment.<Clone>$() -> Community.NetBrain.Tenants.NetBrainTenantUserAssignment!
-Community.NetBrain.Tenants.NetBrainTenantUserAssignment.Deconstruct(out string! UserName) -> void
 Community.NetBrain.Tenants.NetBrainTenantUserAssignment.Equals(Community.NetBrain.Tenants.NetBrainTenantUserAssignment? other) -> bool
 Community.NetBrain.Tenants.NetBrainTenantUserAssignment.IsTenantAdmin.get -> bool?
 Community.NetBrain.Tenants.NetBrainTenantUserAssignment.IsTenantAdmin.init -> void
-Community.NetBrain.Tenants.NetBrainTenantUserAssignment.NetBrainTenantUserAssignment(string! UserName) -> void
+Community.NetBrain.Tenants.NetBrainTenantUserAssignment.NetBrainTenantUserAssignment() -> void
 Community.NetBrain.Tenants.NetBrainTenantUserAssignment.UserName.get -> string!
 Community.NetBrain.Tenants.NetBrainTenantUserAssignment.UserName.init -> void
 Community.NetBrain.Tenants.NetBrainV8TenantsClient
@@ -3832,20 +3829,21 @@ Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Privileges.get -> System.Col
 Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Privileges.init -> void
 Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Scope.get -> Community.NetBrain.Users.NetBrainDeviceAccessScope?
 Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Scope.init -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyClient
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyClient.NetBrainDeviceAccessPolicyClient() -> void
 Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition
 Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.<Clone>$() -> Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition!
-Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Deconstruct(out string! Name, out System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainDeviceAccessPrivilege>! Privileges) -> void
 Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Description.get -> string?
 Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Description.init -> void
 Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Equals(Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition? other) -> bool
 Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Name.get -> string!
 Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Name.init -> void
-Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.NetBrainDeviceAccessPolicyDefinition(string! Name, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainDeviceAccessPrivilege>! Privileges) -> void
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.NetBrainDeviceAccessPolicyDefinition() -> void
 Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Privileges.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainDeviceAccessPrivilege>!
 Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Privileges.init -> void
 Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.SiteIds.get -> System.Collections.Generic.IReadOnlyList<string!>?
 Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.SiteIds.init -> void
-Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.SitePaths.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.SitePaths.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Sites.NetBrainSitePath>?
 Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.SitePaths.init -> void
 Community.NetBrain.Users.NetBrainDeviceAccessPrivilege
 Community.NetBrain.Users.NetBrainDeviceAccessPrivilege.ExecuteNetworkChange = 2 -> Community.NetBrain.Users.NetBrainDeviceAccessPrivilege
@@ -3897,6 +3895,8 @@ Community.NetBrain.Users.NetBrainExternalAuthentication.Type.get -> Community.Ne
 Community.NetBrain.Users.NetBrainExternalAuthentication.Type.init -> void
 Community.NetBrain.Users.NetBrainExternalAuthenticationClient
 Community.NetBrain.Users.NetBrainExternalAuthenticationClient.NetBrainExternalAuthenticationClient() -> void
+Community.NetBrain.Users.NetBrainExternalAuthenticationConfigurationClient
+Community.NetBrain.Users.NetBrainExternalAuthenticationConfigurationClient.NetBrainExternalAuthenticationConfigurationClient() -> void
 Community.NetBrain.Users.NetBrainExternalConnectType
 Community.NetBrain.Users.NetBrainExternalConnectType.Regular = 0 -> Community.NetBrain.Users.NetBrainExternalConnectType
 Community.NetBrain.Users.NetBrainExternalConnectType.Ssl = 1 -> Community.NetBrain.Users.NetBrainExternalConnectType
@@ -4012,6 +4012,8 @@ Community.NetBrain.Users.NetBrainRole.Name.init -> void
 Community.NetBrain.Users.NetBrainRole.NetBrainRole() -> void
 Community.NetBrain.Users.NetBrainRole.Privileges.get -> System.Collections.Generic.IReadOnlyList<string!>!
 Community.NetBrain.Users.NetBrainRole.Privileges.init -> void
+Community.NetBrain.Users.NetBrainRoleClient
+Community.NetBrain.Users.NetBrainRoleClient.NetBrainRoleClient() -> void
 Community.NetBrain.Users.NetBrainRolesClient
 Community.NetBrain.Users.NetBrainRolesClient.NetBrainRolesClient() -> void
 Community.NetBrain.Users.NetBrainUser
@@ -4023,7 +4025,7 @@ Community.NetBrain.Users.NetBrainUser.AuthenticationType.get -> Community.NetBra
 Community.NetBrain.Users.NetBrainUser.AuthenticationType.init -> void
 Community.NetBrain.Users.NetBrainUser.CreationTime.get -> System.DateTimeOffset?
 Community.NetBrain.Users.NetBrainUser.CreationTime.init -> void
-Community.NetBrain.Users.NetBrainUser.DeactivatedTime.get -> string?
+Community.NetBrain.Users.NetBrainUser.DeactivatedTime.get -> System.DateTimeOffset?
 Community.NetBrain.Users.NetBrainUser.DeactivatedTime.init -> void
 Community.NetBrain.Users.NetBrainUser.Department.get -> string?
 Community.NetBrain.Users.NetBrainUser.Department.init -> void
@@ -4053,15 +4055,16 @@ Community.NetBrain.Users.NetBrainUser.Tenants.get -> System.Collections.Generic.
 Community.NetBrain.Users.NetBrainUser.Tenants.init -> void
 Community.NetBrain.Users.NetBrainUser.UserName.get -> string!
 Community.NetBrain.Users.NetBrainUser.UserName.init -> void
+Community.NetBrain.Users.NetBrainUserClient
+Community.NetBrain.Users.NetBrainUserClient.NetBrainUserClient() -> void
 Community.NetBrain.Users.NetBrainUserDefinition
 Community.NetBrain.Users.NetBrainUserDefinition.<Clone>$() -> Community.NetBrain.Users.NetBrainUserDefinition!
 Community.NetBrain.Users.NetBrainUserDefinition.AllowChangePassword.get -> bool?
 Community.NetBrain.Users.NetBrainUserDefinition.AllowChangePassword.init -> void
 Community.NetBrain.Users.NetBrainUserDefinition.AuthenticationServer.get -> string?
 Community.NetBrain.Users.NetBrainUserDefinition.AuthenticationServer.init -> void
-Community.NetBrain.Users.NetBrainUserDefinition.DeactivatedTime.get -> string?
+Community.NetBrain.Users.NetBrainUserDefinition.DeactivatedTime.get -> System.DateTimeOffset?
 Community.NetBrain.Users.NetBrainUserDefinition.DeactivatedTime.init -> void
-Community.NetBrain.Users.NetBrainUserDefinition.Deconstruct(out string! UserName, out string! Email, out string! FirstName, out string! LastName) -> void
 Community.NetBrain.Users.NetBrainUserDefinition.Department.get -> string?
 Community.NetBrain.Users.NetBrainUserDefinition.Department.init -> void
 Community.NetBrain.Users.NetBrainUserDefinition.Description.get -> string?
@@ -4077,7 +4080,7 @@ Community.NetBrain.Users.NetBrainUserDefinition.IsSystemAdmin.get -> bool?
 Community.NetBrain.Users.NetBrainUserDefinition.IsSystemAdmin.init -> void
 Community.NetBrain.Users.NetBrainUserDefinition.LastName.get -> string!
 Community.NetBrain.Users.NetBrainUserDefinition.LastName.init -> void
-Community.NetBrain.Users.NetBrainUserDefinition.NetBrainUserDefinition(string! UserName, string! Email, string! FirstName, string! LastName) -> void
+Community.NetBrain.Users.NetBrainUserDefinition.NetBrainUserDefinition() -> void
 Community.NetBrain.Users.NetBrainUserDefinition.Password.get -> string?
 Community.NetBrain.Users.NetBrainUserDefinition.Password.init -> void
 Community.NetBrain.Users.NetBrainUserDefinition.PhoneNumber.get -> string?
@@ -4121,14 +4124,14 @@ Community.NetBrain.Users.NetBrainUserSession.<Clone>$() -> Community.NetBrain.Us
 Community.NetBrain.Users.NetBrainUserSession.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
 Community.NetBrain.Users.NetBrainUserSession.DomainName.get -> string?
 Community.NetBrain.Users.NetBrainUserSession.DomainName.init -> void
-Community.NetBrain.Users.NetBrainUserSession.Duration.get -> string?
+Community.NetBrain.Users.NetBrainUserSession.Duration.get -> System.TimeSpan?
 Community.NetBrain.Users.NetBrainUserSession.Duration.init -> void
 Community.NetBrain.Users.NetBrainUserSession.Equals(Community.NetBrain.Users.NetBrainUserSession? other) -> bool
-Community.NetBrain.Users.NetBrainUserSession.IpAddress.get -> string?
+Community.NetBrain.Users.NetBrainUserSession.IpAddress.get -> System.Net.IPAddress?
 Community.NetBrain.Users.NetBrainUserSession.IpAddress.init -> void
-Community.NetBrain.Users.NetBrainUserSession.LoginTime.get -> string?
+Community.NetBrain.Users.NetBrainUserSession.LoginTime.get -> System.DateTimeOffset?
 Community.NetBrain.Users.NetBrainUserSession.LoginTime.init -> void
-Community.NetBrain.Users.NetBrainUserSession.LogoutTime.get -> string?
+Community.NetBrain.Users.NetBrainUserSession.LogoutTime.get -> System.DateTimeOffset?
 Community.NetBrain.Users.NetBrainUserSession.LogoutTime.init -> void
 Community.NetBrain.Users.NetBrainUserSession.MachineName.get -> string?
 Community.NetBrain.Users.NetBrainUserSession.MachineName.init -> void
@@ -4175,16 +4178,16 @@ Community.NetBrain.Users.NetBrainUserUsage
 Community.NetBrain.Users.NetBrainUserUsage.<Clone>$() -> Community.NetBrain.Users.NetBrainUserUsage!
 Community.NetBrain.Users.NetBrainUserUsage.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
 Community.NetBrain.Users.NetBrainUserUsage.Equals(Community.NetBrain.Users.NetBrainUserUsage? other) -> bool
-Community.NetBrain.Users.NetBrainUserUsage.FirstLoginTime.get -> string?
+Community.NetBrain.Users.NetBrainUserUsage.FirstLoginTime.get -> System.DateTimeOffset?
 Community.NetBrain.Users.NetBrainUserUsage.FirstLoginTime.init -> void
-Community.NetBrain.Users.NetBrainUserUsage.LastLogoutTime.get -> string?
+Community.NetBrain.Users.NetBrainUserUsage.LastLogoutTime.get -> System.DateTimeOffset?
 Community.NetBrain.Users.NetBrainUserUsage.LastLogoutTime.init -> void
 Community.NetBrain.Users.NetBrainUserUsage.Logins.get -> long
 Community.NetBrain.Users.NetBrainUserUsage.Logins.init -> void
 Community.NetBrain.Users.NetBrainUserUsage.NetBrainUserUsage() -> void
 Community.NetBrain.Users.NetBrainUserUsage.SeatLicenseFailures.get -> long
 Community.NetBrain.Users.NetBrainUserUsage.SeatLicenseFailures.init -> void
-Community.NetBrain.Users.NetBrainUserUsage.TotalOnlineTime.get -> string?
+Community.NetBrain.Users.NetBrainUserUsage.TotalOnlineTime.get -> System.TimeSpan?
 Community.NetBrain.Users.NetBrainUserUsage.TotalOnlineTime.init -> void
 Community.NetBrain.Users.NetBrainUserUsage.UserName.get -> string!
 Community.NetBrain.Users.NetBrainUserUsage.UserName.init -> void
@@ -4246,6 +4249,9 @@ override Community.NetBrain.Adt.NetBrainAdtTableColumn.ToString() -> string!
 override Community.NetBrain.ApiServers.NetBrainApiServer.Equals(object? obj) -> bool
 override Community.NetBrain.ApiServers.NetBrainApiServer.GetHashCode() -> int
 override Community.NetBrain.ApiServers.NetBrainApiServer.ToString() -> string!
+override Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.Equals(object? obj) -> bool
+override Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.GetHashCode() -> int
+override Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.ToString() -> string!
 override Community.NetBrain.ApiServers.NetBrainAwsAccount.Equals(object? obj) -> bool
 override Community.NetBrain.ApiServers.NetBrainAwsAccount.GetHashCode() -> int
 override Community.NetBrain.ApiServers.NetBrainAwsAccount.ToString() -> string!
@@ -4722,6 +4728,7 @@ override Community.NetBrain.Tenants.NetBrainTechnologyLicenseNodes.ToString() ->
 override Community.NetBrain.Tenants.NetBrainTenant.Equals(object? obj) -> bool
 override Community.NetBrain.Tenants.NetBrainTenant.GetHashCode() -> int
 override Community.NetBrain.Tenants.NetBrainTenant.ToString() -> string!
+override Community.NetBrain.Tenants.NetBrainTenantClient.ToString() -> string!
 override Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.Equals(object? obj) -> bool
 override Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.GetHashCode() -> int
 override Community.NetBrain.Tenants.NetBrainTenantDatabaseOptions.ToString() -> string!
@@ -4873,6 +4880,7 @@ override Community.NetBrain.Triggers.NetBrainTriggerSiteMap.ToString() -> string
 override Community.NetBrain.Users.NetBrainDeviceAccessPolicy.Equals(object? obj) -> bool
 override Community.NetBrain.Users.NetBrainDeviceAccessPolicy.GetHashCode() -> int
 override Community.NetBrain.Users.NetBrainDeviceAccessPolicy.ToString() -> string!
+override Community.NetBrain.Users.NetBrainDeviceAccessPolicyClient.ToString() -> string!
 override Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.Equals(object? obj) -> bool
 override Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.GetHashCode() -> int
 override Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition.ToString() -> string!
@@ -4885,6 +4893,7 @@ override Community.NetBrain.Users.NetBrainExternalAttributeMapping.ToString() ->
 override Community.NetBrain.Users.NetBrainExternalAuthentication.Equals(object? obj) -> bool
 override Community.NetBrain.Users.NetBrainExternalAuthentication.GetHashCode() -> int
 override Community.NetBrain.Users.NetBrainExternalAuthentication.ToString() -> string!
+override Community.NetBrain.Users.NetBrainExternalAuthenticationConfigurationClient.ToString() -> string!
 override Community.NetBrain.Users.NetBrainExternalGroup.Equals(object? obj) -> bool
 override Community.NetBrain.Users.NetBrainExternalGroup.GetHashCode() -> int
 override Community.NetBrain.Users.NetBrainExternalGroup.ToString() -> string!
@@ -4903,9 +4912,11 @@ override Community.NetBrain.Users.NetBrainExternalServer.ToString() -> string!
 override Community.NetBrain.Users.NetBrainRole.Equals(object? obj) -> bool
 override Community.NetBrain.Users.NetBrainRole.GetHashCode() -> int
 override Community.NetBrain.Users.NetBrainRole.ToString() -> string!
+override Community.NetBrain.Users.NetBrainRoleClient.ToString() -> string!
 override Community.NetBrain.Users.NetBrainUser.Equals(object? obj) -> bool
 override Community.NetBrain.Users.NetBrainUser.GetHashCode() -> int
 override Community.NetBrain.Users.NetBrainUser.ToString() -> string!
+override Community.NetBrain.Users.NetBrainUserClient.ToString() -> string!
 override Community.NetBrain.Users.NetBrainUserDefinition.Equals(object? obj) -> bool
 override Community.NetBrain.Users.NetBrainUserDefinition.GetHashCode() -> int
 override Community.NetBrain.Users.NetBrainUserDefinition.ToString() -> string!
@@ -4971,6 +4982,12 @@ static Community.NetBrain.Adt.NetBrainAdtTableColumn.operator !=(Community.NetBr
 static Community.NetBrain.Adt.NetBrainAdtTableColumn.operator ==(Community.NetBrain.Adt.NetBrainAdtTableColumn? left, Community.NetBrain.Adt.NetBrainAdtTableColumn? right) -> bool
 static Community.NetBrain.ApiServers.NetBrainApiServer.operator !=(Community.NetBrain.ApiServers.NetBrainApiServer? left, Community.NetBrain.ApiServers.NetBrainApiServer? right) -> bool
 static Community.NetBrain.ApiServers.NetBrainApiServer.operator ==(Community.NetBrain.ApiServers.NetBrainApiServer? left, Community.NetBrain.ApiServers.NetBrainApiServer? right) -> bool
+static Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.KeyBased.get -> Community.NetBrain.ApiServers.NetBrainAwsAccessMethod
+static Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.operator !=(Community.NetBrain.ApiServers.NetBrainAwsAccessMethod left, Community.NetBrain.ApiServers.NetBrainAwsAccessMethod right) -> bool
+static Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.operator ==(Community.NetBrain.ApiServers.NetBrainAwsAccessMethod left, Community.NetBrain.ApiServers.NetBrainAwsAccessMethod right) -> bool
+static Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.Parse(string! s) -> Community.NetBrain.ApiServers.NetBrainAwsAccessMethod
+static Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.RoleBased.get -> Community.NetBrain.ApiServers.NetBrainAwsAccessMethod
+static Community.NetBrain.ApiServers.NetBrainAwsAccessMethod.TryParse(string? s, out Community.NetBrain.ApiServers.NetBrainAwsAccessMethod result) -> bool
 static Community.NetBrain.ApiServers.NetBrainAwsAccount.operator !=(Community.NetBrain.ApiServers.NetBrainAwsAccount? left, Community.NetBrain.ApiServers.NetBrainAwsAccount? right) -> bool
 static Community.NetBrain.ApiServers.NetBrainAwsAccount.operator ==(Community.NetBrain.ApiServers.NetBrainAwsAccount? left, Community.NetBrain.ApiServers.NetBrainAwsAccount? right) -> bool
 static Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition.operator !=(Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition? left, Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition? right) -> bool
@@ -5470,6 +5487,7 @@ virtual Community.NetBrain.Adt.NetBrainAdtClient.UpdateRowsAsync(string! id, Sys
 virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.AddAwsAccountAsync(Community.NetBrain.ApiServers.NetBrainAwsAccountDefinition! account, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.DeleteAwsAccountAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.DeleteTechInstanceAsync(string! techType, string! instance, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.FindAwsAccountAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.ApiServers.NetBrainAwsAccount?>!
 virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.GetApiServersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.ApiServers.NetBrainApiServer!>!>!
 virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.GetAwsAccountAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.ApiServers.NetBrainAwsAccount!>!
 virtual Community.NetBrain.ApiServers.NetBrainApiServersClient.GetAwsAccountsAsync(string? accountId = null, string? name = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.ApiServers.NetBrainAwsAccount!>!>!
@@ -5717,15 +5735,27 @@ virtual Community.NetBrain.Tenants.NetBrainR11TenantsClient.GetLicenseTemplateAs
 virtual Community.NetBrain.Tenants.NetBrainR11TenantsClient.GetSystemLicenseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainLicenseInfo!>!
 virtual Community.NetBrain.Tenants.NetBrainR11TenantsClient.ShareAutomationResourcesAsync(System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainAutomationResource!>! resources, System.Collections.Generic.IReadOnlyList<string!>? tenants = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainSharedAutomationResource!>!>!
 virtual Community.NetBrain.Tenants.NetBrainR12TenantsClient.GetDomainLicenseUsageAsync(string? tenantId = null, string? domainId = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainDomainLicenseUsage!>!>!
+virtual Community.NetBrain.Tenants.NetBrainTenantClient.AssignUsersAsync(System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainTenantUserAssignment!>! users, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Tenants.NetBrainTenantClient.CreateDomainAsync(Community.NetBrain.Tenants.NetBrainDomainDefinition! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+virtual Community.NetBrain.Tenants.NetBrainTenantClient.DeleteAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Tenants.NetBrainTenantClient.FindAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainTenant?>!
+virtual Community.NetBrain.Tenants.NetBrainTenantClient.GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainTenant!>!
+virtual Community.NetBrain.Tenants.NetBrainTenantClient.ListDomainsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainDomain!>!>!
+virtual Community.NetBrain.Tenants.NetBrainTenantClient.TenantId.get -> string!
+virtual Community.NetBrain.Tenants.NetBrainTenantClient.UpdateAsync(Community.NetBrain.Tenants.NetBrainTenantDefinition! tenant, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Tenants.NetBrainTenantClient.UpdateDomainAsync(string! domainId, Community.NetBrain.Tenants.NetBrainDomainDefinition! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.AssignDomainUsersAsync(string? domainId, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainDomainUserAssignment!>! users, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.AssignUsersAsync(string? tenantId, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainTenantUserAssignment!>! users, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.CreateAsync(Community.NetBrain.Tenants.NetBrainTenantDefinition! tenant, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.CreateDomainAsync(string! tenantId, Community.NetBrain.Tenants.NetBrainDomainDefinition! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.DeleteAsync(string! tenantId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.DeleteDomainAsync(string! domainId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.FindAsync(string! tenantId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainTenant?>!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.GetAsync(string! tenantId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainTenant!>!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainTenant!>!>!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.ListDomainsAsync(string! tenantId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainDomain!>!>!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.RemoveDomainUsersAsync(string? domainId, System.Collections.Generic.IReadOnlyList<string!>! userNames, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.this[string! tenantId].get -> Community.NetBrain.Tenants.NetBrainTenantClient!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.UpdateAsync(string! tenantId, Community.NetBrain.Tenants.NetBrainTenantDefinition! tenant, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.UpdateDomainAsync(string! tenantId, string! domainId, Community.NetBrain.Tenants.NetBrainDomainDefinition! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Tenants.NetBrainV8TenantsClient.GetSystemLicenseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainLicenseNodes!>!
@@ -5754,27 +5784,54 @@ virtual Community.NetBrain.Triggers.NetBrainTriggersClient.RunAsync(Community.Ne
 virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.AssignUserPoliciesAsync(string! userName, System.Collections.Generic.IReadOnlyList<string!>! policies, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.CreateAsync(Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition! policy, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.DeleteAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
-virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.GetAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainDeviceAccessPolicy?>!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.FindAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainDeviceAccessPolicy?>!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.GetAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainDeviceAccessPolicy!>!
 virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.GetPolicyUsersAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserReference!>!>!
 virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.GetUserPoliciesAsync(string! userName, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<string!>!>!
 virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainDeviceAccessPolicy!>!>!
 virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.RemoveUserPoliciesAsync(string! userName, System.Collections.Generic.IReadOnlyList<string!>! policies, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.SetUserPoliciesAsync(string! userName, System.Collections.Generic.IReadOnlyList<string!>! policies, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.this[string! name].get -> Community.NetBrain.Users.NetBrainDeviceAccessPolicyClient!
 virtual Community.NetBrain.Users.NetBrainDeviceAccessPoliciesClient.UpdateAsync(Community.NetBrain.Users.NetBrainDeviceAccessPolicyDefinition! policy, string? newName = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPolicyClient.DeleteAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPolicyClient.FindAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainDeviceAccessPolicy?>!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPolicyClient.GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainDeviceAccessPolicy!>!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPolicyClient.GetPolicyUsersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserReference!>!>!
+virtual Community.NetBrain.Users.NetBrainDeviceAccessPolicyClient.Name.get -> string!
 virtual Community.NetBrain.Users.NetBrainExternalAuthenticationClient.DeleteAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
-virtual Community.NetBrain.Users.NetBrainExternalAuthenticationClient.GetAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainExternalAuthentication?>!
+virtual Community.NetBrain.Users.NetBrainExternalAuthenticationClient.FindAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainExternalAuthentication?>!
+virtual Community.NetBrain.Users.NetBrainExternalAuthenticationClient.GetAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainExternalAuthentication!>!
 virtual Community.NetBrain.Users.NetBrainExternalAuthenticationClient.SaveAsync(Community.NetBrain.Users.NetBrainExternalAuthentication! configuration, string? testUserName = null, string? testPassword = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Users.NetBrainExternalAuthenticationClient.SearchGroupsAsync(Community.NetBrain.Users.NetBrainAuthenticationType type, Community.NetBrain.Users.NetBrainExternalServer! server, string? keyword = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.Users.NetBrainExternalGroupMatch!>!
+virtual Community.NetBrain.Users.NetBrainExternalAuthenticationClient.this[string! name].get -> Community.NetBrain.Users.NetBrainExternalAuthenticationConfigurationClient!
+virtual Community.NetBrain.Users.NetBrainExternalAuthenticationConfigurationClient.DeleteAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainExternalAuthenticationConfigurationClient.FindAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainExternalAuthentication?>!
+virtual Community.NetBrain.Users.NetBrainExternalAuthenticationConfigurationClient.GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainExternalAuthentication!>!
+virtual Community.NetBrain.Users.NetBrainExternalAuthenticationConfigurationClient.Name.get -> string!
 virtual Community.NetBrain.Users.NetBrainR11UsersClient.SyncExternalUsersAsync(System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainAuthenticationType>? serverTypes = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainRoleClient.DeleteAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainRoleClient.FindAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainRole?>!
+virtual Community.NetBrain.Users.NetBrainRoleClient.GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainRole!>!
+virtual Community.NetBrain.Users.NetBrainRoleClient.RoleName.get -> string!
+virtual Community.NetBrain.Users.NetBrainRoleClient.UpdateAsync(string? newRoleName = null, string? description = null, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainPrivilege>? privileges = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Users.NetBrainRolesClient.CreateAsync(string! roleName, string? description = null, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainPrivilege>? privileges = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Users.NetBrainRolesClient.DeleteAsync(string! roleName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
-virtual Community.NetBrain.Users.NetBrainRolesClient.GetAsync(string! roleName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainRole?>!
+virtual Community.NetBrain.Users.NetBrainRolesClient.FindAsync(string! roleName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainRole?>!
+virtual Community.NetBrain.Users.NetBrainRolesClient.GetAsync(string! roleName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainRole!>!
 virtual Community.NetBrain.Users.NetBrainRolesClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainRole!>!>!
+virtual Community.NetBrain.Users.NetBrainRolesClient.this[string! roleName].get -> Community.NetBrain.Users.NetBrainRoleClient!
 virtual Community.NetBrain.Users.NetBrainRolesClient.UpdateAsync(string! roleName, string? newRoleName = null, string? description = null, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainPrivilege>? privileges = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainUserClient.DeleteAsync(string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Users.NetBrainUserClient.FindAsync(string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainUser?>!
+virtual Community.NetBrain.Users.NetBrainUserClient.GetAsync(string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainUser!>!
+virtual Community.NetBrain.Users.NetBrainUserClient.GetUsageDetailsAsync(string? authenticationServer = null, string? tenantId = null, string? domainId = null, System.DateTimeOffset? since = null, System.DateTimeOffset? until = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserSession!>!>!
+virtual Community.NetBrain.Users.NetBrainUserClient.UserName.get -> string!
 virtual Community.NetBrain.Users.NetBrainUsersClient.CreateAsync(Community.NetBrain.Users.NetBrainUserDefinition! user, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Users.NetBrainUsersClient.DeleteAsync(string! userName, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
-virtual Community.NetBrain.Users.NetBrainUsersClient.GetAsync(string! userName, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainUser?>!
+virtual Community.NetBrain.Users.NetBrainUsersClient.FindAsync(string! userName, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainUser?>!
+virtual Community.NetBrain.Users.NetBrainUsersClient.GetAsync(string! userName, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainUser!>!
 virtual Community.NetBrain.Users.NetBrainUsersClient.GetUsageDetailsAsync(string! userName, string? authenticationServer = null, string? tenantId = null, string? domainId = null, System.DateTimeOffset? since = null, System.DateTimeOffset? until = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserSession!>!>!
 virtual Community.NetBrain.Users.NetBrainUsersClient.GetUsageReportAsync(string? tenantId = null, string? domainId = null, System.DateTimeOffset? since = null, System.DateTimeOffset? until = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserUsage!>!>!
 virtual Community.NetBrain.Users.NetBrainUsersClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUser!>!>!
+virtual Community.NetBrain.Users.NetBrainUsersClient.this[string! userName].get -> Community.NetBrain.Users.NetBrainUserClient!
 virtual Community.NetBrain.Users.NetBrainUsersClient.UpdateAsync(Community.NetBrain.Users.NetBrainUserDefinition! user, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!

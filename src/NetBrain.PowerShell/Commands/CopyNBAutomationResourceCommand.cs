@@ -49,8 +49,10 @@ public sealed class CopyNBAutomationResourceCommand : NetBrainServerCmdlet
         string paths = string.Join(", ", Path);
         if (!ShouldProcess(string.Join(", ", TargetTenant), "Share " + paths)) return;
         if (Require<NetBrainR11Service>("Copy-NBAutomationResource") is not { } r11) return;
-        NetBrainAutomationResource[] resources = [.. Path.Select(p => new NetBrainAutomationResource(Type, p)
+        NetBrainAutomationResource[] resources = [.. Path.Select(p => new NetBrainAutomationResource
         {
+            Type = Type,
+            SourcePath = p,
             SourceIsFolder = SourceIsFolder,
             DestinationFolder = Destination,
             Overwrite = NoOverwrite.IsPresent ? false : null,

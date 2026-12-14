@@ -10,12 +10,20 @@ namespace Community.NetBrain.Users;
 /// field (to clear one, the account is deleted and created again). The password is a secret: it is sent, never printed
 /// (<see cref="ToString"/> leaves it out).
 /// </summary>
-/// <param name="UserName">The user name, which names the account.</param>
-/// <param name="Email">The email address.</param>
-/// <param name="FirstName">The first name.</param>
-/// <param name="LastName">The last name.</param>
-public sealed record NetBrainUserDefinition(string UserName, string Email, string FirstName, string LastName)
+public sealed record NetBrainUserDefinition
 {
+    /// <summary>Gets the user name, which names the account.</summary>
+    public required string UserName { get; init; }
+
+    /// <summary>Gets the email address.</summary>
+    public required string Email { get; init; }
+
+    /// <summary>Gets the first name.</summary>
+    public required string FirstName { get; init; }
+
+    /// <summary>Gets the last name.</summary>
+    public required string LastName { get; init; }
+
     /// <summary>Gets the password; a secret. NetBrain requires it for a new local account (6 to 128 characters by default).</summary>
     public string? Password { get; init; }
 
@@ -37,8 +45,12 @@ public sealed record NetBrainUserDefinition(string UserName, string Email, strin
     /// <summary>Gets whether the user may change their own password; <see langword="false"/> for a new account when <see langword="null"/>.</summary>
     public bool? AllowChangePassword { get; init; }
 
-    /// <summary>Gets when the account expires, in the form the server takes.</summary>
-    public string? DeactivatedTime { get; init; }
+    /// <summary>Gets when the account expires; it never does when <see langword="null"/> on a new account.</summary>
+    /// <remarks>
+    /// NetBrain's pages type the field as text and give no form (R12/User Management/Add User API.md:38); it is sent in
+    /// UTC as <c>2026-12-31T23:00:00Z</c>, the form the usage report pages take and Get Users answers its times in.
+    /// </remarks>
+    public DateTimeOffset? DeactivatedTime { get; init; }
 
     /// <summary>Gets whether the user has the system administrator role; <see langword="false"/> for a new account when <see langword="null"/>.</summary>
     public bool? IsSystemAdmin { get; init; }

@@ -22,8 +22,8 @@ public sealed class RoleTests
         NetBrainRolesClient roles = (await client.GetServiceAsync(Ct)).Roles;
 
         NetBrainRole all = Assert.Single(await roles.ListAsync(Ct));
-        NetBrainRole? engineer = await roles.GetAsync("engineer", Ct);
-        NetBrainRole? missing = await roles.GetAsync("Superman", Ct);
+        NetBrainRole? engineer = await roles.FindAsync("engineer", Ct);
+        NetBrainRole? missing = await roles.FindAsync("Superman", Ct);
 
         Assert.Equal(("Engineer", "Engineer"), (all.Name, all.Description));
         Assert.Equal(["manageDeviceSettings", "accessToLiveNetwork"], all.Privileges);
@@ -59,5 +59,34 @@ public sealed class RoleTests
         await (await client.GetServiceAsync(Ct)).Roles.DeleteAsync("Test Role", Ct);
 
         Assert.Single(fake.Calls("DELETE", "/V1/CMDB/Roles/Test Role"));
+    }
+
+    [Fact]
+    public async Task A_role_handle_makes_no_call_until_asked_and_then_names_its_role()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Roles", r => r.QueryValues("roleName") is ["Superman"]
+            ? FakeNetBrain.Refuse(791006, "roleName Superman does not exist.")
+            : FakeNetBrain.Ok("\"RoleData\":[{\"roleName\":\"Operators\",\"privileges\":[]}]"));
+        fake.On("PUT", "/V1/CMDB/Roles", _ => FakeNetBrain.Ok());
+        fake.On("DELETE", "/V1/CMDB/Roles/Operators", _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainRolesClient roles = (await client.GetServiceAsync(Ct)).Roles;
+        int before = fake.Requests.Count;
+
+        NetBrainRoleClient operators = roles["Operators"];
+
+        Assert.Equal(before, fake.Requests.Count);
+        Assert.Equal(("Operators", "Operators"), (operators.RoleName, operators.ToString()));
+        Assert.Throws<ArgumentException>(() => roles[""]);
+        Assert.Equal("Operators", (await operators.GetAsync(Ct)).Name);
+        Assert.Equal("Operators", (await operators.FindAsync(Ct))?.Name);
+        await operators.UpdateAsync(description: "Night shift", cancellationToken: Ct);
+        await operators.DeleteAsync(Ct);
+        Assert.Null(await roles["Superman"].FindAsync(Ct));
+        NetBrainNotFoundException missing = await Assert.ThrowsAsync<NetBrainNotFoundException>(() => roles["Superman"].GetAsync(Ct));
+        Assert.Contains("Superman", missing.Message, StringComparison.Ordinal);
+        Assert.Equal("{\"roleName\":\"Operators\",\"description\":\"Night shift\"}", fake.Calls("PUT", "/V1/CMDB/Roles").Single().Body);
+        Assert.Single(fake.Calls("DELETE", "/V1/CMDB/Roles/Operators"));
     }
 }

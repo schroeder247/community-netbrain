@@ -2,11 +2,18 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Globalization;
 using System.Text;
-using System.Text.Json;
 using System.Text.Json.Serialization;
 using Community.NetBrain.Users;
 
 namespace Community.NetBrain.Http.Wire;
+
+/// <summary>A time as the user pages take it: UTC, <c>2018-03-07T04:59:59Z</c> (R12/User Management/Get Usage Report of Users API.md:33).</summary>
+internal static class UserTime
+{
+    // A value NetBrain cannot read silently becomes year 1 on the usage report pages.
+    public static string? Text(DateTimeOffset? value) =>
+        value?.ToUniversalTime().ToString("yyyy'-'MM'-'dd'T'HH':'mm':'ss'Z'", CultureInfo.InvariantCulture);
+}
 
 internal sealed class UsersEnvelope : NetBrainEnvelope
 {
@@ -43,7 +50,7 @@ internal sealed record UserRequest(
         user.Department,
         user.Description,
         create ? user.AllowChangePassword ?? false : user.AllowChangePassword,
-        user.DeactivatedTime,
+        UserTime.Text(user.DeactivatedTime),
         create ? user.IsSystemAdmin ?? false : user.IsSystemAdmin,
         user.Tenants);
 
@@ -93,7 +100,7 @@ internal sealed record DeviceAccessPolicyRequest(
         IReadOnlyList<SiteItemWire> sites =
         [
             .. (policy.SiteIds ?? []).Select(id => new SiteItemWire(id, null)),
-            .. (policy.SitePaths ?? []).Select(path => new SiteItemWire(null, path)),
+            .. (policy.SitePaths ?? []).Select(path => new SiteItemWire(null, path.ToString())),
         ];
         DeviceAccessScopeWire scope = sites.Count == 0
             ? new DeviceAccessScopeWire(NetBrainDeviceAccessScopeType.AllDevices, null)
@@ -181,28 +188,4 @@ internal sealed class GroupSearchPage
     public bool? NeedMore { get; set; }
 
     public bool? OverLimit { get; set; }
-}
-
-/// <summary>
-/// Reads a time NetBrain writes as ISO 8601 text (<c>2022-03-22T19:52:53.605Z</c>), and anything else (an empty string,
-/// a number) as no time rather than a failed reply.
-/// </summary>
-internal sealed class LenientTimeConverter : JsonConverter<DateTimeOffset?>
-{
-    public override DateTimeOffset? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-    {
-        if (reader.TokenType != JsonTokenType.String)
-        {
-            reader.Skip();
-            return null;
-        }
-        return DateTimeOffset.TryParse(reader.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out DateTimeOffset value) ? value : null;
-    }
-
-    public override void Write(Utf8JsonWriter writer, DateTimeOffset? value, JsonSerializerOptions options)
-    {
-        ArgumentNullException.ThrowIfNull(writer);
-        if (value is { } time) writer.WriteStringValue(time);
-        else writer.WriteNullValue();
-    }
 }

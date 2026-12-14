@@ -9,12 +9,20 @@ namespace Community.NetBrain.ApiServers;
 /// or role-based, with <see cref="RoleName"/> and <see cref="ExternalId"/>. The secret access key is a credential:
 /// <see cref="ToString"/> leaves it out.
 /// </summary>
-/// <param name="AccountId">The AWS account's id, its endpoint.</param>
-/// <param name="Name">The API server's name.</param>
-/// <param name="FrontServerAndGroupId">The front server or group that reaches AWS.</param>
-/// <param name="AccessMethod">How NetBrain reaches the account.</param>
-public sealed record NetBrainAwsAccountDefinition(string AccountId, string Name, string FrontServerAndGroupId, NetBrainAwsAccessMethod AccessMethod)
+public sealed record NetBrainAwsAccountDefinition
 {
+    /// <summary>Gets the AWS account's id, its endpoint.</summary>
+    public required string AccountId { get; init; }
+
+    /// <summary>Gets the API server's name.</summary>
+    public required string Name { get; init; }
+
+    /// <summary>Gets the front server or group that reaches AWS.</summary>
+    public required string FrontServerAndGroupId { get; init; }
+
+    /// <summary>Gets how NetBrain reaches the account.</summary>
+    public required NetBrainAwsAccessMethod AccessMethod { get; init; }
+
     /// <summary>Gets the API server's description.</summary>
     public string? Description { get; init; }
 

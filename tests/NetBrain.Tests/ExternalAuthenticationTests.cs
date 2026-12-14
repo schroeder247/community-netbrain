@@ -38,9 +38,8 @@ public sealed class ExternalAuthenticationTests
             """));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        NetBrainExternalAuthentication? found = await (await client.GetServiceAsync<NetBrainR12Service>(Ct)).ExternalAuthentication.GetAsync("corp-ldap", Ct);
+        NetBrainExternalAuthentication found = await (await client.GetServiceAsync<NetBrainR12Service>(Ct)).ExternalAuthentication.GetAsync("corp-ldap", Ct);
 
-        Assert.NotNull(found);
         Assert.Equal(("ea-1", NetBrainAuthenticationType.Ldap, true), (found.Id, found.Type, found.Enabled));
         Assert.Equal(("ou=Groups", NetBrainExternalConnectType.Ssl, 636), (found.Server.GroupRoot, found.Server.ConnectType, found.Server.Port));
         NetBrainExternalGroup group = Assert.Single(found.Server.Groups!);
@@ -151,5 +150,48 @@ public sealed class ExternalAuthenticationTests
         JsonElement first = Json(calls[0].Body);
         Assert.Equal((2, "", "b1nd-secret"), (first.GetProperty("type").GetInt32(), first.GetProperty("keyword").GetString(), first.GetProperty("businessObj").GetProperty("connectPwd").GetString()));
         Assert.False(first.GetProperty("businessObj").TryGetProperty("groups", out _));
+    }
+
+    [Fact]
+    public async Task A_configuration_NetBrain_sends_none_of_is_null_to_Find_and_an_error_to_Get()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", Documented, r => r.QueryValues("alias") switch
+        {
+            ["corp-ldap"] => FakeNetBrain.Ok("\"externalAuth\":{\"id\":\"ea-1\",\"alias\":\"corp-ldap\",\"type\":2}"),
+            ["refused"] => FakeNetBrain.Refuse(791006, "alias refused does not exist."),
+            _ => FakeNetBrain.Ok("\"externalAuth\":null"),
+        });
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainExternalAuthenticationClient configurations = (await client.GetServiceAsync<NetBrainR12Service>(Ct)).ExternalAuthentication;
+
+        Assert.Null(await configurations.FindAsync("nowhere", Ct));
+        Assert.Null(await configurations.FindAsync("refused", Ct));
+        await Assert.ThrowsAsync<NetBrainNotFoundException>(() => configurations.GetAsync("refused", Ct));
+        NetBrainNotFoundException missing = await Assert.ThrowsAsync<NetBrainNotFoundException>(() => configurations.GetAsync("nowhere", Ct));
+        Assert.Contains("nowhere", missing.Message, StringComparison.Ordinal);
+        Assert.Equal("ea-1", (await configurations.FindAsync("corp-ldap", Ct))?.Id);
+    }
+
+    [Fact]
+    public async Task A_configuration_handle_makes_no_call_until_asked_and_then_sends_its_alias()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", Documented, _ => FakeNetBrain.Ok("\"externalAuth\":{\"id\":\"ea-1\",\"alias\":\"corp-ldap\",\"type\":2}"));
+        fake.On("DELETE", Documented, _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainExternalAuthenticationClient configurations = (await client.GetServiceAsync<NetBrainR12Service>(Ct)).ExternalAuthentication;
+        int before = fake.Requests.Count;
+
+        NetBrainExternalAuthenticationConfigurationClient ldap = configurations["corp-ldap"];
+
+        Assert.Equal(before, fake.Requests.Count);
+        Assert.Equal(("corp-ldap", "corp-ldap"), (ldap.Name, ldap.ToString()));
+        Assert.Throws<ArgumentException>(() => configurations[""]);
+        Assert.Equal("ea-1", (await ldap.GetAsync(Ct)).Id);
+        Assert.Equal("ea-1", (await ldap.FindAsync(Ct))?.Id);
+        await ldap.DeleteAsync(Ct);
+        Assert.All(fake.Calls("GET", Documented), r => Assert.Equal(["corp-ldap"], r.QueryValues("alias")));
+        Assert.Equal(["corp-ldap"], fake.Calls("DELETE", Documented).Single().QueryValues("alias"));
     }
 }

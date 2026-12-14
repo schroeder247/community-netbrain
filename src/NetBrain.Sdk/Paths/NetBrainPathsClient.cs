@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using Community.NetBrain.Http;
 using Community.NetBrain.Http.Wire;
 
@@ -43,13 +44,28 @@ public class NetBrainPathsClient
             static reply => (IReadOnlyList<NetBrainPathGateway>)(reply.GatewayList ?? []), cancellationToken);
     }
 
+    /// <summary>Answers the gateways NetBrain resolves for a path's source address (<c>GET /V1/CMDB/Path/Gateways</c>).</summary>
+    /// <param name="source">The source's address; to choose a client's gateway, an unused address in the gateway's subnet.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The candidates; pass one unchanged in a <see cref="NetBrainPathRequest"/>.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain found no gateway (792040) or refused the call.</exception>
+    public virtual Task<IReadOnlyList<NetBrainPathGateway>> ResolveGatewaysAsync(IPAddress source, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        return ResolveGatewaysAsync(source.ToString(), cancellationToken);
+    }
+
     /// <summary>
     /// Starts a path calculation and answers its task id at once (<c>POST /V1/CMDB/Path/Calculation</c>); follow it with
-    /// <see cref="GetOverviewAsync"/>, or on R10.1 and later with <see cref="NetBrainR11PathsClient.RunAndWaitAsync"/>.
+    /// <see cref="GetOverviewAsync"/>, or on R10.1 and later with <see cref="NetBrainR11PathsClient.RunAndWaitAsync(NetBrainPathRequest, TimeSpan?, TimeSpan?, CancellationToken)"/>.
     /// </summary>
-    /// <param name="request">The path; its gateway as <see cref="ResolveGatewaysAsync"/> answered it.</param>
+    /// <param name="request">
+    /// The path; its gateway as <see cref="ResolveGatewaysAsync(IPAddress, CancellationToken)"/> answered it, or none
+    /// for the first gateway NetBrain resolves for the source.
+    /// </param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The calculation's task id.</returns>
+    /// <exception cref="NetBrainNotFoundException">No gateway was given and NetBrain resolves none for the source.</exception>
     /// <exception cref="ArgumentException">The gateway lacks the fields NetBrain resolves (<c>gatewayName</c>, <c>type</c>, <c>payload</c>).</exception>
     /// <exception cref="NetBrainVersionException">The request sets <see cref="NetBrainPathRequest.PathType"/>, which only the 7.x and 8.x body has.</exception>
     /// <remarks>
@@ -57,11 +73,24 @@ public class NetBrainPathsClient
     /// docs/upstream-defects.md NB-API-033), so an incomplete gateway is refused here before anything is sent; and a task
     /// id alone is no success until the calculation's state says so.
     /// </remarks>
-    public virtual Task<string> StartAsync(NetBrainPathRequest request, CancellationToken cancellationToken = default)
+    public virtual async Task<string> StartAsync(NetBrainPathRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
-        return SendStartAsync(SourceGatewayCall(request), cancellationToken);
+        NetBrainPathRequest resolved = await WithGatewayAsync(request, cancellationToken).ConfigureAwait(false);
+        return await SendStartAsync(SourceGatewayCall(resolved), cancellationToken).ConfigureAwait(false);
     }
+
+    /// <summary>
+    /// Starts a path calculation from <paramref name="source"/>, through the first gateway NetBrain resolves for it, to
+    /// <paramref name="destination"/>, and answers its task id at once.
+    /// </summary>
+    /// <param name="source">The source address.</param>
+    /// <param name="destination">The destination address.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The calculation's task id.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain resolves no gateway for the source.</exception>
+    public virtual Task<string> StartAsync(IPAddress source, IPAddress destination, CancellationToken cancellationToken = default) =>
+        StartAsync(new NetBrainPathRequest { Source = source, Destination = destination }, cancellationToken);
 
     /// <summary>Answers the hops of a finished calculation (<c>GET /V1/CMDB/Path/Calculation/{taskID}/Result</c>).</summary>
     /// <param name="taskId">The calculation's task id.</param>
@@ -111,6 +140,22 @@ public class NetBrainPathsClient
         if (port is < 0 or > 65535) throw new ArgumentOutOfRangeException(name, port, "A port is from 0 to 65535.");
     }
 
+    /// <summary>
+    /// Answers <paramref name="request"/> with its gateway: the one it names, or the first NetBrain resolves for its
+    /// source, after refusing ports no gateway would make valid.
+    /// </summary>
+    private protected async Task<NetBrainPathRequest> WithGatewayAsync(NetBrainPathRequest request, CancellationToken cancellationToken)
+    {
+        CheckPort(request.SourcePort, nameof(request.SourcePort));
+        CheckPort(request.DestinationPort, nameof(request.DestinationPort));
+        if (request.SourceGateway is not null) return request;
+        IReadOnlyList<NetBrainPathGateway> gateways = await ResolveGatewaysAsync(request.Source, cancellationToken).ConfigureAwait(false);
+        if (gateways.Count == 0) throw new NetBrainNotFoundException("NetBrain resolves no gateway for " + request.Source + "; resolve one in its subnet and pass it.");
+        NetBrainPathGateway first = gateways[0];
+        NetBrainLog.PathGatewayChosen(Transport.Logger, first.GatewayName ?? first.DeviceName + "." + first.InterfaceName, gateways.Count, request.Source.ToString());
+        return request with { SourceGateway = first };
+    }
+
     /// <summary>Builds Calculate Path in its R10.1 form, after refusing what that form cannot carry.</summary>
     private protected static NetBrainRequest SourceGatewayCall(NetBrainPathRequest request)
     {
@@ -121,7 +166,7 @@ public class NetBrainPathsClient
             throw new NetBrainVersionException("PathType (pathAnalysisSet) is only in the Calculate Path body of NetBrain 7.x and 8.x, which takes the "
                 + "gateway as sourceGwIP, sourceGwDev and sourceGwIntf; the sourceGateway body has none. Set Options.L3ActivePath for the L3 active path.");
         }
-        NetBrainPathGateway gateway = request.SourceGateway;
+        NetBrainPathGateway gateway = request.SourceGateway ?? throw new ArgumentException("The request has no gateway.", nameof(request));
         if (!gateway.HasSourceGatewayForm)
         {
             throw new ArgumentException(gateway.HasFlatForm

@@ -109,7 +109,7 @@ public sealed class TransportFaultTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         await (await client.GetServiceAsync(Ct)).DeviceGroups.GetAllAsync(Ct);
 
-        await client.SetWorkingDomainAsync("t2", "d2", Ct);
+        await client.SetWorkingDomainIdAsync("t2", "d2", Ct);
 
         Assert.Equal(2, fake.Logins);
         Assert.Equal("fake-token-2", fake.Calls("PUT", "/V1/Session/CurrentDomain")[^1].Token);

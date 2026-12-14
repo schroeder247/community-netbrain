@@ -33,7 +33,7 @@ public abstract class NetBrainSiteCmdlet : NetBrainServerCmdlet
     private protected bool TryChange(NetBrainSitesClient sites, Func<CancellationToken, Task> changes, object? target) =>
         TryRun(async ct =>
         {
-            NetBrainSiteTransaction transaction = await sites.BeginTransactionAsync(cancellationToken: ct).ConfigureAwait(false);
+            NetBrainSiteTransaction transaction = await sites.BeginTransactionAsync(ct).ConfigureAwait(false);
             Volatile.Write(ref _transaction, transaction);
             await using (transaction.ConfigureAwait(false))
             {

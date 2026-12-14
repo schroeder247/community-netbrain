@@ -7,8 +7,9 @@ namespace Community.NetBrain.Paths;
 
 /// <summary>
 /// Represents a path to calculate: from <see cref="Source"/>, through a gateway NetBrain resolved for it, to
-/// <see cref="Destination"/>. Resolve the gateway first (<see cref="NetBrainPathsClient.ResolveGatewaysAsync"/>) and pass
-/// one of its answers unchanged: NetBrain accepts a gateway built by hand and then fails the calculation.
+/// <see cref="Destination"/>. Leave <see cref="SourceGateway"/> out to have the calculation take the first gateway NetBrain
+/// resolves for the source, or resolve them first (<see cref="NetBrainPathsClient.ResolveGatewaysAsync(IPAddress, CancellationToken)"/>)
+/// and pass one of its answers unchanged: NetBrain accepts a gateway built by hand and then fails the calculation.
 /// </summary>
 /// <remarks>
 /// To calculate from a client whose gateway NetBrain cannot resolve, resolve the gateways of an unused address in the
@@ -20,8 +21,12 @@ public sealed record NetBrainPathRequest
     /// <summary>Gets the source address.</summary>
     public required IPAddress Source { get; init => field = value ?? throw new ArgumentNullException(nameof(Source)); }
 
-    /// <summary>Gets the source's gateway, as <see cref="NetBrainPathsClient.ResolveGatewaysAsync"/> answered it.</summary>
-    public required NetBrainPathGateway SourceGateway { get; init => field = value ?? throw new ArgumentNullException(nameof(SourceGateway)); }
+    /// <summary>
+    /// Gets the source's gateway, as <see cref="NetBrainPathsClient.ResolveGatewaysAsync(IPAddress, CancellationToken)"/>
+    /// answered it, or <see langword="null"/> for the first gateway NetBrain resolves for <see cref="Source"/> when the
+    /// calculation starts.
+    /// </summary>
+    public NetBrainPathGateway? SourceGateway { get; init; }
 
     /// <summary>Gets the destination address.</summary>
     public required IPAddress Destination { get; init => field = value ?? throw new ArgumentNullException(nameof(Destination)); }

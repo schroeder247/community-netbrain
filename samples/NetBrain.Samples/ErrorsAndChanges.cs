@@ -14,7 +14,7 @@ internal static class ErrorsAndChanges
         try
         {
             // Site changes happen inside a transaction, which ends when disposed: committed, or rolled back.
-            await using NetBrainSiteTransaction transaction = await netbrain.Sites.BeginTransactionAsync(cancellationToken: cancellationToken);
+            await using NetBrainSiteTransaction transaction = await netbrain.Sites.BeginTransactionAsync(cancellationToken);
             await netbrain.Sites["My Network/US/Branch 12"].CreateLeafAsync(cancellationToken);
             await transaction.CommitAsync(rebuildSite: true, cancellationToken);
         }

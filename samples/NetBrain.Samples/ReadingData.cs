@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using System.Text.Json;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Services;
@@ -39,12 +40,32 @@ internal static class ReadingData
         #endregion
     }
 
+    internal static async Task HandlesAsync(NetBrainService netbrain)
+    {
+        #region handles
+        // An indexer makes a handle without a call; its methods make the calls, for that one device.
+        NetBrainDeviceClient core1 = netbrain.Devices["core1"];
+        NetBrainDevice device = await core1.GetAsync();
+        NetBrainDevice? spare = await netbrain.Devices["core9"].FindAsync();
+
+        // Values have the BCL's types: an IPAddress and a site path, not text.
+        IPAddress? management = device.ManagementIp;
+        NetBrainSitePath site = device.Site;
+        Console.WriteLine($"{device.Hostname} {management} in {site.Name} (under {site.Parent}); core9 {(spare is null ? "is absent" : "is there")}");
+        #endregion
+    }
+
     internal static async Task SitesAsync(NetBrainService netbrain)
     {
         #region sites
-        NetBrainSite hq = await netbrain.Sites.GetAsync(NetBrainSiteSelector.ByPath("My Network/US/HQ"));
-        IReadOnlyList<NetBrainDevice> devices = await netbrain.Sites.GetDevicesAsync(NetBrainSiteSelector.ById(hq.Id));
-        Console.WriteLine($"{hq.Path}: {devices.Count} devices");
+        NetBrainSiteClient hq = netbrain.Sites["My Network/US/HQ"];
+        NetBrainSite site = await hq.GetAsync();
+        IReadOnlyList<NetBrainDevice> devices = await hq.GetDevicesAsync();
+        Console.WriteLine($"{site.Path}: {devices.Count} devices");
+
+        // An area method takes a selector, for a site known by id or a list of sites.
+        IReadOnlyList<NetBrainSite> children = await netbrain.Sites.GetChildSitesAsync(NetBrainSiteSelector.ById(site.Id));
+        Console.WriteLine($"{children.Count} child sites");
         #endregion
     }
 

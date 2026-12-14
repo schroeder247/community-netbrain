@@ -6,6 +6,8 @@ using System.Text.Json.Nodes;
 using Community.NetBrain.Paths;
 using Community.NetBrain.Services;
 using Community.NetBrain.Topology;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Testing;
 using Microsoft.Extensions.Time.Testing;
 using Xunit;
 
@@ -50,6 +52,44 @@ public sealed class PathTests
         Assert.Equal(("core1.Ethernet1/3(10.8.197.7)", "Device Interface", false), (gateway.GatewayName, gateway.Type, gateway.IsCustomized));
         Assert.StartsWith("{\"ip\": \"10.8.197.7\"", gateway.Payload!.Value.GetString(), StringComparison.Ordinal);
         Assert.Equal("dmz", gateway.AdditionalProperties["zone"].GetString());
+    }
+
+    [Fact]
+    public async Task A_request_without_a_gateway_takes_the_first_NetBrain_resolves_for_its_source()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Path/Gateways", _ => FakeNetBrain.Ok("\"gatewayList\":[" + Gateway + "," + Gateway.Replace("core1", "core2", StringComparison.Ordinal) + "]"));
+        fake.On("POST", "/V1/CMDB/Path/Calculation", _ => FakeNetBrain.Ok("\"taskID\":\"t-1\""));
+        FakeLogCollector logs = new();
+        using ILoggerFactory logging = LoggerFactory.Create(b => b.SetMinimumLevel(LogLevel.Information).AddProvider(new FakeLoggerProvider(logs)));
+        await using NetBrainClient client = fake.Builder(logging).WithServiceVersion(NetBrainServiceVersion.R11).Build();
+        NetBrainService service = await client.GetServiceAsync(Ct);
+
+        string taskId = await service.Paths.StartAsync(IPAddress.Parse("10.8.197.11"), IPAddress.Parse("10.8.1.51"), Ct);
+
+        JsonNode body = JsonNode.Parse(fake.Calls("POST", "/V1/CMDB/Path/Calculation").Single().Body)!;
+        Assert.Equal("t-1", taskId);
+        Assert.Equal(["10.8.197.11"], fake.Calls("GET", "/V1/CMDB/Path/Gateways").Single().QueryValues("ipOrHost"));
+        Assert.True(JsonNode.DeepEquals(JsonNode.Parse(Gateway), body["sourceGateway"]), body["sourceGateway"]!.ToJsonString());
+        Assert.Contains(logs.GetSnapshot(), r => r.Id.Id == 1204 && r.Message.Contains("first of 2", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task A_source_NetBrain_resolves_no_gateway_for_is_not_found_and_a_bad_port_is_refused_before_resolving()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Path/Gateways", _ => FakeNetBrain.Ok("\"gatewayList\":[]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
+        NetBrainService service = await client.GetServiceAsync(Ct);
+        IPAddress a = IPAddress.Parse("10.0.0.1"), b = IPAddress.Parse("10.0.0.2");
+
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => service.Paths.StartAsync(new NetBrainPathRequest { Source = a, Destination = b, DestinationPort = 70000 }, Ct));
+        int before = fake.Calls("GET", "/V1/CMDB/Path/Gateways").Count;
+        NetBrainNotFoundException none = await Assert.ThrowsAsync<NetBrainNotFoundException>(() => service.Paths.StartAsync(a, b, Ct));
+
+        Assert.Equal((0, 1), (before, fake.Calls("GET", "/V1/CMDB/Path/Gateways").Count));
+        Assert.Contains("10.0.0.1", none.Message, StringComparison.Ordinal);
+        Assert.Empty(fake.Calls("POST", "/V1/CMDB/Path/Calculation"));
     }
 
     [Fact]

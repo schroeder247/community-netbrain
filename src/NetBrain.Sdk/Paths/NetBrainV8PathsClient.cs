@@ -40,13 +40,14 @@ public class NetBrainV8PathsClient : NetBrainPathsClient
     /// Management/Calculate Path API.md:36 and :157; its Python example sends a Boolean, :107); its
     /// <c>pathAnalysisSet</c> is <see cref="NetBrainPathType.L3"/> unless the request sets one.
     /// </remarks>
-    public override Task<string> StartAsync(NetBrainPathRequest request, CancellationToken cancellationToken = default)
+    public override async Task<string> StartAsync(NetBrainPathRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
-        bool flat = request.SourceGateway.HasFlatForm;
-        NetBrainRequest call = flat ? FlatCall(request) : SourceGatewayCall(request);
+        NetBrainPathRequest resolved = await WithGatewayAsync(request, cancellationToken).ConfigureAwait(false);
+        bool flat = resolved.SourceGateway!.HasFlatForm;
+        NetBrainRequest call = flat ? FlatCall(resolved) : SourceGatewayCall(resolved);
         NetBrainLog.PathBodyForm(Transport.Logger, flat ? "sourceGwIP" : "sourceGateway");
-        return SendStartAsync(call, cancellationToken);
+        return await SendStartAsync(call, cancellationToken).ConfigureAwait(false);
     }
 
     private static NetBrainRequest FlatCall(NetBrainPathRequest request)
@@ -59,7 +60,7 @@ public class NetBrainV8PathsClient : NetBrainPathsClient
                 + "advanced options, routing scheme or group; leave them out, or use PathType.");
         }
         if (request.PathType is NetBrainPathType.None) throw new ArgumentException("PathType None is not a path type NetBrain takes.", nameof(request));
-        NetBrainPathGateway gateway = request.SourceGateway;
+        NetBrainPathGateway gateway = request.SourceGateway!;
         return NetBrainRequest.Post(CalculationPath).Body(
             new CalculatePathV8Request(request.Source.ToString(), request.SourcePort, gateway.Ip!.ToString(), gateway.DeviceName!, gateway.InterfaceName!,
                 request.Destination.ToString(), request.DestinationPort, (int)(request.PathType ?? NetBrainPathType.L3), (int)request.Protocol, request.Live ? 1 : 0),

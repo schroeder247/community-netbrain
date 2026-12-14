@@ -540,6 +540,8 @@ Community.NetBrain.PowerShell.Commands.GetNBLicenseTemplateCommand.GetNBLicenseT
 Community.NetBrain.PowerShell.Commands.GetNBLicenseTemplateCommand.Tenant.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBLicenseTemplateCommand.Tenant.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand
+Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.ExcludeSharedLink.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.ExcludeSharedLink.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.GetNBNeighborCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.Hostname.get -> string![]!
 Community.NetBrain.PowerShell.Commands.GetNBNeighborCommand.Hostname.set -> void

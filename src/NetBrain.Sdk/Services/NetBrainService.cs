@@ -103,7 +103,7 @@ public class NetBrainService
         _discovery = new NetBrainDiscoveryClient(transport);
         _sites = new NetBrainSitesClient(transport);
         _tenants = new NetBrainTenantsClient(transport);
-        _topology = new NetBrainTopologyClient(transport);
+        _topology = new NetBrainTopologyClient(transport, pagesOneIpTable: version >= NetBrainServiceVersion.R11);
         _interfaces = new NetBrainInterfacesClient(transport);
         _modules = new NetBrainModulesClient(transport);
         _benchmark = new NetBrainBenchmarkClient(transport);

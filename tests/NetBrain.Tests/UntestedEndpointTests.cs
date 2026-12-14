@@ -27,7 +27,7 @@ public sealed class UntestedEndpointTests
 
         string id = await netbrain.DeviceGroups.CreateAsync("Core", description: "Core routers", cancellationToken: Ct);
         await netbrain.DeviceGroups.AddMembersAsync(id, ["core1", "core2"], Ct);
-        IReadOnlyList<string> members = await netbrain.DeviceGroups.GetMembersAsync(id, Ct);
+        IReadOnlyList<string> members = await netbrain.DeviceGroups.ListMembersAsync(id, Ct);
         await netbrain.DeviceGroups.RemoveMembersAsync(id, ["core2"], Ct);
         await netbrain.DeviceGroups.DeleteAsync(id, Ct);
 
@@ -50,7 +50,7 @@ public sealed class UntestedEndpointTests
         await using NetBrainClient client = fake.Builder().Build();
         NetBrainService netbrain = await client.GetServiceAsync(Ct);
 
-        IReadOnlyList<string> seeds = await netbrain.Discovery.GetSeedsAsync("Nightly", Ct);
+        IReadOnlyList<string> seeds = await netbrain.Discovery.ListSeedsAsync("Nightly", Ct);
         await netbrain.Discovery.DeleteAsync("Nightly", Ct);
 
         Assert.Equal(["10.1.1.1", "10.1.1.2"], seeds);
@@ -65,7 +65,7 @@ public sealed class UntestedEndpointTests
         await using NetBrainClient client = fake.Builder().Build();
         NetBrainService netbrain = await client.GetServiceAsync(Ct);
 
-        await netbrain.Devices.DeleteAsync(["10.1.1.1"], ["old-core"], Ct);
+        await netbrain.Devices.DeleteAsync(hostnames: ["old-core"], managementIps: ["10.1.1.1"], cancellationToken: Ct);
 
         string body = Assert.Single(fake.Calls("DELETE", "/V1/CMDB/Devices")).Body;
         Assert.Contains("10.1.1.1", body, StringComparison.Ordinal);

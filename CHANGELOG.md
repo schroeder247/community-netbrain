@@ -49,6 +49,12 @@ These follow ADR 0009 (docs/adr/0009-typed-bcl-fluent-api.md) and break 0.1.0-al
   still matches first); `SetWorkingDomainIdAsync` takes ids without a lookup.
 - **`NetBrainPathRequest.SourceGateway` is optional**: left out, `StartAsync` and `RunAndWaitAsync` use the first gateway
   NetBrain resolves for the source, and log which.
+- **The endpoint catalog is the list itself**: `NetBrainEndpointCatalog` is an `IReadOnlyList<NetBrainEndpoint>`, its
+  `Endpoints` property is gone, and `For(release)` returns a catalog.
+- **Device search streams every match**: `Search.SearchDevicesAsync(keyword)` returns `IAsyncEnumerable<string>` and
+  its `limit` and `index` parameters are gone (use `Take` and `Skip`); `Find-NBDevice` writes every match, with `-First`
+  and `-Skip` in place of `-Limit` and `-Index`.
+- **`Get-NBAdtData` reads every page** unless `-PageNumber` names one.
 - **Schedules**: plugin frequencies take times of day as `TimeOnly` and name their arguments as discovery schedules do
   (`Monthly(dayOfMonth, months, at)`); every `params` parameter and the schedules' day and month lists are arrays, which
   PowerShell binds. `Set-NBPluginSchedule -At` takes times of day: text such as `'08:00'` binds, a `TimeSpan` no longer
@@ -66,6 +72,14 @@ These follow ADR 0009 (docs/adr/0009-typed-bcl-fluent-api.md) and break 0.1.0-al
   use them.
 - **Paths without a gateway lookup**: `Paths.ResolveGatewaysAsync(source)`, `StartAsync(source, destination)` and, from
   R11, `RunAndWaitAsync(source, destination)`; `Sites.BeginTransactionAsync(cancellationToken)`.
+- **Streams and collections**: `Topology.EnumerateNeighborsAsync` beside `GetNeighborsAsync`, and the R12 device table
+  rows and TAF Lite ADT rows through `EnumerateTableRowsAsync` and `EnumerateAdtRowsAsync`, each stopping on a short,
+  empty or repeated page (`Get-NBNeighbor`, `Get-NBDeviceDataTable -PageSize` and `Get-NBAdtData` stream them); a
+  device's attributes are an `IReadOnlyDictionary<string, JsonElement>`, ignoring case; `Maps.ExportAsync` writes to a
+  `Stream`, and `Export-NBMap` leaves no file when NetBrain refuses.
+- **Start and wait in one call**: the assessment library's `AnalyzeAndWaitAsync`, `GenerateAndWaitAsync` and
+  `UninstallAndWaitAsync`, the download libraries' `InstallAndWaitAsync` and `UninstallAndWaitAsync`, and Triggered
+  Automation's `TriggerAndWaitAsync`, `TriggerManuallyAndWaitAsync` and `RunDiagnosisAndWaitAsync`.
 - **Durations in the module**: every wait, timeout, time limit and time to live takes `90s`, `30m`, `1h 30m`,
   `00:30:00` or a bare number in the parameter's unit, and checks its range when bound; the old `…Sec`, `…Minutes` and
   `…Hours` names stay as aliases.

@@ -89,9 +89,9 @@
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Option</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">IDictionary</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">NetBrainAamPathOptions</command:parameterValue>
           <dev:type>
-            <maml:name>System.Collections.IDictionary</maml:name>
+            <maml:name>Community.NetBrain.Aam.NetBrainAamPathOptions</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
@@ -193,9 +193,9 @@
         <maml:description>
           <maml:para>Advanced options, as a hashtable: DebugMode, ContinueWhenDeniedByAcl, ContinueWhenDeniedByPolicy, L3ActivePath, UseCommandsWithArguments, EnablePathFixup, ExpertSettings, UseSettingType.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Collections.IDictionary</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">Community.NetBrain.Aam.NetBrainAamPathOptions</command:parameterValue>
         <dev:type>
-          <maml:name>System.Collections.IDictionary</maml:name>
+          <maml:name>Community.NetBrain.Aam.NetBrainAamPathOptions</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
@@ -27688,9 +27688,9 @@ Get-NBAamApplication -Name Payroll | Set-NBAamApplication -Device web1, web2, db
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Option</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">IDictionary</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">NetBrainAamPathOptions</command:parameterValue>
           <dev:type>
-            <maml:name>System.Collections.IDictionary</maml:name>
+            <maml:name>Community.NetBrain.Aam.NetBrainAamPathOptions</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
@@ -27792,9 +27792,9 @@ Get-NBAamApplication -Name Payroll | Set-NBAamApplication -Device web1, web2, db
         <maml:description>
           <maml:para>Advanced options, as a hashtable: DebugMode, ContinueWhenDeniedByAcl, ContinueWhenDeniedByPolicy, L3ActivePath, UseCommandsWithArguments, EnablePathFixup, ExpertSettings, UseSettingType.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Collections.IDictionary</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">Community.NetBrain.Aam.NetBrainAamPathOptions</command:parameterValue>
         <dev:type>
-          <maml:name>System.Collections.IDictionary</maml:name>
+          <maml:name>Community.NetBrain.Aam.NetBrainAamPathOptions</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">

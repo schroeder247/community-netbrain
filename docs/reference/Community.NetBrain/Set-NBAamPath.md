@@ -21,7 +21,7 @@ Updates an AAM application path (R12.1 and later).
 ```
 Set-NBAamPath [-Id] <string> -Name <string> -Source <string> -Destination <string>
  [-SourcePort <string>] [-DestinationPort <string>] [-Protocol <string>] [-Group <string>]
- [-Option <IDictionary>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm]
+ [-Option <NetBrainAamPathOptions>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm]
  [<CommonParameters>]
 ```
 
@@ -198,7 +198,7 @@ HelpMessage: ''
 Advanced options, as a hashtable: DebugMode, ContinueWhenDeniedByAcl, ContinueWhenDeniedByPolicy, L3ActivePath, UseCommandsWithArguments, EnablePathFixup, ExpertSettings, UseSettingType.
 
 ```yaml
-Type: System.Collections.IDictionary
+Type: Community.NetBrain.Aam.NetBrainAamPathOptions
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

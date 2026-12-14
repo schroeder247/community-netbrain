@@ -36,7 +36,7 @@ public sealed class GetNBAuditLogCommand : NetBrainServerCmdlet
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
-        NetBrainAuditLogQuery query = new(Moment(Start), Moment(End)) { Tenant = Tenant, Domain = Domain, Modules = Module ?? [] };
+        NetBrainAuditLogQuery query = new() { Start = Moment(Start), End = Moment(End), Tenant = Tenant, Domain = Domain, Modules = Module ?? [] };
         NetBrainAuditLogsClient logs = Service.AuditLogs;
         _ = TryStream(ct => logs.GetAuditLogsAsync(query, ct));
     }

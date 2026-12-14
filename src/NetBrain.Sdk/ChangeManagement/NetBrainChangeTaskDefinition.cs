@@ -3,9 +3,11 @@
 namespace Community.NetBrain.ChangeManagement;
 
 /// <summary>Represents a Change Management task to create (R12.3 and later): its name, runbook template, map, change nodes and template variables.</summary>
-/// <param name="Name">The task's name.</param>
-public sealed record NetBrainChangeTaskDefinition(string Name)
+public sealed record NetBrainChangeTaskDefinition
 {
+    /// <summary>Gets the task's name.</summary>
+    public required string Name { get; init; }
+
     /// <summary>Gets the runbook template, by id or path.</summary>
     public string? RunbookTemplate { get; init; }
 

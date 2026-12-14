@@ -6,11 +6,17 @@ using System.Text.Json.Serialization;
 namespace Community.NetBrain.Adt;
 
 /// <summary>A column of a manual ADT (Automation Data Table): static data types only, such as String or Int.</summary>
-/// <param name="ColumnName">The column's name, its unique key, which rows use.</param>
-/// <param name="DisplayName">The name NetBrain shows.</param>
-/// <param name="DataType">The data type, such as <c>String</c>.</param>
-public sealed record NetBrainAdtTableColumn(string ColumnName, string DisplayName, string DataType)
+public sealed record NetBrainAdtTableColumn
 {
+    /// <summary>Gets the column's name, its unique key, which rows use.</summary>
+    public string ColumnName { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets the name NetBrain shows.</summary>
+    public string DisplayName { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets the data type, such as <c>String</c>.</summary>
+    public string DataType { get; init => field = value ?? string.Empty; } = string.Empty;
+
     /// <summary>Gets the column's description.</summary>
     public string? Description { get; init; }
 

@@ -3,7 +3,14 @@
 namespace Community.NetBrain.TafLite;
 
 /// <summary>What a device answered a command a Network Intent ran.</summary>
-/// <param name="DeviceName">The device (<c>deviceName</c>, or <c>device</c> as one example writes it).</param>
-/// <param name="Command">The command.</param>
-/// <param name="RawData">The device's answer.</param>
-public sealed record NetBrainIntentRawData(string? DeviceName, string? Command, string? RawData);
+public sealed record NetBrainIntentRawData
+{
+    /// <summary>Gets the device (<c>deviceName</c>, or <c>device</c> as one example writes it).</summary>
+    public string? DeviceName { get; init; }
+
+    /// <summary>Gets the command.</summary>
+    public string? Command { get; init; }
+
+    /// <summary>Gets the device's answer.</summary>
+    public string? RawData { get; init; }
+}

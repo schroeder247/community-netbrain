@@ -3,6 +3,11 @@
 namespace Community.NetBrain.ChangeManagement;
 
 /// <summary>Represents a table variable of a template-based runbook template.</summary>
-/// <param name="TableName">The table variable's name.</param>
-/// <param name="Columns">Its columns.</param>
-public sealed record NetBrainTemplateTable(string TableName, IReadOnlyList<NetBrainTemplateColumn> Columns);
+public sealed record NetBrainTemplateTable
+{
+    /// <summary>Gets the table variable's name.</summary>
+    public required string TableName { get; init; }
+
+    /// <summary>Gets its columns.</summary>
+    public required IReadOnlyList<NetBrainTemplateColumn> Columns { get; init; }
+}

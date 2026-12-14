@@ -68,10 +68,11 @@ public sealed class NewNBChangeTaskCommand : NetBrainServerCmdlet
         foreach (DictionaryEntry entry in Variable ?? new Hashtable())
         {
             string[] values = LanguagePrimitives.ConvertTo<string[]>(entry.Value);
-            variables!.Add(new NetBrainTemplateVariable(LanguagePrimitives.ConvertTo<string>(entry.Key), values));
+            variables!.Add(new NetBrainTemplateVariable { Name = LanguagePrimitives.ConvertTo<string>(entry.Key), Values = values });
         }
-        NetBrainChangeTaskDefinition task = new(Name)
+        NetBrainChangeTaskDefinition task = new()
         {
+            Name = Name,
             RunbookTemplate = RunbookTemplate,
             MapPath = MapPath,
             CreateIncident = MyInvocation.BoundParameters.ContainsKey(nameof(CreateIncident)) ? CreateIncident.IsPresent : null,

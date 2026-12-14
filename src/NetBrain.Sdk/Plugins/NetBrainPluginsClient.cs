@@ -26,25 +26,53 @@ public class NetBrainPluginsClient
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
 
+    /// <summary>Gets a handle on the private plugin at <paramref name="path"/>; no call is made until one of its methods is.</summary>
+    /// <param name="path">The plugin's full path, <c>?domainId=</c> suffix included, as NetBrain answers it in <see cref="NetBrainPlugin.Path"/>.</param>
+    /// <returns>The handle.</returns>
+    public virtual NetBrainPluginClient this[string path]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(path);
+            return new NetBrainPluginClient(this, path);
+        }
+    }
+
     /// <summary>Answers a private plugin by its id (<c>GET /V1/CMDB/Plugin?id=</c>).</summary>
     /// <param name="id">The plugin's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The plugin, with its full path.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain has no such plugin (791006, <see cref="NetBrainApiErrorKind.NotFound"/>), or refused.</exception>
     public virtual Task<NetBrainPlugin> GetPluginAsync(string id, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         return PluginAsync(NetBrainRequest.Get(Plugin).Query("id", id), cancellationToken);
     }
 
+    /// <summary>Answers a private plugin by its id, or <see langword="null"/> when NetBrain says it has none (791006).</summary>
+    /// <param name="id">The plugin's id.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The plugin, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainPlugin?> FindPluginAsync(string id, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetPluginAsync(id, cancellationToken));
+
     /// <summary>Answers a private plugin by its full path, <c>?domainId=</c> suffix included, as NetBrain answers it (<c>GET /V1/CMDB/Plugin?path=</c>).</summary>
     /// <param name="path">The plugin's full path.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The plugin.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain has no plugin at that path (791006, <see cref="NetBrainApiErrorKind.NotFound"/>), or refused.</exception>
     public virtual Task<NetBrainPlugin> GetPluginByPathAsync(string path, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         return PluginAsync(NetBrainRequest.Get(Plugin).Query("path", path), cancellationToken);
     }
+
+    /// <summary>Answers a private plugin by its full path, or <see langword="null"/> when NetBrain says it has none there (791006).</summary>
+    /// <param name="path">The plugin's full path.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The plugin, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainPlugin?> FindPluginByPathAsync(string path, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetPluginByPathAsync(path, cancellationToken));
 
     /// <summary>Creates a private plugin, or updates the one with the definition's id (<c>POST /V1/CMDB/Plugin</c>).</summary>
     /// <param name="plugin">The id, name, folder and files.</param>
@@ -57,6 +85,7 @@ public class NetBrainPluginsClient
         ArgumentException.ThrowIfNullOrWhiteSpace(plugin.Name, nameof(plugin));
         if (string.IsNullOrWhiteSpace(plugin.ParentId) && string.IsNullOrWhiteSpace(plugin.ParentPath)) throw new ArgumentException("Name the plugin's folder by ParentId or ParentPath.", nameof(plugin));
         if (plugin.Files.Count == 0) throw new ArgumentException("A plugin needs at least one source file.", nameof(plugin));
+        if (plugin.Files.Any(static f => f is null || string.IsNullOrWhiteSpace(f.Name))) throw new ArgumentException("Every source file needs a name.", nameof(plugin));
         PluginRequest body = new(plugin.ParentId, plugin.ParentPath, new PluginInfoWire
         {
             Id = plugin.Id,
@@ -137,11 +166,19 @@ public class NetBrainPluginsClient
     /// <param name="id">The task's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The task, with its last run's id.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain has no such task (791006, <see cref="NetBrainApiErrorKind.NotFound"/>), or refused.</exception>
     public virtual Task<NetBrainSchedulePluginTask> GetScheduleTaskAsync(string id, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         return ScheduleAsync(NetBrainRequest.Get("/V1/CMDB/SchedulePlugin").Query("id", id), cancellationToken);
     }
+
+    /// <summary>Answers a scheduled plugin task, or <see langword="null"/> when NetBrain says it has none (791006).</summary>
+    /// <param name="id">The task's id.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The task, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainSchedulePluginTask?> FindScheduleTaskAsync(string id, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetScheduleTaskAsync(id, cancellationToken));
 
     /// <summary>Creates a scheduled plugin task, or updates the one with its id (<c>POST /V1/CMDB/SchedulePlugin</c>).</summary>
     /// <param name="task">The task: an id (a new GUID to create), name, schedule and plugins.</param>
@@ -157,6 +194,7 @@ public class NetBrainPluginsClient
         if (task.Schedule?.Frequency is null || task.Schedule.StartDate is null || task.Schedule.TimeZone is null || task.Schedule.Start is null)
             throw new ArgumentException("A scheduled plugin task needs a schedule built with NetBrainPluginSchedule.Starting.", nameof(task));
         if (task.PluginGroup is not { Plugins.Count: > 0 }) throw new ArgumentException("A scheduled plugin task needs at least one plugin.", nameof(task));
+        if (task.PluginGroup.Plugins.Any(static p => p is null || string.IsNullOrWhiteSpace(p.Path))) throw new ArgumentException("Every plugin of a scheduled task needs its path.", nameof(task));
         NetBrainSchedulePluginTask body = task with { Enabled = task.Enabled ?? true, LastExecId = null, Extra = null };
         return ScheduleAsync(NetBrainRequest.Post("/V1/CMDB/SchedulePlugin").Body(body, PluginsJsonContext.Default.NetBrainSchedulePluginTask), cancellationToken);
     }

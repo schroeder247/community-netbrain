@@ -3,9 +3,11 @@
 namespace Community.NetBrain.Plugins;
 
 /// <summary>A plugin a scheduled task runs.</summary>
-/// <param name="Path">The plugin's full path, with its <c>?domainId=</c> suffix, as NetBrain answers it; NetBrain does not check it.</param>
-public sealed record NetBrainScheduledPlugin(string Path)
+public sealed record NetBrainScheduledPlugin
 {
+    /// <summary>Gets the plugin's full path, with its <c>?domainId=</c> suffix, as NetBrain answers it; NetBrain does not check it.</summary>
+    public string Path { get; init => field = value ?? string.Empty; } = string.Empty;
+
     /// <summary>Gets the input it is given.</summary>
     public string? Input { get; init; }
 

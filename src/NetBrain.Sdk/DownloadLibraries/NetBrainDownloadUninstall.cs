@@ -3,6 +3,11 @@
 namespace Community.NetBrain.DownloadLibraries;
 
 /// <summary>What an uninstall started on.</summary>
-/// <param name="TaskIds">The tasks being uninstalled.</param>
-/// <param name="IgnoredTaskIds">Tasks named but skipped, never having been installed.</param>
-public sealed record NetBrainDownloadUninstall(IReadOnlyList<string> TaskIds, IReadOnlyList<string> IgnoredTaskIds);
+public sealed record NetBrainDownloadUninstall
+{
+    /// <summary>Gets the tasks being uninstalled.</summary>
+    public IReadOnlyList<string> TaskIds { get; init => field = value ?? []; } = [];
+
+    /// <summary>Gets tasks named but skipped, never having been installed.</summary>
+    public IReadOnlyList<string> IgnoredTaskIds { get; init => field = value ?? []; } = [];
+}

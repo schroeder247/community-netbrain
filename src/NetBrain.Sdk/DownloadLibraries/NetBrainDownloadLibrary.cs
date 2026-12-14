@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.DownloadLibraries;
 
@@ -20,8 +21,9 @@ public sealed record NetBrainDownloadLibrary
     /// <summary>Gets the library's description.</summary>
     public string? Description { get; init; }
 
-    /// <summary>Gets when it was published, as NetBrain Download stores it: without a time zone.</summary>
-    public DateTime? PublishTime { get; init; }
+    /// <summary>Gets when it was published; NetBrain Download stores it without a time zone, read as UTC.</summary>
+    [JsonConverter(typeof(MomentConverter))]
+    public DateTimeOffset? PublishTime { get; init; }
 
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]

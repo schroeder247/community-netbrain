@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
-using System.Globalization;
+using System.Text.Json.Serialization;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.Plugins;
 
@@ -10,22 +11,26 @@ namespace Community.NetBrain.Plugins;
 /// </summary>
 public sealed record NetBrainPluginSchedule
 {
-    /// <summary>Gets the local start date, as <c>yyyy-MM-dd</c>.</summary>
-    public string? StartDate { get; init; }
+    /// <summary>Gets the local start date, sent as <c>yyyy-MM-dd</c>.</summary>
+    [JsonConverter(typeof(DayConverter))]
+    public DateOnly? StartDate { get; init; }
 
     /// <summary>Gets the Windows time zone id, such as <c>Eastern Standard Time</c>.</summary>
     public string? TimeZone { get; init; }
 
     /// <summary>Gets the start date's local midnight, in UTC (not the run time).</summary>
+    [JsonConverter(typeof(MomentConverter))]
     public DateTimeOffset? Start { get; init; }
 
     /// <summary>Gets whether the task has an end date.</summary>
     public bool? EnableEnd { get; init; }
 
-    /// <summary>Gets the local end date, as <c>yyyy-MM-dd</c>.</summary>
-    public string? EndDate { get; init; }
+    /// <summary>Gets the local end date, sent as <c>yyyy-MM-dd</c>.</summary>
+    [JsonConverter(typeof(DayConverter))]
+    public DateOnly? EndDate { get; init; }
 
     /// <summary>Gets the end date's local midnight, in UTC.</summary>
+    [JsonConverter(typeof(MomentConverter))]
     public DateTimeOffset? End { get; init; }
 
     /// <summary>Gets how often it runs.</summary>
@@ -66,11 +71,11 @@ public sealed record NetBrainPluginSchedule
         if (endDate < startDate) throw new ArgumentException("The end date comes before the start date.", nameof(endDate));
         return new()
         {
-            StartDate = startDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            StartDate = startDate,
             TimeZone = windowsTimeZoneId,
             Start = Midnight(startDate, zone),
             EnableEnd = endDate is not null,
-            EndDate = endDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            EndDate = endDate,
             End = endDate is { } end ? Midnight(end, zone) : null,
             Frequency = frequency,
         };

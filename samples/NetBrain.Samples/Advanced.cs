@@ -154,7 +154,7 @@ internal static class Advanced
         if (netbrain is NetBrainR12Service r12)
         {
             NetBrainR12DevicesClient devices = r12.Devices;
-            Console.WriteLine($"{devices.GetType().Name}; {await CountMatchesAsync(r12, "core", cancellationToken)} devices match "core"");
+            Console.WriteLine($"{devices.GetType().Name}; {await CountMatchesAsync(r12, "core", cancellationToken)} devices match 'core'");
         }
 
         // Or ask for the family by type: an older server is a NetBrainVersionException, before anything else is sent.

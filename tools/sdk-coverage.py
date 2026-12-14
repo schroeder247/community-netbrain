@@ -8,7 +8,8 @@ becomes a wildcard. Each area client's endpoints are assigned to the services th
 properties, with covariant overrides and client inheritance), so the result says, per family, whether a typed method
 reaches the endpoint. Endpoints the tests answer (FakeNetBrain.On) are marked as tested.
 
-Writes docs/sdk-coverage.csv; with --check, fails when the file is out of date; with --summary, prints the totals and
+Writes docs/sdk-coverage.csv; with --check, fails when the file is out of date or a family documents an endpoint with
+no typed method that ALLOW_UNTYPED does not list; with --summary, prints the totals and
 every endpoint a family documents without a typed method. Usage: python3 -I tools/sdk-coverage.py [--check|--summary]
 """
 import csv
@@ -33,6 +34,11 @@ SERVICES = {  # service class -> (base service, families it serves)
 # Pages that spell an endpoint another way than the path the SDK calls, which NetBrain's examples use
 # (docs/upstream-defects.md, NB-API-071): the typed method reaches the operation they document.
 ALIASES = {("GET", "/v1/cm/tasks/scheduledtask"): ("GET", "/v1/cm/tasks/scheduletask")}
+# Endpoints a family documents that deliberately have no typed method, each with its reason. --check fails on any
+# other untyped endpoint, so moving a pin to a new release shows what it added in the same review.
+ALLOW_UNTYPED = {
+    # ("GET", "/V1/Example/Path"): "why it stays untyped",
+}
 VERBS = {"Get": "GET", "Post": "POST", "Put": "PUT", "Delete": "DELETE", "Patch": "PATCH"}
 
 
@@ -218,10 +224,17 @@ def main():
                 print("UNTYPED", r["Method"], r["Path"], "|", r["Area"], "|", r["Endpoint"], "|", ",".join(f for f in FAMILIES if r[f] == "untyped"))
         return 0
     if "--check" in sys.argv:
+        failed = 0
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
             print("docs/sdk-coverage.csv is out of date: run python3 -I tools/sdk-coverage.py", file=sys.stderr)
-            return 1
-        return 0
+            failed = 1
+        for r in rows:
+            missing = [f for f in FAMILIES if r[f] == "untyped"]
+            if missing and (r["Method"], r["Path"]) not in ALLOW_UNTYPED:
+                print(f"untyped: {r['Method']} {r['Path']} ({r['Endpoint']}) in {', '.join(missing)}: type it, or list it in"
+                      " ALLOW_UNTYPED in tools/sdk-coverage.py with the reason", file=sys.stderr)
+                failed = 1
+        return failed
     OUT.write_text(text, encoding="utf-8")
     return 0
 

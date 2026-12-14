@@ -160,7 +160,7 @@ request. The project is alpha, so the renames are made outright, without depreca
      breaking release can split a family without breaking callers.
    - `PublicAPI.Unshipped.txt` records the interfaces. ApiCompat then keeps each one additive within a family.
 
-4. **Make coverage a gate.**
+4. **Make coverage a gate.** *(Done for typed endpoints; the field report is still to come.)*
    - `tools/sdk-coverage.py --check` joins the catalog check in CI, once the CI work in progress lands.
    - The field comparison moves into the script as a second report, with an allow-list of deliberate pass-throughs.
    - The rule: moving a pin (CONTRIBUTING, "Moving to a new NetBrain release") shows the new release's untyped

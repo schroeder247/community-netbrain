@@ -6,7 +6,8 @@ A review of the SDK's and the module's public surface against the
 [.NET Framework Design Guidelines](https://learn.microsoft.com/dotnet/standard/design-guidelines/), the
 [Azure SDK .NET guidelines](https://azure.github.io/azure-sdk/dotnet_introduction.html) and PowerShell's
 [cmdlet development guidelines](https://learn.microsoft.com/powershell/scripting/developer/cmdlet/cmdlet-development-guidelines).
-The project is alpha, so each fix is made outright, without deprecation. The surface was read from
+The principles it judges by are recorded in [ADR 0009](adr/0009-api-design-principles.md): fluent, type-safe APIs
+following the Framework Design Guidelines. The project is alpha, so each fix is made outright, without deprecation. The surface was read from
 `PublicAPI.Unshipped.txt` (5,716 entries) and the 208 cmdlets on `main` at 3593ea8.
 
 ## What already meets the bar

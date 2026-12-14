@@ -55,6 +55,8 @@ restore` provides PowerShell itself as `dotnet pwsh`.
 
 ## Rules
 
+- Public API is fluent and type-safe and follows the Framework Design Guidelines; [ADR 0009](docs/adr/0009-api-design-principles.md)
+  says what that means here, and a pull request that departs from it says why.
 - Async members take an optional `CancellationToken` last and `ConfigureAwait(false)` every await; time is read and
   waited on through the injected `TimeProvider`; logging is `[LoggerMessage]` only (`BannedSymbols.txt` enforces most of this).
 - A log message never carries a token, a password, a secret or a request or reply body.

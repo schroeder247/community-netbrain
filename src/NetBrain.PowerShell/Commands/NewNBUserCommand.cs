@@ -66,9 +66,9 @@ public sealed class NewNBUserCommand : NetBrainServerCmdlet
     [Alias("IsSystemAdmin")]
     public SwitchParameter SystemAdmin { get; set; }
 
-    /// <summary><para type="description">When the account expires, in the form the server takes.</para></summary>
+    /// <summary><para type="description">When the account expires, such as (Get-Date).AddDays(90); a time without a zone is local.</para></summary>
     [Parameter]
-    public string? DeactivatedTime { get; set; }
+    public DateTime? DeactivatedTime { get; set; }
 
     /// <summary><para type="description">The tenants the user can reach, such as @{ TenantName = 'Initial Tenant'; IsTenantAdmin = $true }, or @{ TenantName = 'Initial Tenant'; Domains = @{ DomainName = 'Production'; DomainRoles = 'domainUser' } }.</para></summary>
     [Parameter]
@@ -79,8 +79,12 @@ public sealed class NewNBUserCommand : NetBrainServerCmdlet
     protected override void ProcessRecord()
     {
         if (!ShouldProcess(Name, "Create user")) return;
-        NetBrainUserDefinition user = new(Name, Email, FirstName, LastName)
+        NetBrainUserDefinition user = new()
         {
+            UserName = Name,
+            Email = Email,
+            FirstName = FirstName,
+            LastName = LastName,
             Password = Password is null ? null : new NetworkCredential(string.Empty, Password).Password,
             AuthenticationServer = AuthenticationServer,
             ExternalUserIdentity = ExternalUserIdentity,
@@ -89,7 +93,7 @@ public sealed class NewNBUserCommand : NetBrainServerCmdlet
             Description = Description,
             AllowChangePassword = AllowCredentialChange.IsPresent,
             IsSystemAdmin = SystemAdmin.IsPresent,
-            DeactivatedTime = DeactivatedTime,
+            DeactivatedTime = DeactivatedTime is { } expires ? new DateTimeOffset(expires) : null,
             Tenants = Tenant,
         };
         NetBrainUsersClient users = Service.Users;

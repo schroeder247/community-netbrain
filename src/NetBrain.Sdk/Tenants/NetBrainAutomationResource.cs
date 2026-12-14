@@ -6,10 +6,14 @@ namespace Community.NetBrain.Tenants;
 /// Represents automation resources to share from the working tenant with others (R10.1 and later): a runbook template,
 /// Qapp, data view template or parser, or a folder of them. What is <see langword="null"/> is NetBrain's default.
 /// </summary>
-/// <param name="Type">The resource type. NetBrain's page lists no values; its description names runbook templates, Qapps, data view templates and parsers (docs/upstream-defects.md, NB-API-064).</param>
-/// <param name="SourcePath">The resource's full path, such as <c>Shared Parsers in Tenant/system</c>; a folder includes its subfolders.</param>
-public sealed record NetBrainAutomationResource(string Type, string SourcePath)
+public sealed record NetBrainAutomationResource
 {
+    /// <summary>Gets the resource type. NetBrain's page lists no values; its description names runbook templates, Qapps, data view templates and parsers (docs/upstream-defects.md, NB-API-064).</summary>
+    public required string Type { get; init; }
+
+    /// <summary>Gets the resource's full path, such as <c>Shared Parsers in Tenant/system</c>; a folder includes its subfolders.</summary>
+    public required string SourcePath { get; init; }
+
     /// <summary>Gets whether <see cref="SourcePath"/> is a folder (<see langword="true"/>) or a file; both are searched when <see langword="null"/>.</summary>
     public bool? SourceIsFolder { get; init; }
 

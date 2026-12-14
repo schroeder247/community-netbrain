@@ -28,7 +28,8 @@ With dependency injection, `AddNetBrainClient` uses the container's logging, and
 - **Debug**: every call by endpoint, with its HTTP status, NetBrain's status code and how long it took.
 - **Warning**: problems such as a refusal or a certificate that is not validated.
 
-The [log events](../../reference/log-events.md) page lists every event by id, for alerts and queries.
+The [log events](../../reference/log-events.md) page lists every event by id, for alerts and queries. Metrics and
+traces are in [Run in a host](host.md).
 
 ## A refusal
 

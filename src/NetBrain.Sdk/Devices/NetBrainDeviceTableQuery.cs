@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 namespace Community.NetBrain.Devices;
 
 /// <summary>
@@ -7,17 +8,16 @@ namespace Community.NetBrain.Devices;
 /// (<c>GET /V1/CMDB/Devices/DeviceTableData</c>, R12.1 and later). Name the device by <see cref="Hostname"/>,
 /// <see cref="ManagementIp"/> or both.
 /// </summary>
-/// <param name="TableName">
-/// The table: a system table (<c>routeTable</c>, <c>arpTable</c>, <c>macTable</c>, <c>cdpTable</c>, <c>stpTable</c>,
-/// <c>bgpNbrTable</c>) or an NCT table's own name, such as <c>QoS Mapping Table</c>.
-/// </param>
-public sealed record NetBrainDeviceTableQuery(string TableName)
+public sealed record NetBrainDeviceTableQuery
 {
+    /// <summary>Gets the table: a system table (<c>routeTable</c>, <c>arpTable</c>, <c>macTable</c>, <c>cdpTable</c>, <c>stpTable</c>, <c>bgpNbrTable</c>) or an NCT table's own name, such as <c>QoS Mapping Table</c>.</summary>
+    public required string TableName { get; init; }
+
     /// <summary>Gets the device's hostname.</summary>
     public string? Hostname { get; init; }
 
     /// <summary>Gets the device's management IP address.</summary>
-    public string? ManagementIp { get; init; }
+    public IPAddress? ManagementIp { get; init; }
 
     /// <summary>Gets the VRF, for the tables that have one.</summary>
     public string? Vrf { get; init; }

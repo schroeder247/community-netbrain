@@ -87,7 +87,7 @@ public class NetBrainR11SitesClient : NetBrainSitesClient
             _ => throw new ArgumentOutOfRangeException(nameof(category), category, "A site's category is Container or Leaf."),
         };
         NetBrainRequest request = NetBrainRequest.Put(SiteInfoPath).Body(
-            new UpdateSiteInfoRequest(site.Id, site.Path, siteCategory, SitePropertiesWire.From(properties)), SitesJsonContext.Default.UpdateSiteInfoRequest);
+            new UpdateSiteInfoRequest(site.Id, site.Path?.ToString(), siteCategory, SitePropertiesWire.From(properties)), SitesJsonContext.Default.UpdateSiteInfoRequest);
         return Transport.SendAsync(request, cancellationToken);
     }
 
@@ -115,7 +115,7 @@ public class NetBrainR11SitesClient : NetBrainSitesClient
             throw new ArgumentException("Give at least one condition, each naming its schema.", nameof(search));
         RequireTransaction();
         NetBrainRequest request = NetBrainRequest.Put("/V1/CMDB/Sites/Leaf/DynamicSearch")
-            .Body(new DynamicSearchRequest(site.Id, site.Path, search), SitesJsonContext.Default.DynamicSearchRequest);
+            .Body(new DynamicSearchRequest(site.Id, site.Path?.ToString(), search), SitesJsonContext.Default.DynamicSearchRequest);
         return Transport.SendAsync(request, cancellationToken);
     }
 }

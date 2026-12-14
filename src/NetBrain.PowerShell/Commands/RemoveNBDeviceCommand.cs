@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Management.Automation;
+using System.Net;
 
 namespace Community.NetBrain.PowerShell.Commands;
 
@@ -19,12 +20,12 @@ public sealed class RemoveNBDeviceCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The devices' management IP addresses.</para></summary>
     [Parameter]
     [Alias("Ip", "MgmtIp")]
-    public string[]? ManagementIp { get; set; }
+    public IPAddress[]? ManagementIp { get; set; }
 
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
-        string target = string.Join(", ", (Hostname ?? []).Concat(ManagementIp ?? []));
+        string target = string.Join(", ", (Hostname ?? []).Concat((ManagementIp ?? []).Select(a => a.ToString())));
         if (!ShouldProcess(target, "Delete from NetBrain's inventory")) return;
         _ = TryRun(ct => Service.Devices.DeleteAsync(ManagementIp, Hostname, ct), target);
     }

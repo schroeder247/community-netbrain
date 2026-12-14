@@ -41,6 +41,26 @@ public class NetBrainSitesClient
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
 
+    /// <summary>Gets a handle on the site at <paramref name="path"/>; no call is made until one of its methods is.</summary>
+    /// <param name="path">The site's full path, such as <c>My Network/EMEA/Berlin</c>.</param>
+    /// <returns>The handle.</returns>
+    /// <exception cref="ArgumentException"><paramref name="path"/> is not a site path.</exception>
+    public virtual NetBrainSiteClient this[string path]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(path);
+            return new NetBrainSiteClient(this, new NetBrainSitePath(path));
+        }
+    }
+
+    /// <summary>Answers a site, or <see langword="null"/> when NetBrain has none by that path or id.</summary>
+    /// <param name="site">The site.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The site, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainSite?> FindAsync(NetBrainSiteSelector site, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetAsync(site, cancellationToken));
+
     /// <summary>Answers a site (<c>GET /V1/CMDB/Sites/SiteInfo</c>); the only way to learn the root site's id.</summary>
     /// <param name="site">The site.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -162,7 +182,7 @@ public class NetBrainSitesClient
     /// <returns>The call's completion.</returns>
     /// <exception cref="InvalidOperationException">This client has no open site transaction.</exception>
     /// <remarks>The page's first line says it creates a container site, copied from the parent-site page; its title, address and examples create a leaf.</remarks>
-    public virtual Task CreateLeafAsync(string sitePath, CancellationToken cancellationToken = default) =>
+    public virtual Task CreateLeafAsync(NetBrainSitePath sitePath, CancellationToken cancellationToken = default) =>
         CreateOneAsync(SitesPath + "/Leaf", sitePath, cancellationToken);
 
     /// <summary>Creates a container site, which holds other sites (<c>POST /V1/CMDB/Sites/Parent</c>), in an open transaction; its parent must exist.</summary>
@@ -170,7 +190,7 @@ public class NetBrainSitesClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion; NetBrain answers success for a path that already exists.</returns>
     /// <exception cref="InvalidOperationException">This client has no open site transaction.</exception>
-    public virtual Task CreateContainerAsync(string sitePath, CancellationToken cancellationToken = default) =>
+    public virtual Task CreateContainerAsync(NetBrainSitePath sitePath, CancellationToken cancellationToken = default) =>
         CreateOneAsync(SitesPath + "/Parent", sitePath, cancellationToken);
 
     /// <summary>Deletes a site, and every site under it (<c>DELETE /V1/CMDB/Sites</c>), in an open transaction.</summary>
@@ -243,7 +263,7 @@ public class NetBrainSitesClient
 
     /// <summary>Adds the site to a request's query, as <c>sitePath</c> or <c>siteId</c>.</summary>
     private protected static NetBrainRequest WithSite(NetBrainRequest request, NetBrainSiteSelector site) =>
-        request.Query("sitePath", site.Path).Query("siteId", site.Id);
+        request.Query("sitePath", site.Path?.ToString()).Query("siteId", site.Id);
 
     /// <summary>Answers the reply's site, written as an object or as a list of one.</summary>
     private protected static JsonElement SiteInfoOf(SiteInfoEnvelope reply) => reply.SiteInfo switch
@@ -259,11 +279,11 @@ public class NetBrainSitesClient
 
     private NetBrainSiteTransaction? Current() => _current is not null && _current.TryGetTarget(out NetBrainSiteTransaction? current) ? current : null;
 
-    private Task CreateOneAsync(string path, string sitePath, CancellationToken cancellationToken)
+    private Task CreateOneAsync(string path, NetBrainSitePath sitePath, CancellationToken cancellationToken)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(sitePath);
+        if (sitePath.IsEmpty) throw new ArgumentException("The empty path names no site.", nameof(sitePath));
         RequireTransaction();
-        return Transport.SendAsync(NetBrainRequest.Post(path).Body(new SitePathRequest(sitePath), SitesJsonContext.Default.SitePathRequest), cancellationToken);
+        return Transport.SendAsync(NetBrainRequest.Post(path).Body(new SitePathRequest(sitePath.ToString()), SitesJsonContext.Default.SitePathRequest), cancellationToken);
     }
 
     private Task SendDevicesAsync(HttpMethod method, NetBrainSiteSelector site, IReadOnlyList<string> hostnames, bool allowNone, CancellationToken cancellationToken)
@@ -273,7 +293,7 @@ public class NetBrainSitesClient
         if (!allowNone && hostnames.Count == 0) throw new ArgumentException("Name at least one device.", nameof(hostnames));
         RequireTransaction();
         NetBrainRequest request = new NetBrainRequest(method, DevicesPath)
-            .Body(new SiteDevicesRequest(site.Id, site.Path, hostnames), SitesJsonContext.Default.SiteDevicesRequest);
+            .Body(new SiteDevicesRequest(site.Id, site.Path?.ToString(), hostnames), SitesJsonContext.Default.SiteDevicesRequest);
         return Transport.SendAsync(request, cancellationToken);
     }
 }

@@ -19,7 +19,7 @@ public sealed class SetNBSiteDynamicSearchCommand : NetBrainSiteCmdlet
     /// <summary><para type="description">The leaf site's full path, such as 'My Network/EMEA/Berlin'.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true, ParameterSetName = "ByPath")]
     [Alias("SitePath")]
-    public string Path { get; set; } = string.Empty;
+    public NetBrainSitePath Path { get; set; }
 
     /// <summary><para type="description">The leaf site's id.</para></summary>
     [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, ParameterSetName = "ById")]
@@ -37,7 +37,7 @@ public sealed class SetNBSiteDynamicSearchCommand : NetBrainSiteCmdlet
     protected override void ProcessRecord()
     {
         NetBrainSiteSelector site = ParameterSetName == "ById" ? NetBrainSiteSelector.ById(SiteId) : NetBrainSiteSelector.ByPath(Path);
-        if (ShouldProcess(site.ToString(), "Set dynamic search criteria '" + Expression + "'")) _searches.Add((site, new NetBrainSiteDynamicSearch(Expression, Condition)));
+        if (ShouldProcess(site.ToString(), "Set dynamic search criteria '" + Expression + "'")) _searches.Add((site, new NetBrainSiteDynamicSearch { Expression = Expression, Conditions = Condition }));
     }
 
     /// <inheritdoc/>

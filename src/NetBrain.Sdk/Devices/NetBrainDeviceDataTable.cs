@@ -5,7 +5,14 @@ using System.Text.Json;
 namespace Community.NetBrain.Devices;
 
 /// <summary>Represents a device's data table, or a page of it, from the current baseline.</summary>
-/// <param name="Columns">The column headers.</param>
-/// <param name="Rows">The rows, one value per column in <paramref name="Columns"/>' order, as the server sent them.</param>
-/// <param name="IsAllLoaded">Whether these are all of the table's rows.</param>
-public sealed record NetBrainDeviceDataTable(IReadOnlyList<string> Columns, IReadOnlyList<IReadOnlyList<JsonElement>> Rows, bool IsAllLoaded);
+public sealed record NetBrainDeviceDataTable
+{
+    /// <summary>Gets the column headers.</summary>
+    public IReadOnlyList<string> Columns { get; init => field = value ?? []; } = [];
+
+    /// <summary>Gets the rows, one value per column in <see cref="Columns"/>' order, as the server sent them.</summary>
+    public IReadOnlyList<IReadOnlyList<JsonElement>> Rows { get; init => field = value ?? []; } = [];
+
+    /// <summary>Gets whether these are all of the table's rows.</summary>
+    public bool IsAllLoaded { get; init; }
+}

@@ -42,7 +42,7 @@ public sealed class SiteCommandTests
         using SmaPowerShell shell = Command("Remove-NBSite", connection);
         shell.AddParameter("Confirm", false);
 
-        await InvokeAsync(shell, new NetBrainSite { Id = "id-1", Path = "My Network/Old1" }, new NetBrainSite { Id = "id-2", Path = "My Network/Old2" });
+        await InvokeAsync(shell, new NetBrainSite { Id = "id-1", Path = new("My Network/Old1") }, new NetBrainSite { Id = "id-2", Path = new("My Network/Old2") });
 
         ErrorRecord error = Assert.Single(shell.Streams.Error);
         Assert.StartsWith("NetBrainRefused.NotFound", error.FullyQualifiedErrorId, StringComparison.Ordinal);

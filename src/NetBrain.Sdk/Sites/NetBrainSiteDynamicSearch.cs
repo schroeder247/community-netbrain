@@ -6,6 +6,11 @@ namespace Community.NetBrain.Sites;
 /// Represents the dynamic search criteria of a leaf site (R11.1a and later): the devices that match are added to the
 /// site when it is rebuilt (<see cref="NetBrainSiteTransaction.CommitAsync"/> with <c>rebuildSite</c>).
 /// </summary>
-/// <param name="Expression">How the conditions combine, naming them A, B, C, … in order, such as <c>A and (B or C)</c>.</param>
-/// <param name="Conditions">The conditions.</param>
-public sealed record NetBrainSiteDynamicSearch(string Expression, IReadOnlyList<NetBrainSiteSearchCondition> Conditions);
+public sealed record NetBrainSiteDynamicSearch
+{
+    /// <summary>Gets how the conditions combine, naming them A, B, C, … in order, such as <c>A and (B or C)</c>.</summary>
+    public required string Expression { get; init; }
+
+    /// <summary>Gets the conditions.</summary>
+    public required IReadOnlyList<NetBrainSiteSearchCondition> Conditions { get; init; }
+}

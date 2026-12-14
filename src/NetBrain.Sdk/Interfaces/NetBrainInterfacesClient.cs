@@ -132,11 +132,11 @@ public class NetBrainInterfacesClient
         {
             // The sample keys the attributes by interface; a reply of one interface's attributes alone is read as that one.
             if (attributes.Values.All(v => v.ValueKind == JsonValueKind.Object))
-                return [.. attributes.Select(a => new NetBrainInterface(device, a.Key, Properties(a.Value)))];
-            return [new NetBrainInterface(device, interfaceName ?? string.Empty, new Dictionary<string, JsonElement>(attributes, StringComparer.OrdinalIgnoreCase))];
+                return [.. attributes.Select(a => new NetBrainInterface { Hostname = device, Name = a.Key, Attributes = Properties(a.Value) })];
+            return [new NetBrainInterface { Hostname = device, Name = interfaceName ?? string.Empty, Attributes = new Dictionary<string, JsonElement>(attributes, StringComparer.OrdinalIgnoreCase) }];
         }
         if (reply.AttributeName is { Length: > 0 } name && reply.InterfaceAttributeValue is { } value)
-            return [new NetBrainInterface(device, interfaceName ?? string.Empty, new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase) { [name] = value })];
+            return [new NetBrainInterface { Hostname = device, Name = interfaceName ?? string.Empty, Attributes = new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase) { [name] = value } }];
         return [];
     }
 

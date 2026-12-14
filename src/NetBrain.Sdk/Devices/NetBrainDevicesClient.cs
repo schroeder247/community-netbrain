@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Linq.Expressions;
+using System.Net;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Community.NetBrain.Http;
@@ -44,11 +45,32 @@ public class NetBrainDevicesClient
     public virtual IAsyncEnumerable<NetBrainDevice> EnumerateAsync(Expression<Func<NetBrainDevice, bool>> predicate, CancellationToken cancellationToken = default) =>
         EnumerateAsync(new NetBrainDeviceQuery().Where(predicate), cancellationToken);
 
-    /// <summary>Answers the device named <paramref name="hostname"/>, or <see langword="null"/>.</summary>
+    /// <summary>Gets a handle on the device named <paramref name="hostname"/>; no call is made until one of its methods is.</summary>
+    /// <param name="hostname">The device's hostname.</param>
+    /// <returns>The handle.</returns>
+    public virtual NetBrainDeviceClient this[string hostname]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(hostname);
+            return new NetBrainDeviceClient(this, hostname);
+        }
+    }
+
+    /// <summary>Answers the device named <paramref name="hostname"/>, with all its attributes.</summary>
+    /// <param name="hostname">The hostname.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The device.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain lists no device named <paramref name="hostname"/>.</exception>
+    public virtual async Task<NetBrainDevice> GetAsync(string hostname, CancellationToken cancellationToken = default) =>
+        await FindAsync(hostname, cancellationToken).ConfigureAwait(false)
+        ?? throw new NetBrainNotFoundException("NetBrain lists no device named '" + hostname + "'.");
+
+    /// <summary>Answers the device named <paramref name="hostname"/>, with all its attributes, or <see langword="null"/> when NetBrain lists none.</summary>
     /// <param name="hostname">The hostname.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The device, or <see langword="null"/>.</returns>
-    public virtual async Task<NetBrainDevice?> GetAsync(string hostname, CancellationToken cancellationToken = default)
+    public virtual async Task<NetBrainDevice?> FindAsync(string hostname, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(hostname);
         await foreach (NetBrainDevice device in EnumerateAsync(new NetBrainDeviceQuery().WithHostname(hostname).WithAllAttributes().WithPageSize(NetBrainDeviceQuery.MinimumPageSize), cancellationToken).ConfigureAwait(false))
@@ -65,11 +87,13 @@ public class NetBrainDevicesClient
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(hostname);
         NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/Devices/Attributes").Query("hostname", hostname).Query("attributeName", attributeName);
-        return Transport.SendAsync(request, NetBrainJsonContext.Default.DeviceAttributesEnvelope, reply => new NetBrainDeviceAttributes(
-            reply.Hostname ?? hostname,
-            reply.Attributes is null
+        return Transport.SendAsync(request, NetBrainJsonContext.Default.DeviceAttributesEnvelope, reply => new NetBrainDeviceAttributes
+        {
+            Hostname = reply.Hostname ?? hostname,
+            Attributes = reply.Attributes is null
                 ? new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase)
-                : new Dictionary<string, JsonElement>(reply.Attributes, StringComparer.OrdinalIgnoreCase)), cancellationToken);
+                : new Dictionary<string, JsonElement>(reply.Attributes, StringComparer.OrdinalIgnoreCase),
+        }, cancellationToken);
     }
 
     /// <summary>Sets one attribute of a device (<c>PUT /V1/CMDB/Devices/Attributes</c>).</summary>
@@ -97,10 +121,12 @@ public class NetBrainDevicesClient
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(hostname);
         NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/DataEngine/DeviceData/Configuration").Query("hostname", hostname);
-        return Transport.SendAsync(request, NetBrainJsonContext.Default.DeviceConfigurationEnvelope, reply => new NetBrainDeviceConfiguration(
-            hostname,
-            reply.Configuration ?? string.Empty,
-            DateTimeOffset.TryParse(reply.Time, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal, out DateTimeOffset at) ? at : null), cancellationToken);
+        return Transport.SendAsync(request, NetBrainJsonContext.Default.DeviceConfigurationEnvelope, reply => new NetBrainDeviceConfiguration
+        {
+            Hostname = hostname,
+            Configuration = reply.Configuration ?? string.Empty,
+            RetrievedAt = NetBrainValues.Moment(reply.Time),
+        }, cancellationToken);
     }
 
     /// <summary>Deletes devices from NetBrain's inventory, by management address, by hostname or both.</summary>
@@ -108,12 +134,12 @@ public class NetBrainDevicesClient
     /// <param name="hostnames">The devices' hostnames.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
-    public virtual Task DeleteAsync(IReadOnlyList<string>? managementIps, IReadOnlyList<string>? hostnames, CancellationToken cancellationToken = default)
+    public virtual Task DeleteAsync(IReadOnlyList<IPAddress>? managementIps, IReadOnlyList<string>? hostnames, CancellationToken cancellationToken = default)
     {
         if ((managementIps is null || managementIps.Count == 0) && (hostnames is null || hostnames.Count == 0))
             throw new ArgumentException("Name at least one device by management address or hostname.", nameof(hostnames));
         NetBrainRequest request = NetBrainRequest.Delete("/V1/CMDB/Devices")
-            .Body(new DeleteDevicesRequest(managementIps, hostnames), NetBrainJsonContext.Default.DeleteDevicesRequest);
+            .Body(new DeleteDevicesRequest(managementIps?.Select(a => a.ToString()).ToList(), hostnames), NetBrainJsonContext.Default.DeleteDevicesRequest);
         return Transport.SendAsync(request, cancellationToken);
     }
 
@@ -164,7 +190,7 @@ public class NetBrainDevicesClient
     public virtual Task<NetBrainDeviceData> GetDataAsync(NetBrainDeviceDataQuery query, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
-        string device = Value(query.Hostname) ?? Value(query.ManagementIp) ?? throw new ArgumentException("Name the device by hostname or management address.", nameof(query));
+        string device = Value(query.Hostname) ?? query.ManagementIp?.ToString() ?? throw new ArgumentException("Name the device by hostname or management address.", nameof(query));
         if (query.Kind == NetBrainDeviceDataKind.DataTable && Value(query.TableName) is null)
             throw new ArgumentException("A data table read needs the table's name.", nameof(query));
         if (query.Kind == NetBrainDeviceDataKind.CommandOutput && Value(query.Command) is null)
@@ -172,13 +198,13 @@ public class NetBrainDevicesClient
         // The page spells the address parameter IP; its own table and sample are the only witnesses.
         NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/Devices/DeviceRawData")
             .Query("hostname", Value(query.Hostname))
-            .Query("IP", Value(query.ManagementIp))
+            .Query("IP", query.ManagementIp?.ToString())
             .Query("dataType", (int)query.Kind)
             .Query("tableName", query.Kind == NetBrainDeviceDataKind.DataTable ? query.TableName : null)
             .Query("vrf", Value(query.Vrf))
             .Query("cmd", query.Kind == NetBrainDeviceDataKind.CommandOutput ? query.Command : null);
         return Transport.SendAsync(request, DeviceDataJsonContext.Default.DeviceRawDataEnvelope,
-            reply => new NetBrainDeviceData(device, query.Kind, reply.Content ?? string.Empty, BaselineTime(reply.RetrievalTime)), cancellationToken);
+            reply => new NetBrainDeviceData { Device = device, Kind = query.Kind, Content = reply.Content ?? string.Empty, RetrievedAt = BaselineTime(reply.RetrievalTime) }, cancellationToken);
     }
 
     /// <summary>Answers the front server that reaches a device (<c>GET /V1/CMDB/Devices/device/FrontServer</c>).</summary>
@@ -193,7 +219,7 @@ public class NetBrainDevicesClient
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(hostname);
         return Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/Devices/device/FrontServer").Query("hostname", hostname),
-            DeviceDataJsonContext.Default.FrontServerEnvelope, reply => new NetBrainDeviceFrontServer(hostname, reply.Alias, reply.IpOrHostname), cancellationToken);
+            DeviceDataJsonContext.Default.FrontServerEnvelope, reply => new NetBrainDeviceFrontServer { Hostname = hostname, Alias = reply.Alias, IpOrHostname = reply.IpOrHostname }, cancellationToken);
     }
 
     /// <summary>Sends Create Devices Attribute with a table's columns where the family takes them.</summary>
@@ -227,7 +253,7 @@ public class NetBrainDevicesClient
             NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/Devices")
                 .Query("version", "1")
                 .Query("hostname", query.Hostnames)
-                .Query("ip", query.ManagementIps)
+                .Query("ip", query.ManagementIps.Select(a => a.ToString()))
                 .Query("ignoreCase", query.IgnoreCase ? true : null)
                 .Query("fullattr", query.AllAttributes ? 1 : 0)
                 .Query("filter", filter)

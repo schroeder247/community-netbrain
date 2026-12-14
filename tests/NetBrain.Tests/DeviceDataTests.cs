@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using System.Text.Json;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Services;
@@ -11,10 +12,12 @@ public sealed class DeviceDataTests
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private static readonly NetBrainAttributeDefinition s_table = new("circuits", NetBrainAttributeDataType.Table)
+    private static readonly NetBrainAttributeDefinition s_table = new()
     {
+        Name = "circuits",
+        DataType = NetBrainAttributeDataType.Table,
         DisplayName = "Circuits",
-        Columns = [new("id", NetBrainAttributeDataType.Text) { IsKey = true }, new("speed", NetBrainAttributeDataType.WholeNumber)],
+        Columns = [new() { Name = "id", DataType = NetBrainAttributeDataType.Text, IsKey = true }, new() { Name = "speed", DataType = NetBrainAttributeDataType.WholeNumber }],
     };
 
     [Fact]
@@ -23,8 +26,10 @@ public sealed class DeviceDataTests
         using FakeNetBrain fake = new();
         fake.On("POST", "/V1/CMDB/Devices/Attributes", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
-        NetBrainAttributeDefinition owner = new("owner", NetBrainAttributeDataType.List)
+        NetBrainAttributeDefinition owner = new()
         {
+            Name = "owner",
+            DataType = NetBrainAttributeDataType.List,
             DisplayName = "Owner",
             DeviceTypes = ["Cisco Router"],
             ItemDataType = NetBrainAttributeDataType.Text,
@@ -50,7 +55,7 @@ public sealed class DeviceDataTests
         fake.On("POST", "/V1/CMDB/Devices/Attributes", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        await (await client.GetServiceAsync(Ct)).Devices.CreateAttributeAsync(new("rack", NetBrainAttributeDataType.Text), Ct);
+        await (await client.GetServiceAsync(Ct)).Devices.CreateAttributeAsync(new() { Name = "rack", DataType = NetBrainAttributeDataType.Text }, Ct);
 
         JsonElement body = JsonElement.Parse(fake.Calls("POST", "/V1/CMDB/Devices/Attributes").Single().Body);
         Assert.Equal(JsonValueKind.Null, body.GetProperty("deviceTypeNames").ValueKind);
@@ -86,7 +91,7 @@ public sealed class DeviceDataTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
 
-        await Assert.ThrowsAsync<ArgumentException>(() => service.Devices.CreateAttributeAsync(new("circuits", NetBrainAttributeDataType.Table), Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => service.Devices.CreateAttributeAsync(new() { Name = "circuits", DataType = NetBrainAttributeDataType.Table }, Ct));
         Assert.Empty(fake.Requests);
     }
 
@@ -110,7 +115,7 @@ public sealed class DeviceDataTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
 
         NetBrainDeviceData data = await (await client.GetServiceAsync(Ct)).Devices.GetDataAsync(
-            new NetBrainDeviceDataQuery(NetBrainDeviceDataKind.CommandOutput) { ManagementIp = "10.0.0.1", Command = "show version", TableName = "ignored" }, Ct);
+            new NetBrainDeviceDataQuery { Kind = NetBrainDeviceDataKind.CommandOutput, ManagementIp = IPAddress.Parse("10.0.0.1"), Command = "show version", TableName = "ignored" }, Ct);
 
         FakeNetBrain.Recorded call = fake.Calls("GET", "/V1/CMDB/Devices/DeviceRawData").Single();
         Assert.Equal(["10.0.0.1"], call.QueryValues("IP"));
@@ -130,7 +135,7 @@ public sealed class DeviceDataTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
         NetBrainDeviceData data = await (await client.GetServiceAsync(Ct)).Devices.GetDataAsync(
-            new NetBrainDeviceDataQuery(NetBrainDeviceDataKind.DataTable) { Hostname = "core1", TableName = "routeTable", Vrf = "mgmt" }, Ct);
+            new NetBrainDeviceDataQuery { Kind = NetBrainDeviceDataKind.DataTable, Hostname = "core1", TableName = "routeTable", Vrf = "mgmt" }, Ct);
 
         FakeNetBrain.Recorded call = fake.Calls("GET", "/V1/CMDB/Devices/DeviceRawData").Single();
         Assert.Equal(("core1", "1", "routeTable", "mgmt"), (call.QueryValues("hostname").Single(), call.QueryValues("dataType").Single(), call.QueryValues("tableName").Single(), call.QueryValues("vrf").Single()));
@@ -144,7 +149,7 @@ public sealed class DeviceDataTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
 
-        await Assert.ThrowsAsync<ArgumentException>(() => service.Devices.GetDataAsync(new NetBrainDeviceDataQuery(NetBrainDeviceDataKind.DataTable) { Hostname = "core1" }, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => service.Devices.GetDataAsync(new NetBrainDeviceDataQuery { Kind = NetBrainDeviceDataKind.DataTable, Hostname = "core1" }, Ct));
         Assert.Empty(fake.Requests);
     }
 
@@ -157,7 +162,7 @@ public sealed class DeviceDataTests
 
         NetBrainDeviceFrontServer server = await (await client.GetServiceAsync(Ct)).Devices.GetFrontServerAsync("core1", Ct);
 
-        Assert.Equal(new NetBrainDeviceFrontServer("core1", "FS-Boston", "10.9.9.9"), server);
+        Assert.Equal(new NetBrainDeviceFrontServer { Hostname = "core1", Alias = "FS-Boston", IpOrHostname = "10.9.9.9" }, server);
         Assert.Equal(["core1"], fake.Calls("GET", "/V1/CMDB/Devices/device/FrontServer").Single().QueryValues("hostname"));
         Assert.Empty(fake.Calls("GET", "/V1/CMDB/Devices/decive/FrontServer"));
     }
@@ -171,7 +176,7 @@ public sealed class DeviceDataTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
         NetBrainR12Service service = await client.GetServiceAsync<NetBrainR12Service>(Ct);
 
-        NetBrainDeviceDataTable table = await service.Devices.GetTableDataAsync(new NetBrainDeviceTableQuery("routeTable") { ManagementIp = "10.0.0.1", PageIndex = 1, PageSize = 2 }, Ct);
+        NetBrainDeviceDataTable table = await service.Devices.GetTableDataAsync(new NetBrainDeviceTableQuery { TableName = "routeTable", ManagementIp = IPAddress.Parse("10.0.0.1"), PageIndex = 1, PageSize = 2 }, Ct);
 
         FakeNetBrain.Recorded call = fake.Calls("GET", "/V1/CMDB/Devices/DeviceTableData").Single();
         Assert.Equal(("10.0.0.1", "routeTable", "1", "2"), (call.QueryValues("ip").Single(), call.QueryValues("tableName").Single(), call.QueryValues("pageIndex").Single(), call.QueryValues("pageSize").Single()));

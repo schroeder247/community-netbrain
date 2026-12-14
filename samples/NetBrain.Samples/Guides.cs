@@ -16,9 +16,10 @@ internal static class Guides
         // One transaction per session: begin it, make every change, then commit. The SDK sends its heartbeat while it
         // is open, and disposing it rolls back whatever was not committed, even when an exception left the block.
         await using NetBrainSiteTransaction transaction = await netbrain.Sites.BeginTransactionAsync(cancellationToken: cancellationToken);
-        await netbrain.Sites.CreateContainerAsync("My Network/EU", cancellationToken);
-        await netbrain.Sites.CreateLeafAsync("My Network/EU/London", cancellationToken);
-        await netbrain.Sites.AddDevicesAsync(NetBrainSiteSelector.ByPath("My Network/EU/London"), ["lon-core1", "lon-core2"], cancellationToken);
+        await netbrain.Sites["My Network/EU"].CreateContainerAsync(cancellationToken);
+        NetBrainSiteClient london = netbrain.Sites["My Network/EU/London"];
+        await london.CreateLeafAsync(cancellationToken);
+        await london.AddDevicesAsync(["lon-core1", "lon-core2"], cancellationToken);
         await transaction.CommitAsync(rebuildSite: true, cancellationToken);
         #endregion
     }

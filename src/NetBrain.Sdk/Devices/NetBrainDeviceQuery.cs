@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Linq.Expressions;
+using System.Net;
 
 namespace Community.NetBrain.Devices;
 
@@ -17,7 +18,7 @@ public sealed record NetBrainDeviceQuery
     public IReadOnlyList<string> Hostnames { get; private init; } = [];
 
     /// <summary>Gets the management IP addresses to match; empty for any.</summary>
-    public IReadOnlyList<string> ManagementIps { get; private init; } = [];
+    public IReadOnlyList<IPAddress> ManagementIps { get; private init; } = [];
 
     /// <summary>Gets the attribute values to match, all of them (NetBrain's <c>filter</c>, an AND of equalities).</summary>
     public IReadOnlyDictionary<string, string> Attributes { get; private init; } = s_none;
@@ -43,7 +44,7 @@ public sealed record NetBrainDeviceQuery
     /// <summary>Answers this query, also matching <paramref name="addresses"/>.</summary>
     /// <param name="addresses">The management IP addresses.</param>
     /// <returns>The new query.</returns>
-    public NetBrainDeviceQuery WithManagementIp(params IReadOnlyList<string> addresses)
+    public NetBrainDeviceQuery WithManagementIp(params IReadOnlyList<IPAddress> addresses)
     {
         ArgumentNullException.ThrowIfNull(addresses);
         return this with { ManagementIps = [.. ManagementIps, .. addresses] };

@@ -40,22 +40,24 @@ public class NetBrainR12DevicesClient : NetBrainDevicesClient
     {
         ArgumentNullException.ThrowIfNull(query);
         ArgumentException.ThrowIfNullOrWhiteSpace(query.TableName, nameof(query));
-        if (Value(query.Hostname) is null && Value(query.ManagementIp) is null)
+        if (Value(query.Hostname) is null && query.ManagementIp is null)
             throw new ArgumentException("Name the device by hostname or management address.", nameof(query));
         ArgumentOutOfRangeException.ThrowIfNegative(query.PageIndex, nameof(query));
         ArgumentOutOfRangeException.ThrowIfNegative(query.PageSize, nameof(query));
         if (query.PageSize == 0 && query.PageIndex != 0) throw new ArgumentException("A page size of 0 reads every row: the page index must be 0.", nameof(query));
         NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/Devices/DeviceTableData")
             .Query("hostname", Value(query.Hostname))
-            .Query("ip", Value(query.ManagementIp))
+            .Query("ip", query.ManagementIp?.ToString())
             .Query("tableName", query.TableName)
             .Query("vrf", Value(query.Vrf))
             .Query("subTableName", Value(query.SubTableName))
             .Query("pageIndex", query.PageIndex)
             .Query("pageSize", query.PageSize);
-        return Transport.SendAsync(request, DeviceDataJsonContext.Default.DeviceTableDataEnvelope, reply => new NetBrainDeviceDataTable(
-            [.. (reply.Columns ?? []).Select(c => c.ValueKind == JsonValueKind.String ? c.GetString() ?? string.Empty : c.GetRawText())],
-            [.. (reply.Rows ?? []).Select(r => (IReadOnlyList<JsonElement>)r)],
-            reply.IsAllLoaded ?? query.PageSize == 0), cancellationToken);
+        return Transport.SendAsync(request, DeviceDataJsonContext.Default.DeviceTableDataEnvelope, reply => new NetBrainDeviceDataTable
+        {
+            Columns = [.. (reply.Columns ?? []).Select(c => c.ValueKind == JsonValueKind.String ? c.GetString() ?? string.Empty : c.GetRawText())],
+            Rows = [.. (reply.Rows ?? []).Select(r => (IReadOnlyList<JsonElement>)r)],
+            IsAllLoaded = reply.IsAllLoaded ?? query.PageSize == 0,
+        }, cancellationToken);
     }
 }

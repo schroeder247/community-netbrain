@@ -13,14 +13,14 @@ namespace Community.NetBrain.Sites;
 /// </remarks>
 public sealed record NetBrainSiteSelector
 {
-    private NetBrainSiteSelector(string? path, string? id)
+    private NetBrainSiteSelector(NetBrainSitePath? path, string? id)
     {
         Path = path;
         Id = id;
     }
 
     /// <summary>Gets the site's full path, such as <c>My Network/EMEA/Berlin</c>, or <see langword="null"/> when named by id.</summary>
-    public string? Path { get; }
+    public NetBrainSitePath? Path { get; }
 
     /// <summary>Gets the site's id, or <see langword="null"/> when named by path.</summary>
     public string? Id { get; }
@@ -28,9 +28,20 @@ public sealed record NetBrainSiteSelector
     /// <summary>Names a site by its full path.</summary>
     /// <param name="path">The full path from the root, such as <c>My Network/EMEA/Berlin</c>.</param>
     /// <returns>The selector.</returns>
+    /// <exception cref="ArgumentException"><paramref name="path"/> is not a site path.</exception>
     public static NetBrainSiteSelector ByPath(string path)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        return ByPath(new NetBrainSitePath(path));
+    }
+
+    /// <summary>Names a site by its full path.</summary>
+    /// <param name="path">The full path from the root.</param>
+    /// <returns>The selector.</returns>
+    /// <exception cref="ArgumentException"><paramref name="path"/> is the empty path.</exception>
+    public static NetBrainSiteSelector ByPath(NetBrainSitePath path)
+    {
+        if (path.IsEmpty) throw new ArgumentException("The empty path names no site.", nameof(path));
         return new NetBrainSiteSelector(path, null);
     }
 
@@ -45,5 +56,5 @@ public sealed record NetBrainSiteSelector
 
     /// <summary>Answers the path or the id, whichever names the site.</summary>
     /// <returns>The path or the id.</returns>
-    public override string ToString() => Path ?? Id ?? string.Empty;
+    public override string ToString() => Path?.ToString() ?? Id ?? string.Empty;
 }

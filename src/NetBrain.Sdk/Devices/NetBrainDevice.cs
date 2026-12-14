@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Net;
 using System.Text.Json;
+using Community.NetBrain.Sites;
 
 namespace Community.NetBrain.Devices;
 
@@ -17,11 +18,8 @@ public sealed record NetBrainDevice
     /// <summary>Gets the hostname.</summary>
     public string Hostname { get; init => field = value ?? string.Empty; } = string.Empty;
 
-    /// <summary>Gets the management IP address as the server wrote it.</summary>
-    public string? ManagementIp { get; init; }
-
     /// <summary>Gets the management IP address, or <see langword="null"/> when the server sent none or not an address.</summary>
-    public IPAddress? ManagementAddress => IPAddress.TryParse(ManagementIp, out IPAddress? address) ? address : null;
+    public IPAddress? ManagementIp { get; init; }
 
     /// <summary>Gets the device type, such as <c>Cisco Router</c>.</summary>
     public string? DeviceType { get; init; }
@@ -44,8 +42,8 @@ public sealed record NetBrainDevice
     /// <summary>Gets the serial number (attribute <c>sn</c>).</summary>
     public string? SerialNumber => Text("sn");
 
-    /// <summary>Gets the site path (attribute <c>site</c>).</summary>
-    public string? Site => Text("site");
+    /// <summary>Gets the device's site (attribute <c>site</c>); the empty path when it has none.</summary>
+    public NetBrainSitePath Site => NetBrainSitePath.FromServer(Text("site"));
 
     /// <summary>Gets the location (attribute <c>loc</c>).</summary>
     public string? Location => Text("loc");

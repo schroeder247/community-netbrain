@@ -14,7 +14,7 @@ public sealed record NetBrainSiteProperties
 {
     /// <summary>Gets the full path of the site these properties belong to, from the reply they came in; not a property NetBrain stores.</summary>
     [JsonIgnore]
-    public string? SitePath { get; init; }
+    public NetBrainSitePath SitePath { get; init; }
 
     /// <summary>Gets the id of the site these properties belong to, from the reply they came in; not a property NetBrain stores.</summary>
     [JsonIgnore]

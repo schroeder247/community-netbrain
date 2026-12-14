@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Management.Automation;
+using System.Net;
 using Community.NetBrain.Devices;
 
 namespace Community.NetBrain.PowerShell.Commands;
@@ -20,7 +21,7 @@ public sealed class GetNBDeviceDataCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The device's management IP address.</para></summary>
     [Parameter(ValueFromPipelineByPropertyName = true)]
     [Alias("Ip", "MgmtIp")]
-    public string? ManagementIp { get; set; }
+    public IPAddress? ManagementIp { get; set; }
 
     /// <summary><para type="description">Reads the configuration file (the default).</para></summary>
     [Parameter(ParameterSetName = "Configuration")]
@@ -44,11 +45,11 @@ public sealed class GetNBDeviceDataCommand : NetBrainServerCmdlet
     {
         NetBrainDeviceDataQuery query = ParameterSetName switch
         {
-            "Table" => new(NetBrainDeviceDataKind.DataTable) { TableName = Table, Vrf = Vrf },
-            "Command" => new(NetBrainDeviceDataKind.CommandOutput) { Command = Command },
-            _ => new(NetBrainDeviceDataKind.Configuration),
+            "Table" => new() { Kind = NetBrainDeviceDataKind.DataTable, TableName = Table, Vrf = Vrf },
+            "Command" => new() { Kind = NetBrainDeviceDataKind.CommandOutput, Command = Command },
+            _ => new() { Kind = NetBrainDeviceDataKind.Configuration },
         };
         query = query with { Hostname = Hostname, ManagementIp = ManagementIp };
-        _ = TryWrite(ct => Service.Devices.GetDataAsync(query, ct), Hostname ?? ManagementIp);
+        _ = TryWrite(ct => Service.Devices.GetDataAsync(query, ct), Hostname ?? ManagementIp?.ToString());
     }
 }

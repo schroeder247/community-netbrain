@@ -3,6 +3,7 @@
 using Community.NetBrain.Devices;
 using Community.NetBrain.Discovery;
 using Community.NetBrain.Services;
+using Community.NetBrain.Sites;
 using Microsoft.Extensions.Logging;
 
 namespace Community.NetBrain.Samples;
@@ -23,7 +24,8 @@ internal static class Readme
         NetBrainService netbrain = await client.GetServiceAsync();
 
         // NetBrain filters; nothing is fetched to be thrown away. Paging stops when you stop reading.
-        await foreach (NetBrainDevice device in netbrain.Devices.EnumerateAsync(d => d.Vendor == "Cisco" && d.Site == "My Network/HQ"))
+        NetBrainSitePath hq = new("My Network/HQ");
+        await foreach (NetBrainDevice device in netbrain.Devices.EnumerateAsync(d => d.Vendor == "Cisco" && d.Site == hq))
             Console.WriteLine($"{device.Hostname} {device.ManagementIp}");
 
         // Wait for the run you started.

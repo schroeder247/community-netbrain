@@ -180,6 +180,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **The learning path's samples run in the tests**: `samples/NetBrain.Samples` is compiled into the SDK tests too, and
+  `SampleTests` runs lessons 2 to 4, the site transaction guide, the untyped call and the test-double sample against
+  the fake server, so an example the documentation shows cannot stop working unnoticed.
+
 - **Tab completes what NetBrain names**: tenants, domains (of the `-Tenant` typed), device groups, discovery tasks and
   roles complete on the 39 parameters that take them, from the connected server, kept for a minute per connection.
   A connection made with `-SessionPerCommand` is never asked, and a server that does not answer within five seconds

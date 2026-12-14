@@ -6,7 +6,7 @@
   <PropertyGroup>
     <AssemblyName>Community.NetBrain.Samples</AssemblyName>
     <RootNamespace>Community.NetBrain.Samples</RootNamespace>
-    <Description>The C# the learning path shows: built with the solution, never run against a server.</Description>
+    <Description>The C# the learning path shows: built with the solution, and run by tests/NetBrain.Tests/SampleTests against the fake server, never a real one.</Description>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/NetBrain.Sdk/NetBrain.Sdk.csproj" />

@@ -18716,7 +18716,7 @@ New-NBDeviceAttributeDefinition circuits Table -Column $columns
           <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>Description</maml:name>
         <maml:description>
           <maml:para>The description.</maml:para>
@@ -18726,7 +18726,7 @@ New-NBDeviceAttributeDefinition circuits Table -Column $columns
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="none">
         <maml:name>Name</maml:name>
         <maml:description>
           <maml:para>The group's name or full path.</maml:para>
@@ -18756,7 +18756,16 @@ New-NBDeviceAttributeDefinition circuits Table -Column $columns
         </dev:type>
       </command:parameter>
     </command:parameters>
-    <command:inputTypes />
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-Name takes it from the pipeline by property name (Name). -Description takes it from the pipeline by property name (Description).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
     <command:returnValues>
       <command:returnValue>
         <dev:type>
@@ -20559,7 +20568,7 @@ New-NBNetworkSetting Snmp campus-v3 -SnmpVersion 3 -V3Credential (Get-Credential
           <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>Description</maml:name>
         <maml:description>
           <maml:para>The description.</maml:para>
@@ -20569,7 +20578,7 @@ New-NBNetworkSetting Snmp campus-v3 -SnmpVersion 3 -V3Credential (Get-Credential
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="RoleName">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="RoleName">
         <maml:name>Name</maml:name>
         <maml:description>
           <maml:para>The role's name.</maml:para>
@@ -20599,7 +20608,16 @@ New-NBNetworkSetting Snmp campus-v3 -SnmpVersion 3 -V3Credential (Get-Credential
         </dev:type>
       </command:parameter>
     </command:parameters>
-    <command:inputTypes />
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-Name takes it from the pipeline by property name (Name, RoleName). -Description takes it from the pipeline by property name (Description).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
     <command:returnValues>
       <command:returnValue>
         <dev:type>
@@ -20981,7 +20999,7 @@ New-NBSite 'My Network/EU/London', 'My Network/EU/Paris' -Rebuild
           <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>Description</maml:name>
         <maml:description>
           <maml:para>The description.</maml:para>
@@ -21051,7 +21069,7 @@ New-NBSite 'My Network/EU/London', 'My Network/EU/Paris' -Rebuild
           <maml:name>System.Collections.IDictionary</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="TenantName">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="TenantName">
         <maml:name>Name</maml:name>
         <maml:description>
           <maml:para>The tenant's name: 2 to 20 characters.</maml:para>
@@ -21111,7 +21129,16 @@ New-NBSite 'My Network/EU/London', 'My Network/EU/Paris' -Rebuild
         </dev:type>
       </command:parameter>
     </command:parameters>
-    <command:inputTypes />
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-Name takes it from the pipeline by property name (Name, TenantName). -Description takes it from the pipeline by property name (Description).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
     <command:returnValues>
       <command:returnValue>
         <dev:type>
@@ -21488,7 +21515,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>AuthenticationServer</maml:name>
         <maml:description>
           <maml:para>The authentication server of an external account.</maml:para>
@@ -21527,7 +21554,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>Department</maml:name>
         <maml:description>
           <maml:para>The department.</maml:para>
@@ -21537,7 +21564,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>Description</maml:name>
         <maml:description>
           <maml:para>The description.</maml:para>
@@ -21547,7 +21574,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>Email</maml:name>
         <maml:description>
           <maml:para>The email address.</maml:para>
@@ -21567,7 +21594,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>FirstName</maml:name>
         <maml:description>
           <maml:para>The first name.</maml:para>
@@ -21577,7 +21604,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>LastName</maml:name>
         <maml:description>
           <maml:para>The last name.</maml:para>
@@ -21587,7 +21614,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="UserName">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="UserName">
         <maml:name>Name</maml:name>
         <maml:description>
           <maml:para>The user name.</maml:para>
@@ -21607,7 +21634,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.Security.SecureString</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>PhoneNumber</maml:name>
         <maml:description>
           <maml:para>The phone number.</maml:para>
@@ -21646,7 +21673,16 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
         </dev:type>
       </command:parameter>
     </command:parameters>
-    <command:inputTypes />
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-Name takes it from the pipeline by property name (Name, UserName). -Email takes it from the pipeline by property name (Email). -FirstName takes it from the pipeline by property name (FirstName). -LastName takes it from the pipeline by property name (LastName). -AuthenticationServer takes it from the pipeline by property name (AuthenticationServer). -PhoneNumber takes it from the pipeline by property name (PhoneNumber). -Department takes it from the pipeline by property name (Department). -Description takes it from the pipeline by property name (Description).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
     <command:returnValues>
       <command:returnValue>
         <dev:type>

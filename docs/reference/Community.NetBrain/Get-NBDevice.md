@@ -19,7 +19,7 @@ Gets devices from NetBrain's inventory, filtered by NetBrain.
 ### __AllParameterSets
 
 ```
-Get-NBDevice [[-Hostname] <string[]>] [-ManagementIp <string[]>] [-Filter <hashtable>]
+Get-NBDevice [[-Hostname] <string[]>] [-ManagementIp <ipaddress[]>] [-Filter <hashtable>]
  [-AllAttributes] [-IgnoreCase] [-PageSize <int>] [-Connection <NetBrainConnection>]
  [<CommonParameters>]
 ```
@@ -168,7 +168,7 @@ HelpMessage: ''
 Management IP addresses to match.
 
 ```yaml
-Type: System.String[]
+Type: System.Net.IPAddress[]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases:
@@ -218,7 +218,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### System.String[]
 
--Hostname takes it from the pipeline by property name (Hostname, Name). -ManagementIp takes it from the pipeline by property name (ManagementIp, Ip, MgmtIp).
+-Hostname takes it from the pipeline by property name (Hostname, Name).
+
+### System.Net.IPAddress[]
+
+-ManagementIp takes it from the pipeline by property name (ManagementIp, Ip, MgmtIp).
 
 ## OUTPUTS
 

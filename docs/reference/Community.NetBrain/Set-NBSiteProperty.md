@@ -19,10 +19,11 @@ Sets a site's properties (R11 and later).
 ### ByPath (Default)
 
 ```
-Set-NBSiteProperty [-Path] <string> [-Region <string>] [-Location <string>] [-EmployeeCount <int>]
- [-ContactName <string>] [-Phone <string>] [-Email <string>] [-SiteType <string>]
- [-Description <string>] [-CustomizedInfo <hashtable>] [-Category <NetBrainSiteType>] [-Rebuild]
- [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Set-NBSiteProperty [-Path] <NetBrainSitePath> [-Region <string>] [-Location <string>]
+ [-EmployeeCount <int>] [-ContactName <string>] [-Phone <string>] [-Email <string>]
+ [-SiteType <string>] [-Description <string>] [-CustomizedInfo <hashtable>]
+ [-Category <NetBrainSiteType>] [-Rebuild] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### ById
@@ -256,7 +257,7 @@ HelpMessage: ''
 The site's full path, such as 'My Network/EMEA/Berlin'.
 
 ```yaml
-Type: System.String
+Type: Community.NetBrain.Sites.NetBrainSitePath
 DefaultValue: ''
 SupportsWildcards: false
 Aliases:
@@ -411,11 +412,15 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### System.String
 
--Path takes it from the pipeline by property name (Path, SitePath). -SiteId takes it from the pipeline by property name (SiteId). -Region takes it from the pipeline by property name (Region). -Location takes it from the pipeline by property name (Location). -ContactName takes it from the pipeline by property name (ContactName). -Phone takes it from the pipeline by property name (Phone). -Email takes it from the pipeline by property name (Email). -SiteType takes it from the pipeline by property name (SiteType). -Description takes it from the pipeline by property name (Description).
+-SiteId takes it from the pipeline by property name (SiteId). -Region takes it from the pipeline by property name (Region). -Location takes it from the pipeline by property name (Location). -ContactName takes it from the pipeline by property name (ContactName). -Phone takes it from the pipeline by property name (Phone). -Email takes it from the pipeline by property name (Email). -SiteType takes it from the pipeline by property name (SiteType). -Description takes it from the pipeline by property name (Description).
 
 ### System.Int32
 
 -EmployeeCount takes it from the pipeline by property name (EmployeeCount).
+
+### Community.NetBrain.Sites.NetBrainSitePath
+
+-Path takes it from the pipeline by property name (Path, SitePath).
 
 ## OUTPUTS
 

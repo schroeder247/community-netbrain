@@ -19,7 +19,7 @@ Runs a Change Management task now (R12.3 and later).
 ### __AllParameterSets
 
 ```
-Start-NBChangeTask [-RunbookId] <string> [-TimeToLiveMinutes <int>] [-Wait] [-PollIntervalSec <int>]
+Start-NBChangeTask [-RunbookId] <string> [-TimeToLive <timespan>] [-Wait] [-PollIntervalSec <int>]
  [-TimeoutSec <int>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -29,7 +29,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-Writes the execution's id, for Get-NBChangeTaskExecution; with -Wait, follows it and writes its last state once it finishes or stops. -TimeToLiveMinutes bounds the execution on the server (a day when left out).
+Writes the execution's id, for Get-NBChangeTaskExecution; with -Wait, follows it and writes its last state once it finishes or stops. -TimeToLive bounds the execution on the server (a day when left out): 90m, 2h, 01:30:00, or a number of minutes.
 
 ## EXAMPLES
 
@@ -149,15 +149,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -TimeToLiveMinutes
+### -TimeToLive
 
-Minutes the execution may take on the server, more than one.
+How long the execution may take on the server, more than a minute: 90m, 2h, 01:30:00, or a number of minutes.
 
 ```yaml
-Type: System.Nullable`1[System.Int32]
+Type: System.Nullable`1[System.TimeSpan]
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- TimeToLiveMinutes
 ParameterSets:
 - Name: (All)
   Position: Named

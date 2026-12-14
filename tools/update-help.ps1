@@ -125,6 +125,11 @@ $helpObjects = foreach ($command in $commands) {
     $type = $command.ImplementingType
     $member = $comments["T:$($type.FullName)"]
     $commandHelp = Import-MarkdownCommandHelp -Path $page
+    # A parameter renamed in the module, its old name kept as an alias, leaves its old section on the page: drop every
+    # section the command no longer has a parameter for.
+    foreach ($stale in @($commandHelp.Parameters | Where-Object { -not $command.Parameters.ContainsKey($_.Name) })) {
+        [void]$commandHelp.Parameters.Remove($stale)
+    }
     $commandHelp.Synopsis = Get-Para $member 'synopsis'
     $commandHelp.Description = Get-Para $member 'description'
     if (-not $commandHelp.Synopsis) { $problems.Add("$($command.Name): its class has no <para type=""synopsis"">") }

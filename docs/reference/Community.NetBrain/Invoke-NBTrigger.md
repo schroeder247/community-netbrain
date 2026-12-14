@@ -21,7 +21,7 @@ Triggers a diagnosis through a NetBrain API stub and writes the map it opened.
 ```
 Invoke-NBTrigger [-StubName] <string> -TenantId <string> -DomainId <string> -User <string>
  [-TriggeredBy <string>] [-UserId <string>] [-Device <string>] [-Interface <string>]
- [-StubMode <NetBrainTriggerStubMode>] [-MaxWaitingHours <int>] [-Map <NetBrainTriggerMap>]
+ [-StubMode <NetBrainTriggerStubMode>] [-MaxWaiting <timespan>] [-Map <NetBrainTriggerMap>]
  [-Setting <hashtable>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -31,7 +31,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
--Map picks how the map opens, one object per mode NetBrain documents, such as [Community.NetBrain.Triggers.NetBrainTriggerSiteMap]::new('SW4') or [Community.NetBrain.Triggers.NetBrainTriggerPathMap]::new('R3', 'R2'); the stub's trigger type must match it. -Setting adds further sections by NetBrain's names (ping_settings, retrieve_settings, incident_setting and the like) as hashtables. Pipe the result to Export-NBMap.
+-Map picks how the map opens, one object per mode NetBrain documents, such as [Community.NetBrain.Triggers.NetBrainTriggerSiteMap]@{ Device = 'SW4' } or [Community.NetBrain.Triggers.NetBrainTriggerPathMap]@{ Source = 'R3'; Destination = 'R2' }; the stub's trigger type must match it. -Setting adds further sections by NetBrain's names (ping_settings, retrieve_settings, incident_setting and the like) as hashtables. Pipe the result to Export-NBMap.
 
 ## EXAMPLES
 
@@ -177,15 +177,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -MaxWaitingHours
+### -MaxWaiting
 
-After how many hours a real-time diagnosis that has not run turns on demand.
+How long a real-time diagnosis that has not run waits before it turns on demand, such as 2h or 1d; a bare number is hours. NetBrain takes whole hours, so it is rounded up.
 
 ```yaml
-Type: System.Nullable`1[System.Int32]
+Type: System.Nullable`1[System.TimeSpan]
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- MaxWaitingHours
 ParameterSets:
 - Name: (All)
   Position: Named

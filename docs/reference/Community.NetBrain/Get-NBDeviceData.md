@@ -19,21 +19,21 @@ Gets a device's configuration, a data table or a CLI command's output from the c
 ### Configuration (Default)
 
 ```
-Get-NBDeviceData [[-Hostname] <string>] [-ManagementIp <string>] [-Configuration]
+Get-NBDeviceData [[-Hostname] <string>] [-ManagementIp <ipaddress>] [-Configuration]
  [-Connection <NetBrainConnection>] [<CommonParameters>]
 ```
 
 ### Table
 
 ```
-Get-NBDeviceData [[-Hostname] <string>] -Table <string> [-ManagementIp <string>] [-Vrf <string>]
+Get-NBDeviceData [[-Hostname] <string>] -Table <string> [-ManagementIp <ipaddress>] [-Vrf <string>]
  [-Connection <NetBrainConnection>] [<CommonParameters>]
 ```
 
 ### Command
 
 ```
-Get-NBDeviceData [[-Hostname] <string>] -Command <string> [-ManagementIp <string>]
+Get-NBDeviceData [[-Hostname] <string>] -Command <string> [-ManagementIp <ipaddress>]
  [-Connection <NetBrainConnection>] [<CommonParameters>]
 ```
 
@@ -155,7 +155,7 @@ HelpMessage: ''
 The device's management IP address.
 
 ```yaml
-Type: System.String
+Type: System.Net.IPAddress
 DefaultValue: ''
 SupportsWildcards: false
 Aliases:
@@ -227,7 +227,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### System.String
 
--Hostname takes it from the pipeline by property name (Hostname). -ManagementIp takes it from the pipeline by property name (ManagementIp, Ip, MgmtIp).
+-Hostname takes it from the pipeline by property name (Hostname).
+
+### System.Net.IPAddress
+
+-ManagementIp takes it from the pipeline by property name (ManagementIp, Ip, MgmtIp).
 
 ## OUTPUTS
 

@@ -19,7 +19,8 @@ Gets a site, or every site under it.
 ### ByPath (Default)
 
 ```
-Get-NBSite [[-Path] <string>] [-Recurse] [-Connection <NetBrainConnection>] [<CommonParameters>]
+Get-NBSite [[-Path] <NetBrainSitePath>] [-Recurse] [-Connection <NetBrainConnection>]
+ [<CommonParameters>]
 ```
 
 ### ById
@@ -79,7 +80,7 @@ HelpMessage: ''
 The site's full path, such as 'My Network/EMEA/Berlin'.
 
 ```yaml
-Type: System.String
+Type: Community.NetBrain.Sites.NetBrainSitePath
 DefaultValue: ''
 SupportsWildcards: false
 Aliases:
@@ -149,7 +150,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### System.String
 
--Path takes it from the pipeline by value or by property name (Path, SitePath). -SiteId takes it from the pipeline by property name (SiteId).
+-SiteId takes it from the pipeline by property name (SiteId).
+
+### Community.NetBrain.Sites.NetBrainSitePath
+
+-Path takes it from the pipeline by value or by property name (Path, SitePath).
 
 ## OUTPUTS
 

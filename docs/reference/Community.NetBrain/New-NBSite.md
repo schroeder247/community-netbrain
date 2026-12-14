@@ -19,8 +19,8 @@ Creates sites.
 ### __AllParameterSets
 
 ```
-New-NBSite [-Path] <string[]> [-Container] [-Rebuild] [-Connection <NetBrainConnection>] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+New-NBSite [-Path] <NetBrainSitePath[]> [-Container] [-Rebuild] [-Connection <NetBrainConnection>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -112,7 +112,7 @@ HelpMessage: ''
 The new sites' full paths, such as 'My Network/EMEA/Berlin'.
 
 ```yaml
-Type: System.String[]
+Type: Community.NetBrain.Sites.NetBrainSitePath[]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases:
@@ -182,6 +182,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String[]
+
+Taken from the pipeline by the parameters marked so in PARAMETERS.
+
+### Community.NetBrain.Sites.NetBrainSitePath[]
 
 -Path takes it from the pipeline by value or by property name (Path, SitePath).
 

@@ -36,7 +36,7 @@ New-NBDeviceAccessPolicy [-Name] <string> [-Privilege] <NetBrainDeviceAccessPriv
 
 ```
 New-NBDeviceAccessPolicy [-Name] <string> [-Privilege] <NetBrainDeviceAccessPrivilege[]>
- -SitePath <string[]> [-Description <string>] [-Connection <NetBrainConnection>] [-WhatIf]
+ -SitePath <NetBrainSitePath[]> [-Description <string>] [-Connection <NetBrainConnection>] [-WhatIf]
  [-Confirm] [<CommonParameters>]
 ```
 
@@ -192,7 +192,7 @@ HelpMessage: ''
 The paths of the sites whose devices the policy covers, such as 'My Network/Boston'.
 
 ```yaml
-Type: System.String[]
+Type: Community.NetBrain.Sites.NetBrainSitePath[]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

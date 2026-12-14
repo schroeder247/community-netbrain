@@ -19,8 +19,8 @@ Builds the layer 2 or layer 3 topology of every device in the domain.
 ### __AllParameterSets
 
 ```
-Start-NBTopologyBuild [-Topology] <NetBrainTopologyType> [-Wait] [-PollIntervalSec <int>]
- [-TimeoutSec <int>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Start-NBTopologyBuild [-Topology] <NetBrainTopologyType> [-Wait] [-PollInterval <timespan>]
+ [-Timeout <timespan>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -85,15 +85,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -PollIntervalSec
+### -PollInterval
 
-Seconds between state checks while waiting.
+How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 10 seconds when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- PollIntervalSec
 ParameterSets:
 - Name: (All)
   Position: Named
@@ -106,15 +107,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -TimeoutSec
+### -Timeout
 
-Seconds to wait in all.
+How long to wait in all, such as 30m; a bare number is seconds. 1 hour when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- TimeoutSec
 ParameterSets:
 - Name: (All)
   Position: Named

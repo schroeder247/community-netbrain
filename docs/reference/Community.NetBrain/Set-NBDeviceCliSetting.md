@@ -23,7 +23,7 @@ Set-NBDeviceCliSetting [[-Hostname] <string>] [-Mode <NetBrainCliMode>]
  [-AccessMode <NetBrainCliAccessMode>] [-Port <int>] [-Credential <pscredential>]
  [-PrivilegeCredential <pscredential>] [-TelnetProxy <string>] [-SmartCliTelnetProxy <string>]
  [-Prompt <IDictionary>] [-ForceTimeout <int>] [-CheckSshFingerprint] [-SshFingerprintKey <string>]
- [-ManagementIp <string>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm]
+ [-ManagementIp <ipaddress>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm]
  [<CommonParameters>]
 ```
 
@@ -196,10 +196,10 @@ HelpMessage: ''
 
 ### -ManagementIp
 
-The device's management IP; with -Hostname, sent beside it.
+The device's management IP address; with -Hostname, sent beside it.
 
 ```yaml
-Type: System.String
+Type: System.Net.IPAddress
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

@@ -19,7 +19,7 @@ Activates or deactivates the data center the connected web API server belongs to
 ### __AllParameterSets
 
 ```
-Set-NBDataCenterStatus [-State] <string> [-TimeoutSec <int>] [-Connection <NetBrainConnection>]
+Set-NBDataCenterStatus [-State] <string> [-Timeout <timespan>] [-Connection <NetBrainConnection>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -109,15 +109,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -TimeoutSec
+### -Timeout
 
-Seconds the switch may take.
+How long the switch may take: 45s, 2m, or a number of seconds, sent in whole seconds; 30 seconds when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- TimeoutSec
 ParameterSets:
 - Name: (All)
   Position: Named

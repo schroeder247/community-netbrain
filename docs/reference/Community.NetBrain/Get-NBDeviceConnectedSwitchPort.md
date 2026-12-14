@@ -19,7 +19,7 @@ Gets the switch port an end system is connected to.
 ### __AllParameterSets
 
 ```
-Get-NBDeviceConnectedSwitchPort [-Ip] <string> [-Connection <NetBrainConnection>]
+Get-NBDeviceConnectedSwitchPort [-Ip] <ipaddress> [-Connection <NetBrainConnection>]
  [<CommonParameters>]
 ```
 
@@ -68,7 +68,7 @@ HelpMessage: ''
 The end system's IP address.
 
 ```yaml
-Type: System.String
+Type: System.Net.IPAddress
 DefaultValue: ''
 SupportsWildcards: false
 Aliases:
@@ -96,6 +96,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
+
+Taken from the pipeline by the parameters marked so in PARAMETERS.
+
+### System.Net.IPAddress
 
 -Ip takes it from the pipeline by property name (Ip, MgmtIp, ManagementIp).
 

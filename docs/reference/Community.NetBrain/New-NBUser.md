@@ -22,7 +22,7 @@ Creates a NetBrain user account.
 New-NBUser [-Name] <string> -Email <string> -FirstName <string> -LastName <string>
  [-Password <securestring>] [-AuthenticationServer <string>] [-ExternalUserIdentity <string>]
  [-PhoneNumber <string>] [-Department <string>] [-Description <string>] [-AllowCredentialChange]
- [-SystemAdmin] [-DeactivatedTime <string>] [-Tenant <NetBrainUserTenantAccess[]>]
+ [-SystemAdmin] [-DeactivatedTime <datetime>] [-Tenant <NetBrainUserTenantAccess[]>]
  [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -142,10 +142,10 @@ HelpMessage: ''
 
 ### -DeactivatedTime
 
-When the account expires, in the form the server takes.
+When the account expires, such as (Get-Date).AddDays(90); a time without a zone is local.
 
 ```yaml
-Type: System.String
+Type: System.Nullable`1[System.DateTime]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

@@ -24,7 +24,7 @@ New-NBNetworkSetting [-Kind] <NetBrainNetworkSettingKind> [-Alias] <string>
  [-KeyName <string>] [-SnmpVersion <string>] [-ReadCommunity <securestring>]
  [-V3Credential <pscredential>] [-V3AuthMode <NetBrainSnmpV3AuthMode>]
  [-V3AuthProtocol <NetBrainSnmpV3AuthProtocol>] [-V3EncryptProtocol <NetBrainSnmpV3EncryptProtocol>]
- [-V3EncryptPassword <securestring>] [-V3ContextName <string>] [-IpAddress <string>]
+ [-V3EncryptPassword <securestring>] [-V3ContextName <string>] [-IpAddress <ipaddress>]
  [-AccessMode <NetBrainCliAccessMode>] [-Port <int>] [-Prompt <IDictionary>]
  [-TelnetCommand <string>] [-SshCommand <string>] [-QuitCommand <string>]
  [-KeyContent <securestring>] [-KeyPath <string>] [-Md5KeyContent <string>]
@@ -197,7 +197,7 @@ HelpMessage: ''
 The jump box's IP address (JumpBox).
 
 ```yaml
-Type: System.String
+Type: System.Net.IPAddress
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

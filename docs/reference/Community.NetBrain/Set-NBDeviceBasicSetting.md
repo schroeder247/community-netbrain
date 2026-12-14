@@ -21,7 +21,7 @@ Changes a device's front server, locks or live status.
 ```
 Set-NBDeviceBasicSetting [[-Hostname] <string>] [-FrontServer <string>] [-Locked]
  [-ManagementIpLocked] [-FrontServerLocked] [-LiveAccessLocked] [-LiveStatus <int>]
- [-ManagementIp <string>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm]
+ [-ManagementIp <ipaddress>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm]
  [<CommonParameters>]
 ```
 
@@ -215,10 +215,10 @@ HelpMessage: ''
 
 ### -ManagementIp
 
-The device's management IP; with -Hostname, sent beside it.
+The device's management IP address; with -Hostname, sent beside it.
 
 ```yaml
-Type: System.String
+Type: System.Net.IPAddress
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

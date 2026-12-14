@@ -22,8 +22,8 @@ Changes how NetBrain polls a device's SNMP: version, port, community strings or 
 Set-NBDeviceSnmpSetting [[-Hostname] <string>] [-Version <int>] [-Port <int>]
  [-ReadCommunity <securestring>] [-WriteCommunity <securestring>] [-V3Credential <string>]
  [-CpuOid <string>] [-MemoryOid <string>] [-UseCustomizedManagementIp]
- [-CustomizedManagementIp <string>] [-CustomizedReadCommunity <securestring>]
- [-CustomizedWriteCommunity <securestring>] [-ManagementIp <string>]
+ [-CustomizedManagementIp <ipaddress>] [-CustomizedReadCommunity <securestring>]
+ [-CustomizedWriteCommunity <securestring>] [-ManagementIp <ipaddress>]
  [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -118,10 +118,10 @@ HelpMessage: ''
 
 ### -CustomizedManagementIp
 
-Another management IP to poll SNMP on.
+Another management IP address to poll SNMP on.
 
 ```yaml
-Type: System.String
+Type: System.Net.IPAddress
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
@@ -202,10 +202,10 @@ HelpMessage: ''
 
 ### -ManagementIp
 
-The device's management IP; with -Hostname, sent beside it.
+The device's management IP address; with -Hostname, sent beside it.
 
 ```yaml
-Type: System.String
+Type: System.Net.IPAddress
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

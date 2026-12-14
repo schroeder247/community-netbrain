@@ -37,7 +37,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-Every tenant, domain and time unless narrowed. NetBrain writes the times as text in US form without a zone; they are passed on as it writes them.
+Every tenant, domain and time unless narrowed. NetBrain writes the times in US form without a zone, which are read as UTC, and the durations as 9h 40m 34s, which are read as TimeSpan values.
 
 ## EXAMPLES
 

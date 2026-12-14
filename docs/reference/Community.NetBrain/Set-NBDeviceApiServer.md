@@ -20,7 +20,7 @@ Sets the API server a device uses through an API plugin, or takes it away.
 
 ```
 Set-NBDeviceApiServer [[-Hostname] <string>] -Plugin <string> [-ApiServer <string>] [-Clear]
- [-ManagementIp <string>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm]
+ [-ManagementIp <ipaddress>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm]
  [<CommonParameters>]
 ```
 
@@ -151,10 +151,10 @@ HelpMessage: ''
 
 ### -ManagementIp
 
-The device's management IP; with -Hostname, sent beside it.
+The device's management IP address; with -Hostname, sent beside it.
 
 ```yaml
-Type: System.String
+Type: System.Net.IPAddress
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

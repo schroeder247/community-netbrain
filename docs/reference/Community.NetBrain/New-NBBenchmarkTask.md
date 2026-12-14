@@ -20,9 +20,9 @@ Creates a benchmark task.
 
 ```
 New-NBBenchmarkTask [-Name] <string> -Schedule <NetBrainDiscoverySchedule> [-StartDate <datetime>]
- [-Description <string>] [-DeviceGroup <string[]>] [-Site <string[]>] [-TimeLimitMinutes <int>]
- [-CliCommand <string[]>] [-BuildIpv4L3Topology] [-BuildIpv6L3Topology] [-BuildL2Topology]
- [-BuildIpsecVpnTopology] [-RecalculateDynamicDeviceGroup] [-RecalculateSite]
+ [-Description <string>] [-DeviceGroup <string[]>] [-Site <NetBrainSitePath[]>]
+ [-TimeLimit <timespan>] [-CliCommand <string[]>] [-BuildIpv4L3Topology] [-BuildIpv6L3Topology]
+ [-BuildL2Topology] [-BuildIpsecVpnTopology] [-RecalculateDynamicDeviceGroup] [-RecalculateSite]
  [-RecalculateMplsVirtualRouteTable] [-BuildDefaultDeviceDataView] [-Enabled]
  [-RetrieveData <string[]>] [-PluginStage <NetBrainBenchmarkPluginStage[]>]
  [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
@@ -434,7 +434,7 @@ HelpMessage: ''
 Covers these sites (full paths).
 
 ```yaml
-Type: System.String[]
+Type: Community.NetBrain.Sites.NetBrainSitePath[]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
@@ -471,15 +471,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -TimeLimitMinutes
+### -TimeLimit
 
-How many minutes it may retrieve data before it stops.
+How long it may retrieve data before it stops: 90m, 2h or 01:30:00, or a number of minutes; sent in whole minutes.
 
 ```yaml
-Type: System.Nullable`1[System.Int32]
+Type: System.Nullable`1[System.TimeSpan]
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- TimeLimitMinutes
 ParameterSets:
 - Name: (All)
   Position: Named

@@ -19,7 +19,7 @@ Gets the state of the data center the connected web API server belongs to: Activ
 ### __AllParameterSets
 
 ```
-Get-NBDataCenterStatus [-TimeoutSec <int>] [-Connection <NetBrainConnection>] [<CommonParameters>]
+Get-NBDataCenterStatus [-Timeout <timespan>] [-Connection <NetBrainConnection>] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -62,15 +62,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -TimeoutSec
+### -Timeout
 
-Seconds NetBrain may take to tell (NetBrain's default is 30).
+How long NetBrain may take to tell: 45s, 2m, or a number of seconds, sent in whole seconds (NetBrain's default is 30 seconds).
 
 ```yaml
-Type: System.Nullable`1[System.Int32]
+Type: System.Nullable`1[System.TimeSpan]
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- TimeoutSec
 ParameterSets:
 - Name: (All)
   Position: Named
@@ -96,7 +97,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### Community.NetBrain.DataCenter.NetBrainDataCenterStatus
 
-A data center's state.
+A data center's state; a number NetBrain adds later reads as its value.
 
 ## NOTES
 

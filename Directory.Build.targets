@@ -26,4 +26,14 @@ Evaluated AFTER each project body: the conditions here read what the project dec
   <ItemGroup Condition="'$(IsPublicApiTracked)' != 'false' and '$(IsTestProject)' != 'true' and '$(OutputType)' != 'Exe' and $(MSBuildProjectDirectory.Replace('\', '/').Contains('/src/'))">
     <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
   </ItemGroup>
+  <!-- Each test project's floor (NetBrainTestFloor, in its csproj): the run fails unless at least that many tests execute,
+       so a test that is deleted or stops being discovered shows up as a red build, not a smaller green one. A test project
+       without a floor fails its build. A developer's inner loop that filters tests passes -p:NetBrainInnerLoop=true, which
+       applies no floor. -->
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true' and '$(NetBrainTestFloor)' != '' and '$(NetBrainInnerLoop)' != 'true'">
+    <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --minimum-expected-tests $(NetBrainTestFloor)</TestingPlatformCommandLineArguments>
+  </PropertyGroup>
+  <Target Name="NetBrainRequireTestFloor" BeforeTargets="Build" Condition="'$(IsTestProject)' == 'true' and '$(NetBrainTestFloor)' == ''">
+    <Error Text="$(MSBuildProjectName) is a test project without a NetBrainTestFloor: set one in its csproj for each system (tests/NetBrain.Tests/NetBrain.Tests.csproj shows how)." />
+  </Target>
 </Project>

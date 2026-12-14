@@ -2,10 +2,11 @@
 # License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 name: CI
 
-# The gates in CONTRIBUTING.md, on every push to main and every pull request: the build and both test suites on Linux
-# and Windows, then the checks that read the tree (formatting, a clean tree after the build, the cmdlet help, the log
-# event reference, the endpoint catalog against NetBrain's pinned docs, the shell scripts). The docfx site is Docs
-# (docs.yml). No job talks to a NetBrain server: the tests answer with replies written from NetBrain's docs.
+# The gates in CONTRIBUTING.md, on every push to main and every pull request: the build and both test suites on Linux,
+# Windows and macOS, each suite held to its test floor, then the checks that read the tree (formatting, a clean tree
+# after the build, the cmdlet help, the log event reference, the endpoint catalog against NetBrain's pinned docs, the
+# shell scripts). The docfx site is Docs (docs.yml). No job talks to a NetBrain server: the tests answer with replies
+# written from NetBrain's docs.
 on:
   push:
     branches: [main]
@@ -25,14 +26,16 @@ permissions:
 jobs:
   # The whole solution under -warnaserror, both test projects (the SDK's on net10.0 and net11.0, the module's on
   # net10.0) and a pack so package validation runs. Linux builds, tests and packs the Release configuration, the one a
-  # release ships, and then checks the cmdlet help against that build; Windows builds and tests Debug, so the module
-  # runs where most of its users are and the Debug-only assertions run too. The checks that only read the tree are the
-  # same on both, so Linux runs them once.
+  # release ships, and then checks the cmdlet help against that build; Windows and macOS build and test Debug, so the
+  # module runs where its users are (Windows, and pwsh on macOS) and the Debug-only assertions run too. Every leg holds
+  # each suite to its test floor (NetBrainTestFloor in each test csproj, applied by Directory.Build.targets): a run that
+  # executes fewer tests than the floor for its system fails. The checks that only read the tree are the same
+  # everywhere, so Linux runs them once.
   build:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:
@@ -70,7 +73,8 @@ jobs:
             echo "::error::the build left files in the source tree (listed above); write generated output under obj/ or bin/, or ignore it"
             exit 1
           fi
-      - run: >-
+      - name: Test (each suite at its floor)
+        run: >-
           dotnet test --solution NetBrain.slnx --configuration ${{ env.BUILD_CONFIGURATION }} --no-build
           --results-directory trx -- --report-trx
       - name: Upload the test results

@@ -21,9 +21,9 @@ as with an HTTP error. The SDK reads the code on every reply, whatever the HTTP 
 ## In C#
 
 A refusal is a `NetBrainApiException` with `Kind`, NetBrain's `StatusCode` and `StatusDescription`, the
-`HttpStatus`, and the call's `Method` and `Path`; catch it with `when (e.Kind == ...)`. A name that matches nothing
-is `NetBrainNotFoundException` (a `KeyNotFoundException`), and a release that lacks the family asked for is
-`NetBrainVersionException`.
+`HttpStatus`, and the call's `Method` and `Path`; catch it with `when (e.Kind == ...)`. The SDK's own refusals are the
+same exception: a name that matches nothing has `Kind` `NotFound`, and a call the server's release lacks has `Kind`
+`NotSupported` (nothing was sent). One `catch` handles them all.
 
 - Lesson: [3. Changes and refusals](../learn/dotnet/03-changes-and-refusals.md)
 
@@ -31,7 +31,8 @@ is `NetBrainNotFoundException` (a `KeyNotFoundException`), and a release that la
 
 A refusal is written as a warning and as an error whose id carries the kind, such as `NetBrainRefused.Permission`,
 with a matching error category (`PermissionDenied`, `ObjectNotFound` and so on). Other failures have ids of their
-own: `NetBrainVersion`, `NetBrainNotFound`, `NetBrainUnreachable`, `NetBrainTimeout`.
+own, such as `NetBrainUnreachable` and `NetBrainTimeout`. A release that lacks the command is
+`NetBrainRefused.NotSupported`, and a name that matches nothing `NetBrainRefused.NotFound`.
 
 - Lesson: [3. Change things safely](../learn/powershell/03-change-safely.md)
 - Advanced: [Errors you can act on](../advanced/powershell/errors.md)

@@ -32,7 +32,7 @@ classDiagram
 So code that needs R12 says so in a type, and the compiler holds it to that: a method that takes a
 `NetBrainR12Service` cannot be handed an 8.x server's service. `GetServiceAsync()` answers the service of the
 server's family; `GetServiceAsync<NetBrainR12Service>()` answers it only when the server is R12 or later, and
-otherwise throws `NetBrainVersionException` before anything but the release question is sent.
+otherwise throws `NetBrainApiException` with `Kind` `NotSupported` before anything but the release question is sent.
 
 Where a family changed an area, its service overrides the area's property with a derived client: `NetBrainR12Service.Devices`
 is a `NetBrainR12DevicesClient`, with the calls R12 added. No cast is needed.
@@ -44,8 +44,8 @@ is a `NetBrainR12DevicesClient`, with the calls R12 added. No cast is needed.
 ## In PowerShell: one set of commands
 
 The module has one command per task, whatever the release. Each command uses its family's form of the call, and a
-command your server's release lacks stops with a `NetBrainVersion` error naming the release it needs. Each command's
-help says in its synopsis the first release that has it, such as "(R12.3 and later)".
+command your server's release lacks stops with a `NetBrainRefused.NotSupported` error naming the release it needs.
+Each command's help says in its synopsis the first release that has it, such as "(R12.3 and later)".
 
 ```powershell
 Get-NBProductVersion

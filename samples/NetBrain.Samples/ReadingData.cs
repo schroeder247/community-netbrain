@@ -42,7 +42,7 @@ internal static class ReadingData
     {
         #region sites
         NetBrainSite hq = await netbrain.Sites.GetAsync(NetBrainSiteSelector.ByPath("My Network/US/HQ"));
-        IReadOnlyList<NetBrainDevice> devices = await netbrain.Sites.GetDevicesAsync(NetBrainSiteSelector.ById(hq.Id));
+        IReadOnlyList<NetBrainDevice> devices = await netbrain.Sites.ListDevicesAsync(NetBrainSiteSelector.ById(hq.Id));
         Console.WriteLine($"{hq.Path}: {devices.Count} devices");
         #endregion
     }

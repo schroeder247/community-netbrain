@@ -70,7 +70,7 @@ public class NetBrainTriggeredAutomationClient
     /// <param name="domain">Where to look; NetBrain's only domain when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The definitions, with the parameters each takes.</returns>
-    public virtual Task<IReadOnlyList<NetBrainTafDiagnosis>> GetDiagnosesAsync(NetBrainTafManualKind kind, NetBrainTafDomain? domain = null, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainTafDiagnosis>> ListDiagnosesAsync(NetBrainTafManualKind kind, NetBrainTafDomain? domain = null, CancellationToken cancellationToken = default)
     {
         if (kind is not (NetBrainTafManualKind.Map or NetBrainTafManualKind.Diagnosis)) throw new ArgumentOutOfRangeException(nameof(kind), kind, "Map or Diagnosis.");
         return Transport.SendAsync(NetBrainRequest.Post(Taf + "ManuallyDiagnosis").Body(new TafDiagnosisRequest((int)kind, TafOption.For(domain)), TriggeredAutomationJsonContext.Default.TafDiagnosisRequest),
@@ -79,7 +79,7 @@ public class NetBrainTriggeredAutomationClient
 
     /// <summary>Triggers a Triggered Diagnosis definition by hand (Manually Trigger, <c>POST /V1/TAF/Manually</c>).</summary>
     /// <param name="request">The event; its source is required.</param>
-    /// <param name="diagnosisId">The definition's id, from <see cref="GetDiagnosesAsync"/>.</param>
+    /// <param name="diagnosisId">The definition's id, from <see cref="ListDiagnosesAsync"/>.</param>
     /// <param name="parameters">The definition's parameters, by name; none when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The incident and task.</returns>

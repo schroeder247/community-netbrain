@@ -71,7 +71,7 @@ public class NetBrainSitesClient
     /// about. The sample's <c>siteType</c> is not in the table, and the table's <c>children</c> is missing from a leaf's
     /// entry (docs/upstream-defects.md, TABLE-VS-EXAMPLE-358d3c, TABLE-VS-EXAMPLE-0af68b); both are read when present.
     /// </remarks>
-    public virtual Task<IReadOnlyList<NetBrainSite>> GetChildSitesAsync(NetBrainSiteSelector site, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainSite>> ListChildSitesAsync(NetBrainSiteSelector site, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(site);
         return Transport.SendAsync(WithSite(NetBrainRequest.Get(SitesPath + "/ChildSites"), site), SitesJsonContext.Default.ChildSitesEnvelope,
@@ -87,7 +87,7 @@ public class NetBrainSitesClient
     /// <c>/V1/CMDB/Sites/Devices</c>; this follows the examples, as R12.3a's heading does (docs/upstream-defects.md,
     /// HEADING-URL-452862).
     /// </remarks>
-    public virtual Task<IReadOnlyList<NetBrainDevice>> GetDevicesAsync(NetBrainSiteSelector site, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainDevice>> ListDevicesAsync(NetBrainSiteSelector site, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(site);
         return Transport.SendAsync(WithSite(NetBrainRequest.Get(DevicesPath), site), NetBrainJsonContext.Default.DevicesEnvelope,

@@ -26,7 +26,7 @@ public sealed class ApiServersTests
         await using NetBrainClient client = fake.Builder(logging).WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainApiServersClient servers = (await client.GetServiceAsync(Ct)).ApiServers;
 
-        NetBrainApiServer server = Assert.Single(await servers.GetApiServersAsync(Ct));
+        NetBrainApiServer server = Assert.Single(await servers.ListAsync(Ct));
         await servers.SetCredentialAsync("ServiceNow Lab", "svc-netbrain", "Sn0w-s3cret!", Ct);
 
         Assert.Equal(("ServiceNow Lab", "lab", "FS1", "testFS(192.168.28.123)", 0), (server.ServerName, server.Description, server.FrontServerAndGroupName, server.FrontServerInfo, server.DeviceCount!.Value));
@@ -70,7 +70,7 @@ public sealed class ApiServersTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainApiServersClient servers = (await client.GetServiceAsync(Ct)).ApiServers;
 
-        NetBrainAwsAccount listed = Assert.Single(await servers.GetAwsAccountsAsync(name: "AWS3", cancellationToken: Ct));
+        NetBrainAwsAccount listed = Assert.Single(await servers.ListAwsAccountsAsync(name: "AWS3", cancellationToken: Ct));
         NetBrainAwsAccount one = await servers.GetAwsAccountAsync("fdf2", Ct);
         await servers.UpdateAwsAccountKeysAsync("fdf2", null, "new-s3cret", Ct);
         await servers.DeleteAwsAccountAsync("fdf2", Ct);
@@ -93,7 +93,7 @@ public sealed class ApiServersTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
         NetBrainApiServersClient servers = (await client.GetServiceAsync(Ct)).ApiServers;
 
-        NetBrainAzureAccount account = Assert.Single(await servers.GetAzureAccountsAsync(cancellationToken: Ct));
+        NetBrainAzureAccount account = Assert.Single(await servers.ListAzureAccountsAsync(cancellationToken: Ct));
         await servers.UpdateAzureAccountAsync("az1", "vnet-dev,vnet-test", null, Ct);
         await servers.DeleteTechInstanceAsync("AWS", "111111111111", Ct);
 

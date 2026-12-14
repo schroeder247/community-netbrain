@@ -17,6 +17,6 @@ public sealed class GetNBFrontServerControllerCommand : NetBrainR12Cmdlet
     protected override void ProcessRecord()
     {
         if (R12("Get-NBFrontServerController") is not { } r12) return;
-        _ = TryWriteEach(ct => r12.DataCenter.GetFrontServerControllersAsync(ct));
+        _ = TryWriteEach(ct => r12.DataCenter.ListFrontServerControllersAsync(ct));
     }
 }

@@ -139,7 +139,7 @@ public sealed class BenchmarkTests
 
         await benchmark.StartAsync("Nightly core", Ct);
         NetBrainBenchmarkTaskStatus status = await benchmark.GetStatusAsync("Nightly core", Ct);
-        IReadOnlyList<NetBrainBenchmarkRun> runs = await benchmark.GetRunsAsync("Nightly core", Ct);
+        IReadOnlyList<NetBrainBenchmarkRun> runs = await benchmark.ListRunsAsync("Nightly core", Ct);
         await benchmark.DeleteAsync("Nightly core", Ct);
 
         Assert.Equal(NetBrainBenchmarkTaskStatus.SucceededWithWarnings, status);

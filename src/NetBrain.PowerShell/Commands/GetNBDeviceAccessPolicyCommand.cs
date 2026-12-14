@@ -41,7 +41,7 @@ public sealed class GetNBDeviceAccessPolicyCommand : NetBrainServerCmdlet
             // NetBrain answers the user's policies by name; the policies themselves come from the domain's list.
             _ = TryWriteEach<NetBrainDeviceAccessPolicy>(async ct =>
             {
-                HashSet<string> held = new(await policies.GetUserPoliciesAsync(userName, server, ct).ConfigureAwait(false), StringComparer.OrdinalIgnoreCase);
+                HashSet<string> held = new(await policies.ListUserPoliciesAsync(userName, server, ct).ConfigureAwait(false), StringComparer.OrdinalIgnoreCase);
                 return held.Count == 0 ? [] : [.. (await policies.ListAsync(ct).ConfigureAwait(false)).Where(p => held.Contains(p.Name))];
             }, target: userName);
             return;

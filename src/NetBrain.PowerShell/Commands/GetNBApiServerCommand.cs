@@ -17,6 +17,6 @@ public sealed class GetNBApiServerCommand : NetBrainServerCmdlet
     protected override void ProcessRecord()
     {
         NetBrainApiServersClient servers = Service.ApiServers;
-        _ = TryWriteEach(ct => servers.GetApiServersAsync(ct));
+        _ = TryWriteEach(ct => servers.ListAsync(ct));
     }
 }

@@ -18,5 +18,5 @@ public sealed class GetNBDiscoverySeedCommand : NetBrainServerCmdlet
     public string Task { get; set; } = string.Empty;
 
     /// <inheritdoc/>
-    protected override void ProcessRecord() => _ = TryWriteEach(ct => Service.Discovery.GetSeedsAsync(Task, ct), target: Task);
+    protected override void ProcessRecord() => _ = TryWriteEach(ct => Service.Discovery.ListSeedsAsync(Task, ct), target: Task);
 }

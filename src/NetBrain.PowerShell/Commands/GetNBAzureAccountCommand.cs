@@ -26,6 +26,6 @@ public sealed class GetNBAzureAccountCommand : NetBrainServerCmdlet
     {
         string? accountId = AccountId, name = Name;
         NetBrainApiServersClient servers = Service.ApiServers;
-        _ = TryWriteEach(ct => servers.GetAzureAccountsAsync(accountId, name, ct));
+        _ = TryWriteEach(ct => servers.ListAzureAccountsAsync(accountId, name, ct));
     }
 }

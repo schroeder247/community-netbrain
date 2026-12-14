@@ -30,7 +30,7 @@ public class NetBrainApiServersClient
     /// <summary>Lists the API servers configured in the domain (<c>GET /V1/CMDB/APIServers</c>, R10.0a and later).</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The API servers.</returns>
-    public virtual Task<IReadOnlyList<NetBrainApiServer>> GetApiServersAsync(CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainApiServer>> ListAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/APIServers"), ApiServersJsonContext.Default.ApiServersEnvelope,
             static reply => (IReadOnlyList<NetBrainApiServer>)[.. (reply.ApiServers ?? []).Select(s => { s.Extra?.Remove("password"); return s; })], cancellationToken);
 
@@ -53,7 +53,7 @@ public class NetBrainApiServersClient
     /// <param name="name">Only the account with this API server name.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The accounts, without their secrets.</returns>
-    public virtual Task<IReadOnlyList<NetBrainAwsAccount>> GetAwsAccountsAsync(string? accountId = null, string? name = null, CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainAwsAccount>> ListAwsAccountsAsync(string? accountId = null, string? name = null, CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get(Aws).Query("accountId", accountId).Query("name", name), ApiServersJsonContext.Default.AwsAccountsEnvelope,
             static reply => (IReadOnlyList<NetBrainAwsAccount>)(reply.Accounts ?? []), cancellationToken);
 
@@ -119,7 +119,7 @@ public class NetBrainApiServersClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The accounts, without their secrets.</returns>
     /// <remarks>The page shows no reply; the accounts are read from <c>accounts</c>, as AWS answers them (docs/upstream-defects.md, NB-API-082).</remarks>
-    public virtual Task<IReadOnlyList<NetBrainAzureAccount>> GetAzureAccountsAsync(string? accountId = null, string? name = null, CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainAzureAccount>> ListAzureAccountsAsync(string? accountId = null, string? name = null, CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get(Azure).Query("accountId", accountId).Query("name", name), ApiServersJsonContext.Default.AzureAccountsEnvelope,
             static reply => (IReadOnlyList<NetBrainAzureAccount>)(reply.Accounts ?? reply.AzureAccounts ?? []), cancellationToken);
 

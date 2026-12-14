@@ -31,7 +31,7 @@ public sealed class GetNBSiteCommand : NetBrainServerCmdlet
     {
         NetBrainSiteSelector site = ParameterSetName == "ById" ? NetBrainSiteSelector.ById(SiteId) : NetBrainSiteSelector.ByPath(Path);
         _ = Recurse.IsPresent
-            ? TryWriteEach(ct => Service.Sites.GetChildSitesAsync(site, ct), target: site.ToString())
+            ? TryWriteEach(ct => Service.Sites.ListChildSitesAsync(site, ct), target: site.ToString())
             : TryWrite(ct => Service.Sites.GetAsync(site, ct), site.ToString());
     }
 }

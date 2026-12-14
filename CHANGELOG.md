@@ -180,6 +180,15 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **One naming rule for collections** (ADR 0004): members that answer a collection's members are `List…Async`, and
+  the area's name is no longer repeated. Renamed: `ApiServers.GetApiServersAsync` to `ListAsync`,
+  `GetAwsAccountsAsync` and `GetAzureAccountsAsync` to `List…`; `AssessmentLibrary.GetAssetsAsync`,
+  `Benchmark.GetRunsAsync`, `DataCenter.GetFrontServersAsync` and `GetFrontServerControllersAsync`,
+  `DeviceAccessPolicies.GetPolicyUsersAsync` and `GetUserPoliciesAsync`, `DeviceGroups.GetMembersAsync`,
+  `Devices.GetGroupDevicesAsync`, `Discovery.GetSeedsAsync`, `DownloadLibraries.GetTasksAsync`,
+  `Sites.GetChildSitesAsync` and `GetDevicesAsync`, and `TriggeredAutomation.GetDiagnosesAsync` to `List…`;
+  `DownloadLibraries.GetLibrariesAsync` and `EventConsole.GetEventsAsync` to `ListAsync`. Cmdlets are unchanged.
+
 - **One shape for long-running work.** Every `RunAndWaitAsync`, `ExecuteAndWaitAsync` and `WaitAsync` takes a
   `NetBrainPollingOptions` (`Interval`, `Timeout`; `Timeout.InfiniteTimeSpan` waits until the work ends) in place of
   separate `pollInterval` and `timeout` parameters, and all of them poll through one loop. Areas whose work has an id

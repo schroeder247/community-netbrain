@@ -93,7 +93,7 @@ public class NetBrainBenchmarkClient
     /// <param name="task">The task's name.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The runs, as NetBrain orders them.</returns>
-    public virtual Task<IReadOnlyList<NetBrainBenchmarkRun>> GetRunsAsync(string task, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainBenchmarkRun>> ListRunsAsync(string task, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(task);
         return Transport.SendAsync(NetBrainRequest.Get(TaskPath + "/Runs").Route("taskname", task), DeviceDataJsonContext.Default.BenchmarkRunsEnvelope,
@@ -117,7 +117,7 @@ public class NetBrainBenchmarkClient
         HashSet<string> earlier = new(StringComparer.Ordinal);
         try
         {
-            foreach (NetBrainBenchmarkRun run in await GetRunsAsync(task, cancellationToken).ConfigureAwait(false)) earlier.Add(run.RunId);
+            foreach (NetBrainBenchmarkRun run in await ListRunsAsync(task, cancellationToken).ConfigureAwait(false)) earlier.Add(run.RunId);
         }
         catch (NetBrainApiException refusal) when (refusal.Kind == NetBrainApiErrorKind.NotFound)
         {
@@ -133,7 +133,7 @@ public class NetBrainBenchmarkClient
                 seenRunning |= status == NetBrainBenchmarkTaskStatus.Running;
                 if (Ended(status))
                 {
-                    IReadOnlyList<NetBrainBenchmarkRun> runs = await GetRunsAsync(task, ct).ConfigureAwait(false);
+                    IReadOnlyList<NetBrainBenchmarkRun> runs = await ListRunsAsync(task, ct).ConfigureAwait(false);
                     NetBrainBenchmarkRun? run = runs.LastOrDefault(r => !earlier.Contains(r.RunId));
                     if (run is { IsFinished: true } || (run is null && (seenRunning || polls >= 3)))
                         return NetBrainPoll<NetBrainBenchmarkRun>.Done(Outcome(task, run ?? new NetBrainBenchmarkRun { Status = status, IsFinished = true }, status), status.ToString());

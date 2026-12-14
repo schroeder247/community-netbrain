@@ -118,8 +118,8 @@ public sealed class ServiceVersionTests
         using FakeNetBrain fake = new();
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
-        string r13Only = NetBrainClient.Catalog.Endpoints.First(e => e.ServiceVersions.SequenceEqual([NetBrainServiceVersion.R13]) && !e.Path.Contains('{', StringComparison.Ordinal)).Path;
-        HttpMethod method = NetBrainClient.Catalog.Endpoints.First(e => e.Path == r13Only).Method;
+        string r13Only = NetBrainClient.Catalog.First(e => e.ServiceVersions.SequenceEqual([NetBrainServiceVersion.R13]) && !e.Path.Contains('{', StringComparison.Ordinal)).Path;
+        HttpMethod method = NetBrainClient.Catalog.First(e => e.Path == r13Only).Method;
 
         await Assert.ThrowsAsync<NetBrainVersionException>(() => service.SendAsync(method, r13Only, cancellationToken: Ct));
         Assert.Empty(fake.Requests);
@@ -136,8 +136,8 @@ public sealed class ServiceVersionTests
 
         Assert.Equal("g1", reply.GetProperty("deviceGroups")[0].GetProperty("id").GetString());
         Assert.Equal([NetBrainServiceVersion.V8, NetBrainServiceVersion.R11, NetBrainServiceVersion.R12, NetBrainServiceVersion.R13],
-            NetBrainClient.Catalog.Endpoints.Single(e => e.Method == HttpMethod.Get && e.Path == "/V1/CMDB/DeviceGroups").ServiceVersions);
-        Assert.DoesNotContain(NetBrainClient.Catalog.Endpoints, e => e.Path.StartsWith("/V1/CMDB/DeviceGroups/{groupname}", StringComparison.OrdinalIgnoreCase));
+            NetBrainClient.Catalog.Single(e => e.Method == HttpMethod.Get && e.Path == "/V1/CMDB/DeviceGroups").ServiceVersions);
+        Assert.DoesNotContain(NetBrainClient.Catalog, e => e.Path.StartsWith("/V1/CMDB/DeviceGroups/{groupname}", StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]
@@ -160,8 +160,11 @@ public sealed class ServiceVersionTests
     [Fact]
     public void The_catalog_lists_every_documented_endpoint_by_family()
     {
-        Assert.Equal(258, NetBrainClient.Catalog.Endpoints.Count);
-        Assert.Equal(245, NetBrainClient.Catalog.For(NetBrainServiceVersion.R13).Count());
+        Assert.Equal(258, NetBrainClient.Catalog.Count);
+        NetBrainEndpointCatalog r13 = NetBrainClient.Catalog.For(NetBrainServiceVersion.R13);
+        Assert.Equal((245, NetBrainClient.Catalog.DocVersions), (r13.Count, r13.DocVersions));
+        Assert.All(r13, e => Assert.True(e.IsAvailableIn(NetBrainServiceVersion.R13)));
+        Assert.Equal(NetBrainClient.Catalog[0], NetBrainClient.Catalog.AsEnumerable().First());
         Assert.Equal("/V1/CMDB/Discovery/Tasks/{taskId}/Run", NetBrainClient.Catalog.Find(HttpMethod.Post, "/V1/CMDB/Discovery/Tasks/core-scan/Run")?.Path);
     }
 

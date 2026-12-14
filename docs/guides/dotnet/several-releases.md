@@ -20,5 +20,6 @@ Calls in `NetBrainService` itself work on every release: the client sends each f
 
 [!code-csharp[](../../../samples/NetBrain.Samples/Guides.cs#catalog)]
 
-`NetBrainClient.Catalog` holds every endpoint NetBrain documents, with the families that document it. The
+`NetBrainClient.Catalog` is the list of every endpoint NetBrain documents, with the families that document it, and
+`For` answers the same kind of list for one family. The
 [endpoints by release](../../api-versions.md) page is the same data as a table.

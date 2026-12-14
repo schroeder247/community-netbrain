@@ -49,16 +49,9 @@ public sealed class UninstallNBDownloadLibraryCommand : NetBrainR13Cmdlet
         if (!ShouldProcess(id, tasks is null ? "Uninstall the library" : "Uninstall tasks " + string.Join(", ", tasks))) return;
         bool wait = Wait;
         TimeSpan poll = PollInterval, timeout = Timeout;
-        _ = TryRun(async ct =>
-        {
-            var started = await r13.DownloadLibraries.UninstallAsync(id, tasks, ct).ConfigureAwait(false);
-            if (!wait)
-            {
-                NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(started, enumerateCollection: true));
-                return;
-            }
-            IReadOnlyList<NetBrainDownloadTask> after = await r13.DownloadLibraries.WaitAsync(id, poll, timeout, ct).ConfigureAwait(false);
-            NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(after, enumerateCollection: true));
-        }, id);
+        NetBrainDownloadLibrariesClient libraries = r13.DownloadLibraries;
+        _ = wait
+            ? TryWriteEach(ct => libraries.UninstallAndWaitAsync(id, tasks, poll, timeout, ct), target: id)
+            : TryWrite(ct => libraries.UninstallAsync(id, tasks, ct), id);
     }
 }

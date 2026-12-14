@@ -27,10 +27,19 @@ public class NetBrainR12TopologyClient : NetBrainTopologyClient
     /// <summary>The most devices Get Device Neighbors answers per call (10 to 100; 50 when not asked).</summary>
     private const int NeighborPage = 100;
 
-    /// <summary>Answers the neighbor connections of devices in the given topologies.</summary>
+    /// <summary>Answers the neighbor connections of devices in the given topologies, read whole.</summary>
     /// <param name="hostnames">The devices.</param>
     /// <param name="types">The topologies; <see cref="NetBrainTopologyType.Layer3"/> and <see cref="NetBrainTopologyType.Layer2"/> when empty.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>One entry per connection.</returns>
+    /// <remarks>Reads <see cref="EnumerateNeighborsAsync"/> to its end.</remarks>
+    public virtual async Task<IReadOnlyList<NetBrainNeighbor>> GetNeighborsAsync(IReadOnlyList<string> hostnames, IReadOnlyList<NetBrainTopologyType>? types = null, CancellationToken cancellationToken = default) =>
+        await EnumerateNeighborsAsync(hostnames, types, cancellationToken).ToListAsync(cancellationToken).ConfigureAwait(false);
+
+    /// <summary>Lists the neighbor connections of devices in the given topologies, a page at a time as the caller reads.</summary>
+    /// <param name="hostnames">The devices.</param>
+    /// <param name="types">The topologies; <see cref="NetBrainTopologyType.Layer3"/> and <see cref="NetBrainTopologyType.Layer2"/> when empty.</param>
+    /// <param name="cancellationToken">Cancels the listing.</param>
     /// <returns>One entry per connection.</returns>
     /// <remarks>
     /// From R12, NetBrain answers this call a page of devices at a time: 50 unless <c>limit</c> asks for up to 100, the
@@ -39,13 +48,16 @@ public class NetBrainR12TopologyClient : NetBrainTopologyClient
     /// until every device asked for is answered, or a page is empty or brings no device not answered already (a name
     /// NetBrain does not know, or a server that ignores <c>skip</c>).
     /// </remarks>
-    public virtual async Task<IReadOnlyList<NetBrainNeighbor>> GetNeighborsAsync(IReadOnlyList<string> hostnames, IReadOnlyList<NetBrainTopologyType>? types = null, CancellationToken cancellationToken = default)
+    public virtual IAsyncEnumerable<NetBrainNeighbor> EnumerateNeighborsAsync(IReadOnlyList<string> hostnames, IReadOnlyList<NetBrainTopologyType>? types = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(hostnames);
         if (hostnames.Count == 0) throw new ArgumentException("Name at least one device.", nameof(hostnames));
         IReadOnlyList<NetBrainTopologyType> topologies = types is { Count: > 0 } ? types : [NetBrainTopologyType.Layer3, NetBrainTopologyType.Layer2];
-        string[] topoTypes = [.. topologies.Select(t => ((int)t).ToString(System.Globalization.CultureInfo.InvariantCulture))];
-        List<NetBrainNeighbor> neighbors = [];
+        return NeighborPagesAsync([.. hostnames], [.. topologies.Select(t => ((int)t).ToString(System.Globalization.CultureInfo.InvariantCulture))], cancellationToken);
+    }
+
+    private async IAsyncEnumerable<NetBrainNeighbor> NeighborPagesAsync(string[] hostnames, string[] topoTypes, [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
         foreach (string[] batch in hostnames.Chunk(NeighborPage))
         {
             HashSet<string> answered = new(StringComparer.OrdinalIgnoreCase);
@@ -69,7 +81,7 @@ public class NetBrainR12TopologyClient : NetBrainTopologyClient
                     more = true;
                     foreach (NeighborWire neighbor in entry.Neighbors ?? [])
                     {
-                        neighbors.Add(new NetBrainNeighbor
+                        yield return new NetBrainNeighbor
                         {
                             Device = hostname,
                             Interface = neighbor.Interface,
@@ -77,14 +89,13 @@ public class NetBrainR12TopologyClient : NetBrainTopologyClient
                             Topology = NetBrainTopologyName.TryParse(neighbor.Topology, out NetBrainTopologyName topology) ? topology : default,
                             NeighborDevice = neighbor.ConnectedDevice?.Device,
                             NeighborInterface = neighbor.ConnectedDevice?.Interface,
-                        });
+                        };
                     }
                 }
                 if (!more || answered.Count >= asked) break;
                 skip += page.Count;
             }
         }
-        return neighbors;
     }
 
     /// <summary>Lists One-IP table rows matching <paramref name="query"/>, a page at a time as the caller reads.</summary>

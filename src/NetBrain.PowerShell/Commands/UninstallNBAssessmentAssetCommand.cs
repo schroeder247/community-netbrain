@@ -57,16 +57,8 @@ public sealed class UninstallNBAssessmentAssetCommand : NetBrainR13Cmdlet
         bool wait = Wait;
         TimeSpan poll = PollInterval, timeout = Timeout;
         NetBrainAssessmentLibraryClient library = r13.AssessmentLibrary;
-        _ = TryRun(async ct =>
-        {
-            string taskId = await library.UninstallAsync(selection, ct).ConfigureAwait(false);
-            if (!wait)
-            {
-                NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(taskId));
-                return;
-            }
-            NetBrainAssessmentTask ended = await library.WaitAsync(taskId, poll, timeout, cancellationToken: ct).ConfigureAwait(false);
-            NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(ended));
-        });
+        _ = wait
+            ? TryWrite(ct => library.UninstallAndWaitAsync(selection, poll, timeout, ct))
+            : TryWrite(ct => library.UninstallAsync(selection, ct));
     }
 }

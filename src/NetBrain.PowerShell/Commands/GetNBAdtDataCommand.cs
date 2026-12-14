@@ -10,7 +10,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Gets the rows of an ADT view added to TAF Lite, by its endpoint and pass key (R12 and later; needs a PA licence).</para>
-/// <para type="description">Writes one object per row with the ADT's column names as its properties; -Raw writes the page as NetBrain answers it, with each column's type and each cell's whole shape. One page of -PageSize rows (NetBrain's default is 100) at a time.</para>
+/// <para type="description">Writes one object per row with the ADT's column names as its properties; -Raw writes one page as NetBrain answers it, with each column's type and each cell's whole shape. Reads every page, -PageSize rows (NetBrain's default is 100) at a time, writing rows as they arrive; -PageNumber reads that page only.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBAdtData")]
 [OutputType(typeof(PSObject), typeof(NetBrainAdtData))]
@@ -46,7 +46,7 @@ public sealed class GetNBAdtDataCommand : NetBrainTafLiteCmdlet
     [ValidateRange(1, 100000)]
     public int? PageSize { get; set; }
 
-    /// <summary><para type="description">Which page to read, from 1.</para></summary>
+    /// <summary><para type="description">The one page to read, from 1; every page when left out (the first with -Raw).</para></summary>
     [Parameter]
     [ValidateRange(1, int.MaxValue)]
     public int? PageNumber { get; set; }
@@ -75,16 +75,23 @@ public sealed class GetNBAdtDataCommand : NetBrainTafLiteCmdlet
             _ = TryWrite(ct => lite.GetAdtDataAsync(query, ct), Endpoint);
             return;
         }
-        _ = TryWriteEach<PSObject>(async ct =>
+        if (PageNumber is not null)
         {
-            NetBrainAdtData data = await lite.GetAdtDataAsync(query, ct).ConfigureAwait(false);
-            return [.. Enumerable.Range(0, data.Rows.Count).Select(i =>
+            _ = TryWriteEach<PSObject>(async ct =>
             {
-                PSObject row = new();
-                foreach (KeyValuePair<string, JsonElement> cell in data.GetRow(i))
-                    if (row.Properties[cell.Key] is null) row.Properties.Add(new PSNoteProperty(cell.Key, NetBrainPowerShellJson.ToPowerShell(cell.Value)));
-                return row;
-            })];
-        }, target: Endpoint);
+                NetBrainAdtData data = await lite.GetAdtDataAsync(query, ct).ConfigureAwait(false);
+                return [.. Enumerable.Range(0, data.Rows.Count).Select(i => Row(data.GetRow(i)))];
+            }, target: Endpoint);
+            return;
+        }
+        _ = TryStream(ct => lite.EnumerateAdtRowsAsync(query, ct).Select(Row), Endpoint);
+    }
+
+    private static PSObject Row(IReadOnlyList<KeyValuePair<string, JsonElement>> cells)
+    {
+        PSObject row = new();
+        foreach (KeyValuePair<string, JsonElement> cell in cells)
+            if (row.Properties[cell.Key] is null) row.Properties.Add(new PSNoteProperty(cell.Key, NetBrainPowerShellJson.ToPowerShell(cell.Value)));
+        return row;
     }
 }

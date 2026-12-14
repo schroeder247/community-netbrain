@@ -19,8 +19,8 @@ Finds devices whose names match a keyword, as NetBrain's search box does (R12 an
 ### __AllParameterSets
 
 ```
-Find-NBDevice [-Keyword] <string> [-Limit <int>] [-Index <int>] [-Connection <NetBrainConnection>]
- [<CommonParameters>]
+Find-NBDevice [-Keyword] <string> [-Connection <NetBrainConnection>] [-IncludeTotalCount]
+ [-Skip <ulong>] [-First <ulong>] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -29,7 +29,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-Writes the devices' names, for Get-NBDevice. NetBrain reads the keyword's first 10 characters and answers 50 names unless -Limit (10 to 100) says otherwise; -Index starts further into its results.
+Writes every matching device's name as NetBrain answers it, for Get-NBDevice, asking 100 at a time; -First and -Skip take part of them, and reading stops once -First have been written. NetBrain reads the keyword's first 10 characters.
 
 ## EXAMPLES
 
@@ -38,7 +38,7 @@ Writes the devices' names, for Get-NBDevice. NetBrain reads the keyword's first 
 Writes the names of up to 20 devices whose name matches, as NetBrain's search box does.
 
 ```powershell
-Find-NBDevice core -Limit 20
+Find-NBDevice core -First 20
 ```
 
 ### Example 2: Find devices, then read them
@@ -73,12 +73,33 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -Index
+### -First
 
-Where to start in NetBrain's results.
+Writes at most this many items; reading stops once they are written.
 
 ```yaml
-Type: System.Nullable`1[System.Int32]
+Type: System.UInt64
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -IncludeTotalCount
+
+Writes the number of items first, as an estimate when NetBrain does not say it.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
@@ -115,12 +136,12 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -Limit
+### -Skip
 
-How many names to answer, 10 to 100.
+Leaves out this many items before writing any.
 
 ```yaml
-Type: System.Nullable`1[System.Int32]
+Type: System.UInt64
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

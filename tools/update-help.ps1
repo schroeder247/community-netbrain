@@ -137,6 +137,9 @@ $helpObjects = foreach ($command in $commands) {
         $parameter.Description = switch ($parameter.Name) {
             'WhatIf' { 'Shows what the command would change, without changing it.' }
             'Confirm' { 'Asks for confirmation before each change.' }
+            'First' { 'Writes at most this many items; reading stops once they are written.' }
+            'Skip' { 'Leaves out this many items before writing any.' }
+            'IncludeTotalCount' { 'Writes the number of items first, as an estimate when NetBrain does not say it.' }
             default { Get-ParameterText $type $parameter.Name }
         }
         if (-not $parameter.Description) { $problems.Add("$($command.Name) -$($parameter.Name): no doc comment") }

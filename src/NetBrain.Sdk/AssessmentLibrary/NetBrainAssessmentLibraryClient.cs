@@ -77,6 +77,36 @@ public class NetBrainAssessmentLibraryClient
         return StartAsync("Uninstall", body, cancellationToken);
     }
 
+    /// <summary>Analyzes which devices each selected asset applies to (<see cref="AnalyzeAsync"/>), and waits for the task to end (<see cref="WaitAsync"/>).</summary>
+    /// <param name="selection">Which assets; every eligible asset when <see langword="null"/>.</param>
+    /// <param name="pollInterval">How often to ask; 10 seconds when <see langword="null"/>.</param>
+    /// <param name="timeout">How long to wait in all; 2 hours when <see langword="null"/>.</param>
+    /// <param name="cancellationToken">Cancels the call or the wait (a started task goes on on the server).</param>
+    /// <returns>The ended task's state.</returns>
+    /// <exception cref="TimeoutException">The task was still running after <paramref name="timeout"/>.</exception>
+    public virtual async Task<NetBrainAssessmentTask> AnalyzeAndWaitAsync(NetBrainAssessmentSelection? selection = null, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default) =>
+        await WaitAsync(await AnalyzeAsync(selection, cancellationToken).ConfigureAwait(false), pollInterval, timeout, cancellationToken: cancellationToken).ConfigureAwait(false);
+
+    /// <summary>Installs the selected assets and generates golden assets from them (<see cref="GenerateAsync"/>), and waits for the task to end (<see cref="WaitAsync"/>).</summary>
+    /// <param name="options">Which assets, and how; NetBrain's defaults when <see langword="null"/>.</param>
+    /// <param name="pollInterval">How often to ask; 10 seconds when <see langword="null"/>.</param>
+    /// <param name="timeout">How long to wait in all; 2 hours when <see langword="null"/>.</param>
+    /// <param name="cancellationToken">Cancels the call or the wait (a started task goes on on the server).</param>
+    /// <returns>The ended task's state.</returns>
+    /// <exception cref="TimeoutException">The task was still running after <paramref name="timeout"/>.</exception>
+    public virtual async Task<NetBrainAssessmentTask> GenerateAndWaitAsync(NetBrainAssessmentGenerate? options = null, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default) =>
+        await WaitAsync(await GenerateAsync(options, cancellationToken).ConfigureAwait(false), pollInterval, timeout, cancellationToken: cancellationToken).ConfigureAwait(false);
+
+    /// <summary>Uninstalls installed assessment assets (<see cref="UninstallAsync"/>), and waits for the task to end (<see cref="WaitAsync"/>).</summary>
+    /// <param name="selection">Which assets: at least one selector, and not both kinds of version.</param>
+    /// <param name="pollInterval">How often to ask; 10 seconds when <see langword="null"/>.</param>
+    /// <param name="timeout">How long to wait in all; 2 hours when <see langword="null"/>.</param>
+    /// <param name="cancellationToken">Cancels the call or the wait (a started task goes on on the server).</param>
+    /// <returns>The ended task's state.</returns>
+    /// <exception cref="TimeoutException">The task was still running after <paramref name="timeout"/>.</exception>
+    public virtual async Task<NetBrainAssessmentTask> UninstallAndWaitAsync(NetBrainAssessmentUninstallRequest selection, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default) =>
+        await WaitAsync(await UninstallAsync(selection, cancellationToken).ConfigureAwait(false), pollInterval, timeout, cancellationToken: cancellationToken).ConfigureAwait(false);
+
     /// <summary>Answers a task's state (<c>GET /V1/GES/Assessment-Library/Tasks/{taskId}/Status</c>); for a few seconds after a task starts NetBrain answers 791006.</summary>
     /// <param name="taskId">The task's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>

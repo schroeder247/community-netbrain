@@ -18,5 +18,8 @@ try on a lab server and questions to check yourself.
 NetBrain account on a lab server, or on a production server you are careful with. Lessons 3 and 4 change things: use
 a lab domain for their exercises.
 
-When you finish, the [how-to guides](../../guides/powershell/index.md) cover single tasks, and the
-[cmdlet reference](../../reference/Community.NetBrain/Community.NetBrain.md) has every command with its examples.
+When you finish, the [how-to guides](../../guides/powershell/index.md) cover single tasks,
+[How it works](../../concepts/index.md) explains the ideas behind the module,
+[Advanced PowerShell](../../advanced/powershell/index.md) goes deeper, and the
+[cmdlet reference](../../reference/Community.NetBrain/Community.NetBrain.md) has every command with its examples. If
+you also write C#, the [.NET path](../dotnet/index.md) has the same five lessons for the SDK.

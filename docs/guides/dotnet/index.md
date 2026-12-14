@@ -9,3 +9,6 @@ that). Every sample is compiled with the SDK in the project's build.
 - [Support several NetBrain releases](several-releases.md): branch on the release family, and check the catalog.
 - [Test code that uses the SDK](testing.md): test doubles from the SDK's own types, no server needed.
 - [Log and diagnose](logging.md): the events the SDK logs and how to filter them.
+
+For the design behind these tasks, see [Advanced .NET](../../advanced/dotnet/index.md). The PowerShell guides are
+[here](../powershell/index.md).

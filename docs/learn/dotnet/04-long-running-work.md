@@ -5,6 +5,10 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
 Discovery, benchmarks, topology builds, path calculations and installs run as NetBrain tasks. In this lesson you
 start one and wait for the run you started.
 
+> [!NOTE]
+> Scripting in PowerShell instead? The same lesson for the module is [4. Long-running work](../powershell/04-long-running-work.md).
+> The ideas behind this lesson: [Sessions and sign-in](../../concepts/sessions.md).
+
 ## Run and wait
 
 [!code-csharp[](../../../samples/NetBrain.Samples/LongRunningWork.cs#discovery)]

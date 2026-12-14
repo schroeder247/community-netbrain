@@ -5,6 +5,10 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
 In this lesson you sign in to NetBrain, find out which release it runs, find commands and read their help, and move
 between tenants and domains.
 
+> [!NOTE]
+> Writing C# instead? The same lesson for the SDK is [1. A first client](../dotnet/01-first-client.md).
+> The ideas behind this lesson: [Release families](../../concepts/release-families.md), [Sessions and sign-in](../../concepts/sessions.md).
+
 ## Import the module and sign in
 
 ```powershell

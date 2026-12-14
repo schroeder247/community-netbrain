@@ -5,6 +5,10 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
 Some of NetBrain's work runs as a task that takes minutes: discovery, benchmarks, topology builds, path
 calculations, tuning, installs. In this lesson you start such work and either come back for it or wait for it.
 
+> [!NOTE]
+> Writing C# instead? The same lesson for the SDK is [4. Long-running work](../dotnet/04-long-running-work.md).
+> The ideas behind this lesson: [Sessions and sign-in](../../concepts/sessions.md).
+
 ## Start, then come back
 
 Without `-Wait`, a command returns as soon as NetBrain has accepted the work:

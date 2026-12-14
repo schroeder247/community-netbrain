@@ -94,7 +94,7 @@ public sealed class FilesAndReportsCommandTests
         Assert.Equal(("aa.bb", "Login"), (((NetBrainAuditLog)Assert.Single(entries).BaseObject).UserName, ((NetBrainAuditLog)entries[0].BaseObject).Module));
         Assert.Contains("From=2025-08-28T14%3A00%3A00.000Z", Assert.Single(server.Calls("GET", "/V1/CMDB/AuditLogs")).Query, StringComparison.Ordinal);
         Assert.Equal("BJ-R3", Assert.Single(names).BaseObject);
-        Assert.IsType<NetBrainVersionException>(Assert.Single(old.Streams.Error).Exception);
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, Assert.IsType<NetBrainApiException>(Assert.Single(old.Streams.Error).Exception).Kind);
         Assert.Single(server.Calls("GET", "/V3/CMDB/Search"));
     }
 }

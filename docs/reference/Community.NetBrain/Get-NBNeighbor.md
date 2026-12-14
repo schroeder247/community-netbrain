@@ -161,7 +161,7 @@ Represents one neighbor connection of a device.
 
 ## NOTES
 
-With -ExcludeSharedLink on a release older than R12, it stops with a NetBrainVersion error before sending anything.
+With -ExcludeSharedLink on a release older than R12, it stops with a NetBrainRefused.NotSupported error before sending anything.
 
 ## RELATED LINKS
 

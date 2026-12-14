@@ -44,7 +44,7 @@ Set-NBDeviceSnmpSetting lab-sw1 -Version 2 -ReadCommunity (Read-Host 'Community'
 ## When NetBrain says no
 
 A refusal is an ordinary PowerShell error. Its id names the kind, such as `NetBrainRefused.Permission`,
-`NetBrainRefused.AlreadyExists` or `NetBrainNotFound`, and its exception carries NetBrain's own status code:
+`NetBrainRefused.AlreadyExists` or `NetBrainRefused.NotFound`, and its exception carries NetBrain's own status code:
 
 ```powershell
 try {

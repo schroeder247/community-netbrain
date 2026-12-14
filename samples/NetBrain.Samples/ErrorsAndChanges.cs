@@ -37,9 +37,9 @@ internal static class ErrorsAndChanges
         {
             await netbrain.Users.DeleteAsync("someone-who-left");
         }
-        catch (NetBrainNotFoundException)
+        catch (NetBrainApiException gone) when (gone.Kind == NetBrainApiErrorKind.NotFound)
         {
-            // A name that matches nothing is its own exception, a KeyNotFoundException.
+            // A name that matches nothing is the same exception as any other refusal, with Kind NotFound.
         }
         #endregion
     }
@@ -52,7 +52,7 @@ internal static class ErrorsAndChanges
             NetBrainR13Service r13 = await client.GetServiceAsync<NetBrainR13Service>();
             Console.WriteLine(r13.Plugins);
         }
-        catch (NetBrainVersionException older)
+        catch (NetBrainApiException older) when (older.Kind == NetBrainApiErrorKind.NotSupported)
         {
             // The server's release lacks the family asked for; nothing was sent but Get Product Version.
             Console.WriteLine(older.Message);

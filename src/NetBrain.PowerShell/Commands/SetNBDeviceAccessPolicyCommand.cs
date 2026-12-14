@@ -59,7 +59,7 @@ public sealed class SetNBDeviceAccessPolicyCommand : NetBrainServerCmdlet
         _ = TryRun(async ct =>
         {
             NetBrainDeviceAccessPolicy current = await policies.GetAsync(name, ct).ConfigureAwait(false)
-                ?? throw new NetBrainNotFoundException("The current domain has no device access policy named '" + name + "'.");
+                ?? throw new NetBrainApiException(NetBrainApiErrorKind.NotFound, "The current domain has no device access policy named '" + name + "'.");
             NetBrainDeviceAccessPolicyDefinition policy = new(current.Name, privileges ?? current.Privileges)
             {
                 Description = description ?? current.Description,

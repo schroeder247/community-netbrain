@@ -151,7 +151,7 @@ public sealed class UserTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainUsersClient users = (await client.GetServiceAsync(Ct)).Users;
 
-        await Assert.ThrowsAsync<NetBrainNotFoundException>(() => users.DeleteAsync("nobody", cancellationToken: Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotFound, (await Assert.ThrowsAsync<NetBrainApiException>(() => users.DeleteAsync("nobody", cancellationToken: Ct))).Kind);
         NetBrainApiException shared = await Assert.ThrowsAsync<NetBrainApiException>(() => users.DeleteAsync("user1", cancellationToken: Ct));
 
         Assert.Equal(792032, shared.StatusCode);

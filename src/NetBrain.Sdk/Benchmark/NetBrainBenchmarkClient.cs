@@ -32,7 +32,7 @@ public class NetBrainBenchmarkClient
     /// <param name="task">The task; <see cref="NetBrainBenchmarkTaskDefinition.Schedule"/> and <see cref="NetBrainBenchmarkTaskDefinition.Scope"/> are required.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
-    /// <exception cref="NetBrainVersionException">The task sets an R13 field and the server's family is older.</exception>
+    /// <exception cref="NetBrainApiException">Its <see cref="NetBrainApiException.Kind"/> is <see cref="NetBrainApiErrorKind.NotSupported"/>: The task sets an R13 field and the server's family is older.</exception>
     public virtual Task CreateAsync(NetBrainBenchmarkTaskDefinition task, CancellationToken cancellationToken = default)
     {
         RefuseR13Fields(task);
@@ -47,7 +47,7 @@ public class NetBrainBenchmarkClient
     /// <param name="newName">A new name, or <see langword="null"/> to keep it.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
-    /// <exception cref="NetBrainVersionException">The task sets an R13 field and the server's family is older.</exception>
+    /// <exception cref="NetBrainApiException">Its <see cref="NetBrainApiException.Kind"/> is <see cref="NetBrainApiErrorKind.NotSupported"/>: The task sets an R13 field and the server's family is older.</exception>
     public virtual Task UpdateAsync(NetBrainBenchmarkTaskDefinition task, string? newName = null, CancellationToken cancellationToken = default)
     {
         RefuseR13Fields(task);
@@ -167,7 +167,7 @@ public class NetBrainBenchmarkClient
     {
         ArgumentNullException.ThrowIfNull(task);
         if (task.RetrieveData is not null || task.PluginStages is not null)
-            throw new NetBrainVersionException("NetBrain takes a benchmark task's RetrieveData and PluginStages from R13 on; this server's family does not.");
+            throw new NetBrainApiException(NetBrainApiErrorKind.NotSupported, "NetBrain takes a benchmark task's RetrieveData and PluginStages from R13 on; this server's family does not.");
     }
 
     private static bool Ended(NetBrainBenchmarkTaskStatus status) => status is NetBrainBenchmarkTaskStatus.Succeeded or NetBrainBenchmarkTaskStatus.SucceededWithWarnings

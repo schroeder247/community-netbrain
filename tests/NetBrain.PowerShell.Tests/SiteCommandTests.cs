@@ -102,7 +102,7 @@ public sealed class SiteCommandTests
 
         await InvokeAsync(shell);
 
-        Assert.Equal("NetBrainVersion,Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand", Assert.Single(shell.Streams.Error).FullyQualifiedErrorId);
+        Assert.Equal("NetBrainRefused.NotSupported,Community.NetBrain.PowerShell.Commands.SetNBSitePropertyCommand", Assert.Single(shell.Streams.Error).FullyQualifiedErrorId);
         Assert.Empty(server.Requests);
     }
 

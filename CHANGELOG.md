@@ -196,6 +196,13 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **One exception for every refusal.** `NetBrainVersionException` and `NetBrainNotFoundException` are gone: a call the
+  server's release lacks is `NetBrainApiException` with `Kind` `NotSupported`, and a name that matches nothing has
+  `Kind` `NotFound`, so one `catch` with a `when` on `Kind` handles every failure NetBrain or the SDK reports. The new
+  `NetBrainApiException(kind, message)` constructor makes one for tests and mocks. In the module the error id for a
+  release that lacks a command is now `NetBrainRefused.NotSupported` (was `NetBrainVersion`), and a missing name is
+  `NetBrainRefused.NotFound` (was `NetBrainNotFound`).
+
 - **The learning path's samples run in the tests**: `samples/NetBrain.Samples` is compiled into the SDK tests too, and
   `SampleTests` runs lessons 2 to 4, the site transaction guide, the untyped call and the test-double sample against
   the fake server, so an example the documentation shows cannot stop working unnoticed.
@@ -302,7 +309,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   heading, which adds a group name no example sends, and so listed the call for R10.1 on only.
 - **Deleting a user without naming its server works on 8.01 and later**: `DeleteAsync` and `Remove-NBUser` sent
   the user name alone, a path only 7.1a1 and 8.0 document. The account is now looked up first and a local one deleted
-  as `/{user}/NetBrain`; an unknown name is `NetBrainNotFoundException`, a name several servers share is NetBrain's own
+  as `/{user}/NetBrain`; an unknown name is `NetBrainApiException` (`Kind` `NotFound`), a name several servers share is NetBrain's own
   refusal, and a server that answers the two-segment path with HTTP 404 is sent the name alone once more.
 - **Neighbors of every device are answered on R12 and later**, not only the first page's: NetBrain answers Get Device
   Neighbors 50 devices at a time unless asked for up to 100, and `GetNeighborsAsync` (and `Get-NBNeighbor`, which

@@ -27,7 +27,7 @@ public sealed class GetNBRoleCommand : NetBrainServerCmdlet
         if (Name is { } name && !WildcardPattern.ContainsWildcardCharacters(name))
         {
             _ = TryWrite(async ct => await roles.GetAsync(name, ct).ConfigureAwait(false)
-                ?? throw new NetBrainNotFoundException("NetBrain has no role named '" + name + "'."), name);
+                ?? throw new NetBrainApiException(NetBrainApiErrorKind.NotFound, "NetBrain has no role named '" + name + "'."), name);
             return;
         }
         WildcardPattern? pattern = Name is null ? null : new WildcardPattern(Name, WildcardOptions.IgnoreCase);

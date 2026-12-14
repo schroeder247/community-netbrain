@@ -121,6 +121,6 @@ public sealed class TafLiteTests
         using FakeNetBrain fake = new();
         await using NetBrainClient r11 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
 
-        await Assert.ThrowsAsync<NetBrainVersionException>(() => r11.GetServiceAsync<NetBrainR12Service>(Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, (await Assert.ThrowsAsync<NetBrainApiException>(() => r11.GetServiceAsync<NetBrainR12Service>(Ct))).Kind);
     }
 }

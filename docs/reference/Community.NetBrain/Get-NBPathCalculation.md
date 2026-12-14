@@ -19,7 +19,7 @@ Gets what a path calculation found, its hops, or its state.
 ### Overview (Default)
 
 ```
-Get-NBPathCalculation [-TaskId] <string> [-Wait] [-PollIntervalSec <int>] [-TimeoutSec <int>]
+Get-NBPathCalculation [-TaskId] <string> [-Wait] [-PollInterval <timespan>] [-Timeout <timespan>]
  [-Connection <NetBrainConnection>] [<CommonParameters>]
 ```
 
@@ -106,15 +106,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -PollIntervalSec
+### -PollInterval
 
-Seconds between state checks while waiting.
+How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 2 seconds when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- PollIntervalSec
 ParameterSets:
 - Name: Overview
   Position: Named
@@ -169,15 +170,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -TimeoutSec
+### -Timeout
 
-Seconds to wait in all.
+How long to wait in all, such as 30m; a bare number is seconds. 10 minutes when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- TimeoutSec
 ParameterSets:
 - Name: Overview
   Position: Named

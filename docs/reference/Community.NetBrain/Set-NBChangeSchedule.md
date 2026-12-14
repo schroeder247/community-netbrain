@@ -216,7 +216,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### Community.NetBrain.ChangeManagement.NetBrainChangeSchedule
 
-Represents a Change Management runbook's scheduled task. Its times are kept as NetBrain writes them: its examples take ISO 8601 UTC and answer `2020/01/15`.
+Represents a Change Management runbook's scheduled task. Its times are read in any form NetBrain's examples answer, ISO 8601 or `2020/01/15`; one without a zone is UTC.
 
 ## NOTES
 

@@ -19,7 +19,7 @@ Deletes devices from NetBrain's inventory.
 ### __AllParameterSets
 
 ```
-Remove-NBDevice [[-Hostname] <string[]>] [-ManagementIp <string[]>]
+Remove-NBDevice [[-Hostname] <string[]>] [-ManagementIp <ipaddress[]>]
  [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -121,7 +121,7 @@ HelpMessage: ''
 The devices' management IP addresses.
 
 ```yaml
-Type: System.String[]
+Type: System.Net.IPAddress[]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases:

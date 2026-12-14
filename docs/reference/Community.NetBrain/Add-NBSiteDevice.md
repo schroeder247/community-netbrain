@@ -19,7 +19,7 @@ Adds devices to a leaf site.
 ### ByPath (Default)
 
 ```
-Add-NBSiteDevice [-Path] <string> [-Hostname] <string[]> [-Rebuild]
+Add-NBSiteDevice [-Path] <NetBrainSitePath> [-Hostname] <string[]> [-Rebuild]
  [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -128,7 +128,7 @@ HelpMessage: ''
 The site's full path, such as 'My Network/EMEA/Berlin'.
 
 ```yaml
-Type: System.String
+Type: Community.NetBrain.Sites.NetBrainSitePath
 DefaultValue: ''
 SupportsWildcards: false
 Aliases:
@@ -220,11 +220,15 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### System.String
 
--Path takes it from the pipeline by property name (Path, SitePath). -SiteId takes it from the pipeline by property name (SiteId).
+-SiteId takes it from the pipeline by property name (SiteId).
 
 ### System.String[]
 
 -Hostname takes it from the pipeline by value or by property name (Hostname).
+
+### Community.NetBrain.Sites.NetBrainSitePath
+
+-Path takes it from the pipeline by property name (Path, SitePath).
 
 ## OUTPUTS
 

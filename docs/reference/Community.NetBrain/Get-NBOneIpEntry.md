@@ -19,8 +19,8 @@ Gets One-IP table rows: where addresses live and how they connect (R12 and later
 ### __AllParameterSets
 
 ```
-Get-NBOneIpEntry [[-Ip] <string>] [-Mac <string>] [-LanSegment <string>] [-SwitchName <string>]
- [-Dns <string>] [-Connection <NetBrainConnection>] [<CommonParameters>]
+Get-NBOneIpEntry [[-Ip] <ipaddress>] [-Mac <PhysicalAddress>] [-LanSegment <IPNetwork>]
+ [-SwitchName <string>] [-Dns <string>] [-Connection <NetBrainConnection>] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -95,7 +95,7 @@ HelpMessage: ''
 The IP address.
 
 ```yaml
-Type: System.String
+Type: System.Net.IPAddress
 DefaultValue: ''
 SupportsWildcards: false
 Aliases:
@@ -115,10 +115,10 @@ HelpMessage: ''
 
 ### -LanSegment
 
-The subnet.
+The subnet, such as 10.1.1.0/24.
 
 ```yaml
-Type: System.String
+Type: System.Nullable`1[System.Net.IPNetwork]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
@@ -136,10 +136,10 @@ HelpMessage: ''
 
 ### -Mac
 
-The MAC address.
+The MAC address, such as 0022.bdf8.19ff or 00-22-BD-F8-19-FF.
 
 ```yaml
-Type: System.String
+Type: System.Net.NetworkInformation.PhysicalAddress
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
@@ -186,6 +186,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
+
+Taken from the pipeline by the parameters marked so in PARAMETERS.
+
+### System.Net.IPAddress
 
 -Ip takes it from the pipeline by property name (Ip, ManagementIp, MgmtIp).
 

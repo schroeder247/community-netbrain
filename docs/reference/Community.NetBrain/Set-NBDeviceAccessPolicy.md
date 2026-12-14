@@ -43,7 +43,7 @@ Set-NBDeviceAccessPolicy [-Name] <string> -SiteId <string[]> [-NewName <string>]
 ### SitePath
 
 ```
-Set-NBDeviceAccessPolicy [-Name] <string> -SitePath <string[]> [-NewName <string>]
+Set-NBDeviceAccessPolicy [-Name] <string> -SitePath <NetBrainSitePath[]> [-NewName <string>]
  [-Privilege <NetBrainDeviceAccessPrivilege[]>] [-Description <string>]
  [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
@@ -242,7 +242,7 @@ HelpMessage: ''
 The paths of the sites whose devices the policy covers from now on.
 
 ```yaml
-Type: System.String[]
+Type: Community.NetBrain.Sites.NetBrainSitePath[]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

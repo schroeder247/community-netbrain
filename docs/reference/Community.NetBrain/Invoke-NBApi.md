@@ -19,7 +19,7 @@ Calls any NetBrain endpoint and writes the reply as objects.
 ### __AllParameterSets
 
 ```
-Invoke-NBApi [-Path] <string> [[-Method] <string>] [-Query <hashtable>] [-Body <Object>]
+Invoke-NBApi [-Path] <string> [[-Method] <HttpMethod>] [-Query <hashtable>] [-Body <Object>]
  [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -118,10 +118,10 @@ HelpMessage: ''
 
 ### -Method
 
-The HTTP method.
+The HTTP method: GET, POST, PUT, DELETE or PATCH.
 
 ```yaml
-Type: System.String
+Type: System.Net.Http.HttpMethod
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
@@ -212,7 +212,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### System.String
 
--Path takes it from the pipeline by property name (Path). -Method takes it from the pipeline by property name (Method).
+-Path takes it from the pipeline by property name (Path).
+
+### System.Net.Http.HttpMethod
+
+-Method takes it from the pipeline by property name (Method).
 
 ## OUTPUTS
 

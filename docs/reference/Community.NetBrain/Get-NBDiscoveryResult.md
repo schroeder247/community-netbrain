@@ -19,8 +19,8 @@ Gets what a discovery task's last run found.
 ### __AllParameterSets
 
 ```
-Get-NBDiscoveryResult [-Task] <string> [-ManagementIp <string[]>] [-Connection <NetBrainConnection>]
- [<CommonParameters>]
+Get-NBDiscoveryResult [-Task] <string> [-ManagementIp <ipaddress[]>]
+ [-Connection <NetBrainConnection>] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -73,10 +73,10 @@ HelpMessage: ''
 
 ### -ManagementIp
 
-Only these addresses.
+Only these devices' management addresses.
 
 ```yaml
-Type: System.String[]
+Type: System.Net.IPAddress[]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases:

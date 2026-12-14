@@ -19,7 +19,7 @@ Gets the settings NetBrain reaches devices with: front server, locks, CLI, SNMP 
 ### __AllParameterSets
 
 ```
-Get-NBDeviceSetting [[-Hostname] <string[]>] [-ManagementIp <string[]>]
+Get-NBDeviceSetting [[-Hostname] <string[]>] [-ManagementIp <ipaddress[]>]
  [-Section <NetBrainDeviceSettingsSection>] [-Connection <NetBrainConnection>] [<CommonParameters>]
 ```
 
@@ -92,10 +92,10 @@ HelpMessage: ''
 
 ### -ManagementIp
 
-The devices by management IP.
+The devices by management IP address.
 
 ```yaml
-Type: System.String[]
+Type: System.Net.IPAddress[]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

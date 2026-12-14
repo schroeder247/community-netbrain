@@ -22,7 +22,7 @@ Triggers a NetBrain diagnosis from a third-party event (TAF, R10.1 and later): b
 Start-NBTriggeredDiagnosis [-Data] <Object> [-Source <string>] [-Category <string>]
  [-IncidentId <string>] [-TaskId <string>] [-TicketId <string>] [-AccessCode <string>]
  [-DiagnosisId <string>] [-Parameter <IDictionary>] [-IncidentTypeName <string>] [-Wait]
- [-PollIntervalSec <int>] [-TimeoutSec <int>] [-Scope <string>] [-TenantId <string>]
+ [-PollInterval <timespan>] [-Timeout <timespan>] [-Scope <string>] [-TenantId <string>]
  [-DomainId <string>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -265,15 +265,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -PollIntervalSec
+### -PollInterval
 
-Seconds between state checks while waiting.
+How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 5 seconds when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- PollIntervalSec
 ParameterSets:
 - Name: (All)
   Position: Named
@@ -391,15 +392,16 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
-### -TimeoutSec
+### -Timeout
 
-Seconds to wait in all.
+How long to wait in all, such as 30m; a bare number is seconds. 30 minutes when left out.
 
 ```yaml
-Type: System.Int32
+Type: System.TimeSpan
 DefaultValue: ''
 SupportsWildcards: false
-Aliases: []
+Aliases:
+- TimeoutSec
 ParameterSets:
 - Name: (All)
   Position: Named

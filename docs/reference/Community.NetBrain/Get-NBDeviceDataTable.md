@@ -19,7 +19,7 @@ Gets a device's data table from the current baseline, one object per row (R12.1 
 ### __AllParameterSets
 
 ```
-Get-NBDeviceDataTable [[-Hostname] <string>] [-Table] <string> [-ManagementIp <string>]
+Get-NBDeviceDataTable [[-Hostname] <string>] [-Table] <string> [-ManagementIp <ipaddress>]
  [-Vrf <string>] [-SubTable <string>] [-Connection <NetBrainConnection>] [<CommonParameters>]
 ```
 
@@ -91,7 +91,7 @@ HelpMessage: ''
 The device's management IP address.
 
 ```yaml
-Type: System.String
+Type: System.Net.IPAddress
 DefaultValue: ''
 SupportsWildcards: false
 Aliases:
@@ -185,7 +185,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### System.String
 
--Hostname takes it from the pipeline by property name (Hostname). -ManagementIp takes it from the pipeline by property name (ManagementIp, Ip, MgmtIp).
+-Hostname takes it from the pipeline by property name (Hostname).
+
+### System.Net.IPAddress
+
+-ManagementIp takes it from the pipeline by property name (ManagementIp, Ip, MgmtIp).
 
 ## OUTPUTS
 

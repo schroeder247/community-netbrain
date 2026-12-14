@@ -206,7 +206,7 @@ public sealed class PathTests
         await using NetBrainClient client = fake.Builder().UseTimeProvider(time).WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainR13Service service = await client.GetServiceAsync<NetBrainR13Service>(Ct);
 
-        await Assert.ThrowsAsync<TimeoutException>(() => service.Paths.WaitAsync("t-2", TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(25), Ct));
+        await Assert.ThrowsAsync<TimeoutException>(() => service.Paths.WaitAsync("t-2", new() { Interval = TimeSpan.FromSeconds(10), Timeout = TimeSpan.FromSeconds(25) }, Ct));
 
         Assert.Equal(3, fake.Calls("GET", "/V1/CMDB/Path/Calculation/t-2/Status").Count);
     }

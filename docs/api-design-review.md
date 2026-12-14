@@ -27,11 +27,12 @@ Ranked by how often a user meets the problem, then by how much it costs to chang
 ### SDK
 
 1. **One shape for long-running work.** Twelve methods (`RunAndWaitAsync`, `ExecuteAndWaitAsync`,
-   `RunBuildAndWaitAsync`, `WaitAsync`) each repeat `pollInterval` and `timeout`, return different things (a record,
-   a list, a `string`, a tuple), and only some let a caller start now and wait later. Fix: a `NetBrainOperation<T>`
-   with `Id`, `HasCompleted`, `UpdateStatusAsync` and `WaitForCompletionAsync(NetBrainPollingOptions?)`, returned by
-   one `StartXxxAsync` per area and resumable from an id. `RunAndWaitAsync` stays as a one-line shortcut that
-   takes the same `NetBrainPollingOptions`.
+   `RunBuildAndWaitAsync`, `WaitAsync`) each repeat `pollInterval` and `timeout`, each copy the same polling loop,
+   return different things (a record, a list, a `string`, a tuple), and only some let a caller take up a wait by id.
+   Fix: one `NetBrainPollingOptions` (`Interval`, `Timeout`) in the same place on every wait, one internal polling
+   loop, a record wherever a tuple was, and a `WaitAsync(id, polling)` on every area whose work has an id. A full
+   `Operation<T>` object, as the Azure SDK has, was weighed and left out: NetBrain's start calls already answer ids,
+   and a start-then-`WaitAsync` pair reads as plainly in C# and maps one to one onto the cmdlets' `-Wait`.
 2. **One naming rule for collections.** Lists are `ListAsync` on 9 clients, `Get{Plural}Async` on about 30 methods and
    `EnumerateAsync` on 6, with the area repeated (`ApiServers.GetApiServersAsync`). Fix: `GetAsync` answers one item,
    `ListAsync` answers a whole small list, `EnumerateAsync` pages lazily, and the area name is never repeated.

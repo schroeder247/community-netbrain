@@ -9,16 +9,21 @@ start one and wait for the run you started.
 
 [!code-csharp[](../../../samples/NetBrain.Samples/LongRunningWork.cs#discovery)]
 
-`RunAndWaitAsync` starts the task and follows *this* run, not one that was already going, checking every
-`pollInterval` until `timeout`. A timeout throws `TimeoutException`; the task keeps running in NetBrain. A
-cancelled token stops the wait, not the task.
+`RunAndWaitAsync` starts the task and follows *this* run, not one that was already going. Every long-running call
+takes a `NetBrainPollingOptions` in the same place: `Interval` is how often it asks and `Timeout` how long it waits in
+all, and each left unset keeps the area's default. A timeout throws `TimeoutException`; the task keeps running in
+NetBrain. A cancelled token stops the wait, not the task.
 
 ## Paths
 
 [!code-csharp[](../../../samples/NetBrain.Samples/LongRunningWork.cs#path)]
 
-Most areas that run tasks also have the parts separately (`StartAsync`, `GetStatusAsync`, `WaitAsync`), for code
-that stores a task id and comes back for it later.
+## Start now, wait later
+
+[!code-csharp[](../../../samples/NetBrain.Samples/LongRunningWork.cs#resume)]
+
+Every area whose work has an id has the parts separately: a start call that answers the id, `GetStatusAsync`, and
+`WaitAsync(id, polling)`, which takes up the wait from any process that has the id.
 
 ## Time
 

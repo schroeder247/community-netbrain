@@ -69,7 +69,7 @@ public sealed class StartNBAssessmentGenerationCommand : NetBrainR13Cmdlet
             OverwriteLocalModified = OverwriteLocalModified ? true : null,
         };
         bool wait = Wait;
-        TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
+        NetBrainPollingOptions polling = new() { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) };
         NetBrainAssessmentLibraryClient library = r13.AssessmentLibrary;
         _ = TryRun(async ct =>
         {
@@ -79,7 +79,7 @@ public sealed class StartNBAssessmentGenerationCommand : NetBrainR13Cmdlet
                 NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(taskId));
                 return;
             }
-            NetBrainAssessmentTask ended = await library.WaitAsync(taskId, poll, timeout, cancellationToken: ct).ConfigureAwait(false);
+            NetBrainAssessmentTask ended = await library.WaitAsync(taskId, polling, ct).ConfigureAwait(false);
             NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(ended));
         });
     }

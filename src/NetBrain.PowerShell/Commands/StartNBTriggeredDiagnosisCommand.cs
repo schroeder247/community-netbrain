@@ -94,7 +94,7 @@ public sealed class StartNBTriggeredDiagnosisCommand : NetBrainTafCmdlet
         Dictionary<string, string>? parameters = Pairs(Parameter);
         NetBrainTafDomain? domain = Domain;
         bool wait = Wait;
-        TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
+        NetBrainPollingOptions polling = new() { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) };
         _ = TryRun(async ct =>
         {
             NetBrainTafIncident incident = diagnosisId is not null ? await taf.TriggerManuallyAsync(request, diagnosisId, parameters, ct).ConfigureAwait(false)
@@ -105,7 +105,7 @@ public sealed class StartNBTriggeredDiagnosisCommand : NetBrainTafCmdlet
                 NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(incident));
                 return;
             }
-            NetBrainTafResult result = await taf.WaitAsync(incident.TaskId, domain, poll, timeout, ct).ConfigureAwait(false);
+            NetBrainTafResult result = await taf.WaitAsync(incident.TaskId, domain, polling, ct).ConfigureAwait(false);
             NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(result));
         });
     }

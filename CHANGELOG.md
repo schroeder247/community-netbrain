@@ -180,6 +180,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **One shape for long-running work.** Every `RunAndWaitAsync`, `ExecuteAndWaitAsync` and `WaitAsync` takes a
+  `NetBrainPollingOptions` (`Interval`, `Timeout`; `Timeout.InfiniteTimeSpan` waits until the work ends) in place of
+  separate `pollInterval` and `timeout` parameters, and all of them poll through one loop. Areas whose work has an id
+  can now take up a wait from any process: `DeviceTuning.WaitAsync`, `TafLite.WaitAsync`, `Plugins.WaitAsync` and
+  `ChangeManagement.WaitAsync` join the existing ones. `Plugins.RunAndWaitAsync` answers a `NetBrainPluginRun` record
+  instead of a tuple, and `AssessmentLibrary.WaitAsync` no longer takes `notVisibleFor` (it is 30 seconds, as
+  NetBrain's example waits). Topology builds follow in a later change.
+
 - **The public API files are listed once**: the analyzer package adds `PublicAPI.Shipped.txt` and
   `PublicAPI.Unshipped.txt` itself, and `Directory.Build.targets` listed them a second time.
 - **Default PowerShell views for every record a command writes**: 81 views, up from 6, each choosing its columns for

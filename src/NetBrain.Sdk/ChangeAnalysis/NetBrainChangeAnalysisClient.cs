@@ -67,31 +67,22 @@ public class NetBrainChangeAnalysisClient
     /// <summary>Exports a Change Analysis report: starts the export, waits until every file is processed, and downloads it.</summary>
     /// <param name="report">The time span, data types and devices.</param>
     /// <param name="destination">Where to write the report.</param>
-    /// <param name="pollInterval">How often to ask how far it has got; 3 seconds when <see langword="null"/>.</param>
-    /// <param name="timeout">How long to wait in all; 30 minutes when <see langword="null"/>.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 3 seconds for up to 30 minutes when unset.</param>
     /// <param name="cancellationToken">Cancels the wait or the download.</param>
     /// <returns>The file name NetBrain gives, if any.</returns>
-    /// <exception cref="TimeoutException">Files were still being processed after <paramref name="timeout"/>.</exception>
-    public virtual async Task<string?> ExportAsync(NetBrainChangeAnalysisExport report, Stream destination, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    /// <exception cref="TimeoutException">Files were still being processed after the polling timeout.</exception>
+    public virtual async Task<string?> ExportAsync(NetBrainChangeAnalysisExport report, Stream destination, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(destination);
-        TimeSpan interval = pollInterval ?? TimeSpan.FromSeconds(3);
-        TimeSpan limit = timeout ?? TimeSpan.FromMinutes(30);
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         string taskId = await StartExportAsync(report, cancellationToken).ConfigureAwait(false);
-        TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
-        while (true)
-        {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
-            NetBrainChangeAnalysisExportStatus status = await GetExportStatusAsync(taskId, cancellationToken).ConfigureAwait(false);
-            NetBrainLog.ChangeAnalysisPolled(Transport.Logger, taskId, status.FileProcessed, status.FileTotal);
-            if (status.IsDone) break;
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Change Analysis export '{taskId}' had processed {status.FileProcessed} of {status.FileTotal} files after {limit}."));
-            await pause.ConfigureAwait(false);
-        }
+        await NetBrainPoller.PollAsync(Transport.Time, polling, TimeSpan.FromSeconds(3), TimeSpan.FromMinutes(30), "Change Analysis export '" + taskId + "'",
+            async (_, _, ct) =>
+            {
+                NetBrainChangeAnalysisExportStatus status = await GetExportStatusAsync(taskId, ct).ConfigureAwait(false);
+                NetBrainLog.ChangeAnalysisPolled(Transport.Logger, taskId, status.FileProcessed, status.FileTotal);
+                string state = string.Create(CultureInfo.InvariantCulture, $"at {status.FileProcessed} of {status.FileTotal} files");
+                return status.IsDone ? NetBrainPoll<bool>.Done(true, state) : NetBrainPoll<bool>.Pending(state);
+            }, cancellationToken).ConfigureAwait(false);
         return await DownloadAsync(taskId, destination, cancellationToken).ConfigureAwait(false);
     }
 

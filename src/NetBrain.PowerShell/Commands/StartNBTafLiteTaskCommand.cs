@@ -78,8 +78,8 @@ public sealed class StartNBTafLiteTaskCommand : NetBrainTafLiteCmdlet
         };
         if (Wait)
         {
-            TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
-            _ = TryWrite(ct => lite.RunAndWaitAsync(run, poll, timeout, ct), Endpoint);
+            NetBrainPollingOptions polling = new() { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) };
+            _ = TryWrite(ct => lite.RunAndWaitAsync(run, polling, ct), Endpoint);
         }
         else
         {

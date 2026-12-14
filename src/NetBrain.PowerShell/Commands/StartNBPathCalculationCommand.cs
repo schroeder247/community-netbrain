@@ -101,7 +101,7 @@ public sealed class StartNBPathCalculationCommand : NetBrainServerCmdlet
             };
             return waiting is null
                 ? (object)await Service.Paths.StartAsync(request, ct).ConfigureAwait(false)
-                : await waiting.Paths.RunAndWaitAsync(request, TimeSpan.FromSeconds(PollIntervalSec), TimeSpan.FromSeconds(TimeoutSec), ct).ConfigureAwait(false);
+                : await waiting.Paths.RunAndWaitAsync(request, new NetBrainPollingOptions { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) }, ct).ConfigureAwait(false);
         }, target);
     }
 

@@ -46,10 +46,23 @@ public sealed class DeviceTuningTests
 
         Assert.Equal((NetBrainTuneTaskStatus.Stopped, 130), (result.Status, result.Devices.Count));
         NetBrainTuneDeviceResult first = result.Devices[0];
-        Assert.Equal(("sw1", "Succeeded", "Failed", "10.8.1.30", "Vlan101", "FS2", "public"),
+        Assert.Equal(("sw1", "Succeeded", "Failed", IPAddress.Parse("10.8.1.30"), "Vlan101", "FS2", "public"),
             (first.DeviceName, first.TelnetSsh, first.Enable, first.ManagementIp, first.ManagementInterface, first.FrontServer, first.SnmpReadCommunity));
         Assert.DoesNotContain("public", first.ToString(), StringComparison.Ordinal);
         Assert.Equal([0, 100], fake.Calls("GET", Tune).Select(Begin));
+    }
+
+    [Fact]
+    public async Task A_management_address_that_is_empty_or_not_one_is_null()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", Tune, _ => FakeNetBrain.Ok("\"taskId\":\"t-1\",\"status\":3,\"devices\":[{\"deviceName\":\"sw1\",\"TuneState\":{\"mgrIp\":\"\"}},"
+            + "{\"deviceName\":\"sw2\",\"TuneState\":{\"mgrIp\":\"FS2(192.168.28.194)\"}},{\"deviceName\":\"sw3\"}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        NetBrainTuneResult result = await (await client.GetServiceAsync(Ct)).DeviceTuning.GetResultAsync("t-1", ["sw1", "sw2", "sw3"], Ct);
+
+        Assert.All(result.Devices, d => Assert.Null(d.ManagementIp));
     }
 
     [Fact]

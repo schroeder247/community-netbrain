@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using System.Text;
 
 namespace Community.NetBrain.DeviceTuning;
@@ -28,8 +29,8 @@ public sealed record NetBrainTuneDeviceResult
     /// <summary>Gets the SNMP read community string that worked; a secret.</summary>
     public string? SnmpReadCommunity { get; init; }
 
-    /// <summary>Gets the management IP.</summary>
-    public string? ManagementIp { get; init; }
+    /// <summary>Gets the management IP address, or <see langword="null"/> when the server sent none or not an address.</summary>
+    public IPAddress? ManagementIp { get; init; }
 
     /// <summary>Gets the management interface.</summary>
     public string? ManagementInterface { get; init; }

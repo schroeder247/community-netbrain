@@ -3,6 +3,7 @@
 using System.Management.Automation;
 using Community.NetBrain.Benchmark;
 using Community.NetBrain.Discovery;
+using Community.NetBrain.Sites;
 
 namespace Community.NetBrain.PowerShell.Commands;
 
@@ -35,12 +36,13 @@ public abstract class NetBrainBenchmarkTaskCmdlet : NetBrainServerCmdlet
 
     /// <summary><para type="description">Covers these sites (full paths).</para></summary>
     [Parameter]
-    public string[]? Site { get; set; }
+    public NetBrainSitePath[]? Site { get; set; }
 
-    /// <summary><para type="description">How many minutes it may retrieve data before it stops.</para></summary>
+    /// <summary><para type="description">How long it may retrieve data before it stops: 90m, 2h or 01:30:00, or a number of minutes; sent in whole minutes.</para></summary>
     [Parameter]
-    [ValidateRange(1, 525600)]
-    public int? TimeLimitMinutes { get; set; }
+    [Alias("TimeLimitMinutes")]
+    [NetBrainDurationTransformation(60)]
+    public TimeSpan? TimeLimit { get; set; }
 
     /// <summary><para type="description">Customized CLI commands whose output it retrieves.</para></summary>
     [Parameter]
@@ -91,13 +93,16 @@ public abstract class NetBrainBenchmarkTaskCmdlet : NetBrainServerCmdlet
     public NetBrainBenchmarkPluginStage[]? PluginStage { get; set; }
 
     /// <summary>Answers the task the parameters describe, with <paramref name="schedule"/>.</summary>
-    private protected NetBrainBenchmarkTaskDefinition Definition(NetBrainDiscoverySchedule? schedule) => new(Name)
+    private protected NetBrainBenchmarkTaskDefinition Definition(NetBrainDiscoverySchedule? schedule) => new()
     {
+        Name = Name,
         Description = Description,
         StartDate = StartDate is { } start ? DateOnly.FromDateTime(start) : null,
         Schedule = schedule,
         Scope = Scope(),
-        TimeLimit = TimeLimitMinutes is { } minutes ? TimeSpan.FromMinutes(minutes) : null,
+        TimeLimit = TimeLimit is { } limit && (limit <= TimeSpan.Zero || limit > TimeSpan.FromDays(365))
+            ? throw new PSArgumentException("-TimeLimit must be more than nothing and at most a year.")
+            : TimeLimit,
         CliCommands = CliCommand,
         BuildIpv4Layer3Topology = Flag(nameof(BuildIpv4L3Topology), BuildIpv4L3Topology),
         BuildIpv6Layer3Topology = Flag(nameof(BuildIpv6L3Topology), BuildIpv6L3Topology),

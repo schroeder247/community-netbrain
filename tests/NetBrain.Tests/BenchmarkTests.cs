@@ -4,6 +4,7 @@ using System.Text.Json;
 using Community.NetBrain.Benchmark;
 using Community.NetBrain.Discovery;
 using Community.NetBrain.Services;
+using Community.NetBrain.Sites;
 using Microsoft.Extensions.Time.Testing;
 using Xunit;
 
@@ -13,8 +14,9 @@ public sealed class BenchmarkTests
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private static NetBrainBenchmarkTaskDefinition Nightly => new("Nightly core")
+    private static NetBrainBenchmarkTaskDefinition Nightly => new()
     {
+        Name = "Nightly core",
         StartDate = new DateOnly(2026, 12, 14),
         Schedule = NetBrainDiscoverySchedule.Daily(1, new TimeOnly(2, 0)),
         Scope = NetBrainBenchmarkScope.DeviceGroups("Public/Core", "Private/Lab"),
@@ -91,7 +93,15 @@ public sealed class BenchmarkTests
         NetBrainBenchmarkTaskDefinition task = Nightly with
         {
             RetrieveData = ["config", "arpTable"],
-            PluginStages = [new("AfterRetrieve", [new("My Plugins/interface_capacity?domainId=d-1") { Input = "threshold=80" }]) { RunInParallel = true }],
+            PluginStages =
+            [
+                new()
+                {
+                    ExecutionPoint = "AfterRetrieve",
+                    Plugins = [new() { Path = "My Plugins/interface_capacity?domainId=d-1", Input = "threshold=80" }],
+                    RunInParallel = true,
+                },
+            ],
         };
 
         await Assert.ThrowsAsync<NetBrainVersionException>(async () => await (await r12.GetServiceAsync(Ct)).Benchmark.CreateAsync(task, Ct));
@@ -112,7 +122,7 @@ public sealed class BenchmarkTests
         fake.On("PUT", "/V1/CMDB/Benchmark/Tasks", _ => FakeNetBrain.Ok());
         await using NetBrainClient v8 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         await using NetBrainClient r11 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
-        NetBrainBenchmarkTaskDefinition disable = new("Nightly core") { Enabled = false };
+        NetBrainBenchmarkTaskDefinition disable = new() { Name = "Nightly core", Enabled = false };
 
         await (await r11.GetServiceAsync(Ct)).Benchmark.UpdateAsync(disable, "Nightly core (old)", Ct);
         NetBrainService old = await v8.GetServiceAsync(Ct);
@@ -206,7 +216,8 @@ public sealed class BenchmarkTests
         using FakeNetBrain fake = new();
         fake.On("POST", "/V1/CMDB/Benchmark/Result/DeviceList", _ => FakeNetBrain.Ok("\"devices\":[\"US-BOS-R1\",\"US-BOS-R2\"]"));
         fake.On("POST", "/V1/CMDB/Benchmark/Result/DeviceInfo", _ => FakeNetBrain.Ok("\"deviceInfos\":[{\"deviceId\":\"450b\",\"deviceName\":\"US-BOS-R2\",\"config\":\"Failed\","
-            + "\"cliConfig\":null,\"bgpNbrTable\":\"N/A\",\"nctTable\":[{\"name\":\"GRE Tunnels\",\"status\":\"Succeed\"}],\"log\":\"timeout\",\"spendSecond\":54,\"deviceSubType\":2}]"));
+            + "\"cliConfig\":null,\"bgpNbrTable\":\"N/A\",\"nctTable\":[{\"name\":\"GRE Tunnels\",\"status\":\"Succeed\"}],\"log\":\"timeout\",\"spendSecond\":54,\"deviceSubType\":2},"
+            + "{\"deviceName\":\"US-BOS-R1\",\"spendSecond\":\"\"}]"));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
         NetBrainR11Service service = await client.GetServiceAsync<NetBrainR11Service>(Ct);
 
@@ -215,8 +226,9 @@ public sealed class BenchmarkTests
 
         Assert.Equal("{\"task\":\"Basic System Benchmark\",\"runId\":\"run-7\",\"filterBy\":1,\"excludeDeviceGroup\":\"Public/Lab\"}", fake.Calls("POST", "/V1/CMDB/Benchmark/Result/DeviceList").Single().Body);
         Assert.Equal("{\"task\":\"Basic System Benchmark\",\"devices\":[\"US-BOS-R1\",\"US-BOS-R2\"]}", fake.Calls("POST", "/V1/CMDB/Benchmark/Result/DeviceInfo").Single().Body);
-        NetBrainBenchmarkDeviceResult r2 = details.Single();
-        Assert.Equal(("US-BOS-R2", "Failed", null, "N/A", "timeout", 54), (r2.DeviceName, r2.Configuration, r2.CliConfiguration, r2.BgpNeighborTable, r2.Log, r2.SpentSeconds));
+        NetBrainBenchmarkDeviceResult r2 = details[0];
+        Assert.Null(details[1].Spent);
+        Assert.Equal(("US-BOS-R2", "Failed", null, "N/A", "timeout", TimeSpan.FromSeconds(54)), (r2.DeviceName, r2.Configuration, r2.CliConfiguration, r2.BgpNeighborTable, r2.Log, r2.Spent));
         Assert.Equal(("GRE Tunnels", "Succeed"), (r2.NctTables.Single().Name, r2.NctTables.Single().Status));
         Assert.Equal(2, r2.AdditionalProperties["deviceSubType"].GetInt32());
     }
@@ -234,5 +246,85 @@ public sealed class BenchmarkTests
         Assert.IsNotType<NetBrainR11BenchmarkClient>(old.Benchmark, exactMatch: false);
         Assert.IsType<NetBrainR13BenchmarkClient>(newest.Benchmark);
         Assert.IsType<NetBrainR11BenchmarkClient>(newest.Benchmark, exactMatch: false);
+    }
+
+    [Fact]
+    public async Task A_run_s_times_are_read_in_any_documented_form_and_an_unknown_one_is_null()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Benchmark/Tasks/nightly/Runs", _ => FakeNetBrain.Ok("""
+            "runs":[{"runId":"r-1","startTime":"1/25/2019 2:31:35 PM","endTime":"","status":10,"isFinished":true},{"runId":"r-2","startTime":"not yet"}]
+            """));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+
+        IReadOnlyList<NetBrainBenchmarkRun> runs = await (await client.GetServiceAsync(Ct)).Benchmark.GetRunsAsync("nightly", Ct);
+
+        Assert.Equal((new DateTimeOffset(2019, 1, 25, 14, 31, 35, TimeSpan.Zero), (DateTimeOffset?)null), (runs[0].StartTime!.Value, runs[0].EndTime));
+        Assert.Equal(("r-2", (DateTimeOffset?)null), (runs[1].RunId, runs[1].StartTime));
+    }
+
+    [Fact]
+    public async Task A_task_handle_makes_no_call_until_asked_and_sends_its_name_to_each_call()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("POST", "/V1/CMDB/Benchmark/Tasks/Nightly core/Run", _ => FakeNetBrain.Ok());
+        fake.On("GET", "/V1/CMDB/Benchmark/Tasks/Nightly core/Status", _ => FakeNetBrain.Ok("\"taskStatus\":2"));
+        fake.On("GET", "/V1/CMDB/Benchmark/Tasks/Nightly core/Runs", _ => FakeNetBrain.Ok("\"runs\":[" + Run("r-1", 10, true) + "]"));
+        fake.On("DELETE", "/V1/CMDB/Benchmark/Tasks/Nightly core", _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
+        NetBrainService netbrain = await client.GetServiceAsync(Ct);
+        int before = fake.Requests.Count;
+
+        NetBrainBenchmarkTaskClient nightly = netbrain.Benchmark["Nightly core"];
+
+        Assert.Equal((before, "Nightly core", "Nightly core"), (fake.Requests.Count, nightly.Name, nightly.ToString()));
+        Assert.IsNotType<NetBrainR11BenchmarkTaskClient>(nightly, exactMatch: false);
+        Assert.Throws<ArgumentException>(() => netbrain.Benchmark[""]);
+        await nightly.StartAsync(Ct);
+        NetBrainBenchmarkTaskStatus status = await nightly.GetStatusAsync(Ct);
+        IReadOnlyList<NetBrainBenchmarkRun> runs = await nightly.GetRunsAsync(Ct);
+        await nightly.DeleteAsync(Ct);
+
+        Assert.Equal((NetBrainBenchmarkTaskStatus.Running, "r-1"), (status, runs.Single().RunId));
+        Assert.Single(fake.Calls("POST", "/V1/CMDB/Benchmark/Tasks/Nightly core/Run"));
+        Assert.Single(fake.Calls("DELETE", "/V1/CMDB/Benchmark/Tasks/Nightly core"));
+    }
+
+    [Fact]
+    public async Task An_R11_task_handle_reads_its_run_results_by_its_name()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("POST", "/V1/CMDB/Benchmark/Result/DeviceList", _ => FakeNetBrain.Ok("\"devices\":[\"US-BOS-R1\"]"));
+        fake.On("POST", "/V1/CMDB/Benchmark/Result/DeviceInfo", _ => FakeNetBrain.Ok("\"deviceInfos\":[{\"deviceName\":\"US-BOS-R1\",\"spendSecond\":3}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainR11Service netbrain = await client.GetServiceAsync<NetBrainR11Service>(Ct);
+        int before = fake.Requests.Count;
+
+        NetBrainR11BenchmarkTaskClient basic = netbrain.Benchmark["Basic System Benchmark"];
+        NetBrainBenchmarkTaskClient same = ((NetBrainBenchmarkClient)netbrain.Benchmark)["Basic System Benchmark"];
+
+        Assert.Equal(before, fake.Requests.Count);
+        Assert.IsType<NetBrainR11BenchmarkTaskClient>(same);
+        IReadOnlyList<string> devices = await basic.GetResultDevicesAsync(filter: NetBrainBenchmarkResultFilter.HostnameChanged, cancellationToken: Ct);
+        IReadOnlyList<NetBrainBenchmarkDeviceResult> details = await basic.GetResultDetailsAsync(devices, "run-7", Ct);
+
+        Assert.Equal("{\"task\":\"Basic System Benchmark\",\"filterBy\":3}", fake.Calls("POST", "/V1/CMDB/Benchmark/Result/DeviceList").Single().Body);
+        Assert.Equal("{\"task\":\"Basic System Benchmark\",\"runId\":\"run-7\",\"devices\":[\"US-BOS-R1\"]}", fake.Calls("POST", "/V1/CMDB/Benchmark/Result/DeviceInfo").Single().Body);
+        Assert.Equal(TimeSpan.FromSeconds(3), details.Single().Spent);
+    }
+
+    [Fact]
+    public async Task A_site_scope_takes_site_paths_and_sends_them_as_text()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("POST", "/V1/CMDB/Benchmark/Tasks", _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+
+        await (await client.GetServiceAsync(Ct)).Benchmark.CreateAsync(Nightly with { Scope = NetBrainBenchmarkScope.Sites(new NetBrainSitePath("My Network/US/Boston")), TimeLimit = TimeSpan.FromSeconds(90) }, Ct);
+
+        JsonElement body = JsonElement.Parse(fake.Calls("POST", "/V1/CMDB/Benchmark/Tasks").Single().Body);
+        Assert.Equal("{\"scopeType\":\"site\",\"scopes\":[\"My Network/US/Boston\"]}", body.GetProperty("deviceScope").GetRawText());
+        Assert.Equal("2", body.GetProperty("limitRunMins").GetString());
+        Assert.Throws<ArgumentException>(() => NetBrainBenchmarkScope.Sites(default(NetBrainSitePath)));
     }
 }

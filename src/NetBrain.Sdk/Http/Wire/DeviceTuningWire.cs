@@ -46,7 +46,7 @@ internal sealed class TuneDeviceWire
         Login = TuneState?.Login,
         Enable = TuneState?.Enable,
         SnmpReadCommunity = TuneState?.SnmpRo,
-        ManagementIp = TuneState?.MgrIp,
+        ManagementIp = NetBrainValues.Address(TuneState?.MgrIp),
         ManagementInterface = TuneState?.MgrIntf,
         Hostname = TuneState?.Hostname,
         LiveHostname = TuneState?.LiveHostname,

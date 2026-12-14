@@ -2,7 +2,8 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 namespace Community.NetBrain.DataCenter;
 
-/// <summary>A data center's state.</summary>
+/// <summary>A data center's state; a number NetBrain adds later reads as its value.</summary>
+/// <remarks>NetBrain lists the numbers -2 to 3 (R12.3a/Data Center Operation/Get Data Center Status.md:59).</remarks>
 public enum NetBrainDataCenterStatus
 {
     /// <summary>NetBrain could not tell.</summary>

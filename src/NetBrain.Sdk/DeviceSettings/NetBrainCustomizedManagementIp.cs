@@ -1,8 +1,10 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.DeviceSettings;
 
@@ -12,9 +14,10 @@ namespace Community.NetBrain.DeviceSettings;
 /// </summary>
 public sealed record NetBrainCustomizedManagementIp
 {
-    /// <summary>Gets the management IP.</summary>
+    /// <summary>Gets the management IP address; read as <see langword="null"/> when the server sent none or not an address.</summary>
     [JsonPropertyName("ManageIp")]
-    public string? ManagementIp { get; init; }
+    [JsonConverter(typeof(AddressConverter))]
+    public IPAddress? ManagementIp { get; init; }
 
     /// <summary>Gets the SNMP version on that IP, as NetBrain writes it.</summary>
     public string? SnmpVersion { get; init; }

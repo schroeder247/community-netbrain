@@ -14,6 +14,10 @@ public sealed record NetBrainNetworkDefinition
     public string? Id { get; init; }
 
     /// <summary>Gets the address range, such as <c>172.24.31.0-172.24.32.0</c> (<c>ipAddrRange</c>).</summary>
+    /// <remarks>
+    /// Text, not an <see cref="System.Net.IPNetwork"/>: NetBrain's examples write an address or a range of two addresses,
+    /// and <see cref="IsRegex"/> marks a regular expression (R12.3a/Network Definition/Create Network Definition.md:71, :97).
+    /// </remarks>
     [JsonPropertyName("ipAddrRange")]
     public string? IpAddressRange { get; init; }
 

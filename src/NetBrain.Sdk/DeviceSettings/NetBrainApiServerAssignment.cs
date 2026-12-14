@@ -3,10 +3,14 @@
 namespace Community.NetBrain.DeviceSettings;
 
 /// <summary>Represents an API server a device uses through an API plugin (an API adapter, such as a cloud's).</summary>
-/// <param name="Plugin">The API plugin's name.</param>
-/// <param name="Server">The API server's name; none when <see langword="null"/>.</param>
-public sealed record NetBrainApiServerAssignment(string Plugin, string? Server)
+public sealed record NetBrainApiServerAssignment
 {
+    /// <summary>Gets the API plugin's name.</summary>
+    public required string Plugin { get; init; }
+
+    /// <summary>Gets the API server's name; none when <see langword="null"/>.</summary>
+    public string? Server { get; init; }
+
     /// <summary>Gets the front server that reaches the API server, as NetBrain reads it back.</summary>
     public string? FrontServer { get; init; }
 }

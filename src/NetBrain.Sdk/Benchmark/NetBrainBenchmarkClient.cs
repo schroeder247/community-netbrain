@@ -28,6 +28,18 @@ public class NetBrainBenchmarkClient
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
 
+    /// <summary>Gets a handle on the benchmark task named <paramref name="task"/>; no call is made until one of its methods is.</summary>
+    /// <param name="task">The task's name.</param>
+    /// <returns>The handle.</returns>
+    public virtual NetBrainBenchmarkTaskClient this[string task]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(task);
+            return new NetBrainBenchmarkTaskClient(this, task);
+        }
+    }
+
     /// <summary>Creates a benchmark task (<c>POST /V1/CMDB/Benchmark/Tasks</c>).</summary>
     /// <param name="task">The task; <see cref="NetBrainBenchmarkTaskDefinition.Schedule"/> and <see cref="NetBrainBenchmarkTaskDefinition.Scope"/> are required.</param>
     /// <param name="cancellationToken">Cancels the call.</param>

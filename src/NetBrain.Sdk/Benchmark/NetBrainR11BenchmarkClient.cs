@@ -19,6 +19,18 @@ public class NetBrainR11BenchmarkClient : NetBrainBenchmarkClient
     {
     }
 
+    /// <summary>Gets a handle on the benchmark task named <paramref name="task"/>, with its run results; no call is made until one of its methods is.</summary>
+    /// <param name="task">The task's name.</param>
+    /// <returns>The handle.</returns>
+    public override NetBrainR11BenchmarkTaskClient this[string task]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(task);
+            return new NetBrainR11BenchmarkTaskClient(this, task);
+        }
+    }
+
     /// <summary>Answers the devices of a run's result that a filter selects (<c>POST /V1/CMDB/Benchmark/Result/DeviceList</c>).</summary>
     /// <param name="task">The task's name.</param>
     /// <param name="runId">The run, or <see langword="null"/> for the task's last run.</param>

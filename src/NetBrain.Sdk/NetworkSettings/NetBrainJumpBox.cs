@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using System.Text;
 using Community.NetBrain.DeviceSettings;
 
@@ -9,11 +10,13 @@ namespace Community.NetBrain.NetworkSettings;
 /// Represents a jump box to add or change: how a front server reaches it, and how to log in through it. The passwords
 /// are sent, never printed.
 /// </summary>
-/// <param name="Alias">The jump box's alias, which names it.</param>
-public sealed record NetBrainJumpBox(string Alias)
+public sealed record NetBrainJumpBox
 {
+    /// <summary>Gets the jump box's alias, which names it.</summary>
+    public required string Alias { get; init; }
+
     /// <summary>Gets the jump box's IP address.</summary>
-    public string? IpAddress { get; init; }
+    public IPAddress? IpAddress { get; init; }
 
     /// <summary>Gets the protocol from the front server to the jump box.</summary>
     public NetBrainCliAccessMode? Mode { get; init; }

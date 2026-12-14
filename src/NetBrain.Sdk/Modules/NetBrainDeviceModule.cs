@@ -5,11 +5,17 @@ using System.Text.Json;
 namespace Community.NetBrain.Modules;
 
 /// <summary>Represents a module of a device, such as a line card, with its attributes (<c>GET /V1/CMDB/Modules/Attributes</c>).</summary>
-/// <param name="Hostname">The device.</param>
-/// <param name="Name">The module's full name, such as <c>slot1</c>.</param>
-/// <param name="Attributes">Every attribute the server sent, including customized ones, by NetBrain's attribute name.</param>
-public sealed record NetBrainDeviceModule(string Hostname, string Name, IReadOnlyDictionary<string, JsonElement> Attributes)
+public sealed record NetBrainDeviceModule
 {
+    /// <summary>Gets the device.</summary>
+    public string Hostname { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets the module's full name, such as <c>slot1</c>.</summary>
+    public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets every attribute the server sent, including customized ones, by NetBrain's attribute name.</summary>
+    public IReadOnlyDictionary<string, JsonElement> Attributes { get; init => field = value ?? new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase); } = new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>Gets the module type (attribute <c>type</c>).</summary>
     public string? Type => Text("type");
 

@@ -327,8 +327,8 @@ Community.NetBrain.PowerShell.Commands.GetNBConnectionCommand.Current.set -> voi
 Community.NetBrain.PowerShell.Commands.GetNBConnectionCommand.GetNBConnectionCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBDataCenterStatusCommand
 Community.NetBrain.PowerShell.Commands.GetNBDataCenterStatusCommand.GetNBDataCenterStatusCommand() -> void
-Community.NetBrain.PowerShell.Commands.GetNBDataCenterStatusCommand.TimeoutSec.get -> int?
-Community.NetBrain.PowerShell.Commands.GetNBDataCenterStatusCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDataCenterStatusCommand.Timeout.get -> System.TimeSpan?
+Community.NetBrain.PowerShell.Commands.GetNBDataCenterStatusCommand.Timeout.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDeviceAccessPolicyCommand
 Community.NetBrain.PowerShell.Commands.GetNBDeviceAccessPolicyCommand.AuthenticationServer.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBDeviceAccessPolicyCommand.AuthenticationServer.set -> void
@@ -421,7 +421,7 @@ Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand
 Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.GetNBDeviceSettingCommand() -> void
 Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.Hostname.get -> string![]?
 Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.Hostname.set -> void
-Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.ManagementIp.get -> string![]?
+Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.ManagementIp.get -> System.Net.IPAddress![]?
 Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.ManagementIp.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.Section.get -> Community.NetBrain.DeviceSettings.NetBrainDeviceSettingsSection
 Community.NetBrain.PowerShell.Commands.GetNBDeviceSettingCommand.Section.set -> void
@@ -433,7 +433,7 @@ Community.NetBrain.PowerShell.Commands.GetNBDeviceTuneResultCommand.TaskId.get -
 Community.NetBrain.PowerShell.Commands.GetNBDeviceTuneResultCommand.TaskId.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand.GetNBDiscoveryResultCommand() -> void
-Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand.ManagementIp.get -> string![]?
+Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand.ManagementIp.get -> System.Net.IPAddress![]?
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand.ManagementIp.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand.Task.get -> string!
 Community.NetBrain.PowerShell.Commands.GetNBDiscoveryResultCommand.Task.set -> void
@@ -788,12 +788,12 @@ Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.RecalculateSi
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.RecalculateSite.set -> void
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.RetrieveData.get -> string![]?
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.RetrieveData.set -> void
-Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.Site.get -> string![]?
+Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.Site.get -> Community.NetBrain.Sites.NetBrainSitePath[]?
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.Site.set -> void
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.StartDate.get -> System.DateTime?
 Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.StartDate.set -> void
-Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.TimeLimitMinutes.get -> int?
-Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.TimeLimitMinutes.set -> void
+Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.TimeLimit.get -> System.TimeSpan?
+Community.NetBrain.PowerShell.Commands.NetBrainBenchmarkTaskCmdlet.TimeLimit.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBAamApplicationCommand
 Community.NetBrain.PowerShell.Commands.NewNBAamApplicationCommand.Description.get -> string?
 Community.NetBrain.PowerShell.Commands.NewNBAamApplicationCommand.Description.set -> void
@@ -1308,8 +1308,8 @@ Community.NetBrain.PowerShell.Commands.SetNBDataCenterStatusCommand
 Community.NetBrain.PowerShell.Commands.SetNBDataCenterStatusCommand.SetNBDataCenterStatusCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBDataCenterStatusCommand.State.get -> string!
 Community.NetBrain.PowerShell.Commands.SetNBDataCenterStatusCommand.State.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBDataCenterStatusCommand.TimeoutSec.get -> int
-Community.NetBrain.PowerShell.Commands.SetNBDataCenterStatusCommand.TimeoutSec.set -> void
+Community.NetBrain.PowerShell.Commands.SetNBDataCenterStatusCommand.Timeout.get -> System.TimeSpan
+Community.NetBrain.PowerShell.Commands.SetNBDataCenterStatusCommand.Timeout.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.AllDevices.get -> System.Management.Automation.SwitchParameter
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.AllDevices.set -> void
@@ -1393,7 +1393,7 @@ Community.NetBrain.PowerShell.Commands.SetNBDeviceModuleAttributeCommand.Value.s
 Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand
 Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CpuOid.get -> string?
 Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CpuOid.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CustomizedManagementIp.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CustomizedManagementIp.get -> System.Net.IPAddress?
 Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CustomizedManagementIp.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CustomizedReadCommunity.get -> System.Security.SecureString?
 Community.NetBrain.PowerShell.Commands.SetNBDeviceSnmpSettingCommand.CustomizedReadCommunity.set -> void
@@ -1958,7 +1958,7 @@ Community.NetBrain.PowerShell.NetBrainConnectionTransformationAttribute.NetBrain
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.Hostname.get -> string?
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.Hostname.set -> void
-Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.ManagementIp.get -> string?
+Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.ManagementIp.get -> System.Net.IPAddress?
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.ManagementIp.set -> void
 Community.NetBrain.PowerShell.NetBrainDurationTransformationAttribute
 Community.NetBrain.PowerShell.NetBrainDurationTransformationAttribute.NetBrainDurationTransformationAttribute() -> void
@@ -1977,7 +1977,7 @@ Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.CliMode.get -> Commun
 Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.CliMode.set -> void
 Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Credential.get -> System.Management.Automation.PSCredential?
 Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.Credential.set -> void
-Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.IpAddress.get -> string?
+Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.IpAddress.get -> System.Net.IPAddress?
 Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.IpAddress.set -> void
 Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.KeyContent.get -> System.Security.SecureString?
 Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.KeyContent.set -> void

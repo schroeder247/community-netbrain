@@ -5,9 +5,11 @@ using System.Text;
 namespace Community.NetBrain.NetworkSettings;
 
 /// <summary>Represents an SSH private key to add or change; the key and its passphrase are sent, never printed.</summary>
-/// <param name="Alias">The key's alias, which names it.</param>
-public sealed record NetBrainSshPrivateKey(string Alias)
+public sealed record NetBrainSshPrivateKey
 {
+    /// <summary>Gets the key's alias, which names it.</summary>
+    public required string Alias { get; init; }
+
     /// <summary>Gets the key's file name, such as <c>RSA2048.ppk</c>.</summary>
     public string? KeyName { get; init; }
 

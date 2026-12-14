@@ -92,16 +92,13 @@ internal sealed class BenchmarkRunWire
     public NetBrainBenchmarkRun ToRun() => new()
     {
         RunId = RunId ?? string.Empty,
-        StartTime = Time(StartTime),
-        EndTime = Time(EndTime),
+        StartTime = NetBrainValues.Moment(StartTime),
+        EndTime = NetBrainValues.Moment(EndTime),
         Status = (NetBrainBenchmarkTaskStatus)(Status ?? -1),
         IsFinished = IsFinished ?? false,
         IsStoppedByUser = IsStopByUser ?? false,
         Extra = Rest,
     };
-
-    private static DateTimeOffset? Time(string? text) =>
-        DateTimeOffset.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out DateTimeOffset value) ? value : null;
 }
 
 internal sealed class BenchmarkRunsEnvelope : NetBrainEnvelope

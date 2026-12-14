@@ -20,7 +20,7 @@ internal sealed record NetworkSettingsRequest(
         c.PrivilegeLogin is { } p ? new(p.Alias, p.UserName, p.Password) : null,
         c.Snmp is { } s ? new(s.Alias, s.Version, s.ReadCommunity, s.V3 is { } v
             ? new(v.AuthMode, v.AuthProtocol, v.EncryptProtocol, v.UserName, v.ContextName, v.AuthPassword, v.EncryptPassword) : null) : null,
-        c.JumpBox is { } j ? new(j.Alias, j.IpAddress, j.Mode, j.Port, j.UserName, j.Password, j.KeyName, j.LoginPrompt, j.PasswordPrompt, j.CommandPrompt,
+        c.JumpBox is { } j ? new(j.Alias, j.IpAddress?.ToString(), j.Mode, j.Port, j.UserName, j.Password, j.KeyName, j.LoginPrompt, j.PasswordPrompt, j.CommandPrompt,
             j.YesNoPrompt, j.TelnetCommand, j.SshCommand, j.SpecialCommand, j.SpecialCommandPasswordPrompt, j.SpecialCommandPassword, j.SpecialCommandModePrompt, j.QuitCommand) : null,
         c.PrivateKey is { } k ? new(k.Alias, k.KeyName, k.Md5KeyContent, k.KeyContent, k.Passphrase) : null);
 
@@ -144,10 +144,10 @@ internal static class NetworkSettingReader
             Id = Text(fields, "ID"),
             UserName = Text(fields, "userName") ?? Text(fields, "enableUserName"),
             DeviceCount = Number(fields, "deviceCount") ?? Number(fields, "refCount"),
-            CliMode = Number(fields, "cliMode"),
+            CliMode = (NetBrainCliLoginMode?)Number(fields, "cliMode"),
             SnmpVersion = Number(fields, "snmpVersion"),
             KeyName = Text(fields, "keyName"),
-            IpAddress = Text(fields, "ipAddr"),
+            IpAddress = NetBrainValues.Address(Text(fields, "ipAddr")),
             Port = Number(fields, "port") ?? Number(fields, "snmpPort"),
             AdditionalProperties = new System.Collections.ObjectModel.ReadOnlyDictionary<string, JsonElement>(rest),
         };

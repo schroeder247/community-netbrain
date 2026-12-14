@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using System.Text.Json;
 
 namespace Community.NetBrain.NetworkSettings;
@@ -26,8 +27,9 @@ public sealed record NetBrainNetworkSetting
     /// <summary>Gets how many devices use the setting (<c>deviceCount</c>, or <c>refCount</c> in Get All).</summary>
     public int? DeviceCount { get; init; }
 
-    /// <summary>Gets the login's authentication mode, as NetBrain numbers it (Telnet/SSH logins).</summary>
-    public int? CliMode { get; init; }
+    /// <summary>Gets how the login authenticates (Telnet/SSH logins); a number NetBrain adds later reads as its value.</summary>
+    /// <remarks>NetBrain lists 0 for a password and 2 for an SSH public key (R12/Network Setting/Get Network Settings API.md:62).</remarks>
+    public NetBrainCliLoginMode? CliMode { get; init; }
 
     /// <summary>Gets the SNMP version, as NetBrain numbers it (SNMP credentials).</summary>
     public int? SnmpVersion { get; init; }
@@ -35,8 +37,8 @@ public sealed record NetBrainNetworkSetting
     /// <summary>Gets the SSH key's name, where the kind has one.</summary>
     public string? KeyName { get; init; }
 
-    /// <summary>Gets the IP address (jump boxes).</summary>
-    public string? IpAddress { get; init; }
+    /// <summary>Gets the IP address (jump boxes), or <see langword="null"/> when the server sent none or not an address.</summary>
+    public IPAddress? IpAddress { get; init; }
 
     /// <summary>Gets the port, where the kind has one.</summary>
     public int? Port { get; init; }

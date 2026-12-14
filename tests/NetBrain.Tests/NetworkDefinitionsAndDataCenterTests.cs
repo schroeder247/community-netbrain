@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using Community.NetBrain.DataCenter;
 using Community.NetBrain.NetworkDefinitions;
 using Community.NetBrain.Services;
@@ -30,8 +31,8 @@ public sealed class NetworkDefinitionsAndDataCenterTests
 
         List<NetBrainNetworkDefinition> all = [];
         await foreach (NetBrainNetworkDefinition d in definitions.GetDefinitionsAsync(Ct)) all.Add(d);
-        bool created = await definitions.CreateAsync(new("Cisco Router", "Cisco Router", "172.24.31.0-172.24.32.0"), Ct);
-        bool updated = await definitions.UpdateAsync("bf94", new("APC UPS", "APC UPS", "172.24.31.0") { IsRegex = false }, Ct);
+        bool created = await definitions.CreateAsync(new() { DeviceTypeName = "Cisco Router", DriverName = "Cisco Router", IpAddressRange = "172.24.31.0-172.24.32.0" }, Ct);
+        bool updated = await definitions.UpdateAsync("bf94", new() { DeviceTypeName = "APC UPS", DriverName = "APC UPS", IpAddressRange = "172.24.31.0", IsRegex = false }, Ct);
         await definitions.DeleteAsync("bf94", Ct);
 
         Assert.Equal([("ae54", "2009", true), ("bf94", "2", false)], all.Select(d => (d.Id!, d.DeviceType!, d.IsRegex ?? false)));
@@ -53,7 +54,7 @@ public sealed class NetworkDefinitionsAndDataCenterTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
         NetBrainDataCenterClient center = (await R12Async(client)).DataCenter;
 
-        NetBrainDataCenterStatus? status = await center.GetStatusAsync(TimeSpan.FromSeconds(45), Ct);
+        NetBrainDataCenterStatus status = await center.GetStatusAsync(TimeSpan.FromSeconds(45), Ct);
         bool switched = await center.SwitchAsync(activate: false, TimeSpan.FromSeconds(30), Ct);
         bool migrated = await center.MigrateTenantsAsync(["QA Tenant", "PROD Tenant"], "FSC_East", Ct);
         bool transferred = await center.TransferTenantsAsync("FSC_West", "FSC_East", Ct);
@@ -70,17 +71,38 @@ public sealed class NetworkDefinitionsAndDataCenterTests
     {
         using FakeNetBrain fake = new();
         fake.On("GET", "/V1/CMDB/fs/list", _ => FakeNetBrain.Ok("\"items\":[{\"id\":\"FS1\",\"ip\":\"10.99.98.12\",\"alias\":\"CAN-DTP-090\",\"registered\":true,\"registeredTime\":\"2025-10-10T18:11:20Z\","
-            + "\"tenantInfo\":{\"id\":\"5aaa\",\"name\":\"Tenant1\"},\"connected\":true}]"));
+            + "\"tenantInfo\":{\"id\":\"5aaa\",\"name\":\"Tenant1\"},\"connected\":true},{\"id\":\"FS2\",\"ip\":\"\",\"registeredTime\":\"\"}]"));
         fake.On("GET", "/V1/CMDB/fsc/list", _ => FakeNetBrain.Ok("\"items\":[{\"name\":\"FSC\",\"groupName\":\"FSC\",\"ip\":\"10.99.98.1\",\"port\":9095,\"timeout\":5,\"tenants\":[{\"id\":\"5aaa\",\"name\":\"Tenant1\"}],\"desc\":\"rrrr\",\"connected\":true},"
             + "{\"name\":\"FSC1\",\"tenantInfo\":{\"id\":\"2420\",\"name\":\"Tenant2\"},\"desc\":\"\",\"connected\":false}]"));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainDataCenterClient center = (await R12Async(client)).DataCenter;
 
-        NetBrainFrontServer server = Assert.Single(await center.GetFrontServersAsync(Ct));
+        IReadOnlyList<NetBrainFrontServer> servers = await center.GetFrontServersAsync(Ct);
+        NetBrainFrontServer server = servers[0];
         IReadOnlyList<NetBrainFrontServerController> controllers = await center.GetFrontServerControllersAsync(Ct);
 
         Assert.Equal(("FS1", true, "Tenant1"), (server.Id, server.Connected!.Value, server.Tenant!.Name));
+        Assert.Equal((IPAddress.Parse("10.99.98.12"), new DateTimeOffset(2025, 10, 10, 18, 11, 20, TimeSpan.Zero)), (server.Ip, server.RegisteredTime!.Value));
+        Assert.Equal(("FS2", (IPAddress?)null, (DateTimeOffset?)null), (servers[1].Id, servers[1].Ip, servers[1].RegisteredTime));
+        Assert.Equal([IPAddress.Parse("10.99.98.1"), null], controllers.Select(c => c.Ip));
         Assert.Equal(("FSC", 9095, "5", "rrrr", "Tenant1"), (controllers[0].Name, controllers[0].Port!.Value, controllers[0].Timeout, controllers[0].Description, controllers[0].Tenants.Single().Name));
         Assert.Equal(("Tenant2", null), (controllers[1].Tenants.Single().Name, controllers[1].Description));
+    }
+
+    [Theory]
+    [InlineData("\"status\":-1", NetBrainDataCenterStatus.Unsupported)]
+    [InlineData("\"status\":3", NetBrainDataCenterStatus.Activating)]
+    [InlineData("\"status\":9", (NetBrainDataCenterStatus)9)]
+    [InlineData("", NetBrainDataCenterStatus.Error)]
+    public async Task A_data_center_state_NetBrain_does_not_list_reads_as_its_number(string fields, NetBrainDataCenterStatus expected)
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/data-center/status", _ => FakeNetBrain.Ok(fields));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        NetBrainDataCenterStatus status = await (await R12Async(client)).DataCenter.GetStatusAsync(cancellationToken: Ct);
+
+        Assert.Equal(expected, status);
+        Assert.Empty(fake.Calls("GET", "/V1/data-center/status").Single().QueryValues("timeout"));
     }
 }

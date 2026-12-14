@@ -57,7 +57,7 @@ public class NetBrainSharedDeviceSettingsClient
         };
         HashSet<string> answered = new(StringComparer.OrdinalIgnoreCase);
         IReadOnlyList<string> hostnames = query.Hostnames ?? [];
-        IReadOnlyList<string> ips = query.ManagementIps ?? [];
+        IReadOnlyList<string> ips = [.. (query.ManagementIps ?? []).Select(static ip => ip.ToString())];
         if (hostnames.Count == 0 && ips.Count == 0)
         {
             await foreach (NetBrainDeviceSettings settings in PagesAsync(path, null, [], answered, cancellationToken).ConfigureAwait(false))
@@ -83,7 +83,7 @@ public class NetBrainSharedDeviceSettingsClient
     {
         Require(device);
         ArgumentNullException.ThrowIfNull(change);
-        BasicSettingsRequest body = new(device.Hostname, device.ManagementIp, change.FrontServer, change.Locked, change.ManagementIpLocked,
+        BasicSettingsRequest body = new(device.Hostname, device.ManagementIp?.ToString(), change.FrontServer, change.Locked, change.ManagementIpLocked,
             change.FrontServerLocked, change.LiveAccessLocked, change.LiveStatus);
         return Transport.SendAsync(NetBrainRequest.Put(SettingsPath + "/BasicSetting").Body(body, DeviceSettingsJsonContext.Default.BasicSettingsRequest), cancellationToken);
     }
@@ -98,7 +98,7 @@ public class NetBrainSharedDeviceSettingsClient
     {
         Require(device);
         ArgumentNullException.ThrowIfNull(change);
-        CliSettingsRequest body = new(device.Hostname, device.ManagementIp, CliSettingRequest.From(change));
+        CliSettingsRequest body = new(device.Hostname, device.ManagementIp?.ToString(), CliSettingRequest.From(change));
         return Transport.SendAsync(NetBrainRequest.Put(SettingsPath + "/CLISetting").Body(body, DeviceSettingsJsonContext.Default.CliSettingsRequest), cancellationToken);
     }
 
@@ -111,7 +111,7 @@ public class NetBrainSharedDeviceSettingsClient
     {
         Require(device);
         ArgumentNullException.ThrowIfNull(change);
-        SnmpSettingsRequest body = new(device.Hostname, device.ManagementIp, change with { SnmpId = null });
+        SnmpSettingsRequest body = new(device.Hostname, device.ManagementIp?.ToString(), change with { SnmpId = null });
         return Transport.SendAsync(NetBrainRequest.Put(SettingsPath + "/SNMPSetting").Body(body, DeviceSettingsJsonContext.Default.SnmpSettingsRequest), cancellationToken);
     }
 
@@ -126,7 +126,7 @@ public class NetBrainSharedDeviceSettingsClient
         ArgumentNullException.ThrowIfNull(servers);
         if (servers.Count == 0) throw new ArgumentException("Name at least one API plugin.", nameof(servers));
         if (servers.Any(s => s is null || string.IsNullOrWhiteSpace(s.Plugin))) throw new ArgumentException("Every API server needs its plugin.", nameof(servers));
-        ApiServerSettingsRequest body = new(device.Hostname, device.ManagementIp,
+        ApiServerSettingsRequest body = new(device.Hostname, device.ManagementIp?.ToString(),
             [.. servers.Select(static s => new ApiSettingRequest(s.Plugin, new ApiServerNameRequest { Name = s.Server }))]);
         return Transport.SendAsync(NetBrainRequest.Put(SettingsPath + "/APIServerSetting").Body(body, DeviceSettingsJsonContext.Default.ApiServerSettingsRequest), cancellationToken);
     }
@@ -151,7 +151,7 @@ public class NetBrainSharedDeviceSettingsClient
             foreach (DeviceSettingsWire wire in page)
             {
                 NetBrainDeviceSettings settings = wire.ToSettings();
-                if (!answered.Add(settings.Hostname.Length > 0 ? settings.Hostname : settings.ManagementIp ?? string.Empty)) continue;
+                if (!answered.Add(settings.Hostname.Length > 0 ? settings.Hostname : settings.ManagementIp?.ToString() ?? string.Empty)) continue;
                 more = true;
                 found++;
                 yield return settings;
@@ -165,7 +165,7 @@ public class NetBrainSharedDeviceSettingsClient
     private static void Require(NetBrainDeviceKey device)
     {
         ArgumentNullException.ThrowIfNull(device);
-        if (string.IsNullOrWhiteSpace(device.Hostname) && string.IsNullOrWhiteSpace(device.ManagementIp))
+        if (string.IsNullOrWhiteSpace(device.Hostname) && device.ManagementIp is null)
             throw new ArgumentException("Name the device by hostname or management IP.", nameof(device));
     }
 }

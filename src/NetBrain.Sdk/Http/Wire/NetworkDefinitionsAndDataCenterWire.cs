@@ -78,7 +78,7 @@ internal sealed class FrontServerControllerWire
     {
         Name = Name,
         GroupName = GroupName,
-        Ip = Ip,
+        Ip = NetBrainValues.Address(Ip),
         Port = Port,
         Timeout = Timeout,
         Description = string.IsNullOrEmpty(Desc) ? null : Desc,

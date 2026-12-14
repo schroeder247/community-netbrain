@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.Benchmark;
 
@@ -61,9 +62,10 @@ public sealed record NetBrainBenchmarkDeviceResult
     /// <summary>Gets the run's log for the device.</summary>
     public string? Log { get; init; }
 
-    /// <summary>Gets how many seconds the device took (<c>spendSecond</c>).</summary>
+    /// <summary>Gets how long the device took (<c>spendSecond</c>, a number of seconds), or <see langword="null"/> when the server sent none.</summary>
     [JsonPropertyName("spendSecond")]
-    public int? SpentSeconds { get; init; }
+    [JsonConverter(typeof(DurationConverter))]
+    public TimeSpan? Spent { get; init; }
 
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]

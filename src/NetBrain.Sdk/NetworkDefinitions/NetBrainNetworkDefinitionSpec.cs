@@ -3,11 +3,21 @@
 namespace Community.NetBrain.NetworkDefinitions;
 
 /// <summary>A Network Definition to create or update: a device type and driver for an address range.</summary>
-/// <param name="DeviceTypeName">The device type's name, such as <c>Cisco Router</c>.</param>
-/// <param name="DriverName">The driver's name.</param>
-/// <param name="IpAddressRange">An address, or a range such as <c>172.24.31.0-172.24.32.0</c>.</param>
-public sealed record NetBrainNetworkDefinitionSpec(string DeviceTypeName, string DriverName, string IpAddressRange)
+public sealed record NetBrainNetworkDefinitionSpec
 {
+    /// <summary>Gets the device type's name, such as <c>Cisco Router</c>.</summary>
+    public required string DeviceTypeName { get; init; }
+
+    /// <summary>Gets the driver's name.</summary>
+    public required string DriverName { get; init; }
+
+    /// <summary>Gets an address, or a range such as <c>172.24.31.0-172.24.32.0</c>.</summary>
+    /// <remarks>
+    /// Text, not an <see cref="System.Net.IPNetwork"/>: NetBrain's examples write an address or a range of two addresses,
+    /// and <see cref="IsRegex"/> marks a regular expression (R12.3a/Network Definition/Create Network Definition.md:71, :97).
+    /// </remarks>
+    public required string IpAddressRange { get; init; }
+
     /// <summary>Gets whether the range is a regular expression (<c>isRegx</c>, sent by the cURL examples only); left out when <see langword="null"/>.</summary>
     public bool? IsRegex { get; init; }
 }

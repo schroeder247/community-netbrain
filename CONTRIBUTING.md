@@ -12,6 +12,7 @@ dotnet format whitespace NetBrain.slnx --verify-no-changes
 dotnet test --solution NetBrain.slnx
 tools/regenerate-catalog.sh --check
 python3 -I tools/update-log-events.py --check
+python3 -I tools/sdk-coverage.py --check
 shellcheck tools/*.sh
 dotnet tool restore
 dotnet pwsh tools/update-help.ps1 -Check
@@ -71,5 +72,7 @@ are kept, and `schema/` and `docs/api-versions.*` are generated from the pinned 
 1. Add the release to `tools/netbrain-sources.lock` with its commit (and its family, if it starts one).
 2. Run `tools/regenerate-catalog.sh` and review the diff of `schema/netbrain-api.json`, `docs/api-versions.md` and
    `docs/upstream-defects.md`.
+   Then run `python3 -I tools/sdk-coverage.py --summary`: it lists every endpoint the release added that has no typed
+   method yet, which `--check` (and CI) fails on until each is typed or listed in its `ALLOW_UNTYPED` with a reason.
 3. Add or override in the family's service and area clients what the release changed; commit the lock, the
    regenerated files and the code together.

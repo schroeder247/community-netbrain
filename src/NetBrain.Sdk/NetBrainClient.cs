@@ -182,6 +182,7 @@ public class NetBrainClient : IDisposable, IAsyncDisposable
         NetBrainServiceVersion family = version.ServiceVersion ?? throw new InvalidDataException(
             "NetBrain reported the product version '" + version.ProductVersion + "', which names no release this SDK knows; pin the family with WithServiceVersion.");
         NetBrainLog.ServiceVersion(Transport.Logger, Transport.Server, version.ProductVersion, family);
+        Transport.ServerVersion = version;
         return NetBrainService.Create(Transport, family);
     }
 }

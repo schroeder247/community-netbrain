@@ -58,6 +58,21 @@ public sealed record NetBrainOneIpEntry
     /// <summary>Gets when the row was last updated, as the server writes it.</summary>
     public string? UpdateTime { get; init; }
 
+    /// <summary>Gets NetBrain's code for how the row was learned, such as 0 (auto), 1 (manual) or 6 (MAC table); <see cref="Source"/> names it.</summary>
+    public int? UserFlag { get; init; }
+
+    /// <summary>Gets NetBrain's code for the type of the device the address is on.</summary>
+    public int? ServerType { get; init; }
+
+    /// <summary>Gets NetBrain's code for the type of the switch the address connects to.</summary>
+    public int? SwitchType { get; init; }
+
+    /// <summary>Gets the VLAN group of the devices assigned to the same LAN (R10.1 to R12, renamed <see cref="VlanGroupId"/> in R12.1).</summary>
+    public string? VlanGroup { get; init; }
+
+    /// <summary>Gets the VLAN group of the devices assigned to the same LAN (R12.1 and later).</summary>
+    public string? VlanGroupId { get; init; }
+
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]
     public IReadOnlyDictionary<string, JsonElement> AdditionalProperties =>

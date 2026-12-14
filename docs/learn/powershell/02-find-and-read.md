@@ -5,6 +5,10 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
 In this lesson you find devices, sites and interfaces, let NetBrain do the filtering, pipe one command into the next,
 and export what you found.
 
+> [!NOTE]
+> Writing C# instead? The same lesson for the SDK is [2. Read data](../dotnet/02-read-data.md).
+> The ideas behind this lesson: [Reading, filtering and paging](../../concepts/reading-and-paging.md).
+
 ## Devices
 
 ```powershell

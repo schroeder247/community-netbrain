@@ -1,0 +1,20 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+- name: Overview
+  href: index.md
+- name: Release families
+  href: release-families.md
+- name: Sessions and sign-in
+  href: sessions.md
+- name: Reading, filtering and paging
+  href: reading-and-paging.md
+- name: Refusals and errors
+  href: refusals.md
+- name: The endpoint catalog
+  href: endpoint-catalog.md
+- name: Secrets and logs
+  href: secrets-and-logs.md
+- name: Output and help
+  href: output-and-help.md
+- name: NetBrain's own documentation
+  href: upstream-documentation.md

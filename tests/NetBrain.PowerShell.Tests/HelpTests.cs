@@ -127,6 +127,8 @@ public sealed partial class HelpTests
         [
             .. Directory.GetFiles(Path.Combine(root, "docs", "learn", "powershell"), "*.md"),
             .. Directory.GetFiles(Path.Combine(root, "docs", "guides", "powershell"), "*.md"),
+            .. Directory.GetFiles(Path.Combine(root, "docs", "advanced", "powershell"), "*.md"),
+            .. Directory.GetFiles(Path.Combine(root, "docs", "concepts"), "*.md"),
             Path.Combine(root, "docs", "reference", "about_Community.NetBrain.md"),
             Path.Combine(root, "README.md"),
         ];

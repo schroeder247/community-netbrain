@@ -10,3 +10,5 @@
   href: testing.md
 - name: Log and diagnose
   href: logging.md
+- name: Run in a host
+  href: host.md

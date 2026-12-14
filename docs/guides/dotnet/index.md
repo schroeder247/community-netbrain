@@ -9,3 +9,4 @@ that). Every sample is compiled with the SDK in the project's build.
 - [Support several NetBrain releases](several-releases.md): branch on the release family, and check the catalog.
 - [Test code that uses the SDK](testing.md): test doubles from the SDK's own types, no server needed.
 - [Log and diagnose](logging.md): the events the SDK logs and how to filter them.
+- [Run in a host](host.md): clients from configuration, health checks, metrics and traces.

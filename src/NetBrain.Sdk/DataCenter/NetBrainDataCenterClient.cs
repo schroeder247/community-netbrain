@@ -25,12 +25,18 @@ public class NetBrainDataCenterClient
         _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
 
     /// <summary>Answers the state of the data center this client's server belongs to (<c>GET /V1/data-center/status</c>, R12.3 and later).</summary>
-    /// <param name="timeout">How long NetBrain may take to tell; its default (30 seconds) when <see langword="null"/>.</param>
+    /// <param name="timeout">How long NetBrain may take to tell, sent in whole seconds; its default (30 seconds) when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>The state, or <see langword="null"/> for a number NetBrain's page does not list.</returns>
-    public virtual Task<NetBrainDataCenterStatus?> GetStatusAsync(TimeSpan? timeout = null, CancellationToken cancellationToken = default) =>
-        Transport.SendAsync(NetBrainRequest.Get("/V1/data-center/status").Query("timeout", Seconds(timeout)), DataCenterJsonContext.Default.DataCenterStatusEnvelope,
-            static reply => reply.Status is { } s && Enum.IsDefined((NetBrainDataCenterStatus)s) ? (NetBrainDataCenterStatus?)s : null, cancellationToken);
+    /// <returns>
+    /// The state: a number NetBrain's page does not list reads as its value (check it with <see cref="Enum.IsDefined{TEnum}(TEnum)"/>),
+    /// and a reply without one as <see cref="NetBrainDataCenterStatus.Error"/>.
+    /// </returns>
+    public virtual Task<NetBrainDataCenterStatus> GetStatusAsync(TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    {
+        if (timeout is { } t) ArgumentOutOfRangeException.ThrowIfLessThan(t, TimeSpan.FromSeconds(1), nameof(timeout));
+        return Transport.SendAsync(NetBrainRequest.Get("/V1/data-center/status").Query("timeout", Seconds(timeout)), DataCenterJsonContext.Default.DataCenterStatusEnvelope,
+            static reply => (NetBrainDataCenterStatus)(reply.Status ?? (int)NetBrainDataCenterStatus.Error), cancellationToken);
+    }
 
     /// <summary>Activates or deactivates the data center this client's server belongs to (<c>POST /V1/data-center/opr</c>).</summary>
     /// <param name="activate">Whether to activate it; deactivate it otherwise.</param>
@@ -88,5 +94,5 @@ public class NetBrainDataCenterClient
     private Task<bool> Success(NetBrainRequest request, CancellationToken cancellationToken) =>
         Transport.SendAsync(request, DataCenterJsonContext.Default.SuccessEnvelope, static reply => reply.Succeeded ?? true, cancellationToken);
 
-    private static int? Seconds(TimeSpan? timeout) => timeout is { } t ? (int)Math.Ceiling(t.TotalSeconds) : null;
+    private static int? Seconds(TimeSpan? timeout) => timeout is { } t ? NetBrainValues.WholeSeconds(t) : null;
 }

@@ -49,9 +49,9 @@ public sealed class SetNBDeviceSnmpSettingCommand : NetBrainDeviceSettingCmdlet
     [Parameter]
     public SwitchParameter UseCustomizedManagementIp { get; set; }
 
-    /// <summary><para type="description">Another management IP to poll SNMP on.</para></summary>
+    /// <summary><para type="description">Another management IP address to poll SNMP on.</para></summary>
     [Parameter]
-    public string? CustomizedManagementIp { get; set; }
+    public IPAddress? CustomizedManagementIp { get; set; }
 
     /// <summary><para type="description">The read community string on the other management IP.</para></summary>
     [Parameter]

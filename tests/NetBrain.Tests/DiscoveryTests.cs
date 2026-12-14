@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using Community.NetBrain.Discovery;
 using Community.NetBrain.Services;
 using Microsoft.Extensions.Time.Testing;
@@ -53,7 +54,7 @@ public sealed class DiscoveryTests
         using FakeNetBrain fake = new();
         fake.On("POST", "/V1/CMDB/Discovery/Tasks/nightly/Seeds", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
-        NetBrainDiscoverySeed seed = new("10.0.0.1") { CliType = NetBrainCliType.Ssh, UserName = "netops", Password = "pw1", PrivilegeUserName = "en", PrivilegePassword = "pw2", SnmpCommunity = "c0mm" };
+        NetBrainDiscoverySeed seed = new() { ManagementIp = "10.0.0.1", CliType = NetBrainCliType.Ssh, UserName = "netops", Password = "pw1", PrivilegeUserName = "en", PrivilegePassword = "pw2", SnmpCommunity = "c0mm" };
 
         await (await client.GetServiceAsync(Ct)).Discovery.AddSeedsAsync("nightly", [seed], Ct);
 
@@ -72,8 +73,13 @@ public sealed class DiscoveryTests
         using FakeNetBrain fake = new();
         fake.On("POST", "/V1/CMDB/Discovery/Tasks", _ => FakeNetBrain.Ok("\"taskID\":\"t-1\""));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
-        NetBrainDiscoveryTaskDefinition task = new("Weekly core", new DateOnly(2026, 12, 14), new DateOnly(2027, 12, 31),
-            NetBrainDiscoverySchedule.Weekly(1, [DayOfWeek.Monday, DayOfWeek.Thursday], new TimeOnly(2, 30)));
+        NetBrainDiscoveryTaskDefinition task = new()
+        {
+            Name = "Weekly core",
+            StartDate = new DateOnly(2026, 12, 14),
+            EndDate = new DateOnly(2027, 12, 31),
+            Schedule = NetBrainDiscoverySchedule.Weekly(1, [DayOfWeek.Monday, DayOfWeek.Thursday], new TimeOnly(2, 30)),
+        };
 
         string id = await (await client.GetServiceAsync(Ct)).Discovery.CreateAsync(task, Ct);
 
@@ -105,5 +111,107 @@ public sealed class DiscoveryTests
         await (await client.GetServiceAsync(Ct)).Discovery.RemoveAllSeedsAsync("nightly", Ct);
 
         Assert.Empty(fake.Calls("DELETE", "/V1/CMDB/Discovery/Tasks/nightly/Seeds").Single().QueryValues("ips"));
+    }
+
+    [Fact]
+    public async Task A_task_s_next_run_and_last_run_span_are_read_in_the_documented_forms_and_nothing_else_is_lost()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Discovery/Tasks", _ => FakeNetBrain.Ok("""
+            "tasks":[{"id":"t-1","name":"Weekly","enable":true,"lastStatus":"","lastRunSpan":"00:00:00","curStatus":"Not Started","nextRunTime":"1/30/2019,2:00:00 PM","frequency":"Weekly"},
+              {"id":"t-2","name":"Once","lastRunSpan":75,"nextRunTime":"1/2/3000,12:00:00 AM"},
+              {"id":"t-3","name":"Odd","lastRunSpan":"","nextRunTime":"soon"}]
+            """));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        IReadOnlyList<NetBrainDiscoveryTask> tasks = await (await client.GetServiceAsync(Ct)).Discovery.ListAsync(Ct);
+
+        Assert.Equal((TimeSpan.Zero, new DateTimeOffset(2019, 1, 30, 14, 0, 0, TimeSpan.Zero)), (tasks[0].LastRunSpan!.Value, tasks[0].NextRunTime!.Value));
+        Assert.Equal(("Not Started", NetBrainDiscoveryFrequency.Weekly, "Weekly"), (tasks[0].CurrentStatus, tasks[0].Frequency, tasks[0].Frequency.ToString()));
+        Assert.Equal(default, tasks[1].Frequency);
+        Assert.Equal((TimeSpan.FromSeconds(75), new DateTimeOffset(3000, 1, 2, 0, 0, 0, TimeSpan.Zero)), (tasks[1].LastRunSpan!.Value, tasks[1].NextRunTime!.Value));
+        Assert.Equal(("Odd", (TimeSpan?)null, (DateTimeOffset?)null), (tasks[2].Name, tasks[2].LastRunSpan, tasks[2].NextRunTime));
+    }
+
+    [Fact]
+    public async Task Results_and_live_logs_read_management_addresses_and_are_asked_for_by_address()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Discovery/Tasks/nightly/Results", _ => FakeNetBrain.Ok("\"devices\":[{\"mgmtIP\":\"123.20.1.3\",\"source\":\"Scan 123.20.1.3/32\"},{\"mgmtIP\":\"\"}]"));
+        fake.On("GET", "/V1/CMDB/Discovery/Tasks/nightly/LiveAccessLog", _ => FakeNetBrain.Ok("\"liveLogs\":[{\"mgmtIP\":\"10.1.14.2\",\"livelog\":\"12:08:56 Ping\"},{\"livelog\":\"none\"}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainDiscoveryClient discovery = (await client.GetServiceAsync(Ct)).Discovery;
+
+        IReadOnlyList<NetBrainDiscoveryResult> results = await discovery.GetResultsAsync("nightly", [IPAddress.Parse("123.20.1.3"), IPAddress.Parse("10.1.1.1")], Ct);
+        IReadOnlyList<NetBrainDiscoveryLiveLog> logs = await discovery.GetLiveAccessLogAsync("nightly", cancellationToken: Ct);
+
+        Assert.Equal([IPAddress.Parse("123.20.1.3"), null], results.Select(r => r.ManagementIp));
+        Assert.Equal("Scan 123.20.1.3/32", results[0].Source);
+        Assert.Equal([IPAddress.Parse("10.1.14.2"), null], logs.Select(l => l.ManagementIp));
+        Assert.Equal(["123.20.1.3", "10.1.1.1"], fake.Calls("GET", "/V1/CMDB/Discovery/Tasks/nightly/Results").Single().QueryValues("ips"));
+        Assert.Empty(fake.Calls("GET", "/V1/CMDB/Discovery/Tasks/nightly/LiveAccessLog").Single().QueryValues("ips"));
+    }
+
+    [Fact]
+    public async Task A_task_handle_makes_no_call_until_asked_and_sends_its_key_to_each_call()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("POST", "/V1/CMDB/Discovery/Tasks/Nightly/Seeds", _ => FakeNetBrain.Ok());
+        fake.On("GET", "/V1/CMDB/Discovery/Tasks/Nightly/Seeds", _ => FakeNetBrain.Ok("\"IPs\":[\"10.1.13.2\",\"10.1.4.0/24\"]"));
+        fake.On("DELETE", "/V1/CMDB/Discovery/Tasks/Nightly/Seeds", _ => FakeNetBrain.Ok());
+        fake.On("GET", "/V1/CMDB/Discovery/Tasks/Nightly/Status", _ => FakeNetBrain.Ok("\"taskStatus\":2"));
+        fake.On("POST", "/V1/CMDB/Discovery/Tasks/Nightly/Run", _ => FakeNetBrain.Ok());
+        fake.On("DELETE", "/V1/CMDB/Discovery/Tasks/Nightly", _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainService netbrain = await client.GetServiceAsync(Ct);
+        int before = fake.Requests.Count;
+
+        NetBrainDiscoveryTaskClient nightly = netbrain.Discovery["Nightly"];
+
+        Assert.Equal((before, "Nightly", "Nightly"), (fake.Requests.Count, nightly.IdOrName, nightly.ToString()));
+        Assert.Throws<ArgumentException>(() => netbrain.Discovery[" "]);
+        await nightly.AddSeedsAsync(["10.1.13.2", "10.1.4.0/24"], Ct);
+        IReadOnlyList<string> seeds = await nightly.GetSeedsAsync(Ct);
+        await nightly.RemoveSeedsAsync(["10.1.13.2"], Ct);
+        NetBrainDiscoveryTaskStatus status = await nightly.GetStatusAsync(Ct);
+        await nightly.StartAsync(Ct);
+        await nightly.DeleteAsync(Ct);
+
+        Assert.Equal("{\"seeds\":[{\"mgmtIP\":\"10.1.13.2\"},{\"mgmtIP\":\"10.1.4.0/24\"}]}", fake.Calls("POST", "/V1/CMDB/Discovery/Tasks/Nightly/Seeds").Single().Body);
+        Assert.Equal(["10.1.13.2", "10.1.4.0/24"], seeds);
+        Assert.Equal(NetBrainDiscoveryTaskStatus.Running, status);
+        Assert.Equal(["10.1.13.2"], fake.Calls("DELETE", "/V1/CMDB/Discovery/Tasks/Nightly/Seeds").Single().QueryValues("ips"));
+        Assert.Single(fake.Calls("POST", "/V1/CMDB/Discovery/Tasks/Nightly/Run"));
+        Assert.Single(fake.Calls("DELETE", "/V1/CMDB/Discovery/Tasks/Nightly"));
+    }
+
+    [Fact]
+    public async Task A_task_NetBrain_does_not_list_is_null_to_Find_and_an_error_to_Get_and_one_it_lists_is_found_by_id_or_name()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Discovery/Tasks", _ => FakeNetBrain.Ok("\"tasks\":[{\"id\":\"e86e\",\"name\":\"Scheduled System Discovery\"}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainService netbrain = await client.GetServiceAsync(Ct);
+
+        Assert.Null(await netbrain.Discovery["Ghost"].FindAsync(Ct));
+        NetBrainNotFoundException missing = await Assert.ThrowsAsync<NetBrainNotFoundException>(() => netbrain.Discovery["Ghost"].GetAsync(Ct));
+        Assert.Contains("Ghost", missing.Message, StringComparison.Ordinal);
+        Assert.Equal("Scheduled System Discovery", (await netbrain.Discovery["e86e"].GetAsync(Ct)).Name);
+        Assert.Equal("e86e", (await netbrain.Discovery.FindAsync("Scheduled System Discovery", Ct))!.Id);
+    }
+
+    [Fact]
+    public void A_frequency_is_its_text_whatever_its_case_and_one_NetBrain_adds_later_is_kept()
+    {
+        NetBrainDiscoveryFrequency later = NetBrainDiscoveryFrequency.Parse("Fortnightly");
+
+        Assert.Equal(["once", "hourly", "daily", "weekly", "monthly"], new[] { NetBrainDiscoveryFrequency.Once, NetBrainDiscoveryFrequency.Hourly, NetBrainDiscoveryFrequency.Daily, NetBrainDiscoveryFrequency.Weekly, NetBrainDiscoveryFrequency.Monthly }.Select(f => f.ToString()));
+        Assert.True(new NetBrainDiscoveryFrequency("Once") == NetBrainDiscoveryFrequency.Once);
+        Assert.Equal(NetBrainDiscoveryFrequency.Once.GetHashCode(), new NetBrainDiscoveryFrequency("ONCE").GetHashCode());
+        Assert.Equal("Fortnightly", later.ToString());
+        Assert.True(later != NetBrainDiscoveryFrequency.Weekly);
+        Assert.Equal(string.Empty, default(NetBrainDiscoveryFrequency).ToString());
+        Assert.False(NetBrainDiscoveryFrequency.TryParse(" ", out _));
+        Assert.Throws<FormatException>(() => NetBrainDiscoveryFrequency.Parse(""));
     }
 }

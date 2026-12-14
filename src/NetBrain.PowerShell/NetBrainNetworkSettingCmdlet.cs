@@ -114,7 +114,7 @@ public abstract class NetBrainNetworkSettingCmdlet : NetBrainServerCmdlet
 
     /// <summary><para type="description">The jump box's IP address (JumpBox).</para></summary>
     [Parameter]
-    public string? IpAddress { get; set; }
+    public IPAddress? IpAddress { get; set; }
 
     /// <summary><para type="description">The protocol from the front server to the jump box: Telnet, Ssh or SshPublicKey (JumpBox).</para></summary>
     [Parameter]
@@ -175,12 +175,13 @@ public abstract class NetBrainNetworkSettingCmdlet : NetBrainServerCmdlet
         string? password = Plain(Credential?.Password);
         return Kind switch
         {
-            NetBrainNetworkSettingKind.TelnetLogin => new() { TelnetLogin = new(Alias) { UserName = user, Password = password, CliMode = CliMode, KeyName = KeyName } },
-            NetBrainNetworkSettingKind.PrivilegeLogin => new() { PrivilegeLogin = new(Alias) { UserName = user, Password = password } },
+            NetBrainNetworkSettingKind.TelnetLogin => new() { TelnetLogin = new() { Alias = Alias, UserName = user, Password = password, CliMode = CliMode, KeyName = KeyName } },
+            NetBrainNetworkSettingKind.PrivilegeLogin => new() { PrivilegeLogin = new() { Alias = Alias, UserName = user, Password = password } },
             NetBrainNetworkSettingKind.Snmp => new()
             {
-                Snmp = new(Alias)
+                Snmp = new()
                 {
+                    Alias = Alias,
                     Version = SnmpVersion is null ? null : int.Parse(SnmpVersion, System.Globalization.CultureInfo.InvariantCulture),
                     ReadCommunity = Plain(ReadCommunity),
                     V3 = V3Credential is null && V3AuthMode is null && V3AuthProtocol is null && V3EncryptProtocol is null && V3EncryptPassword is null && V3ContextName is null ? null : new()
@@ -198,8 +199,9 @@ public abstract class NetBrainNetworkSettingCmdlet : NetBrainServerCmdlet
             NetBrainNetworkSettingKind.JumpBox => new() { JumpBox = JumpBox(user, password) },
             _ => new()
             {
-                PrivateKey = new(Alias)
+                PrivateKey = new()
                 {
+                    Alias = Alias,
                     KeyName = KeyName,
                     KeyContent = KeyPath is null ? Plain(KeyContent) : File.ReadAllText(SessionState.Path.GetUnresolvedProviderPathFromPSPath(KeyPath)),
                     Md5KeyContent = Md5KeyContent,
@@ -219,8 +221,9 @@ public abstract class NetBrainNetworkSettingCmdlet : NetBrainServerCmdlet
                 Refuse("-Prompt takes Login, Password, Command and YesNo, not '" + key + "'.");
             prompts[key] = LanguagePrimitives.ConvertTo<string>(entry.Value);
         }
-        return new(Alias)
+        return new()
         {
+            Alias = Alias,
             IpAddress = IpAddress,
             Mode = AccessMode,
             Port = Port,

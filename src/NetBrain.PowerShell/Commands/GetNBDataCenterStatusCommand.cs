@@ -13,21 +13,22 @@ namespace Community.NetBrain.PowerShell.Commands;
 [OutputType(typeof(NetBrainDataCenterStatus))]
 public sealed class GetNBDataCenterStatusCommand : NetBrainR12Cmdlet
 {
-    /// <summary><para type="description">Seconds NetBrain may take to tell (NetBrain's default is 30).</para></summary>
+    /// <summary><para type="description">How long NetBrain may take to tell: 45s, 2m, or a number of seconds, sent in whole seconds (NetBrain's default is 30 seconds).</para></summary>
     [Parameter]
-    [ValidateRange(1, 3600)]
-    public int? TimeoutSec { get; set; }
+    [Alias("TimeoutSec")]
+    [NetBrainDurationTransformation]
+    public TimeSpan? Timeout { get; set; }
 
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
         if (R12("Get-NBDataCenterStatus") is not { } r12) return;
-        TimeSpan? timeout = TimeoutSec is { } s ? TimeSpan.FromSeconds(s) : null;
+        TimeSpan? timeout = Timeout;
         _ = TryRun(async ct =>
         {
-            NetBrainDataCenterStatus? status = await r12.DataCenter.GetStatusAsync(timeout, ct).ConfigureAwait(false);
-            if (status is { } known) NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(known));
-            else NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteWarning("NetBrain answered a data center state its page does not list."));
+            NetBrainDataCenterStatus status = await r12.DataCenter.GetStatusAsync(timeout, ct).ConfigureAwait(false);
+            if (!Enum.IsDefined(status)) NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteWarning("NetBrain answered a data center state its page does not list: " + status + "."));
+            NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(status));
         });
     }
 }

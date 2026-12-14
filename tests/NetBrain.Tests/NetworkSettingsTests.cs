@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using Community.NetBrain.DeviceSettings;
 using Community.NetBrain.NetworkSettings;
 using Community.NetBrain.Services;
@@ -24,14 +25,15 @@ public sealed class NetworkSettingsTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainNetworkSettingsChange change = new()
         {
-            TelnetLogin = new("core") { UserName = "netbrain", Password = "t3lnet", CliMode = NetBrainCliLoginMode.Password },
-            Snmp = new("v3-ro")
+            TelnetLogin = new() { Alias = "core", UserName = "netbrain", Password = "t3lnet", CliMode = NetBrainCliLoginMode.Password },
+            Snmp = new()
             {
+                Alias = "v3-ro",
                 Version = 3,
                 V3 = new() { UserName = "peter", AuthMode = NetBrainSnmpV3AuthMode.AuthPriv, AuthProtocol = NetBrainSnmpV3AuthProtocol.Sha, AuthPassword = "auth-s3cret", EncryptProtocol = NetBrainSnmpV3EncryptProtocol.Aes256, EncryptPassword = "priv-s3cret" },
             },
-            JumpBox = new("jb1") { IpAddress = "10.10.5.141", Mode = NetBrainCliAccessMode.Ssh, Port = 22, UserName = "pliu", Password = "jb-s3cret", SshCommand = "ssh -l $(USERNAME) $(IP)", QuitCommand = "exit" },
-            PrivateKey = new("rsa") { KeyName = "RSA2048.ppk", KeyContent = "KEY-CONTENT", Passphrase = "phrase" },
+            JumpBox = new() { Alias = "jb1", IpAddress = IPAddress.Parse("10.10.5.141"), Mode = NetBrainCliAccessMode.Ssh, Port = 22, UserName = "pliu", Password = "jb-s3cret", SshCommand = "ssh -l $(USERNAME) $(IP)", QuitCommand = "exit" },
+            PrivateKey = new() { Alias = "rsa", KeyName = "RSA2048.ppk", KeyContent = "KEY-CONTENT", Passphrase = "phrase" },
         };
 
         await (await client.GetServiceAsync(Ct)).NetworkSettings.AddAsync(change, Ct);
@@ -59,7 +61,7 @@ public sealed class NetworkSettingsTests
         Assert.Equal("{\"snmpInfo\":{\"alias\":\"nb\"}}", fake.Calls("DELETE", Settings).Single().Body);
         await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => settings.DeleteAsync(NetBrainNetworkSettingKind.FrontServer, "fs1", Ct));
         await Assert.ThrowsAsync<ArgumentException>(() => settings.UpdateAsync(new NetBrainNetworkSettingsChange(), Ct));
-        await Assert.ThrowsAsync<ArgumentException>(() => settings.UpdateAsync(new() { PrivilegeLogin = new(" ") { Password = "x" } }, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => settings.UpdateAsync(new() { PrivilegeLogin = new() { Alias = " ", Password = "x" } }, Ct));
     }
 
     [Fact]
@@ -67,14 +69,16 @@ public sealed class NetworkSettingsTests
     {
         using FakeNetBrain fake = new();
         fake.On("GET", Settings, _ => FakeNetBrain.Ok("""
-            "telnetInfo":[{"alias":"Test1","userName":"netbrain","cliMode":2,"KeyName":"testKey","deviceCount":25},{"alias":"ROOT","username":"root","cliMode":0,"deviceCount":3}]
+            "telnetInfo":[{"alias":"Test1","userName":"netbrain","cliMode":2,"KeyName":"testKey","deviceCount":25},{"alias":"ROOT","username":"root","cliMode":0,"deviceCount":3},
+              {"alias":"Later","cliMode":7},{"alias":"None"}]
             """));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
 
         IReadOnlyList<NetBrainNetworkSetting> logins = await (await client.GetServiceAsync<NetBrainR11Service>(Ct)).NetworkSettings.ListTelnetLoginsAsync(userName: "netbrain", cancellationToken: Ct);
 
-        Assert.Equal(("Test1", "netbrain", 25, 2, "testKey"), (logins[0].Alias, logins[0].UserName, logins[0].DeviceCount, logins[0].CliMode, logins[0].KeyName));
+        Assert.Equal(("Test1", "netbrain", 25, NetBrainCliLoginMode.PublicKey, "testKey"), (logins[0].Alias, logins[0].UserName, logins[0].DeviceCount, logins[0].CliMode, logins[0].KeyName));
         Assert.Equal(("ROOT", "root", NetBrainNetworkSettingKind.TelnetLogin), (logins[1].Alias, logins[1].UserName, logins[1].Kind));
+        Assert.Equal([NetBrainCliLoginMode.PublicKey, NetBrainCliLoginMode.Password, (NetBrainCliLoginMode)7, null], logins.Select(l => l.CliMode));
         FakeNetBrain.Recorded call = fake.Calls("GET", Settings).Single();
         Assert.Equal(["telnetInfo"], call.QueryValues("type"));
         Assert.Equal(["netbrain"], call.QueryValues("userName"));
@@ -106,7 +110,8 @@ public sealed class NetworkSettingsTests
     {
         using FakeNetBrain fake = new();
         fake.On("GET", Settings + "/TelnetInfo/CheckDeviceCount", _ => FakeNetBrain.Ok("""
-            "alias":"nb","deviceCount":2,"devices":[{"hostname":"ASA","vendor":"Cisco","model":"3560E","managementIp":"172.25.52.1"},{"hostname":"fw","vendor":"Juniper","model":"SRX","managementIp":"158.8.0.81"}],"index":12
+            "alias":"nb","deviceCount":3,"devices":[{"hostname":"ASA","vendor":"Cisco","model":"3560E","managementIp":"172.25.52.1"},{"hostname":"fw","vendor":"Juniper","model":"SRX","managementIp":"158.8.0.81"},
+              {"hostname":"lab","managementIp":""}],"index":12
             """));
         fake.On("GET", Settings + "/TelnetInfo/RefreshDeviceCount", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
@@ -115,8 +120,9 @@ public sealed class NetworkSettingsTests
         await settings.RefreshTelnetLoginCountsAsync(Ct);
         NetBrainTelnetLoginUsage usage = await settings.GetTelnetLoginUsageAsync("nb", Ct);
 
-        Assert.Equal(("nb", 2), (usage.Alias, usage.DeviceCount));
-        Assert.Equal(("fw", "Juniper", "158.8.0.81"), (usage.Devices[1].Hostname, usage.Devices[1].Vendor, usage.Devices[1].ManagementIp));
+        Assert.Equal(("nb", 3), (usage.Alias, usage.DeviceCount));
+        Assert.Equal(("fw", "Juniper", IPAddress.Parse("158.8.0.81")), (usage.Devices[1].Hostname, usage.Devices[1].Vendor, usage.Devices[1].ManagementIp));
+        Assert.Equal(("lab", (IPAddress?)null), (usage.Devices[2].Hostname, usage.Devices[2].ManagementIp));
         Assert.Single(fake.Calls("GET", Settings + "/TelnetInfo/RefreshDeviceCount"));
     }
 
@@ -125,7 +131,7 @@ public sealed class NetworkSettingsTests
     {
         using FakeNetBrain fake = new();
         fake.On("GET", Settings + "/All", _ => FakeNetBrain.Ok("""
-            "settings":{"jumpbox":[{"ID":"Jumpbox","alias":"Jumpbox","ipAddr":"10.10.5.141","port":22,"mode":1,"password":"","refCount":0}],
+            "settings":{"jumpbox":[{"ID":"Jumpbox","alias":"Jumpbox","ipAddr":"10.10.5.141","port":22,"mode":1,"password":"","refCount":0},{"alias":"Spare","ipAddr":""}],
               "snmpInfo":[{"ID":"nb","alias":"nb","snmpVersion":1,"roString":"","refCount":26}],
               "sshPrivateKey":[{"ID":"nopass","alias":"nopass","keyName":"RSA2048.ppk","refCount":0}],
               "privilegeInfo":[{"ID":"netbrain","alias":"netbrain","enableUserName":"admin","refCount":10}],
@@ -135,10 +141,11 @@ public sealed class NetworkSettingsTests
 
         IReadOnlyList<NetBrainNetworkSetting> all = await (await client.GetServiceAsync<NetBrainR12Service>(Ct)).NetworkSettings.ListAsync(Ct);
 
-        Assert.Equal([NetBrainNetworkSettingKind.JumpBox, NetBrainNetworkSettingKind.Snmp, NetBrainNetworkSettingKind.PrivateKey, NetBrainNetworkSettingKind.PrivilegeLogin], all.Select(s => s.Kind));
-        Assert.Equal(("10.10.5.141", 22, 0), (all[0].IpAddress, all[0].Port, all[0].DeviceCount));
-        Assert.Equal((1, 26), (all[1].SnmpVersion, all[1].DeviceCount));
-        Assert.Equal("admin", all[3].UserName);
+        Assert.Equal([NetBrainNetworkSettingKind.JumpBox, NetBrainNetworkSettingKind.JumpBox, NetBrainNetworkSettingKind.Snmp, NetBrainNetworkSettingKind.PrivateKey, NetBrainNetworkSettingKind.PrivilegeLogin], all.Select(s => s.Kind));
+        Assert.Equal((IPAddress.Parse("10.10.5.141"), 22, 0), (all[0].IpAddress, all[0].Port, all[0].DeviceCount));
+        Assert.Null(all[1].IpAddress);
+        Assert.Equal((1, 26), (all[2].SnmpVersion, all[2].DeviceCount));
+        Assert.Equal("admin", all[4].UserName);
         Assert.True(all[0].AdditionalProperties.ContainsKey("mode"));
         Assert.Equal("JumpBox Jumpbox", all[0].ToString());
     }

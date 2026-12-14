@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Management.Automation;
+using System.Net;
 using Community.NetBrain.DeviceSettings;
 
 namespace Community.NetBrain.PowerShell;
@@ -19,21 +20,21 @@ public abstract class NetBrainDeviceSettingCmdlet : NetBrainServerCmdlet
     [Parameter(Position = 0, ValueFromPipelineByPropertyName = true)]
     public string? Hostname { get; set; }
 
-    /// <summary><para type="description">The device's management IP; with -Hostname, sent beside it.</para></summary>
+    /// <summary><para type="description">The device's management IP address; with -Hostname, sent beside it.</para></summary>
     [Parameter]
-    public string? ManagementIp { get; set; }
+    public IPAddress? ManagementIp { get; set; }
 
     /// <summary>Gets the device as the SDK names it; a command given neither a hostname nor a management IP stops here.</summary>
     private protected NetBrainDeviceKey Device
     {
         get
         {
-            if (string.IsNullOrWhiteSpace(Hostname) && string.IsNullOrWhiteSpace(ManagementIp))
+            if (string.IsNullOrWhiteSpace(Hostname) && ManagementIp is null)
             {
                 ThrowTerminatingError(new ErrorRecord(new PSArgumentException("Name the device with -Hostname or -ManagementIp, or pipe it from Get-NBDevice."),
                     "DeviceNotNamed", ErrorCategory.InvalidArgument, null));
             }
-            return new(string.IsNullOrWhiteSpace(Hostname) ? null : Hostname, string.IsNullOrWhiteSpace(ManagementIp) ? null : ManagementIp);
+            return new() { Hostname = string.IsNullOrWhiteSpace(Hostname) ? null : Hostname, ManagementIp = ManagementIp };
         }
     }
 

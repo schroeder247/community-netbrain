@@ -50,15 +50,7 @@ internal sealed record ScheduleWire(
     IReadOnlyList<int> Months)
 {
     public static ScheduleWire From(NetBrainDiscoverySchedule schedule) => new(
-        schedule.Frequency switch
-        {
-            NetBrainDiscoveryFrequency.Once => "once",
-            NetBrainDiscoveryFrequency.Hourly => "hourly",
-            NetBrainDiscoveryFrequency.Daily => "daily",
-            NetBrainDiscoveryFrequency.Weekly => "weekly",
-            NetBrainDiscoveryFrequency.Monthly => "monthly",
-            _ => throw new ArgumentOutOfRangeException(nameof(schedule), schedule.Frequency, "Not a discovery frequency."),
-        },
+        schedule.Frequency.ToString(),
         schedule.Interval?.ToString(CultureInfo.InvariantCulture) ?? string.Empty,
         [.. schedule.StartTimes.Select(t => t.ToString("HH':'mm':'ss", CultureInfo.InvariantCulture))],
         [.. schedule.Weekdays.Select(d => (int)d)],

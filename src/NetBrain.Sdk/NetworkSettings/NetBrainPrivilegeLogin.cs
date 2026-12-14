@@ -5,9 +5,11 @@ using System.Text;
 namespace Community.NetBrain.NetworkSettings;
 
 /// <summary>Represents a privilege (enable) login to add or change; the password is sent, never printed.</summary>
-/// <param name="Alias">The login's alias, which names it.</param>
-public sealed record NetBrainPrivilegeLogin(string Alias)
+public sealed record NetBrainPrivilegeLogin
 {
+    /// <summary>Gets the login's alias, which names it.</summary>
+    public required string Alias { get; init; }
+
     /// <summary>Gets the user name.</summary>
     public string? UserName { get; init; }
 

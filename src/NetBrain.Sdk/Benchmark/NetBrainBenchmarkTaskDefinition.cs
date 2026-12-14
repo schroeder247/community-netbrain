@@ -9,9 +9,11 @@ namespace Community.NetBrain.Benchmark;
 /// a change sends only what is set and NetBrain keeps the rest (R10.1 and later; 8.x needs the start date, the schedule
 /// and the scope on every change). Every member left <see langword="null"/> is not sent.
 /// </summary>
-/// <param name="Name">The task name, unique system-wide.</param>
-public sealed record NetBrainBenchmarkTaskDefinition(string Name)
+public sealed record NetBrainBenchmarkTaskDefinition
 {
+    /// <summary>Gets the task name, unique system-wide.</summary>
+    public required string Name { get; init; }
+
     /// <summary>Gets the description.</summary>
     public string? Description { get; init; }
 

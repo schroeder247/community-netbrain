@@ -17,10 +17,11 @@ public sealed class SetNBDataCenterStatusCommand : NetBrainR12Cmdlet
     [ValidateSet("Active", "Inactive")]
     public string State { get; set; } = string.Empty;
 
-    /// <summary><para type="description">Seconds the switch may take.</para></summary>
+    /// <summary><para type="description">How long the switch may take: 45s, 2m, or a number of seconds, sent in whole seconds; 30 seconds when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 86400)]
-    public int TimeoutSec { get; set; } = 30;
+    [Alias("TimeoutSec")]
+    [NetBrainDurationTransformation]
+    public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(30);
 
     /// <inheritdoc/>
     protected override void ProcessRecord()
@@ -29,7 +30,7 @@ public sealed class SetNBDataCenterStatusCommand : NetBrainR12Cmdlet
         bool activate = string.Equals(State, "Active", StringComparison.OrdinalIgnoreCase);
         string what = activate ? "activate the data center" : "deactivate the data center";
         if (!ShouldProcess(Server.Name, what)) return;
-        TimeSpan timeout = TimeSpan.FromSeconds(TimeoutSec);
+        TimeSpan timeout = Timeout;
         _ = TryRun(async ct => Check(await r12.DataCenter.SwitchAsync(activate, timeout, ct).ConfigureAwait(false), what, null));
     }
 }

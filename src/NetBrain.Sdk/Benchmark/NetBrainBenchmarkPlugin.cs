@@ -3,12 +3,14 @@
 namespace Community.NetBrain.Benchmark;
 
 /// <summary>Represents an Analysis Plugin a benchmark task runs (R13).</summary>
-/// <param name="Path">
-/// The plugin's path exactly as Get Plugin answers it, such as <c>My Plugins/interface_capacity?domainId=…</c>: no leading
-/// <c>/</c>, with the <c>?domainId=</c> suffix.
-/// </param>
-public sealed record NetBrainBenchmarkPlugin(string Path)
+public sealed record NetBrainBenchmarkPlugin
 {
+    /// <summary>
+    /// Gets the plugin's path exactly as Get Plugin answers it, such as <c>My Plugins/interface_capacity?domainId=…</c>: no
+    /// leading <c>/</c>, with the <c>?domainId=</c> suffix.
+    /// </summary>
+    public required string Path { get; init; }
+
     /// <summary>Gets the text passed to the plugin's <c>run(input)</c>, for plugins that take input.</summary>
     public string? Input { get; init; }
 

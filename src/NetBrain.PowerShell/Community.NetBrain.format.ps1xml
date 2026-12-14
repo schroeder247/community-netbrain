@@ -318,7 +318,7 @@ docs/adr/0006-powershell-views.md). Ids, secrets and raw payloads stay on the ob
           <TableColumnHeader><Label>RouteTable</Label></TableColumnHeader>
           <TableColumnHeader><Label>ArpTable</Label></TableColumnHeader>
           <TableColumnHeader><Label>MacTable</Label></TableColumnHeader>
-          <TableColumnHeader><Label>SpentSeconds</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Spent</Label></TableColumnHeader>
         </TableHeaders>
         <TableRowEntries><TableRowEntry><TableColumnItems>
           <TableColumnItem><PropertyName>DeviceName</PropertyName></TableColumnItem>
@@ -326,7 +326,7 @@ docs/adr/0006-powershell-views.md). Ids, secrets and raw payloads stay on the ob
           <TableColumnItem><PropertyName>RouteTable</PropertyName></TableColumnItem>
           <TableColumnItem><PropertyName>ArpTable</PropertyName></TableColumnItem>
           <TableColumnItem><PropertyName>MacTable</PropertyName></TableColumnItem>
-          <TableColumnItem><PropertyName>SpentSeconds</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Spent</PropertyName></TableColumnItem>
         </TableColumnItems></TableRowEntry></TableRowEntries>
       </TableControl>
     </View>

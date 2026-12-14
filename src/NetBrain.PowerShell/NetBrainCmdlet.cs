@@ -38,11 +38,15 @@ public abstract class NetBrainCmdlet : PSCmdlet
                 if (keep is null || keep(item)) pipeline.Post(cmdlet => cmdlet.WriteObject(item));
         }, target);
 
-    /// <summary>Writes a stream one object at a time as it arrives; reading stops when the pipeline stops.</summary>
-    private protected bool TryStream<T>(Func<CancellationToken, IAsyncEnumerable<T>> source, object? target = null) =>
+    /// <summary>
+    /// Writes a stream one object at a time as it arrives, the ones <paramref name="keep"/> keeps; reading stops when
+    /// the pipeline stops.
+    /// </summary>
+    private protected bool TryStream<T>(Func<CancellationToken, IAsyncEnumerable<T>> source, object? target = null, Func<T, bool>? keep = null) =>
         Run(async (pipeline, ct) =>
         {
-            await foreach (T item in source(ct).WithCancellation(ct).ConfigureAwait(false)) pipeline.Post(cmdlet => cmdlet.WriteObject(item));
+            await foreach (T item in source(ct).WithCancellation(ct).ConfigureAwait(false))
+                if (keep is null || keep(item)) pipeline.Post(cmdlet => cmdlet.WriteObject(item));
         }, target);
 
     [SuppressMessage("ApiDesign", "RS0030:Do not use banned APIs", Justification = "A cmdlet's record methods are synchronous and must write on the pipeline thread: this drain is the one place the module blocks, on PowerShell's own stop token.")]

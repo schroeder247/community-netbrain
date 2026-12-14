@@ -6871,10 +6871,10 @@ Get-NBDataCenterStatus
           <maml:name>System.Collections.Hashtable</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="Name">
+      <command:parameter required="false" variableLength="false" globbing="true" pipelineInput="true (ByPropertyName)" position="0" aliases="Name">
         <maml:name>Hostname</maml:name>
         <maml:description>
-          <maml:para>Hostnames to match.</maml:para>
+          <maml:para>Hostnames to match. A name with wildcards (core*) is matched without regard to case on the devices NetBrain lists for the other parameters, so it reads every device of the domain unless -ManagementIp or -Filter narrows them.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
         <dev:type>

@@ -56,18 +56,21 @@ Ranked by how often a user meets the problem, then by how much it costs to chang
 
 ### Module
 
-1. **Wildcards on names.** Nine `Get-` cmdlets accept wildcards; `Get-NBDevice`, `Get-NBSite`, `Get-NBEvent`,
-   `Get-NBFile` and most of the other 70 do not, so `Get-NBDevice core*` finds nothing. Fix: every name parameter of a `Get-`
-   cmdlet takes `SupportsWildcards`; a pattern is sent as NetBrain's own match where the endpoint has one and matched
-   on the names NetBrain lists where it does not.
-2. **Pipeline input everywhere an object exists upstream.** 62 cmdlets take no pipeline input, among them
-   `Set-NBNetworkSetting`, `Set-NBDeviceCliSetting`, `Start-NBTopologyBuild` and `Get-NBDeviceGroup`. Fix: bind the
-   identifying parameters `ValueFromPipelineByPropertyName`, with aliases for the property names upstream objects use.
-3. **Tab completion for what NetBrain names.** Only `-Connection` completes. Fix: argument completers for tenants,
-   domains, sites, device groups, discovery and benchmark tasks, network settings and roles, cached per connection.
-4. **PowerShell's defaults.** `Get-NBDevice -IgnoreCase` makes the PowerShell default opt-in; `Find-NBDevice` exposes
-   NetBrain's paging as `-Limit` and `-Index` and writes bare strings. Fix: case-insensitive by default with
-   `-CaseSensitive`; `SupportsPaging` (`-First`, `-Skip`) instead of raw paging; device objects out of `Find-`.
+1. **Wildcards on names.** Ten cmdlets accept wildcards, but `Get-NBDevice`, the command people reach for first, did
+   not, so `Get-NBDevice core*` found nothing. Most other `Get-` cmdlets take ids, where a pattern means nothing. Fix:
+   `-Hostname` takes patterns, matched without regard to case on what NetBrain lists for the other parameters (NetBrain
+   itself matches hostnames exactly); a name parameter of any later `Get-` cmdlet that lists does the same.
+2. **Pipeline input where a CSV or an upstream object feeds it.** 50 of 211 commands take no pipeline input. For the
+   `Get-` cmdlets that list everything that is right, but the thirteen `New-` cmdlets cannot be fed from
+   `Import-Csv`, so `Import-Csv users.csv | New-NBUser` fails. Fix: bind the `New-` cmdlets' plain parameters
+   `ValueFromPipelineByPropertyName`, never a secret.
+3. **Tab completion for what NetBrain names.** Only `-Connection` completes, on 207 commands. Fix: argument completers
+   for tenants, domains, sites, device groups, discovery and benchmark tasks, network settings and roles, cached per
+   connection.
+4. **Find-NBDevice's paging.** `Find-NBDevice` exposes NetBrain's paging as `-Limit` and `-Index` and writes bare
+   strings. Fix: `SupportsPaging` (`-First`, `-Skip`) and device objects. Case sensitivity stays as it is:
+   `Get-NBDevice -IgnoreCase` sends NetBrain's `ignoreCase`, which 8.x does not document, so it cannot become the
+   default; patterns (1) already match without regard to case.
 
 ### Documentation
 

@@ -180,6 +180,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **`Get-NBDevice` takes hostname patterns**: `Get-NBDevice core*, edge?` matches without regard to case on the
+  devices NetBrain lists for the other parameters, since NetBrain matches hostnames exactly.
+
 - **Request records instead of long optional lists.** `Users.GetUsageReportAsync` and `GetUsageDetailsAsync` take a
   `NetBrainUsageQuery` (tenant, domain, period); `R11Benchmark.GetResultDevicesAsync` is `ListResultDevicesAsync`
   with a `NetBrainBenchmarkResultQuery`; `Devices.DeleteAsync` takes hostnames first, both lists optional.

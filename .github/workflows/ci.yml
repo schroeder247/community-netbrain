@@ -5,7 +5,7 @@ name: CI
 # The gates in CONTRIBUTING.md, on every push to main and every pull request: the build and both test suites on Linux
 # and Windows, then the checks that read the tree (formatting, a clean tree after the build, the cmdlet help, the log
 # event reference, the endpoint catalog against NetBrain's pinned docs, the shell scripts). The docfx site is Docs
-# (docs.yml). No job talks to a NetBrain server: the tests answer from recorded replies.
+# (docs.yml). No job talks to a NetBrain server: the tests answer with replies written from NetBrain's docs.
 on:
   push:
     branches: [main]

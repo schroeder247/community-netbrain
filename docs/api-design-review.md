@@ -68,7 +68,8 @@ Ranked by how often a user meets the problem, then by how much it costs to chang
    for tenants, domains, sites, device groups, discovery and benchmark tasks, network settings and roles, cached per
    connection.
 4. **Find-NBDevice's paging.** `Find-NBDevice` exposes NetBrain's paging as `-Limit` and `-Index` and writes bare
-   strings. Fix: `SupportsPaging` (`-First`, `-Skip`) and device objects. Case sensitivity stays as it is:
+   strings. Fix: `SupportsPaging` (`-First`, `-Skip`), and names that pipe by value into `Get-NBDevice`
+   (the search answers names only, so an object per name would cost a call each). Case sensitivity stays as it is:
    `Get-NBDevice -IgnoreCase` sends NetBrain's `ignoreCase`, which 8.x does not document, so it cannot become the
    default; patterns (1) already match without regard to case.
 

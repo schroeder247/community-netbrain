@@ -35,6 +35,39 @@ public sealed class PipelineIdiomTests
     }
 
     [Fact]
+    public async Task Find_NBDevice_pages_with_First_and_Skip_and_pipes_names_into_Get_NBDevice()
+    {
+        using ModuleServer server = new();
+        server.Answer("GET", "/V3/CMDB/Search", "\"searchResult\":{\"devices\":["
+            + string.Join(",", Enumerable.Range(1, 100).Select(i => "{\"deviceName\":\"core" + i + "\"}")) + "]}");
+        server.Answer("GET", "/V1/CMDB/Devices", "\"devices\":[{\"id\":\"1\",\"hostname\":\"core1\",\"mgmtIP\":\"10.0.0.1\"}]");
+        await using NetBrainClient client = Client(server, NetBrainServiceVersion.R13);
+        NetBrainConnection connection = await ConnectAsync(client);
+        using SmaPowerShell shell = ModuleHarness.Shell();
+        shell.AddCommand("Import-Module").AddParameter("Name", Path.Combine(Path.GetDirectoryName(typeof(NetBrainCmdlet).Assembly.Location)!, "Community.NetBrain.psd1"));
+        await shell.InvokeAsync();
+        shell.Commands.Clear();
+        shell.AddScript("""
+            param($c)
+            $script:names = Find-NBDevice core -First 150 -Skip 5 -Connection $c
+            Find-NBDevice core -First 2 -Connection $c | Get-NBDevice -Connection $c
+            """).AddArgument(connection);
+
+        PSDataCollection<PSObject> devices = await shell.InvokeAsync();
+
+        Assert.False(shell.HadErrors, string.Join("; ", shell.Streams.Error));
+        Assert.Equal(150, ((object[])shell.Runspace.SessionStateProxy.GetVariable("names")).Length);
+        IReadOnlyList<ModuleCall> searches = server.Calls("GET", "/V3/CMDB/Search");
+        Assert.Contains("limit=100", searches[0].Query, StringComparison.Ordinal);
+        Assert.Contains("index=5", searches[0].Query, StringComparison.Ordinal);
+        Assert.Contains("limit=50", searches[1].Query, StringComparison.Ordinal);
+        Assert.Contains("index=105", searches[1].Query, StringComparison.Ordinal);
+        Assert.Equal(3, searches.Count);
+        Assert.Equal(2, server.Calls("GET", "/V1/CMDB/Devices").Count);
+        Assert.Equal(2, devices.Count);
+    }
+
+    [Fact]
     public async Task New_NBUser_creates_one_user_per_row_piped_from_a_CSV()
     {
         using ModuleServer server = new();

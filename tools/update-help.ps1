@@ -132,6 +132,10 @@ $helpObjects = foreach ($command in $commands) {
         $parameter.Description = switch ($parameter.Name) {
             'WhatIf' { 'Shows what the command would change, without changing it.' }
             'Confirm' { 'Asks for confirmation before each change.' }
+            # SupportsPaging's parameters, which PowerShell declares.
+            'First' { 'Writes at most this many names.' }
+            'Skip' { "Skips this many of NetBrain's results first." }
+            'IncludeTotalCount' { "Writes a count first; NetBrain's search does not say how many match, so its accuracy is 0." }
             default { Get-ParameterText $type $parameter.Name }
         }
         if (-not $parameter.Description) { $problems.Add("$($command.Name) -$($parameter.Name): no doc comment") }

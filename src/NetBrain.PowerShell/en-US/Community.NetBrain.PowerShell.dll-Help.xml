@@ -3489,7 +3489,7 @@ Invoke-NBTrigger -StubName 'Interface down' -TenantId $tenant.Id -DomainId $doma
       <command:noun>NBDevice</command:noun>
     </command:details>
     <maml:description>
-      <maml:para>Writes the devices' names, for Get-NBDevice. NetBrain reads the keyword's first 10 characters and answers 50 names unless -Limit (10 to 100) says otherwise; -Index starts further into its results.</maml:para>
+      <maml:para>Writes the devices' names, which pipe into Get-NBDevice. NetBrain reads the keyword's first 10 characters. Every match is written, a page of 100 at a time, unless -First stops sooner; -Skip starts further into NetBrain's results.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -3502,28 +3502,35 @@ Invoke-NBTrigger -StubName 'Interface down' -TenantId $tenant.Id -DomainId $doma
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>Limit</maml:name>
-          <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
-          <dev:type>
-            <maml:name>System.Nullable`1[System.Int32]</maml:name>
-          </dev:type>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>Index</maml:name>
-          <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
-          <dev:type>
-            <maml:name>System.Nullable`1[System.Int32]</maml:name>
-          </dev:type>
-        </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
           <maml:name>Connection</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">NetBrainConnection</command:parameterValue>
           <dev:type>
             <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>IncludeTotalCount</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Skip</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">ulong</command:parameterValue>
+          <dev:type>
+            <maml:name>System.UInt64</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>First</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">ulong</command:parameterValue>
+          <dev:type>
+            <maml:name>System.UInt64</maml:name>
           </dev:type>
         </command:parameter>
       </command:syntaxItem>
@@ -3540,13 +3547,22 @@ Invoke-NBTrigger -StubName 'Interface down' -TenantId $tenant.Id -DomainId $doma
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>Index</maml:name>
+        <maml:name>First</maml:name>
         <maml:description>
-          <maml:para>Where to start in NetBrain's results.</maml:para>
+          <maml:para>Writes at most this many names.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.Int32]</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.UInt64</command:parameterValue>
         <dev:type>
-          <maml:name>System.Nullable`1[System.Int32]</maml:name>
+          <maml:name>System.UInt64</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>IncludeTotalCount</maml:name>
+        <maml:description>
+          <maml:para>Writes a count first; NetBrain's search does not say how many match, so its accuracy is 0.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
@@ -3560,13 +3576,13 @@ Invoke-NBTrigger -StubName 'Interface down' -TenantId $tenant.Id -DomainId $doma
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>Limit</maml:name>
+        <maml:name>Skip</maml:name>
         <maml:description>
-          <maml:para>How many names to answer, 10 to 100.</maml:para>
+          <maml:para>Skips this many of NetBrain's results first.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.Int32]</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.UInt64</command:parameterValue>
         <dev:type>
-          <maml:name>System.Nullable`1[System.Int32]</maml:name>
+          <maml:name>System.UInt64</maml:name>
         </dev:type>
       </command:parameter>
     </command:parameters>
@@ -3590,10 +3606,10 @@ Invoke-NBTrigger -StubName 'Interface down' -TenantId $tenant.Id -DomainId $doma
       <command:example>
         <maml:title>--------- Example 1: Find devices by part of their name ---------</maml:title>
         <maml:introduction>
-          <maml:para>Writes the names of up to 20 devices whose name matches, as NetBrain's search box does.</maml:para>
+          <maml:para>Writes the names of the first 20 devices whose name matches, as NetBrain's search box does.</maml:para>
           <maml:para>&#x80;</maml:para>
           <maml:para>```powershell
-Find-NBDevice core -Limit 20
+Find-NBDevice core -First 20
 ```</maml:para>
         </maml:introduction>
         <dev:code />
@@ -3602,10 +3618,10 @@ Find-NBDevice core -Limit 20
       <command:example>
         <maml:title>--------- Example 2: Find devices, then read them ---------</maml:title>
         <maml:introduction>
-          <maml:para>Passes the names found to Get-NBDevice for their attributes.</maml:para>
+          <maml:para>Pipes the names found into Get-NBDevice for their attributes.</maml:para>
           <maml:para>&#x80;</maml:para>
           <maml:para>```powershell
-Get-NBDevice (Find-NBDevice 'nyc-')
+Find-NBDevice nyc- | Get-NBDevice
 ```</maml:para>
         </maml:introduction>
         <dev:code />
@@ -6871,10 +6887,10 @@ Get-NBDataCenterStatus
           <maml:name>System.Collections.Hashtable</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="true" pipelineInput="true (ByPropertyName)" position="0" aliases="Name">
+      <command:parameter required="false" variableLength="false" globbing="true" pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="Name">
         <maml:name>Hostname</maml:name>
         <maml:description>
-          <maml:para>Hostnames to match. A name with wildcards (core*) is matched without regard to case on the devices NetBrain lists for the other parameters, so it reads every device of the domain unless -ManagementIp or -Filter narrows them.</maml:para>
+          <maml:para>Hostnames to match, also piped in as strings (Find-NBDevice core | Get-NBDevice). A name with wildcards (core*) is matched without regard to case on the devices NetBrain lists for the other parameters, so it reads every device of the domain unless -ManagementIp or -Filter narrows them.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
         <dev:type>
@@ -6917,7 +6933,7 @@ Get-NBDataCenterStatus
           <maml:name>System.String[]</maml:name>
         </dev:type>
         <maml:description>
-          <maml:para>-Hostname takes it from the pipeline by property name (Hostname, Name). -ManagementIp takes it from the pipeline by property name (ManagementIp, Ip, MgmtIp).</maml:para>
+          <maml:para>-Hostname takes it from the pipeline by value or by property name (Hostname, Name). -ManagementIp takes it from the pipeline by property name (ManagementIp, Ip, MgmtIp).</maml:para>
         </maml:description>
       </command:inputType>
     </command:inputTypes>

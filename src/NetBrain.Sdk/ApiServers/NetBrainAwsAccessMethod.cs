@@ -9,7 +9,7 @@ namespace Community.NetBrain.ApiServers;
 /// <summary>
 /// How NetBrain reaches an AWS account (<c>AccessMethod</c>): <see cref="KeyBased"/> or <see cref="RoleBased"/>. An
 /// extensible enum (ADR 0009 §3): any other text NetBrain sends is kept as it came, and two values are equal when their
-/// text is, ordinally.
+/// text is, ignoring case.
 /// </summary>
 /// <remarks>
 /// NetBrain's Add AWS Account page lists the two values (R12.3/API Server Management/AWS Account Management/Add AWS
@@ -37,13 +37,13 @@ public readonly struct NetBrainAwsAccessMethod : IEquatable<NetBrainAwsAccessMet
     public static NetBrainAwsAccessMethod RoleBased { get; } = new("RoleBased");
 
     /// <inheritdoc/>
-    public bool Equals(NetBrainAwsAccessMethod other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+    public bool Equals(NetBrainAwsAccessMethod other) => string.Equals(_value, other._value, StringComparison.OrdinalIgnoreCase);
 
     /// <inheritdoc/>
     public override bool Equals([NotNullWhen(true)] object? obj) => obj is NetBrainAwsAccessMethod other && Equals(other);
 
     /// <inheritdoc/>
-    public override int GetHashCode() => _value is null ? 0 : _value.GetHashCode(StringComparison.Ordinal);
+    public override int GetHashCode() => _value is null ? 0 : _value.GetHashCode(StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Gets whether two access methods are the same.</summary>
     /// <param name="left">An access method.</param>

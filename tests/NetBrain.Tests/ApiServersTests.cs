@@ -150,7 +150,9 @@ public sealed class ApiServersTests
         Assert.Equal(NetBrainAwsAccessMethod.KeyBased, NetBrainAwsAccessMethod.Parse("KeyBased"));
         Assert.Equal("SsoBased", future.ToString());
         Assert.True(future != NetBrainAwsAccessMethod.KeyBased && future == new NetBrainAwsAccessMethod("SsoBased"));
-        Assert.NotEqual(NetBrainAwsAccessMethod.KeyBased, NetBrainAwsAccessMethod.Parse("keybased"));
+        NetBrainAwsAccessMethod lower = NetBrainAwsAccessMethod.Parse("keybased");
+        Assert.Equal(NetBrainAwsAccessMethod.KeyBased, lower);
+        Assert.Equal((NetBrainAwsAccessMethod.KeyBased.GetHashCode(), "keybased"), (lower.GetHashCode(), lower.ToString()));
         Assert.Equal(string.Empty, default(NetBrainAwsAccessMethod).ToString());
         Assert.False(NetBrainAwsAccessMethod.TryParse(" ", out _));
         Assert.Throws<FormatException>(() => NetBrainAwsAccessMethod.Parse(""));

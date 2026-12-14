@@ -225,6 +225,10 @@ Gets the settings NetBrain reaches devices with: front server, locks, CLI, SNMP 
 
 Gets how tuning each device went: ping, Telnet/SSH, login, enable, what it found, and the log.
 
+### [Get-NBDiscoveryLiveLog](Get-NBDiscoveryLiveLog.md)
+
+Gets the live access log of each device a discovery task reached.
+
 ### [Get-NBDiscoveryResult](Get-NBDiscoveryResult.md)
 
 Gets what a discovery task's last run found.

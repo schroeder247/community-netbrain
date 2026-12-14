@@ -181,4 +181,19 @@ public sealed class TriggerTests
             return (wire.Duration, wire.Unit);
         }
     }
+
+    [Fact]
+    public async Task A_map_made_without_its_required_values_as_PowerShell_can_make_one_is_refused_before_anything_is_sent()
+    {
+        using FakeNetBrain fake = new();
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainTriggersClient triggers = (await client.GetServiceAsync(Ct)).Triggers;
+        NetBrainTriggerSiteMap empty = Activator.CreateInstance<NetBrainTriggerSiteMap>();
+
+        ArgumentException refusal = await Assert.ThrowsAsync<ArgumentException>(() => triggers.RunAsync(Request(empty), Ct));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => triggers.RunAsync(Request() with { MaxWaiting = TimeSpan.Zero }, Ct));
+
+        Assert.Equal("Device", refusal.ParamName);
+        Assert.Empty(fake.Calls("POST", "/V1/Triggers/Run"));
+    }
 }

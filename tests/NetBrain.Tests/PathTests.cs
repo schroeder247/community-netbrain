@@ -5,6 +5,7 @@ using System.Net.Sockets;
 using System.Text.Json.Nodes;
 using Community.NetBrain.Paths;
 using Community.NetBrain.Services;
+using Community.NetBrain.Topology;
 using Microsoft.Extensions.Time.Testing;
 using Xunit;
 
@@ -24,7 +25,7 @@ public sealed class PathTests
         + "\"hopId\":\"h1\",\"isComplete\":false,\"isP2P\":true,\"mediaId\":\"m1\","
         + "\"mediaInfo\":{\"mediaName\":\"192.168.0.0/22\",\"mediaType\":\"Lan\",\"neat\":false,\"topoType\":\"L3_Topo_Type\"},"
         + "\"preHopId\":\"00000000-0000-0000-0000-000000000000\",\"sequnce\":0,"
-        + "\"toDev\":{\"devId\":\"d2\",\"devName\":\"r2\",\"devType\":2001},\"topoType\":\"L3_Topo_Type\",\"policy\":\"Default\",\"techs\":[]}],"
+        + "\"toDev\":{\"devId\":\"d2\",\"devName\":\"r2\",\"devType\":2001},\"toIntf\":{\"PhysicalInftName\":\"\",\"ipLoc\":\"\"},\"topoType\":\"L3_Topo_Type\",\"policy\":\"Default\",\"techs\":[]}],"
         + "\"failure_reason\":\"Output interface was not found\",\"status\":\"Failed\",\"category\":\"Lack of related information\",\"error_code\":426,\"priority\":2}],"
         + "\"failure_reasons\":[],\"path_name\":\"L3 Path\",\"description\":\"192.168.0.10 -> 192.168.1.1\",\"status\":\"Success\"}],"
         + "\"failure_reasons\":[],\"status\":\"Success\"}]";
@@ -97,6 +98,7 @@ public sealed class PathTests
 
         JsonNode body = JsonNode.Parse(fake.Calls("POST", "/V1/CMDB/Path/Calculation").Single().Body)!;
         Assert.IsType<NetBrainV8PathsClient>(service.Paths);
+        Assert.Equal(IPAddress.Parse("10.120.15.5"), gateway.Ip);
         Assert.Equal(("10.120.15.5", "R3", "Ethernet0/3.15"), ((string)body["sourceGwIP"]!, (string)body["sourceGwDev"]!, (string)body["sourceGwIntf"]!));
         Assert.Equal((2, 4, 1), ((int)body["pathAnalysisSet"]!, (int)body["protocol"]!, (int)body["isLive"]!));
         Assert.False(body.AsObject().ContainsKey("sourceGateway"));
@@ -179,6 +181,9 @@ public sealed class PathTests
         Assert.Equal((0, "fw1", 10380, "mgmt", "192.168.0.10/22"), (hop.Sequence, hop.FromDevice!.Name, hop.FromDevice.Type, hop.FromInterface!.Name, hop.FromInterface.IpLocation?.ToString()));
         Assert.Equal(("r2", "192.168.0.0/22", true, "Default"), (hop.ToDevice!.Name, hop.Media!.Name, hop.IsPointToPoint, hop.Policy));
         Assert.True(hop.FromInterface.AdditionalProperties.ContainsKey("intfKeyObj"));
+        Assert.Equal((IPAddress.Parse("192.168.0.10"), 22), (hop.FromInterface.IpLocation!.Value.Address, hop.FromInterface.IpLocation.Value.PrefixLength));
+        Assert.Null(hop.ToInterface!.IpLocation);
+        Assert.Equal((NetBrainTopologyName.Layer3, NetBrainTopologyName.Layer3), (hop.TopologyType, hop.Media.TopologyType));
     }
 
     [Fact]
@@ -267,7 +272,8 @@ public sealed class PathTests
             int skip = int.Parse(r.QueryValues("skip").Single(), System.Globalization.CultureInfo.InvariantCulture);
             int count = skip < 20 ? 10 : 3;
             return FakeNetBrain.Ok("\"paths\":[" + string.Join(",", Enumerable.Range(skip, count).Select(i =>
-                "{\"applicationName\":\"App\",\"pathName\":\"p" + i + "\",\"sourceIP\":\"10.0.0.1\",\"compareWithGolden\":\"No Change\"}")) + "]");
+                "{\"applicationName\":\"App\",\"pathName\":\"p" + i + "\",\"sourceIP\":\"10.0.0.1\",\"compareWithGolden\":\"No Change\""
+                + (i > 20 ? ",\"compareWithLast\":\"" + (i == 22 ? "changed" : "Rerouted") + "\"" : string.Empty) + "}")) + "]");
         });
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
         NetBrainR11Service service = await client.GetServiceAsync<NetBrainR11Service>(Ct);
@@ -276,6 +282,7 @@ public sealed class PathTests
 
         Assert.Equal(23, paths.Count);
         Assert.Equal(("p22", "10.0.0.1", NetBrainPathComparison.NoChange), (paths[22].Name, paths[22].SourceIp, paths[22].CompareWithGolden));
+        Assert.Equal((NetBrainPathComparison.Changed, "Rerouted", default(NetBrainPathComparison)), (paths[22].CompareWithLast, paths[21].CompareWithLast.ToString(), paths[20].CompareWithLast));
         IReadOnlyList<FakeNetBrain.Recorded> calls = fake.Calls("GET", "/V1/CMDB/PathBrowser/Paths");
         Assert.Equal(["0", "10", "20"], calls.Select(c => c.QueryValues("skip").Single()));
         Assert.All(calls, c => Assert.Equal(("App", "10", "1"), (c.QueryValues("application").Single(), c.QueryValues("limit").Single(), c.QueryValues("fullattr").Single())));

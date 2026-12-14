@@ -94,7 +94,7 @@ Devices Management,Delete Devices,DELETE,/V1/CMDB/Devices,V7.1a1,typed,typed,typ
 Devices Management,Get Devices,GET,/V1/CMDB/Devices,V7.1a1,typed,typed,typed,typed,yes
 Devices Management,Get Device Attributes,GET,/V1/CMDB/Devices/Attributes,V7.1a1,typed,typed,typed,typed,yes
 Devices Management,Create Devices Attribute,POST,/V1/CMDB/Devices/Attributes,V7.1a1,typed,typed,typed,typed,yes
-Devices Management,Set Device Attribute,PUT,/V1/CMDB/Devices/Attributes,V7.1a1,typed,typed,typed,typed,
+Devices Management,Set Device Attribute,PUT,/V1/CMDB/Devices/Attributes,V7.1a1,typed,typed,typed,typed,yes
 Devices Management,Delete Devices Attribute,DELETE,/V1/CMDB/Devices/Attributes/{attributeName},V7.1a1,typed,typed,typed,typed,yes
 Devices Management,Get Front Server of A Device,GET,/V1/CMDB/Devices/device/FrontServer,V7.1a1,typed,typed,typed,typed,yes
 Devices Management,Get Device Data,GET,/V1/CMDB/Devices/DeviceRawData,V8.0,typed,typed,typed,typed,yes

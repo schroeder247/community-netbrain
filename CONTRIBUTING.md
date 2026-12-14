@@ -24,9 +24,13 @@ part of the review. A new or renamed cmdlet is followed by `python3 -I tools/upd
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs the gates on every pull request to main and every push to it: the build and both test
-suites on Linux (Release, then the format, clean-tree and help checks and a pack, which runs package validation) and
-on Windows (Debug), and, in a job without .NET, shellcheck, the catalog check against NetBrain's pinned docs and the
-log event check. `docs.yml` builds the site strictly when what it reads changes. No job talks to a NetBrain server.
+suites on Linux (Release, then the format, clean-tree and help checks and a pack, which runs package validation) and on
+Windows and macOS (Debug), each suite held to its test floor, and, in a job without .NET, shellcheck, the catalog check
+against NetBrain's pinned docs and the log event check. A test floor (`NetBrainTestFloor` in each test project, per
+system) is the number of tests that suite executes today; a run that executes fewer fails, so a removed or undiscovered
+test is a deliberate edit of that number. Raise the floor in the change that adds tests; `-p:NetBrainInnerLoop=true`
+skips it for a filtered local run. `docs.yml` builds the site strictly when what it reads changes. No job talks to a
+NetBrain server.
 Two repository variables turn on what needs a setting first: `DEPLOY_PAGES` set to `true` publishes the site from main
 to GitHub Pages (Settings > Pages > Source: GitHub Actions), and `CODE_SCANNING` set to `true` runs CodeQL on the C#
 and the workflows (a private repository needs GitHub Advanced Security). Dependabot proposes NuGet and action updates

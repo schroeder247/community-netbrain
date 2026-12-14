@@ -62,7 +62,8 @@ New-NBDeviceAttributeDefinition assetTag Text -DisplayName 'Asset tag' -FullSear
 ### Example 2: Add a table attribute
 
 ```powershell
-$columns = [Community.NetBrain.Devices.NetBrainAttributeColumn]::new('Circuit', 'Text'), [Community.NetBrain.Devices.NetBrainAttributeColumn]::new('Speed', 'Number')
+$columns = [Community.NetBrain.Devices.NetBrainAttributeColumn]@{ Name = 'Circuit'; DataType = 'Text' },
+    [Community.NetBrain.Devices.NetBrainAttributeColumn]@{ Name = 'Speed'; DataType = 'Number' }
 New-NBDeviceAttributeDefinition circuits Table -Column $columns
 ```
 

@@ -9,6 +9,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **SDK coverage report**: docs/sdk-coverage.md and .csv say, per service family, which documented endpoints have a
+  typed method and a test, list the remaining gaps, and set out the plan for checking calls by release.
+  `tools/sdk-coverage.py` regenerates the CSV (`--check`, `--summary`).
 - **25 more reviewed defects** in docs/upstream-defects.md (NB-API-034 to NB-API-058: sites, paths, triggers, device
   attributes, users, roles and external authentication), 58 in all.
 

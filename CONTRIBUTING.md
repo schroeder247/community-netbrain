@@ -2,6 +2,9 @@
 License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0 -->
 # Contributing
 
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately, as
+[SECURITY.md](SECURITY.md) describes, never in a public issue.
+
 ## Gates
 
 Every change passes, in this order:

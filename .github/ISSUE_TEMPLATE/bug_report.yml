@@ -1,0 +1,43 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+name: Bug report
+description: Report a defect in the SDK or the PowerShell module.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do **not** report security vulnerabilities here: use the private advisory link on the "New issue" chooser.
+        Never paste real passwords, tokens, SNMP communities or server names you do not want public; redact them.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected versus what occurred.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Minimal steps, cmdlet or SDK call, or code. Redact secrets.
+      render: powershell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SDK or module version
+      placeholder: "0.1.0-alpha.1"
+    validations:
+      required: true
+  - type: input
+    id: netbrain-version
+    attributes:
+      label: NetBrain server release
+      placeholder: "R12.1"
+  - type: input
+    id: platform
+    attributes:
+      label: OS / .NET / PowerShell
+      placeholder: "Windows 11, .NET 10, PowerShell 7.5"

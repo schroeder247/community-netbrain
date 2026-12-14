@@ -131,7 +131,7 @@ public class NetBrainDiscoveryClient
         ArgumentNullException.ThrowIfNull(seeds);
         if (seeds.Count == 0) throw new ArgumentException("Give at least one seed.", nameof(seeds));
         NetBrainRequest request = NetBrainRequest.Post(TaskPath + "/Seeds").Route("task", task)
-            .Body(new SeedsRequest(seeds), NetBrainJsonContext.Default.SeedsRequest);
+            .Body(new SeedsRequest([.. seeds.Select(seed => SeedWire.From(seed, Transport.Family))]), NetBrainJsonContext.Default.SeedsRequest);
         return Transport.SendAsync(request, cancellationToken);
     }
 

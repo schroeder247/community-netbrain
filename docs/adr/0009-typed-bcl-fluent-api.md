@@ -104,6 +104,12 @@ on a reply instead of `null`: a converter on the type can't turn `""` into `null
 No public record is positional. What a request must carry is `required`; what a reply may leave out is nullable.
 Records the SDK only reads are never constructed by callers outside tests, and keep `init` so tests can.
 
+System.Text.Json treats a C# `required` member as one the JSON must carry, and fails the whole read when a reply
+leaves it out. So a record the SDK reads from JSON, alone or as a request it also reads back (an ADT column, a plugin
+file), has no `required` member: its non-nullable members get defaults, and the client checks what a request must
+carry before it sends it. PowerShell's `[Record]@{...}` cast skips `required` too, which those checks also catch. A
+record the SDK builds itself from what the caller asked (a connected switch port's end system) may use `required`.
+
 ### 5. One builder shape, in and out of dependency injection
 
 ```csharp

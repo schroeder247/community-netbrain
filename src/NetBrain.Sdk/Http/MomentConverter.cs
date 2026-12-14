@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 namespace Community.NetBrain.Http;
 
 /// <summary>
-/// Reads a moment in any form NetBrain's pages document, text or a Unix time, and writes ISO 8601 (ADR 0009 §1).
+/// Reads a moment in any form NetBrain's pages document, text or a Unix time, and writes ISO 8601 in UTC, with <c>Z</c> (ADR 0009 §1).
 /// </summary>
 internal sealed class MomentConverter : JsonConverter<DateTimeOffset?>
 {
@@ -19,7 +19,8 @@ internal sealed class MomentConverter : JsonConverter<DateTimeOffset?>
     public override void Write(Utf8JsonWriter writer, DateTimeOffset? value, JsonSerializerOptions options)
     {
         ArgumentNullException.ThrowIfNull(writer);
-        if (value is { } moment) writer.WriteStringValue(moment);
+        // The same instant in UTC, written with Z as NetBrain's pages write it.
+        if (value is { } moment) writer.WriteStringValue(moment.UtcDateTime);
         else writer.WriteNullValue();
     }
 }

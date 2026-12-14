@@ -7,8 +7,8 @@ namespace Community.NetBrain.Topology;
 /// <summary>Represents the switch port an end system connects to.</summary>
 public sealed record NetBrainConnectedSwitchPort
 {
-    /// <summary>Gets the end system's IP address, as asked; <see cref="IPAddress.Any"/> until set.</summary>
-    public IPAddress EndSystem { get; init => field = value ?? IPAddress.Any; } = IPAddress.Any;
+    /// <summary>Gets the end system's IP address, as asked.</summary>
+    public required IPAddress EndSystem { get; init; }
 
     /// <summary>Gets the switch.</summary>
     public string Hostname { get; init => field = value ?? string.Empty; } = string.Empty;

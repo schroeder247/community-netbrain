@@ -9,13 +9,13 @@ namespace Community.NetBrain.Users;
 public sealed record NetBrainUserDomain
 {
     /// <summary>Gets the domain id.</summary>
-    public string Id { get; init; } = string.Empty;
+    public string Id { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the domain name (R10.1 and later).</summary>
     public string? Name { get; init; }
 
     /// <summary>Gets the user's roles in the domain, by name.</summary>
-    public IReadOnlyList<string> Roles { get; init; } = [];
+    public IReadOnlyList<string> Roles { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]

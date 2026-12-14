@@ -7,7 +7,7 @@ using Community.NetBrain.Services;
 namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
-/// <para type="synopsis">Gets how a benchmark run went, device by device (R10.0a and later).</para>
+/// <para type="synopsis">Gets how a benchmark run went, device by device (R10.1 and later).</para>
 /// <para type="description">The task's last run unless -RunId names one (pipe a run from Start-NBBenchmarkTask -Wait or Get-NBBenchmarkTaskRun). -Filter selects the devices; -NameOnly writes their hostnames alone.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBBenchmarkResult", DefaultParameterSetName = "Details")]

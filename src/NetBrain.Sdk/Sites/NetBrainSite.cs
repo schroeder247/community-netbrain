@@ -12,11 +12,11 @@ public sealed record NetBrainSite
 {
     /// <summary>Gets the site's id; the root site's id is known only from this reply.</summary>
     [JsonPropertyName("siteId")]
-    public string Id { get; init; } = string.Empty;
+    public string Id { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the site's full path, such as <c>My Network/EMEA/Berlin</c>.</summary>
     [JsonPropertyName("sitePath")]
-    public string Path { get; init; } = string.Empty;
+    public string Path { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the last part of <see cref="Path"/>, the site's own name.</summary>
     [JsonIgnore]

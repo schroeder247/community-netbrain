@@ -9,10 +9,10 @@ namespace Community.NetBrain.DeviceGroups;
 public sealed record NetBrainDeviceGroup
 {
     /// <summary>Gets the group id.</summary>
-    public string Id { get; init; } = string.Empty;
+    public string Id { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the group's full path, such as <c>Shared Device Groups/Core</c>.</summary>
-    public string Name { get; init; } = string.Empty;
+    public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the group type.</summary>
     public NetBrainDeviceGroupType Type { get; init; }

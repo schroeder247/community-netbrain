@@ -5,7 +5,8 @@ using Community.NetBrain.Http.Wire;
 
 namespace Community.NetBrain.Benchmark;
 
-/// <summary>The benchmark calls of R10.1 and later: the core's, with the results of a run device by device (R10.0a on).</summary>
+/// <summary>The benchmark calls of R10.1 and later: the core's, with the results of a run device by device. R10.0a documents those too, as part of the 8.x family: reach them there with
+/// <see cref="Services.NetBrainService.SendAsync"/>.</summary>
 public class NetBrainR11BenchmarkClient : NetBrainBenchmarkClient
 {
     /// <summary>Initializes a client for a mock, which overrides the members it uses.</summary>

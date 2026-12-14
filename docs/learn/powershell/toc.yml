@@ -1,0 +1,14 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+- name: The path
+  href: index.md
+- name: 1. Connect and look around
+  href: 01-connect.md
+- name: 2. Find and read
+  href: 02-find-and-read.md
+- name: 3. Change things safely
+  href: 03-change-safely.md
+- name: 4. Long-running work
+  href: 04-long-running-work.md
+- name: 5. Automate
+  href: 05-automate.md

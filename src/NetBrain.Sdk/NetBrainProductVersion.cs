@@ -11,7 +11,7 @@ namespace Community.NetBrain;
 public sealed partial record NetBrainProductVersion
 {
     /// <summary>Gets the product version, such as <c>12.1</c> or <c>8.01</c>.</summary>
-    public string ProductVersion { get; init; } = string.Empty;
+    public string ProductVersion { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the software build version, such as <c>8.0.01</c>.</summary>
     public string? SoftwareVersion { get; init; }
@@ -38,7 +38,7 @@ public sealed partial record NetBrainProductVersion
     [JsonIgnore]
     public NetBrainServiceVersion? ServiceVersion => FamilyOf(ProductVersion) ?? FamilyOf(SoftwareVersion);
 
-    /// <summary>Answers the family a version string such as <c>11.1b</c> or <c>10.1.2</c> belongs to.</summary>
+    /// <summary>Answers the family a version string such as <c>11.1b</c>, <c>10.1.2</c> or a documentation release such as <c>V8.03</c> belongs to.</summary>
     /// <param name="version">The version as a server reports it.</param>
     /// <returns>The family, or <see langword="null"/> when the string does not start with a release number.</returns>
     internal static NetBrainServiceVersion? FamilyOf(string? version)
@@ -58,6 +58,6 @@ public sealed partial record NetBrainProductVersion
         };
     }
 
-    [GeneratedRegex(@"^\s*[Rr]?(\d+)(?:\.(\d+))?")]
+    [GeneratedRegex(@"^\s*[RrVv]?(\d+)(?:\.(\d+))?")]
     private static partial Regex ReleaseNumber();
 }

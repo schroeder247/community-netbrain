@@ -1,0 +1,16 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+namespace Community.NetBrain.NetworkSettings;
+
+/// <summary>Names an SNMPv3 authentication protocol, by the number NetBrain takes (<c>authPro</c>).</summary>
+public enum NetBrainSnmpV3AuthProtocol
+{
+    /// <summary>No protocol; not a value NetBrain accepts.</summary>
+    None = 0,
+
+    /// <summary>MD5.</summary>
+    Md5 = 1,
+
+    /// <summary>SHA.</summary>
+    Sha = 2,
+}

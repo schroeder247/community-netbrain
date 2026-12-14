@@ -64,6 +64,20 @@ internal sealed class NetBrainContext
         s_live.TryRemove(connection, out _);
     }
 
+    /// <summary>Forgets every connection of this runspace, and answers them so the caller can sign them out.</summary>
+    public IReadOnlyList<NetBrainConnection> RemoveAll()
+    {
+        NetBrainConnection[] removed;
+        lock (_gate)
+        {
+            removed = [.. _connections.Values];
+            _connections.Clear();
+            Current = null;
+        }
+        foreach (NetBrainConnection connection in removed) s_live.TryRemove(connection, out _);
+        return removed;
+    }
+
     public void MakeCurrent(NetBrainConnection connection)
     {
         lock (_gate) Current = connection;

@@ -213,6 +213,8 @@ public sealed class NetBrainClientBuilder
         NetBrainClientOptions options = Validated();
         ILoggerFactory loggerFactory = _loggerFactory ?? NullLoggerFactory.Instance;
         ServiceCollection services = new();
+        // The resilience pipeline's retry delays and per-attempt timeout read this clock, as every other wait does.
+        services.AddSingleton(_time ?? TimeProvider.System);
         IHttpClientBuilder http = services.AddHttpClient(HttpClientName)
             .ConfigurePrimaryHttpMessageHandler(() => PrimaryHandler(options))
             .ConfigureHttpClient(client =>

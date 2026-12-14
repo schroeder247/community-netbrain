@@ -9,7 +9,7 @@ namespace Community.NetBrain.Users;
 public sealed record NetBrainUserTenantAccess
 {
     /// <summary>Gets the tenant's name.</summary>
-    public string TenantName { get; init; } = string.Empty;
+    public string TenantName { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets whether the user administers the tenant; when not, <see cref="Domains"/> names what the user can reach.</summary>
     public bool IsTenantAdmin { get; init; }

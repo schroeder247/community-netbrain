@@ -13,7 +13,7 @@ public sealed record NetBrainDeviceAccessScope
 
     /// <summary>Gets the ids of the policy's sites (<c>items</c>); empty when it covers every device.</summary>
     [JsonPropertyName("items")]
-    public IReadOnlyList<string> SiteIds { get; init; } = [];
+    public IReadOnlyList<string> SiteIds { get; init => field = value ?? []; } = [];
 
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]

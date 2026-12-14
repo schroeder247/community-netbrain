@@ -1,0 +1,12 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+- name: All guides
+  href: index.md
+- name: Update many devices from a CSV file
+  href: update-from-csv.md
+- name: Set up a tenant, its domains and users
+  href: tenants-domains-users.md
+- name: Calculate a path and save its map
+  href: paths-and-maps.md
+- name: Work with several servers
+  href: several-servers.md

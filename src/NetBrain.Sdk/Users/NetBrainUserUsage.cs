@@ -10,7 +10,7 @@ public sealed record NetBrainUserUsage
 {
     /// <summary>Gets the user name.</summary>
     [JsonPropertyName("username")]
-    public string UserName { get; init; } = string.Empty;
+    public string UserName { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets how many times the user signed in (<c>ofLogins</c>).</summary>
     [JsonPropertyName("ofLogins")]

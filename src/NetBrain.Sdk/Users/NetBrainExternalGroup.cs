@@ -15,7 +15,7 @@ public sealed record NetBrainExternalGroup
     public string? Id { get; init; }
 
     /// <summary>Gets the group's name.</summary>
-    public string Name { get; init; } = string.Empty;
+    public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the group's name as NetBrain shows it.</summary>
     public string? GroupName { get; init; }

@@ -1,0 +1,15 @@
+<!--
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+-->
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)..'))" />
+  <PropertyGroup>
+    <!-- Application code a reader copies: no ConfigureAwait (CA2007), console text as literals (CA1303). Every sample
+         compiles in the solution build, so the documentation that includes it cannot drift from the SDK. -->
+    <NoWarn>$(NoWarn);CA2007;CA1303</NoWarn>
+    <IsPackable>false</IsPackable>
+    <TargetFramework>$(NetBrainLts)</TargetFramework>
+    <TargetFrameworks />
+  </PropertyGroup>
+</Project>

@@ -30,7 +30,7 @@ public sealed class DisconnectNBServerCommand : NetBrainCmdlet
         foreach (NetBrainConnection connection in targets)
         {
             Context.Remove(connection);
-            _ = TryRun(ct => connection.Client.DisposeAsync().AsTask(), connection);
+            _ = TryRun(connection.CloseAsync, connection);
             WriteVerbose("Disconnected " + connection + ".");
         }
     }

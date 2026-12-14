@@ -2,15 +2,24 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Community.NetBrain.ApiServers;
+using Community.NetBrain.AuditLogs;
 using Community.NetBrain.Benchmark;
 using Community.NetBrain.Catalog;
+using Community.NetBrain.ChangeAnalysis;
+using Community.NetBrain.ChangeManagement;
 using Community.NetBrain.DeviceGroups;
 using Community.NetBrain.Devices;
+using Community.NetBrain.DeviceSettings;
+using Community.NetBrain.DeviceTuning;
 using Community.NetBrain.Discovery;
+using Community.NetBrain.Events;
+using Community.NetBrain.Files;
 using Community.NetBrain.Http;
 using Community.NetBrain.Interfaces;
 using Community.NetBrain.Maps;
 using Community.NetBrain.Modules;
+using Community.NetBrain.NetworkSettings;
 using Community.NetBrain.Paths;
 using Community.NetBrain.Sites;
 using Community.NetBrain.Tenants;
@@ -44,6 +53,16 @@ public class NetBrainService
     private readonly NetBrainUsersClient _users;
     private readonly NetBrainRolesClient _roles;
     private readonly NetBrainDeviceAccessPoliciesClient _deviceAccessPolicies;
+    private readonly NetBrainSharedDeviceSettingsClient _sharedDeviceSettings;
+    private readonly NetBrainNetworkSettingsClient _networkSettings;
+    private readonly NetBrainDeviceTuningClient _deviceTuning;
+    private readonly NetBrainChangeManagementClient _changeManagement;
+    private readonly NetBrainEventConsoleClient _eventConsole;
+    private readonly NetBrainTriggeredEventsClient _triggeredEvents;
+    private readonly NetBrainFilesClient _files;
+    private readonly NetBrainChangeAnalysisClient _changeAnalysis;
+    private readonly NetBrainAuditLogsClient _auditLogs;
+    private readonly NetBrainApiServersClient _apiServers;
 
     /// <summary>Initializes a service for a mock, which overrides the members it uses.</summary>
     protected NetBrainService()
@@ -63,6 +82,16 @@ public class NetBrainService
         _users = null!;
         _roles = null!;
         _deviceAccessPolicies = null!;
+        _sharedDeviceSettings = null!;
+        _networkSettings = null!;
+        _deviceTuning = null!;
+        _changeManagement = null!;
+        _eventConsole = null!;
+        _triggeredEvents = null!;
+        _files = null!;
+        _changeAnalysis = null!;
+        _auditLogs = null!;
+        _apiServers = null!;
     }
 
     private protected NetBrainService(NetBrainTransport transport, NetBrainServiceVersion version)
@@ -84,6 +113,16 @@ public class NetBrainService
         _users = new NetBrainUsersClient(transport);
         _roles = new NetBrainRolesClient(transport);
         _deviceAccessPolicies = new NetBrainDeviceAccessPoliciesClient(transport);
+        _sharedDeviceSettings = new NetBrainSharedDeviceSettingsClient(transport);
+        _networkSettings = new NetBrainNetworkSettingsClient(transport);
+        _deviceTuning = new NetBrainDeviceTuningClient(transport);
+        _changeManagement = version >= NetBrainServiceVersion.R12 ? new NetBrainR12ChangeManagementClient(transport) : new NetBrainChangeManagementClient(transport);
+        _eventConsole = new NetBrainEventConsoleClient(transport);
+        _triggeredEvents = new NetBrainTriggeredEventsClient(transport);
+        _files = new NetBrainFilesClient(transport);
+        _changeAnalysis = new NetBrainChangeAnalysisClient(transport);
+        _auditLogs = new NetBrainAuditLogsClient(transport);
+        _apiServers = new NetBrainApiServersClient(transport);
     }
 
     /// <summary>Gets the release family this service talks to.</summary>
@@ -101,7 +140,7 @@ public class NetBrainService
     /// <summary>Gets the site calls: the site tree, site devices, and the site transactions changes are made in.</summary>
     public virtual NetBrainSitesClient Sites => _sites;
 
-    /// <summary>Gets the tenant and domain calls.</summary>
+    /// <summary>Gets the tenant and domain calls: reading, creating, changing and deleting them, and who can reach them.</summary>
     public virtual NetBrainTenantsClient Tenants => _tenants;
 
     /// <summary>Gets the topology calls.</summary>
@@ -133,6 +172,36 @@ public class NetBrainService
 
     /// <summary>Gets the device access policy calls.</summary>
     public virtual NetBrainDeviceAccessPoliciesClient DeviceAccessPolicies => _deviceAccessPolicies;
+
+    /// <summary>Gets the calls on the settings NetBrain reaches devices with: front server, locks, CLI, SNMP and API servers.</summary>
+    public virtual NetBrainSharedDeviceSettingsClient SharedDeviceSettings => _sharedDeviceSettings;
+
+    /// <summary>Gets the calls that add, change and delete network settings: logins, SNMP credentials, jump boxes and SSH keys.</summary>
+    public virtual NetBrainNetworkSettingsClient NetworkSettings => _networkSettings;
+
+    /// <summary>Gets the calls that tune devices' access: have NetBrain try reaching them, and answer how each went.</summary>
+    public virtual NetBrainDeviceTuningClient DeviceTuning => _deviceTuning;
+
+    /// <summary>Gets the Change Management calls: tickets bound and approved, and scheduled tasks.</summary>
+    public virtual NetBrainChangeManagementClient ChangeManagement => _changeManagement;
+
+    /// <summary>Gets the Event Console calls: events read, acknowledged, closed and deleted.</summary>
+    public virtual NetBrainEventConsoleClient EventConsole => _eventConsole;
+
+    /// <summary>Gets the Event Driven Trigger calls (8.02 and later): third-party tickets sent as events, and how NetBrain handled them.</summary>
+    public virtual NetBrainTriggeredEventsClient TriggeredEvents => _triggeredEvents;
+
+    /// <summary>Gets the File Download calls: NetBrain's file tree listed, and files and folders downloaded.</summary>
+    public virtual NetBrainFilesClient Files => _files;
+
+    /// <summary>Gets the Change Analysis Report calls (8.03 and later): reports of what changed on devices, exported as files.</summary>
+    public virtual NetBrainChangeAnalysisClient ChangeAnalysis => _changeAnalysis;
+
+    /// <summary>Gets the audit log calls (8.03 and later).</summary>
+    public virtual NetBrainAuditLogsClient AuditLogs => _auditLogs;
+
+    /// <summary>Gets the API Server Management calls: API servers and their credentials, AWS and Azure accounts, cloud instances' data.</summary>
+    public virtual NetBrainApiServersClient ApiServers => _apiServers;
 
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This service was made for a mock; override the members the test uses.");

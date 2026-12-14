@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using Community.NetBrain.Discovery;
+using Community.NetBrain.Services;
 using Microsoft.Extensions.Time.Testing;
 using Xunit;
 
@@ -80,5 +81,29 @@ public sealed class DiscoveryTests
         Assert.Equal("t-1", id);
         Assert.Contains("\"startDate\":\"2026-12-14\"", body, StringComparison.Ordinal);
         Assert.Contains("\"schedule\":{\"frequency\":\"weekly\",\"interval\":\"1\",\"startTime\":[\"02:30:00\"],\"weekday\":[1,4],\"dayOfMonth\":\"\",\"months\":[]}", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Removing_no_seeds_is_refused_before_anything_is_sent_since_NetBrain_would_remove_them_all()
+    {
+        using FakeNetBrain fake = new();
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainService service = await client.GetServiceAsync(Ct);
+
+        await Assert.ThrowsAsync<ArgumentException>(async () => await service.Discovery.RemoveSeedsAsync("nightly", [], Ct));
+
+        Assert.DoesNotContain(fake.Requests, r => r.Method == "DELETE");
+    }
+
+    [Fact]
+    public async Task Removing_every_seed_is_its_own_call_with_no_address()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("DELETE", "/V1/CMDB/Discovery/Tasks/nightly/Seeds", _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        await (await client.GetServiceAsync(Ct)).Discovery.RemoveAllSeedsAsync("nightly", Ct);
+
+        Assert.Empty(fake.Calls("DELETE", "/V1/CMDB/Discovery/Tasks/nightly/Seeds").Single().QueryValues("ips"));
     }
 }

@@ -1,7 +1,14 @@
+<!--
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+-->
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/NetBrain.PowerShell/NetBrain.PowerShell.csproj" />
     <Project Path="src/NetBrain.Sdk/NetBrain.Sdk.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/NetBrain.Samples/NetBrain.Samples.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/NetBrain.PowerShell.Tests/NetBrain.PowerShell.Tests.csproj" />

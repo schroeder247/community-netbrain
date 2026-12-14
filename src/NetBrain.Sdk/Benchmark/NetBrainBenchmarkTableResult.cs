@@ -6,7 +6,7 @@ namespace Community.NetBrain.Benchmark;
 public sealed record NetBrainBenchmarkTableResult
 {
     /// <summary>Gets the table's name.</summary>
-    public string Name { get; init; } = string.Empty;
+    public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the outcome as NetBrain writes it, such as <c>Succeed</c>, <c>Failed</c> or <c>N/A</c>.</summary>
     public string? Status { get; init; }

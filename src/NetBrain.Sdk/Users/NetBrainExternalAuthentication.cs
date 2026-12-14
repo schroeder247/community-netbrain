@@ -16,7 +16,7 @@ public sealed record NetBrainExternalAuthentication
     public string? Id { get; init; }
 
     /// <summary>Gets the configuration's name (<c>alias</c>).</summary>
-    public string Alias { get; init; } = string.Empty;
+    public string Alias { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the description (<c>desc</c>).</summary>
     [JsonPropertyName("desc")]
@@ -37,7 +37,7 @@ public sealed record NetBrainExternalAuthentication
 
     /// <summary>Gets the server, its user groups and attribute mappings (<c>businessObj</c>).</summary>
     [JsonPropertyName("businessObj")]
-    public NetBrainExternalServer Server { get; init; } = new();
+    public NetBrainExternalServer Server { get; init => field = value ?? new(); } = new();
 
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]

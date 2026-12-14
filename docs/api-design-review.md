@@ -74,8 +74,9 @@ Ranked by how often a user meets the problem, then by how much it costs to chang
 
 ### Documentation
 
-1. **Run every example.** The samples compile but CI never runs them. Fix: run each sample against the test suite's
-   fake server, so a learning-path example that stops working fails the build.
+1. **Run every example.** The samples compile but CI never runs them. Fix: compile them into the SDK tests and run each
+   one that takes a service or a client against the fake server, so a learning-path example that stops working fails
+   the build. The samples that build a client for `netbrain.example.com` stay compile-only.
 
 ## Order of work
 

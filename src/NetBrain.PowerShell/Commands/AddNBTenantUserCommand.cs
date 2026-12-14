@@ -19,6 +19,7 @@ public sealed class AddNBTenantUserCommand : NetBrainServerCmdlet
 
     /// <summary><para type="description">The tenant, by name or id; the working tenant when left out.</para></summary>
     [Parameter]
+    [ArgumentCompleter(typeof(NetBrainTenantCompleter))]
     public string? Tenant { get; set; }
 
     /// <summary><para type="description">Makes the users the tenant's administrators; -TenantAdmin:$false makes them ordinary users.</para></summary>

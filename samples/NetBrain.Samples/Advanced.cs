@@ -157,7 +157,7 @@ internal static class Advanced
             Console.WriteLine($"{devices.GetType().Name}; {await CountMatchesAsync(r12, "core", cancellationToken)} devices match 'core'");
         }
 
-        // Or ask for the family by type: an older server is a NetBrainVersionException, before anything else is sent.
+        // Or ask for the family by type: an older server is a NetBrainApiException with Kind NotSupported, before anything else is sent.
         NetBrainR12Service required = await client.GetServiceAsync<NetBrainR12Service>(cancellationToken);
         _ = required;
         #endregion

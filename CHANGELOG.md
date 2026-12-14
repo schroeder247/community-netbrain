@@ -9,6 +9,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **A client from configuration.** `services.AddNetBrainClient(configuration.GetSection("NetBrain"))` (and its keyed
+  form) and `NetBrainClientBuilder.WithConfiguration` read the endpoint, release, tenant and domain, timeouts and one
+  credential from `appsettings.json`, user secrets or the environment, and name the key when a value does not parse.
+
 - **`Get-NBDiscoveryLiveLog`** reads the live access log of a discovery task's devices, for the addresses piped to it.
 - **Calls checked against the server's exact release**: every call, typed or not, is refused before it is sent when
   the release the server reports is older than the first that documents the endpoint, such as an ADT call on R12.0
@@ -196,6 +200,55 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **`Find-NBDevice` pages the PowerShell way.** `-First` and `-Skip` (`SupportsPaging`) replace `-Limit` and `-Index`,
+  and without `-First` every match is written, 100 a call. `Get-NBDevice -Hostname` now takes strings from the
+  pipeline, so `Find-NBDevice core | Get-NBDevice` reads the devices found.
+
+- **One exception for every refusal.** `NetBrainVersionException` and `NetBrainNotFoundException` are gone: a call the
+  server's release lacks is `NetBrainApiException` with `Kind` `NotSupported`, and a name that matches nothing has
+  `Kind` `NotFound`, so one `catch` with a `when` on `Kind` handles every failure NetBrain or the SDK reports. The new
+  `NetBrainApiException(kind, message)` constructor makes one for tests and mocks. In the module the error id for a
+  release that lacks a command is now `NetBrainRefused.NotSupported` (was `NetBrainVersion`), and a missing name is
+  `NetBrainRefused.NotFound` (was `NetBrainNotFound`).
+
+- **The learning path's samples run in the tests**: `samples/NetBrain.Samples` is compiled into the SDK tests too, and
+  `SampleTests` runs lessons 2 to 4, the site transaction guide, the untyped call and the test-double sample against
+  the fake server, so an example the documentation shows cannot stop working unnoticed.
+
+- **Tab completes what NetBrain names**: tenants, domains (of the `-Tenant` typed), device groups, discovery tasks and
+  roles complete on the 39 parameters that take them, from the connected server, kept for a minute per connection.
+  A connection made with `-SessionPerCommand` is never asked, and a server that does not answer within five seconds
+  offers nothing rather than an error.
+
+- **`Import-Csv | New-NB…`**: `New-NBUser`, `New-NBRole`, `New-NBTenant` and `New-NBDeviceGroup` take their plain
+  parameters from the pipeline by property name, so a CSV with a row per user, role, tenant or group creates them all.
+  Passwords and other secrets are never taken from the pipeline.
+
+- **`Get-NBDevice` takes hostname patterns**: `Get-NBDevice core*, edge?` matches without regard to case on the
+  devices NetBrain lists for the other parameters, since NetBrain matches hostnames exactly.
+
+- **Request records instead of long optional lists.** `Users.GetUsageReportAsync` and `GetUsageDetailsAsync` take a
+  `NetBrainUsageQuery` (tenant, domain, period); `R11Benchmark.GetResultDevicesAsync` is `ListResultDevicesAsync`
+  with a `NetBrainBenchmarkResultQuery`; `Devices.DeleteAsync` takes hostnames first, both lists optional.
+
+- **One naming rule for collections** (ADR 0004): members that answer a collection's members are `List…Async`, and
+  the area's name is no longer repeated. Renamed: `ApiServers.GetApiServersAsync` to `ListAsync`,
+  `GetAwsAccountsAsync` and `GetAzureAccountsAsync` to `List…`; `AssessmentLibrary.GetAssetsAsync`,
+  `Benchmark.GetRunsAsync`, `DataCenter.GetFrontServersAsync` and `GetFrontServerControllersAsync`,
+  `DeviceAccessPolicies.GetPolicyUsersAsync` and `GetUserPoliciesAsync`, `DeviceGroups.GetMembersAsync`,
+  `Devices.GetGroupDevicesAsync`, `Discovery.GetSeedsAsync`, `DownloadLibraries.GetTasksAsync`,
+  `Sites.GetChildSitesAsync` and `GetDevicesAsync`, and `TriggeredAutomation.GetDiagnosesAsync` to `List…`;
+  `DownloadLibraries.GetLibrariesAsync` and `EventConsole.GetEventsAsync` to `ListAsync`. Cmdlets are unchanged.
+
+- **One shape for long-running work.** Every `RunAndWaitAsync`, `ExecuteAndWaitAsync` and `WaitAsync` takes a
+  `NetBrainPollingOptions` (`Interval`, `Timeout`; `Timeout.InfiniteTimeSpan` waits until the work ends) in place of
+  separate `pollInterval` and `timeout` parameters, and all of them poll through one loop. Areas whose work has an id
+  can now take up a wait from any process: `DeviceTuning.WaitAsync`, `TafLite.WaitAsync`, `Plugins.WaitAsync` and
+  `ChangeManagement.WaitAsync` join the existing ones. `Plugins.RunAndWaitAsync` answers a `NetBrainPluginRun` record
+  instead of a tuple, and `AssessmentLibrary.WaitAsync` no longer takes `notVisibleFor` (it is 30 seconds, as
+  NetBrain's example waits). `Topology.RunBuildAndWaitAsync` takes one too, and the new
+  `Topology.WaitForBuildAsync` takes up a build that another process started.
+
 - **The public API files are listed once**: the analyzer package adds `PublicAPI.Shipped.txt` and
   `PublicAPI.Unshipped.txt` itself, and `Directory.Build.targets` listed them a second time.
 - **Default PowerShell views for every record a command writes**: 81 views, up from 6, each choosing its columns for
@@ -264,7 +317,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   heading, which adds a group name no example sends, and so listed the call for R10.1 on only.
 - **Deleting a user without naming its server works on 8.01 and later**: `DeleteAsync` and `Remove-NBUser` sent
   the user name alone, a path only 7.1a1 and 8.0 document. The account is now looked up first and a local one deleted
-  as `/{user}/NetBrain`; an unknown name is `NetBrainNotFoundException`, a name several servers share is NetBrain's own
+  as `/{user}/NetBrain`; an unknown name is `NetBrainApiException` (`Kind` `NotFound`), a name several servers share is NetBrain's own
   refusal, and a server that answers the two-segment path with HTTP 404 is sent the name alone once more.
 - **Neighbors of every device are answered on R12 and later**, not only the first page's: NetBrain answers Get Device
   Neighbors 50 devices at a time unless asked for up to 100, and `GetNeighborsAsync` (and `Get-NBNeighbor`, which

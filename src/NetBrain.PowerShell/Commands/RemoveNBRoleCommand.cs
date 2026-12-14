@@ -16,6 +16,7 @@ public sealed class RemoveNBRoleCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The role's name.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("RoleName")]
+    [ArgumentCompleter(typeof(NetBrainRoleCompleter))]
     public string Name { get; set; } = string.Empty;
 
     /// <inheritdoc/>

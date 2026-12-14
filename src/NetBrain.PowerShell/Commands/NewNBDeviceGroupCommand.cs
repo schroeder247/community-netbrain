@@ -14,7 +14,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 public sealed class NewNBDeviceGroupCommand : NetBrainServerCmdlet
 {
     /// <summary><para type="description">The group's name or full path.</para></summary>
-    [Parameter(Mandatory = true, Position = 0)]
+    [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     public string Name { get; set; } = string.Empty;
 
     /// <summary><para type="description">Shared or Private.</para></summary>
@@ -22,7 +22,7 @@ public sealed class NewNBDeviceGroupCommand : NetBrainServerCmdlet
     public NetBrainDeviceGroupType Type { get; set; } = NetBrainDeviceGroupType.Shared;
 
     /// <summary><para type="description">The description.</para></summary>
-    [Parameter]
+    [Parameter(ValueFromPipelineByPropertyName = true)]
     public string? Description { get; set; }
 
     /// <inheritdoc/>

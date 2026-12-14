@@ -17,11 +17,13 @@ public sealed class SetNBDomainPropertyCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The domain, by name or id.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("DomainId", "Id")]
+    [ArgumentCompleter(typeof(NetBrainDomainCompleter))]
     public string Domain { get; set; } = string.Empty;
 
     /// <summary><para type="description">The domain's tenant, by name or id; any tenant the user can reach when left out.</para></summary>
     [Parameter(ValueFromPipelineByPropertyName = true)]
     [Alias("TenantId")]
+    [ArgumentCompleter(typeof(NetBrainTenantCompleter))]
     public string? Tenant { get; set; }
 
     /// <summary><para type="description">A new name.</para></summary>

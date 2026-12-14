@@ -103,12 +103,12 @@ public class NetBrainDevicesClient
             DateTimeOffset.TryParse(reply.Time, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal, out DateTimeOffset at) ? at : null), cancellationToken);
     }
 
-    /// <summary>Deletes devices from NetBrain's inventory, by management address, by hostname or both.</summary>
-    /// <param name="managementIps">The devices' management IP addresses.</param>
+    /// <summary>Deletes devices from NetBrain's inventory, by hostname, by management address or both; name at least one.</summary>
     /// <param name="hostnames">The devices' hostnames.</param>
+    /// <param name="managementIps">The devices' management IP addresses.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
-    public virtual Task DeleteAsync(IReadOnlyList<string>? managementIps, IReadOnlyList<string>? hostnames, CancellationToken cancellationToken = default)
+    public virtual Task DeleteAsync(IReadOnlyList<string>? hostnames = null, IReadOnlyList<string>? managementIps = null, CancellationToken cancellationToken = default)
     {
         if ((managementIps is null || managementIps.Count == 0) && (hostnames is null || hostnames.Count == 0))
             throw new ArgumentException("Name at least one device by management address or hostname.", nameof(hostnames));
@@ -121,7 +121,7 @@ public class NetBrainDevicesClient
     /// <param name="groupPath">The group's full path, such as <c>Shared Device Groups/Core</c>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The devices (id, hostname and management address).</returns>
-    public virtual Task<IReadOnlyList<NetBrainDevice>> GetGroupDevicesAsync(string groupPath, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainDevice>> ListGroupDevicesAsync(string groupPath, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(groupPath);
         return Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/Devices/GroupDevices").Query("path", groupPath),

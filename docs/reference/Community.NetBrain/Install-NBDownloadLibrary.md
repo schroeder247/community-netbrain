@@ -249,7 +249,7 @@ Supports -WhatIf and -Confirm.
 
 Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.
 
 ## RELATED LINKS
 

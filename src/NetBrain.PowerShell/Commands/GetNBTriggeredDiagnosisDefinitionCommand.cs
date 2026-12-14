@@ -24,6 +24,6 @@ public sealed class GetNBTriggeredDiagnosisDefinitionCommand : NetBrainTafCmdlet
         if (Taf("Get-NBTriggeredDiagnosisDefinition") is not { } taf) return;
         NetBrainTafManualKind kind = Kind;
         NetBrainTafDomain? domain = Domain;
-        _ = TryWriteEach(ct => taf.GetDiagnosesAsync(kind, domain, ct));
+        _ = TryWriteEach(ct => taf.ListDiagnosesAsync(kind, domain, ct));
     }
 }

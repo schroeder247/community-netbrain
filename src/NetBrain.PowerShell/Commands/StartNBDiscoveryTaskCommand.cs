@@ -16,6 +16,7 @@ public sealed class StartNBDiscoveryTaskCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The task, by name or id.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("Name", "Id")]
+    [ArgumentCompleter(typeof(NetBrainDiscoveryTaskCompleter))]
     public string Task { get; set; } = string.Empty;
 
     /// <summary><para type="description">Waits for the run to end and writes its results.</para></summary>
@@ -37,7 +38,7 @@ public sealed class StartNBDiscoveryTaskCommand : NetBrainServerCmdlet
     {
         if (!ShouldProcess(Task, "Run discovery task")) return;
         if (Wait)
-            _ = TryWriteEach(ct => Service.Discovery.RunAndWaitAsync(Task, TimeSpan.FromSeconds(PollIntervalSec), TimeSpan.FromSeconds(TimeoutSec), ct), target: Task);
+            _ = TryWriteEach(ct => Service.Discovery.RunAndWaitAsync(Task, new NetBrainPollingOptions { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) }, ct), target: Task);
         else
             _ = TryRun(ct => Service.Discovery.StartAsync(Task, ct), Task);
     }

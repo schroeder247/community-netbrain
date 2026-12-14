@@ -31,7 +31,7 @@ public sealed class GetNBUserCommand : NetBrainServerCmdlet
         {
             string? server = AuthenticationServer;
             _ = TryWrite(async ct => await users.GetAsync(name, server, ct).ConfigureAwait(false)
-                ?? throw new NetBrainNotFoundException("NetBrain has no user named '" + name + "'."), name);
+                ?? throw new NetBrainApiException(NetBrainApiErrorKind.NotFound, "NetBrain has no user named '" + name + "'."), name);
             return;
         }
         WildcardPattern? pattern = Name is null ? null : new WildcardPattern(Name, WildcardOptions.IgnoreCase);

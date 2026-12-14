@@ -2898,7 +2898,7 @@ Get-NBDevice -Connection lab | Select-Object -First 5
       <maml:alert>
         <maml:para>Supports -WhatIf and -Confirm.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -3489,7 +3489,7 @@ Invoke-NBTrigger -StubName 'Interface down' -TenantId $tenant.Id -DomainId $doma
       <command:noun>NBDevice</command:noun>
     </command:details>
     <maml:description>
-      <maml:para>Writes the devices' names, for Get-NBDevice. NetBrain reads the keyword's first 10 characters and answers 50 names unless -Limit (10 to 100) says otherwise; -Index starts further into its results.</maml:para>
+      <maml:para>Writes the devices' names, which pipe into Get-NBDevice. NetBrain reads the keyword's first 10 characters. Every match is written, a page of 100 at a time, unless -First stops sooner; -Skip starts further into NetBrain's results.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -3502,28 +3502,35 @@ Invoke-NBTrigger -StubName 'Interface down' -TenantId $tenant.Id -DomainId $doma
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>Limit</maml:name>
-          <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
-          <dev:type>
-            <maml:name>System.Nullable`1[System.Int32]</maml:name>
-          </dev:type>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>Index</maml:name>
-          <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
-          <dev:type>
-            <maml:name>System.Nullable`1[System.Int32]</maml:name>
-          </dev:type>
-        </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
           <maml:name>Connection</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">NetBrainConnection</command:parameterValue>
           <dev:type>
             <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>IncludeTotalCount</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Skip</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">ulong</command:parameterValue>
+          <dev:type>
+            <maml:name>System.UInt64</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>First</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">ulong</command:parameterValue>
+          <dev:type>
+            <maml:name>System.UInt64</maml:name>
           </dev:type>
         </command:parameter>
       </command:syntaxItem>
@@ -3540,13 +3547,22 @@ Invoke-NBTrigger -StubName 'Interface down' -TenantId $tenant.Id -DomainId $doma
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>Index</maml:name>
+        <maml:name>First</maml:name>
         <maml:description>
-          <maml:para>Where to start in NetBrain's results.</maml:para>
+          <maml:para>Writes at most this many names.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.Int32]</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.UInt64</command:parameterValue>
         <dev:type>
-          <maml:name>System.Nullable`1[System.Int32]</maml:name>
+          <maml:name>System.UInt64</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>IncludeTotalCount</maml:name>
+        <maml:description>
+          <maml:para>Writes a count first; NetBrain's search does not say how many match, so its accuracy is 0.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
@@ -3560,13 +3576,13 @@ Invoke-NBTrigger -StubName 'Interface down' -TenantId $tenant.Id -DomainId $doma
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>Limit</maml:name>
+        <maml:name>Skip</maml:name>
         <maml:description>
-          <maml:para>How many names to answer, 10 to 100.</maml:para>
+          <maml:para>Skips this many of NetBrain's results first.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.Int32]</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.UInt64</command:parameterValue>
         <dev:type>
-          <maml:name>System.Nullable`1[System.Int32]</maml:name>
+          <maml:name>System.UInt64</maml:name>
         </dev:type>
       </command:parameter>
     </command:parameters>
@@ -3583,17 +3599,17 @@ Invoke-NBTrigger -StubName 'Interface down' -TenantId $tenant.Id -DomainId $doma
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
       <command:example>
         <maml:title>--------- Example 1: Find devices by part of their name ---------</maml:title>
         <maml:introduction>
-          <maml:para>Writes the names of up to 20 devices whose name matches, as NetBrain's search box does.</maml:para>
+          <maml:para>Writes the names of the first 20 devices whose name matches, as NetBrain's search box does.</maml:para>
           <maml:para>&#x80;</maml:para>
           <maml:para>```powershell
-Find-NBDevice core -Limit 20
+Find-NBDevice core -First 20
 ```</maml:para>
         </maml:introduction>
         <dev:code />
@@ -3602,10 +3618,10 @@ Find-NBDevice core -Limit 20
       <command:example>
         <maml:title>--------- Example 2: Find devices, then read them ---------</maml:title>
         <maml:introduction>
-          <maml:para>Passes the names found to Get-NBDevice for their attributes.</maml:para>
+          <maml:para>Pipes the names found into Get-NBDevice for their attributes.</maml:para>
           <maml:para>&#x80;</maml:para>
           <maml:para>```powershell
-Get-NBDevice (Find-NBDevice 'nyc-')
+Find-NBDevice nyc- | Get-NBDevice
 ```</maml:para>
         </maml:introduction>
         <dev:code />
@@ -3827,7 +3843,7 @@ Get-NBDevice (Find-NBDevice 'nyc-')
       <maml:alert>
         <maml:para>Takes secrets only as a PSCredential or SecureString, and never writes them to output or logs.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -5154,7 +5170,7 @@ Get-NBApiServer
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -5263,7 +5279,7 @@ Get-NBAssessmentAsset | Sort-Object Name
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -5980,7 +5996,7 @@ Get-NBAzureAccount
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -6443,7 +6459,7 @@ Get-NBChangeSchedule -TicketId CHG0031337
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -6560,7 +6576,7 @@ Get-NBChangeTask 5f2c0c1e-0d6a-4b1e-9c4a-3e8e1f6d7a21
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -6740,7 +6756,7 @@ Get-NBConnection -Current
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -6871,10 +6887,10 @@ Get-NBDataCenterStatus
           <maml:name>System.Collections.Hashtable</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="Name">
+      <command:parameter required="false" variableLength="false" globbing="true" pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="Name">
         <maml:name>Hostname</maml:name>
         <maml:description>
-          <maml:para>Hostnames to match.</maml:para>
+          <maml:para>Hostnames to match, also piped in as strings (Find-NBDevice core | Get-NBDevice). A name with wildcards (core*) is matched without regard to case on the devices NetBrain lists for the other parameters, so it reads every device of the domain unless -ManagementIp or -Filter narrows them.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
         <dev:type>
@@ -6917,7 +6933,7 @@ Get-NBDataCenterStatus
           <maml:name>System.String[]</maml:name>
         </dev:type>
         <maml:description>
-          <maml:para>-Hostname takes it from the pipeline by property name (Hostname, Name). -ManagementIp takes it from the pipeline by property name (ManagementIp, Ip, MgmtIp).</maml:para>
+          <maml:para>-Hostname takes it from the pipeline by value or by property name (Hostname, Name). -ManagementIp takes it from the pipeline by property name (ManagementIp, Ip, MgmtIp).</maml:para>
         </maml:description>
       </command:inputType>
     </command:inputTypes>
@@ -8015,7 +8031,7 @@ Get-NBDeviceData core1 -Command 'show version'
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -9667,7 +9683,7 @@ Get-NBTenant | Get-NBDomain
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -9761,7 +9777,7 @@ Get-NBDomainLicenseUsage -Tenant 'Initial Tenant'
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -9874,7 +9890,7 @@ Get-NBDownloadLibrary
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -9977,7 +9993,7 @@ Get-NBDownloadLibrary 'Golden Config Baseline' | Get-NBDownloadLibraryStatus
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -10248,7 +10264,7 @@ Get-NBEvent -Scope Mine, Shared -Level Warning
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -10491,7 +10507,7 @@ Get-NBFile (Resolve-NBFolder Public/OpenTopo) -Type Map
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -10567,7 +10583,7 @@ Get-NBFrontServer | Where-Object { -not $_.Connected }
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -11431,7 +11447,7 @@ Get-NBInterface core1 -NameOnly
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -11578,7 +11594,7 @@ Get-NBTenant 'Initial Tenant' | Get-NBLicenseTemplate
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>With -ExcludeSharedLink on a release older than R12, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>With -ExcludeSharedLink on a release older than R12, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -11676,7 +11692,7 @@ Get-NBNeighbor core1 -TopologyType Layer2 -ExcludeSharedLink
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -11800,7 +11816,7 @@ Get-NBNetworkDefinition
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -11925,7 +11941,7 @@ Get-NBNetworkSetting TelnetLogin | Where-Object DeviceCount -eq 0
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -12365,7 +12381,7 @@ Get-NBOneIpEntry -Mac 0050.56a1.2b3c
       <maml:alert>
         <maml:para>Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -12517,7 +12533,7 @@ Get-NBPathCalculation $task -Status
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -12628,7 +12644,7 @@ Get-NBPlugin -Path 'Shared/Plugins/Collect inventory'
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -12731,7 +12747,7 @@ Start-NBPlugin 'Shared/Plugins/Collect inventory' -Wait | Get-NBPluginLog
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -12834,7 +12850,7 @@ Start-NBPlugin 'Shared/Plugins/Collect inventory' | Get-NBPluginRun
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -13176,7 +13192,7 @@ Get-NBRole
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -13637,7 +13653,7 @@ Get-NBSite 'My Network/US' -Recurse | Where-Object Type -eq 'Leaf' | Get-NBSiteD
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -15297,7 +15313,7 @@ Import-Csv ./aam-paths.csv | Import-NBAamPath
 
 Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -16253,7 +16269,7 @@ Get-NBAdtTable -Path 'Shared/Inventory/Circuits' | Lock-NBAdtTable -Password (Re
       <maml:alert>
         <maml:para>Asks for confirmation before it changes anything, and supports -WhatIf; -Confirm:$false skips the prompt in a script.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -18014,7 +18030,7 @@ New-NBChangeSchedule -RunbookId 5f2c0c1e-0d6a-4b1e-9c4a-3e8e1f6d7a21 -ExecutionT
       <maml:alert>
         <maml:para>Supports -WhatIf and -Confirm.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -18885,7 +18901,7 @@ New-NBDeviceAttributeDefinition circuits Table -Column $columns
           <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>Description</maml:name>
         <maml:description>
           <maml:para>The description.</maml:para>
@@ -18895,7 +18911,7 @@ New-NBDeviceAttributeDefinition circuits Table -Column $columns
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="none">
         <maml:name>Name</maml:name>
         <maml:description>
           <maml:para>The group's name or full path.</maml:para>
@@ -18925,7 +18941,16 @@ New-NBDeviceAttributeDefinition circuits Table -Column $columns
         </dev:type>
       </command:parameter>
     </command:parameters>
-    <command:inputTypes />
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-Name takes it from the pipeline by property name (Name). -Description takes it from the pipeline by property name (Description).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
     <command:returnValues>
       <command:returnValue>
         <dev:type>
@@ -19801,7 +19826,7 @@ New-NBDomain Lab -Tenant 'Initial Tenant' -MaximumNodes 500
 
 Takes secrets only as a PSCredential or SecureString, and never writes them to output or logs.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -19997,7 +20022,7 @@ New-NBExternalAuthentication CorpAD -Type ActiveDirectory -Address dc1.example.c
       <maml:alert>
         <maml:para>Supports -WhatIf and -Confirm.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -20728,7 +20753,7 @@ New-NBNetworkSetting Snmp campus-v3 -SnmpVersion 3 -V3Credential (Get-Credential
           <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>Description</maml:name>
         <maml:description>
           <maml:para>The description.</maml:para>
@@ -20738,7 +20763,7 @@ New-NBNetworkSetting Snmp campus-v3 -SnmpVersion 3 -V3Credential (Get-Credential
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="RoleName">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="RoleName">
         <maml:name>Name</maml:name>
         <maml:description>
           <maml:para>The role's name.</maml:para>
@@ -20768,7 +20793,16 @@ New-NBNetworkSetting Snmp campus-v3 -SnmpVersion 3 -V3Credential (Get-Credential
         </dev:type>
       </command:parameter>
     </command:parameters>
-    <command:inputTypes />
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-Name takes it from the pipeline by property name (Name, RoleName). -Description takes it from the pipeline by property name (Description).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
     <command:returnValues>
       <command:returnValue>
         <dev:type>
@@ -21150,7 +21184,7 @@ New-NBSite 'My Network/EU/London', 'My Network/EU/Paris' -Rebuild
           <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>Description</maml:name>
         <maml:description>
           <maml:para>The description.</maml:para>
@@ -21220,7 +21254,7 @@ New-NBSite 'My Network/EU/London', 'My Network/EU/Paris' -Rebuild
           <maml:name>System.Collections.IDictionary</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="TenantName">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="TenantName">
         <maml:name>Name</maml:name>
         <maml:description>
           <maml:para>The tenant's name: 2 to 20 characters.</maml:para>
@@ -21280,7 +21314,16 @@ New-NBSite 'My Network/EU/London', 'My Network/EU/Paris' -Rebuild
         </dev:type>
       </command:parameter>
     </command:parameters>
-    <command:inputTypes />
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-Name takes it from the pipeline by property name (Name, TenantName). -Description takes it from the pipeline by property name (Description).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
     <command:returnValues>
       <command:returnValue>
         <dev:type>
@@ -21657,7 +21700,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>AuthenticationServer</maml:name>
         <maml:description>
           <maml:para>The authentication server of an external account.</maml:para>
@@ -21696,7 +21739,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>Department</maml:name>
         <maml:description>
           <maml:para>The department.</maml:para>
@@ -21706,7 +21749,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>Description</maml:name>
         <maml:description>
           <maml:para>The description.</maml:para>
@@ -21716,7 +21759,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>Email</maml:name>
         <maml:description>
           <maml:para>The email address.</maml:para>
@@ -21736,7 +21779,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>FirstName</maml:name>
         <maml:description>
           <maml:para>The first name.</maml:para>
@@ -21746,7 +21789,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>LastName</maml:name>
         <maml:description>
           <maml:para>The last name.</maml:para>
@@ -21756,7 +21799,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="UserName">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="UserName">
         <maml:name>Name</maml:name>
         <maml:description>
           <maml:para>The user name.</maml:para>
@@ -21776,7 +21819,7 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
           <maml:name>System.Security.SecureString</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>PhoneNumber</maml:name>
         <maml:description>
           <maml:para>The phone number.</maml:para>
@@ -21815,7 +21858,16 @@ New-NBTriggeredEvent @{ number = 'INC0012345'; cmdb_ci = 'core1'; short_descript
         </dev:type>
       </command:parameter>
     </command:parameters>
-    <command:inputTypes />
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-Name takes it from the pipeline by property name (Name, UserName). -Email takes it from the pipeline by property name (Email). -FirstName takes it from the pipeline by property name (FirstName). -LastName takes it from the pipeline by property name (LastName). -AuthenticationServer takes it from the pipeline by property name (AuthenticationServer). -PhoneNumber takes it from the pipeline by property name (PhoneNumber). -Department takes it from the pipeline by property name (Department). -Description takes it from the pipeline by property name (Description).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
     <command:returnValues>
       <command:returnValue>
         <dev:type>
@@ -23355,7 +23407,7 @@ Remove-NBChangeSchedule -TicketId CHG0031337
       <maml:alert>
         <maml:para>Asks for confirmation before it changes anything, and supports -WhatIf; -Confirm:$false skips the prompt in a script.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -25177,7 +25229,7 @@ Get-NBEvent | Where-Object { -not $_.Open } | Remove-NBEvent
       <maml:alert>
         <maml:para>Asks for confirmation before it changes anything, and supports -WhatIf; -Confirm:$false skips the prompt in a script.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -25469,7 +25521,7 @@ $result | Remove-NBMap
       <maml:alert>
         <maml:para>Asks for confirmation before it changes anything, and supports -WhatIf; -Confirm:$false skips the prompt in a script.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -29759,7 +29811,7 @@ Set-NBChangeSchedule -TicketId CHG0031337 -ExecutionTime $tomorrow.AddHours(23) 
 
 Takes secrets only as a PSCredential or SecureString, and never writes them to output or logs.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -29907,7 +29959,7 @@ Set-NBCliLoginCredential (Get-Credential netops) -IncludeLocked
       <maml:alert>
         <maml:para>Asks for confirmation before it changes anything, and supports -WhatIf; -Confirm:$false skips the prompt in a script.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -32871,7 +32923,7 @@ Set-NBEvent 496b2f1c, 51aa07d3 -Acknowledge -Close
 
 Takes secrets only as a PSCredential or SecureString, and never writes them to output or logs.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -33515,7 +33567,7 @@ Set-NBItSystemDataModel ServiceNow https://example.service-now.com -Category @{
       <maml:alert>
         <maml:para>Supports -WhatIf and -Confirm.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -34362,7 +34414,7 @@ Set-NBNetworkSetting TelnetLogin netops-ssh -Credential (Get-Credential netops)
       <maml:alert>
         <maml:para>Supports -WhatIf and -Confirm.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -34784,7 +34836,7 @@ Set-NBPlugin collect_inventory ./collect_inventory.py -Id $plugin.Id
       <maml:alert>
         <maml:para>Supports -WhatIf and -Confirm.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -35494,7 +35546,7 @@ Set-NBSiteDevice 'My Network/US/HQ' core1, core2, dist1 -Rebuild
       <maml:alert>
         <maml:para>Supports -WhatIf and -Confirm.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -35970,7 +36022,7 @@ Set-NBSiteDynamicSearch 'My Network/US/NYC' 'A and B' @(
       <maml:alert>
         <maml:para>Supports -WhatIf and -Confirm.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -37005,7 +37057,7 @@ Set-NBUserDeviceAccessPolicy alice 'HQ read-only', 'Branch change'
 
 Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -37293,7 +37345,7 @@ Start-NBAssessmentAnalysis -Wait
 
 Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -37712,7 +37764,7 @@ Start-NBBenchmarkTask 'Nightly core' -Wait
 
 Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -38548,7 +38600,7 @@ Get-NBDiscoveryTask 'Nightly*' | Start-NBDiscoveryTask -Wait
 
 Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -38775,7 +38827,7 @@ Start-NBPathCalculation 10.1.1.10 10.2.2.20 -Protocol Tcp -DestinationPort 443 -
 
 Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -39980,7 +40032,7 @@ Stop-NBPathCalculation $task
       <maml:alert>
         <maml:para>Supports -WhatIf and -Confirm.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -40345,7 +40397,7 @@ Test-NBPermission accessToLiveNetwork, executeNetworkChange
 
 Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -40566,7 +40618,7 @@ Uninstall-NBAssessmentAsset -LibraryVersion '2025.1' -Wait
 
 Returns once NetBrain has accepted the work. -Wait follows it to the end, checking every -PollIntervalSec seconds for at most -TimeoutSec seconds.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>

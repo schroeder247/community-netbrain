@@ -26,6 +26,6 @@ public sealed class GetNBExternalAuthenticationCommand : NetBrainServerCmdlet
         string name = Name;
         NetBrainExternalAuthenticationClient client = r12.ExternalAuthentication;
         _ = TryWrite(async ct => await client.GetAsync(name, ct).ConfigureAwait(false)
-            ?? throw new NetBrainNotFoundException("NetBrain has no external authentication named '" + name + "'."), name);
+            ?? throw new NetBrainApiException(NetBrainApiErrorKind.NotFound, "NetBrain has no external authentication named '" + name + "'."), name);
     }
 }

@@ -21,17 +21,14 @@ switch ($family) {
 
 ## Or let the command decide
 
-Without a branch, a command fails in one of two ways on a release that lacks it: a `NetBrainVersion` error when the
-whole family lacks it (Automation Data Tables on R11), or a `NetBrainRefused.NotSupported` error when the family has
-it but your exact release does not yet (the same tables on R12.0). Both name the release you need, and neither sends
-the call. In a script that should skip such a step rather than stop, catch both:
+Without a branch, a command on a release that lacks it fails with a `NetBrainRefused.NotSupported` error, whether
+the whole family lacks it (Automation Data Tables on R11) or only your exact release does (the same tables on R12.0).
+The error names the release you need, and the call is not sent. In a script that should skip such a step rather than
+stop, catch it:
 
 ```powershell
 try {
     Get-NBAdtTable -Path 'Network/Inventory' -ErrorAction Stop
-}
-catch [Community.NetBrain.NetBrainVersionException] {
-    Write-Warning $_.Exception.Message
 }
 catch [Community.NetBrain.NetBrainApiException] {
     if ($_.Exception.Kind -ne 'NotSupported') { throw }

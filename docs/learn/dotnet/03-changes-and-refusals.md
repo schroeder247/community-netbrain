@@ -22,12 +22,15 @@ once for you.
 
 [!code-csharp[](../../../samples/NetBrain.Samples/ErrorsAndChanges.cs#notfound)]
 
-Where a method looks something up by name, a name that matches nothing is `NetBrainNotFoundException`, a
-`KeyNotFoundException`.
+Where a method looks something up by name, a name that matches nothing is the same `NetBrainApiException`, with
+`Kind` `NotFound`. A `GetAsync` that asks for one thing by name answers `null` instead.
 
 ## Not on this release
 
 [!code-csharp[](../../../samples/NetBrain.Samples/ErrorsAndChanges.cs#version)]
+
+A call the server's release lacks is refused before anything is sent, again as `NetBrainApiException`, with `Kind`
+`NotSupported`. One exception type, one property to branch on.
 
 ## Secrets and logs
 
@@ -39,7 +42,7 @@ password) leave it out of `ToString()`.
 
 1. Create a site that exists already and handle `AlreadyExists`.
 2. Sign in with a user who lacks a privilege and handle `Permission`.
-3. Delete a user name that does not exist and catch `NetBrainNotFoundException`.
+3. Delete a user name that does not exist and handle `NotFound`.
 
 ## Check yourself
 

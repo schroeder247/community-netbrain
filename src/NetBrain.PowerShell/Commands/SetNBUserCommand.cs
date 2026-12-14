@@ -96,7 +96,7 @@ public sealed class SetNBUserCommand : NetBrainServerCmdlet
             if (email is null || firstName is null || lastName is null)
             {
                 NetBrainUser current = await users.GetAsync(name, server, ct).ConfigureAwait(false)
-                    ?? throw new NetBrainNotFoundException("NetBrain has no user named '" + name + "'.");
+                    ?? throw new NetBrainApiException(NetBrainApiErrorKind.NotFound, "NetBrain has no user named '" + name + "'.");
                 user = change with { Email = email ?? current.Email ?? string.Empty, FirstName = firstName ?? current.FirstName ?? string.Empty, LastName = lastName ?? current.LastName ?? string.Empty };
             }
             await users.UpdateAsync(user, ct).ConfigureAwait(false);

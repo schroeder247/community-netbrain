@@ -69,8 +69,8 @@ public sealed class StartNBDeviceTuneCommand : NetBrainServerCmdlet
             NetBrainDeviceTuningClient tuning = Service.DeviceTuning;
             if (Wait)
             {
-                TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
-                _ = TryWriteEach(async ct => (await tuning.RunAndWaitAsync(request, poll, timeout, ct).ConfigureAwait(false)).Devices, target: target);
+                NetBrainPollingOptions polling = new() { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) };
+                _ = TryWriteEach(async ct => (await tuning.RunAndWaitAsync(request, polling, ct).ConfigureAwait(false)).Devices, target: target);
             }
             else
             {

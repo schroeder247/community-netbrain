@@ -1,6 +1,5 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
-using System.Globalization;
 using Community.NetBrain.Http;
 using Community.NetBrain.Http.Wire;
 
@@ -31,7 +30,7 @@ public class NetBrainDownloadLibrariesClient
     /// <param name="name">Only the library of this exact name, case ignored; every library when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The libraries; none when no name matches.</returns>
-    public virtual Task<IReadOnlyList<NetBrainDownloadLibrary>> GetLibrariesAsync(string? name = null, CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainDownloadLibrary>> ListAsync(string? name = null, CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get(Libraries).Query("name", string.IsNullOrEmpty(name) ? null : name), DownloadLibrariesJsonContext.Default.DownloadLibrariesEnvelope,
             static reply => (IReadOnlyList<NetBrainDownloadLibrary>)(reply.Libraries ?? []), cancellationToken);
 
@@ -39,7 +38,7 @@ public class NetBrainDownloadLibrariesClient
     /// <param name="libraryId">The library's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The tasks.</returns>
-    public virtual Task<IReadOnlyList<NetBrainDownloadTask>> GetTasksAsync(string libraryId, CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainDownloadTask>> ListTasksAsync(string libraryId, CancellationToken cancellationToken = default) =>
         Transport.SendAsync(Library(NetBrainRequest.Get(Libraries + "/{libraryId}/Tasks"), libraryId), DownloadLibrariesJsonContext.Default.DownloadTasksEnvelope,
             static reply => (IReadOnlyList<NetBrainDownloadTask>)(reply.Tasks ?? []), cancellationToken);
 
@@ -71,29 +70,22 @@ public class NetBrainDownloadLibrariesClient
 
     /// <summary>Waits until nothing runs on a library, then answers its tasks, whose states tell how the install or uninstall went.</summary>
     /// <param name="libraryId">The library's id.</param>
-    /// <param name="pollInterval">How often to ask; 10 seconds when <see langword="null"/>.</param>
-    /// <param name="timeout">How long to wait in all; 1 hour when <see langword="null"/>.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 10 seconds for up to 1 hour when unset.</param>
     /// <param name="cancellationToken">Cancels the wait (the install goes on on the server).</param>
     /// <returns>The library's tasks.</returns>
-    /// <exception cref="TimeoutException">An install or uninstall was still running after <paramref name="timeout"/>.</exception>
-    public virtual async Task<IReadOnlyList<NetBrainDownloadTask>> WaitAsync(string libraryId, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    /// <exception cref="TimeoutException">An install or uninstall was still running after the polling timeout.</exception>
+    public virtual Task<IReadOnlyList<NetBrainDownloadTask>> WaitAsync(string libraryId, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
     {
-        TimeSpan interval = pollInterval ?? TimeSpan.FromSeconds(10);
-        TimeSpan limit = timeout ?? TimeSpan.FromHours(1);
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
-        TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
-        while (true)
-        {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
-            NetBrainDownloadActivity activity = await GetActivityAsync(libraryId, cancellationToken).ConfigureAwait(false);
-            NetBrainLog.DownloadLibraryPolled(Transport.Logger, libraryId, activity.ToString());
-            if (activity == NetBrainDownloadActivity.Idle) return await GetTasksAsync(libraryId, cancellationToken).ConfigureAwait(false);
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"NetBrain Download library '{libraryId}' was still {activity} after {limit}."));
-            await pause.ConfigureAwait(false);
-        }
+        ArgumentException.ThrowIfNullOrWhiteSpace(libraryId);
+        return NetBrainPoller.PollAsync(Transport.Time, polling, TimeSpan.FromSeconds(10), TimeSpan.FromHours(1), "NetBrain Download library '" + libraryId + "'",
+            async (_, _, ct) =>
+            {
+                NetBrainDownloadActivity activity = await GetActivityAsync(libraryId, ct).ConfigureAwait(false);
+                NetBrainLog.DownloadLibraryPolled(Transport.Logger, libraryId, activity.ToString());
+                return activity == NetBrainDownloadActivity.Idle
+                    ? NetBrainPoll<IReadOnlyList<NetBrainDownloadTask>>.Done(await ListTasksAsync(libraryId, ct).ConfigureAwait(false), activity.ToString())
+                    : NetBrainPoll<IReadOnlyList<NetBrainDownloadTask>>.Pending(activity.ToString());
+            }, cancellationToken);
     }
 
     private static NetBrainRequest Library(NetBrainRequest request, string libraryId)

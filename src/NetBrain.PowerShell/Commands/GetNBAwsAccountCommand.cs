@@ -31,6 +31,6 @@ public sealed class GetNBAwsAccountCommand : NetBrainServerCmdlet
         NetBrainApiServersClient servers = Service.ApiServers;
         string id = Id;
         string? accountId = AccountId, name = Name;
-        _ = ParameterSetName == "ById" ? TryWrite(ct => servers.GetAwsAccountAsync(id, ct), id) : TryWriteEach(ct => servers.GetAwsAccountsAsync(accountId, name, ct));
+        _ = ParameterSetName == "ById" ? TryWrite(ct => servers.GetAwsAccountAsync(id, ct), id) : TryWriteEach(ct => servers.ListAwsAccountsAsync(accountId, name, ct));
     }
 }

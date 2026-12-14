@@ -369,7 +369,7 @@ internal sealed class NetBrainTransport
         TenantsEnvelope reply = await SendOnceAsync(NetBrainRequest.Get("/V1/CMDB/Tenants"), token, NetBrainJsonContext.Default.TenantsEnvelope, cancellationToken).ConfigureAwait(false);
         List<NetBrainTenant> tenants = reply.Tenants ?? [];
         return (tenants.Find(t => string.Equals(t.Id, name, StringComparison.Ordinal)) ?? tenants.Find(t => string.Equals(t.Name, name, StringComparison.OrdinalIgnoreCase)))?.Id
-            ?? throw new NetBrainNotFoundException("NetBrain lists no tenant named '" + name + "' for this user; it lists: "
+            ?? throw new NetBrainApiException(NetBrainApiErrorKind.NotFound, "NetBrain lists no tenant named '" + name + "' for this user; it lists: "
                 + string.Join(", ", tenants.Select(t => t.Name)) + ".");
     }
 
@@ -378,7 +378,7 @@ internal sealed class NetBrainTransport
         DomainsEnvelope reply = await SendOnceAsync(NetBrainRequest.Get("/V1/CMDB/Domains").Query("tenantId", tenantId), token, NetBrainJsonContext.Default.DomainsEnvelope, cancellationToken).ConfigureAwait(false);
         List<NetBrainDomain> domains = reply.Domains ?? [];
         return (domains.Find(d => string.Equals(d.Id, name, StringComparison.Ordinal)) ?? domains.Find(d => string.Equals(d.Name, name, StringComparison.OrdinalIgnoreCase)))?.Id
-            ?? throw new NetBrainNotFoundException("NetBrain lists no domain named '" + name + "' in that tenant; it lists: "
+            ?? throw new NetBrainApiException(NetBrainApiErrorKind.NotFound, "NetBrain lists no domain named '" + name + "' in that tenant; it lists: "
                 + string.Join(", ", domains.Select(d => d.Name)) + ".");
     }
 

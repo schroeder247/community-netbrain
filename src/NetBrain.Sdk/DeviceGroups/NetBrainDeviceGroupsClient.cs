@@ -62,7 +62,7 @@ public class NetBrainDeviceGroupsClient
     /// <param name="groupId">The group's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The hostnames.</returns>
-    public virtual Task<IReadOnlyList<string>> GetMembersAsync(string groupId, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<string>> ListMembersAsync(string groupId, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(groupId);
         return Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/DeviceGroups/{deviceGroupID}/devices").Route("deviceGroupID", groupId),

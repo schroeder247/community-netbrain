@@ -32,7 +32,7 @@ public class NetBrainBenchmarkClient
     /// <param name="task">The task; <see cref="NetBrainBenchmarkTaskDefinition.Schedule"/> and <see cref="NetBrainBenchmarkTaskDefinition.Scope"/> are required.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
-    /// <exception cref="NetBrainVersionException">The task sets an R13 field and the server's family is older.</exception>
+    /// <exception cref="NetBrainApiException">Its <see cref="NetBrainApiException.Kind"/> is <see cref="NetBrainApiErrorKind.NotSupported"/>: The task sets an R13 field and the server's family is older.</exception>
     public virtual Task CreateAsync(NetBrainBenchmarkTaskDefinition task, CancellationToken cancellationToken = default)
     {
         RefuseR13Fields(task);
@@ -47,7 +47,7 @@ public class NetBrainBenchmarkClient
     /// <param name="newName">A new name, or <see langword="null"/> to keep it.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
-    /// <exception cref="NetBrainVersionException">The task sets an R13 field and the server's family is older.</exception>
+    /// <exception cref="NetBrainApiException">Its <see cref="NetBrainApiException.Kind"/> is <see cref="NetBrainApiErrorKind.NotSupported"/>: The task sets an R13 field and the server's family is older.</exception>
     public virtual Task UpdateAsync(NetBrainBenchmarkTaskDefinition task, string? newName = null, CancellationToken cancellationToken = default)
     {
         RefuseR13Fields(task);
@@ -93,7 +93,7 @@ public class NetBrainBenchmarkClient
     /// <param name="task">The task's name.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The runs, as NetBrain orders them.</returns>
-    public virtual Task<IReadOnlyList<NetBrainBenchmarkRun>> GetRunsAsync(string task, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainBenchmarkRun>> ListRunsAsync(string task, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(task);
         return Transport.SendAsync(NetBrainRequest.Get(TaskPath + "/Runs").Route("taskname", task), DeviceDataJsonContext.Default.BenchmarkRunsEnvelope,
@@ -106,49 +106,40 @@ public class NetBrainBenchmarkClient
     /// running or from the third poll on), so the previous run's outcome is never taken for this one's.
     /// </summary>
     /// <param name="task">The task's name.</param>
-    /// <param name="pollInterval">How often to ask for the state; 10 seconds when <see langword="null"/>.</param>
-    /// <param name="timeout">How long to wait in all; 4 hours when <see langword="null"/>.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 10 seconds for up to 4 hours when unset.</param>
     /// <param name="cancellationToken">Cancels the wait (the run goes on on the server).</param>
     /// <returns>The run; its <see cref="NetBrainBenchmarkRun.RunId"/> names it to the result calls.</returns>
     /// <exception cref="NetBrainApiException">The run failed or was stopped.</exception>
-    /// <exception cref="TimeoutException">The run did not end within <paramref name="timeout"/>.</exception>
-    public virtual async Task<NetBrainBenchmarkRun> RunAndWaitAsync(string task, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    /// <exception cref="TimeoutException">The run did not end within the polling timeout.</exception>
+    public virtual async Task<NetBrainBenchmarkRun> RunAndWaitAsync(string task, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(task);
-        TimeSpan interval = pollInterval ?? TimeSpan.FromSeconds(10);
-        TimeSpan limit = timeout ?? TimeSpan.FromHours(4);
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
-        TimeProvider time = Transport.Time;
         HashSet<string> earlier = new(StringComparer.Ordinal);
         try
         {
-            foreach (NetBrainBenchmarkRun run in await GetRunsAsync(task, cancellationToken).ConfigureAwait(false)) earlier.Add(run.RunId);
+            foreach (NetBrainBenchmarkRun run in await ListRunsAsync(task, cancellationToken).ConfigureAwait(false)) earlier.Add(run.RunId);
         }
         catch (NetBrainApiException refusal) when (refusal.Kind == NetBrainApiErrorKind.NotFound)
         {
             // A task that has never run may have no history to answer; the start says whether the task exists.
         }
         await StartAsync(task, cancellationToken).ConfigureAwait(false);
-        long started = time.GetTimestamp();
         bool seenRunning = false;
-        for (int polls = 1; ; polls++)
-        {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
-            NetBrainBenchmarkTaskStatus status = await GetStatusAsync(task, cancellationToken).ConfigureAwait(false);
-            NetBrainLog.BenchmarkPolled(Transport.Logger, task, status.ToString());
-            seenRunning |= status == NetBrainBenchmarkTaskStatus.Running;
-            if (Ended(status))
+        return await NetBrainPoller.PollAsync(Transport.Time, polling, TimeSpan.FromSeconds(10), TimeSpan.FromHours(4), "Benchmark task '" + task + "'",
+            async (polls, _, ct) =>
             {
-                IReadOnlyList<NetBrainBenchmarkRun> runs = await GetRunsAsync(task, cancellationToken).ConfigureAwait(false);
-                NetBrainBenchmarkRun? run = runs.LastOrDefault(r => !earlier.Contains(r.RunId));
-                if (run is { IsFinished: true } || (run is null && (seenRunning || polls >= 3)))
-                    return Outcome(task, run ?? new NetBrainBenchmarkRun { Status = status, IsFinished = true }, status);
-            }
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Benchmark task '{task}' was still {status} after {limit}."));
-            await pause.ConfigureAwait(false);
-        }
+                NetBrainBenchmarkTaskStatus status = await GetStatusAsync(task, ct).ConfigureAwait(false);
+                NetBrainLog.BenchmarkPolled(Transport.Logger, task, status.ToString());
+                seenRunning |= status == NetBrainBenchmarkTaskStatus.Running;
+                if (Ended(status))
+                {
+                    IReadOnlyList<NetBrainBenchmarkRun> runs = await ListRunsAsync(task, ct).ConfigureAwait(false);
+                    NetBrainBenchmarkRun? run = runs.LastOrDefault(r => !earlier.Contains(r.RunId));
+                    if (run is { IsFinished: true } || (run is null && (seenRunning || polls >= 3)))
+                        return NetBrainPoll<NetBrainBenchmarkRun>.Done(Outcome(task, run ?? new NetBrainBenchmarkRun { Status = status, IsFinished = true }, status), status.ToString());
+                }
+                return NetBrainPoll<NetBrainBenchmarkRun>.Pending(status.ToString());
+            }, cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>Sends Add Benchmark Task, with the R13 fields when <paramref name="withR13Fields"/>.</summary>
@@ -176,7 +167,7 @@ public class NetBrainBenchmarkClient
     {
         ArgumentNullException.ThrowIfNull(task);
         if (task.RetrieveData is not null || task.PluginStages is not null)
-            throw new NetBrainVersionException("NetBrain takes a benchmark task's RetrieveData and PluginStages from R13 on; this server's family does not.");
+            throw new NetBrainApiException(NetBrainApiErrorKind.NotSupported, "NetBrain takes a benchmark task's RetrieveData and PluginStages from R13 on; this server's family does not.");
     }
 
     private static bool Ended(NetBrainBenchmarkTaskStatus status) => status is NetBrainBenchmarkTaskStatus.Succeeded or NetBrainBenchmarkTaskStatus.SucceededWithWarnings

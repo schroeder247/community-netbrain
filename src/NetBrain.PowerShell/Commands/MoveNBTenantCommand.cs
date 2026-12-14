@@ -15,6 +15,7 @@ public sealed class MoveNBTenantCommand : NetBrainR12Cmdlet
     /// <summary><para type="description">The tenants' names.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ParameterSetName = "ByName", ValueFromPipelineByPropertyName = true)]
     [Alias("TenantName")]
+    [ArgumentCompleter(typeof(NetBrainTenantCompleter))]
     public string[] Name { get; set; } = [];
 
     /// <summary><para type="description">The controller or group whose every tenant to move.</para></summary>

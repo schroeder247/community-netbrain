@@ -87,6 +87,6 @@ public sealed class AamCommandTests
         Assert.Equal(["p1"], ((NetBrainAamPathSelection)Assert.Single(deleted).BaseObject).Paths);
         Assert.Equal("[{\"application\":\"A\",\"paths\":[\"p2\"]}]", server.Body("POST", "/V3/AAM/Report"));
         Assert.Equal("p2", ((NetBrainAamReportEntry)Assert.Single(rows).BaseObject).PathName);
-        Assert.IsType<NetBrainVersionException>(Assert.Single(old.Streams.Error).Exception);
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, Assert.IsType<NetBrainApiException>(Assert.Single(old.Streams.Error).Exception).Kind);
     }
 }

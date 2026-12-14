@@ -74,7 +74,7 @@ public sealed class SiteTests
             + "{\"siteId\":\"c-0\",\"sitePath\":\"My Network/C0\",\"isContainer\":true,\"children\":[\"l-4\"],\"siteType\":1}]"));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        IReadOnlyList<NetBrainSite> sites = await (await ServiceAsync(client)).Sites.GetChildSitesAsync(NetBrainSiteSelector.ById("root-1"), Ct);
+        IReadOnlyList<NetBrainSite> sites = await (await ServiceAsync(client)).Sites.ListChildSitesAsync(NetBrainSiteSelector.ById("root-1"), Ct);
 
         Assert.Equal(["root-1"], fake.Calls("GET", "/V1/CMDB/Sites/ChildSites").Single().QueryValues("siteId"));
         Assert.Equal(["My Network/C0/L4", "My Network/C0"], sites.Select(s => s.Path));
@@ -90,7 +90,7 @@ public sealed class SiteTests
             "\"devices\":[{\"id\":\"d-1\",\"mgmtIP\":\"10.1.1.1\",\"hostname\":\"ber-core1\",\"deviceTypeName\":\"Cisco Router\"}]"));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
 
-        IReadOnlyList<NetBrainDevice> devices = await (await ServiceAsync(client)).Sites.GetDevicesAsync(NetBrainSiteSelector.ByPath("My Network/EMEA/Berlin"), Ct);
+        IReadOnlyList<NetBrainDevice> devices = await (await ServiceAsync(client)).Sites.ListDevicesAsync(NetBrainSiteSelector.ByPath("My Network/EMEA/Berlin"), Ct);
 
         Assert.Equal(["My Network/EMEA/Berlin"], fake.Calls("GET", "/V1/CMDB/Sites/Devices").Single().QueryValues("sitePath"));
         NetBrainDevice device = Assert.Single(devices);

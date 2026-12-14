@@ -140,7 +140,7 @@ public sealed class DeviceTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
 
-        await Assert.ThrowsAsync<NetBrainVersionException>(async () => await service.Devices.EnumerateAsync(d => d.DeviceType == "Cisco Router", Ct).ToListAsync(Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, (await Assert.ThrowsAsync<NetBrainApiException>(async () => await service.Devices.EnumerateAsync(d => d.DeviceType == "Cisco Router", Ct).ToListAsync(Ct))).Kind);
 
         Assert.Empty(fake.Calls("GET", "/V1/CMDB/Devices"));
     }

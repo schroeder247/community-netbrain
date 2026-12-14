@@ -15,8 +15,9 @@ public sealed class GetNBDiscoverySeedCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The task, by name or id.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("Name", "Id")]
+    [ArgumentCompleter(typeof(NetBrainDiscoveryTaskCompleter))]
     public string Task { get; set; } = string.Empty;
 
     /// <inheritdoc/>
-    protected override void ProcessRecord() => _ = TryWriteEach(ct => Service.Discovery.GetSeedsAsync(Task, ct), target: Task);
+    protected override void ProcessRecord() => _ = TryWriteEach(ct => Service.Discovery.ListSeedsAsync(Task, ct), target: Task);
 }

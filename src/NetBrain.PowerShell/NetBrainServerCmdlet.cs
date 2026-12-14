@@ -39,9 +39,8 @@ public abstract class NetBrainServerCmdlet : NetBrainCmdlet, IDisposable
         where TService : NetBrainService
     {
         if (Service is TService service) return service;
-        WriteError(new ErrorRecord(new NetBrainVersionException(what + " needs " + typeof(TService).Name.Replace("NetBrain", string.Empty, StringComparison.Ordinal)
-            .Replace("Service", string.Empty, StringComparison.Ordinal) + " or later; " + Server.Name + " is on " + Server.ServiceVersion + "."),
-            "NetBrainVersion", ErrorCategory.NotImplemented, Server));
+        WriteError(NetBrainErrors.Record(new NetBrainApiException(NetBrainApiErrorKind.NotSupported, what + " needs " + typeof(TService).Name.Replace("NetBrain", string.Empty, StringComparison.Ordinal)
+            .Replace("Service", string.Empty, StringComparison.Ordinal) + " or later; " + Server.Name + " is on " + Server.ServiceVersion + "."), Server));
         return null;
     }
 

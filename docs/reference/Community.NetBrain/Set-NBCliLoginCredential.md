@@ -170,7 +170,7 @@ Asks for confirmation before it changes anything, and supports -WhatIf; -Confirm
 
 Takes secrets only as a PSCredential or SecureString, and never writes them to output or logs.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.
 
 ## RELATED LINKS
 

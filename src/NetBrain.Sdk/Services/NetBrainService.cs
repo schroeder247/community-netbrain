@@ -230,7 +230,7 @@ public class NetBrainService
     /// <param name="body">The JSON body, or <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The reply's JSON.</returns>
-    /// <exception cref="NetBrainVersionException">NetBrain documents the endpoint for other release families only.</exception>
+    /// <exception cref="NetBrainApiException">Its <see cref="NetBrainApiException.Kind"/> is <see cref="NetBrainApiErrorKind.NotSupported"/>: NetBrain documents the endpoint for other release families only.</exception>
     /// <exception cref="NetBrainApiException">
     /// The server's release is older than the first that documents the endpoint (<see cref="NetBrainApiErrorKind.NotSupported"/>); nothing was sent.
     /// </exception>
@@ -241,7 +241,7 @@ public class NetBrainService
         NetBrainEndpoint? endpoint = NetBrainEndpointCatalog.Default.Find(method, path);
         if (endpoint is null) NetBrainLog.Uncatalogued(Transport.Logger, method.Method, path);
         else if (!endpoint.IsAvailableIn(Version))
-            throw new NetBrainVersionException("NetBrain documents " + endpoint.Method + " " + endpoint.Path + " ('" + endpoint.Name + "') for "
+            throw new NetBrainApiException(NetBrainApiErrorKind.NotSupported, "NetBrain documents " + endpoint.Method + " " + endpoint.Path + " ('" + endpoint.Name + "') for "
                 + (endpoint.ServiceVersions.Count == 0 ? "no pinned release family" : string.Join(", ", endpoint.ServiceVersions)) + ", not " + Version + ".");
         int question = path.IndexOf('?', StringComparison.Ordinal);
         NetBrainRequest request = new(method, question >= 0 ? path[..question] : path);

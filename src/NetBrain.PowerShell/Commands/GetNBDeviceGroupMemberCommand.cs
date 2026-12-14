@@ -15,8 +15,9 @@ public sealed class GetNBDeviceGroupMemberCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The group's id.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("Id", "GroupId")]
+    [ArgumentCompleter(typeof(NetBrainDeviceGroupCompleter))]
     public string Group { get; set; } = string.Empty;
 
     /// <inheritdoc/>
-    protected override void ProcessRecord() => _ = TryWriteEach(ct => Service.DeviceGroups.GetMembersAsync(Group, ct), target: Group);
+    protected override void ProcessRecord() => _ = TryWriteEach(ct => Service.DeviceGroups.ListMembersAsync(Group, ct), target: Group);
 }

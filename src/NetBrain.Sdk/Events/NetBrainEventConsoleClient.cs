@@ -40,7 +40,7 @@ public class NetBrainEventConsoleClient
     /// Scopes and levels are sent comma-separated, as the examples send them; the times in UTC to the millisecond, as the
     /// page asks.
     /// </remarks>
-    public virtual Task<IReadOnlyList<NetBrainEvent>> GetEventsAsync(NetBrainEventQuery? query = null, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainEvent>> ListAsync(NetBrainEventQuery? query = null, CancellationToken cancellationToken = default)
     {
         query ??= new NetBrainEventQuery();
         if (query.Scopes.Contains(NetBrainEventScope.None)) throw new ArgumentException("Name Mine, Shared or Global scopes.", nameof(query));

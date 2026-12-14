@@ -40,7 +40,7 @@ public sealed class R13AreaCommandTests
         Assert.Equal(["6a01", "6a02"], started.Select(s => (string)s.BaseObject));
         Assert.Equal("{}", server.Body("POST", Libraries + "/5f1c/Install"));
         Assert.Empty(server.Calls("POST", Libraries + "/5f1c/Uninstall"));
-        Assert.IsType<NetBrainVersionException>(Assert.Single(old.Streams.Error).Exception);
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, Assert.IsType<NetBrainApiException>(Assert.Single(old.Streams.Error).Exception).Kind);
     }
 
     [Fact]

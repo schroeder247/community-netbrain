@@ -44,7 +44,7 @@ public sealed class InstallNBDownloadLibraryCommand : NetBrainR13Cmdlet
         string[]? tasks = TaskId;
         if (!ShouldProcess(id, tasks is null ? "Install the library" : "Install tasks " + string.Join(", ", tasks))) return;
         bool wait = Wait;
-        TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
+        NetBrainPollingOptions polling = new() { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) };
         _ = TryRun(async ct =>
         {
             var started = await r13.DownloadLibraries.InstallAsync(id, tasks, ct).ConfigureAwait(false);
@@ -53,7 +53,7 @@ public sealed class InstallNBDownloadLibraryCommand : NetBrainR13Cmdlet
                 NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(started, enumerateCollection: true));
                 return;
             }
-            IReadOnlyList<NetBrainDownloadTask> after = await r13.DownloadLibraries.WaitAsync(id, poll, timeout, ct).ConfigureAwait(false);
+            IReadOnlyList<NetBrainDownloadTask> after = await r13.DownloadLibraries.WaitAsync(id, polling, ct).ConfigureAwait(false);
             NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(after, enumerateCollection: true));
         }, id);
     }

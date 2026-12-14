@@ -76,7 +76,7 @@ public sealed class ServiceVersionTests
         fake.On("GET", "/V1/System/ProductVersion", _ => FakeNetBrain.Ok("\"productVersion\":\"11.1b\""));
         await using NetBrainClient client = fake.Builder().Build();
 
-        await Assert.ThrowsAsync<NetBrainVersionException>(() => client.GetServiceAsync<NetBrainR12Service>(Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, (await Assert.ThrowsAsync<NetBrainApiException>(() => client.GetServiceAsync<NetBrainR12Service>(Ct))).Kind);
         Assert.IsType<NetBrainR11Service>(await client.GetServiceAsync<NetBrainR11Service>(Ct));
     }
 
@@ -103,8 +103,8 @@ public sealed class ServiceVersionTests
 
         NetBrainService old = await v8.GetServiceAsync(Ct);
         NetBrainService modern = await r11.GetServiceAsync(Ct);
-        IReadOnlyList<NetBrainDevice> a = await old.Devices.GetGroupDevicesAsync("Shared Device Groups/Core", Ct);
-        IReadOnlyList<NetBrainDevice> b = await modern.Devices.GetGroupDevicesAsync("Shared Device Groups/Core", Ct);
+        IReadOnlyList<NetBrainDevice> a = await old.Devices.ListGroupDevicesAsync("Shared Device Groups/Core", Ct);
+        IReadOnlyList<NetBrainDevice> b = await modern.Devices.ListGroupDevicesAsync("Shared Device Groups/Core", Ct);
 
         Assert.IsType<NetBrainV8DevicesClient>(old.Devices);
         Assert.Equal("r1", a.Single().Hostname);
@@ -121,7 +121,7 @@ public sealed class ServiceVersionTests
         string r13Only = NetBrainClient.Catalog.Endpoints.First(e => e.ServiceVersions.SequenceEqual([NetBrainServiceVersion.R13]) && !e.Path.Contains('{', StringComparison.Ordinal)).Path;
         string method = NetBrainClient.Catalog.Endpoints.First(e => e.Path == r13Only).Method;
 
-        await Assert.ThrowsAsync<NetBrainVersionException>(() => service.SendAsync(new HttpMethod(method), r13Only, cancellationToken: Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, (await Assert.ThrowsAsync<NetBrainApiException>(() => service.SendAsync(new HttpMethod(method), r13Only, cancellationToken: Ct))).Kind);
         Assert.Empty(fake.Requests);
     }
 

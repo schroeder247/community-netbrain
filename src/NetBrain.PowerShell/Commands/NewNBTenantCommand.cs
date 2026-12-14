@@ -16,12 +16,12 @@ namespace Community.NetBrain.PowerShell.Commands;
 public sealed class NewNBTenantCommand : NetBrainServerCmdlet
 {
     /// <summary><para type="description">The tenant's name: 2 to 20 characters.</para></summary>
-    [Parameter(Mandatory = true, Position = 0)]
+    [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("TenantName")]
     public string Name { get; set; } = string.Empty;
 
     /// <summary><para type="description">The description.</para></summary>
-    [Parameter]
+    [Parameter(ValueFromPipelineByPropertyName = true)]
     public string? Description { get; set; }
 
     /// <summary><para type="description">The licence amount per module, such as @{ Foundation = 100; 'Change Management' = 10 } (R10.1 and later).</para></summary>

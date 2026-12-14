@@ -118,7 +118,7 @@ public sealed class NetworkSettingCommandTests
         await InvokeAsync(snmp);
 
         Assert.Equal(("core", 5), (((NetBrainNetworkSetting)Assert.Single(output).BaseObject).Alias, ((NetBrainNetworkSetting)output[0].BaseObject).DeviceCount));
-        Assert.IsType<NetBrainVersionException>(Assert.Single(snmp.Streams.Error).Exception);
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, Assert.IsType<NetBrainApiException>(Assert.Single(snmp.Streams.Error).Exception).Kind);
         Assert.Single(server.Calls("GET", Settings));
     }
 
@@ -138,7 +138,7 @@ public sealed class NetworkSettingCommandTests
         await InvokeAsync(tooOld);
 
         Assert.Equal("{\"username\":\"admin123\",\"password\":\"n3w-pw\",\"updateLockedSettings\":true}", server.Body("PUT", "/V3/CMDB/NetworkSettings/CLILoginCredential"));
-        Assert.IsType<NetBrainVersionException>(Assert.Single(tooOld.Streams.Error).Exception);
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, Assert.IsType<NetBrainApiException>(Assert.Single(tooOld.Streams.Error).Exception).Kind);
     }
 
     [Fact]

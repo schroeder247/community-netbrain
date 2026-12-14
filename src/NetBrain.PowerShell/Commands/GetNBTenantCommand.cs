@@ -16,6 +16,7 @@ public sealed class GetNBTenantCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The tenant name; wildcards allowed.</para></summary>
     [Parameter(Position = 0)]
     [SupportsWildcards]
+    [ArgumentCompleter(typeof(NetBrainTenantCompleter))]
     public string? Name { get; set; }
 
     /// <inheritdoc/>

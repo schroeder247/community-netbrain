@@ -1,6 +1,5 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
-using System.Globalization;
 using Community.NetBrain.Http;
 using Community.NetBrain.Http.Wire;
 
@@ -17,6 +16,7 @@ public class NetBrainAssessmentLibraryClient
 
     /// <summary>The status code with which NetBrain answers a task it does not show yet.</summary>
     private const int NotVisibleYet = 791006;
+    private static readonly TimeSpan s_notVisibleFor = TimeSpan.FromSeconds(30);
 
     private readonly NetBrainTransport? _transport;
 
@@ -34,7 +34,7 @@ public class NetBrainAssessmentLibraryClient
     /// <param name="selection">Library versions and AFs to narrow to; every asset when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The AFs, in the page's order.</returns>
-    public virtual Task<IReadOnlyList<NetBrainAssessmentAsset>> GetAssetsAsync(NetBrainAssessmentSelection? selection = null, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainAssessmentAsset>> ListAssetsAsync(NetBrainAssessmentSelection? selection = null, CancellationToken cancellationToken = default)
     {
         NetBrainRequest request = NetBrainRequest.Get(Library + "Assets")
             .Query("libraryVersions", Values(selection?.LibraryVersions, "selection"))
@@ -88,41 +88,31 @@ public class NetBrainAssessmentLibraryClient
             reply => new NetBrainAssessmentTask(reply.TaskId ?? taskId, reply.Status), cancellationToken);
     }
 
-    /// <summary>Waits for a task to end, reading 791006 as "not visible yet" for its first <paramref name="notVisibleFor"/>.</summary>
+    /// <summary>Waits for a task to end, reading 791006 as "not visible yet" for its first 30 seconds, as the page's example waits.</summary>
     /// <param name="taskId">The task's id.</param>
-    /// <param name="pollInterval">How often to ask; 10 seconds when <see langword="null"/>.</param>
-    /// <param name="timeout">How long to wait in all; 2 hours when <see langword="null"/>.</param>
-    /// <param name="notVisibleFor">How long 791006 means "not visible yet"; 30 seconds when <see langword="null"/>, as the page's example waits.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 10 seconds for up to 2 hours when unset.</param>
     /// <param name="cancellationToken">Cancels the wait (the task goes on on the server).</param>
     /// <returns>The ended task's state.</returns>
-    /// <exception cref="TimeoutException">The task was still running after <paramref name="timeout"/>.</exception>
-    public virtual async Task<NetBrainAssessmentTask> WaitAsync(string taskId, TimeSpan? pollInterval = null, TimeSpan? timeout = null, TimeSpan? notVisibleFor = null, CancellationToken cancellationToken = default)
+    /// <exception cref="TimeoutException">The task was still running after the polling timeout.</exception>
+    public virtual Task<NetBrainAssessmentTask> WaitAsync(string taskId, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
     {
-        TimeSpan interval = pollInterval ?? TimeSpan.FromSeconds(10);
-        TimeSpan limit = timeout ?? TimeSpan.FromHours(2);
-        TimeSpan grace = notVisibleFor ?? TimeSpan.FromSeconds(30);
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
-        TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
-        while (true)
-        {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
-            NetBrainAssessmentTask? task;
-            try
+        ArgumentException.ThrowIfNullOrWhiteSpace(taskId);
+        return NetBrainPoller.PollAsync(Transport.Time, polling, TimeSpan.FromSeconds(10), TimeSpan.FromHours(2), "Assessment Library task '" + taskId + "'",
+            async (_, elapsed, ct) =>
             {
-                task = await GetTaskAsync(taskId, cancellationToken).ConfigureAwait(false);
-            }
-            catch (NetBrainApiException refusal) when (refusal.StatusCode == NotVisibleYet && time.GetElapsedTime(started) < grace)
-            {
-                task = null;
-            }
-            NetBrainLog.AssessmentTaskPolled(Transport.Logger, taskId, task?.Status ?? "not visible yet");
-            if (task is { IsEnded: true }) return task;
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Assessment Library task '{taskId}' was still {task?.Status ?? "not visible"} after {limit}."));
-            await pause.ConfigureAwait(false);
-        }
+                NetBrainAssessmentTask? task;
+                try
+                {
+                    task = await GetTaskAsync(taskId, ct).ConfigureAwait(false);
+                }
+                catch (NetBrainApiException refusal) when (refusal.StatusCode == NotVisibleYet && elapsed < s_notVisibleFor)
+                {
+                    task = null;
+                }
+                string state = task?.Status ?? "not visible yet";
+                NetBrainLog.AssessmentTaskPolled(Transport.Logger, taskId, state);
+                return task is { IsEnded: true } ? NetBrainPoll<NetBrainAssessmentTask>.Done(task, state) : NetBrainPoll<NetBrainAssessmentTask>.Pending(state);
+            }, cancellationToken);
     }
 
     private Task<string> StartAsync(string call, AssessmentTaskRequest body, CancellationToken cancellationToken) =>

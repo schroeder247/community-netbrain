@@ -46,7 +46,7 @@ public class NetBrainFilesClient
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(folderPath);
         return Transport.SendAsync(NetBrainRequest.Post("/V1/CMDB/Files/GetFolderIdByFolderPath").Body(new FolderPathRequest(folderPath), FilesJsonContext.Default.FolderPathRequest),
-            FilesJsonContext.Default.FolderIdEnvelope, reply => reply.FolderId ?? throw new NetBrainNotFoundException("NetBrain answered no folder id for '" + folderPath + "'."), cancellationToken);
+            FilesJsonContext.Default.FolderIdEnvelope, reply => reply.FolderId ?? throw new NetBrainApiException(NetBrainApiErrorKind.NotFound, "NetBrain answered no folder id for '" + folderPath + "'."), cancellationToken);
     }
 
     /// <summary>Lists the files in a folder, by its path (<c>POST /V1/CMDB/Files/BinaryFiles/GetAllFilesByFolderPath</c>, R11.1b and later).</summary>

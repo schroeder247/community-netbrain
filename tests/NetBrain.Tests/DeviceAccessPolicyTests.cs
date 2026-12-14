@@ -76,8 +76,8 @@ public sealed class DeviceAccessPolicyTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainDeviceAccessPoliciesClient policies = (await client.GetServiceAsync(Ct)).DeviceAccessPolicies;
 
-        IReadOnlyList<string> held = await policies.GetUserPoliciesAsync("jdoe", "AD", Ct);
-        NetBrainUserReference holder = Assert.Single(await policies.GetPolicyUsersAsync("Boston", Ct));
+        IReadOnlyList<string> held = await policies.ListUserPoliciesAsync("jdoe", "AD", Ct);
+        NetBrainUserReference holder = Assert.Single(await policies.ListPolicyUsersAsync("Boston", Ct));
         await policies.SetUserPoliciesAsync("jdoe", [], cancellationToken: Ct);
         await policies.AssignUserPoliciesAsync("jdoe", ["Boston"], "AD", Ct);
         await policies.RemoveUserPoliciesAsync("jdoe", ["Denver"], Ct);

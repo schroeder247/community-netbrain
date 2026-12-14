@@ -23,6 +23,6 @@ public sealed class GetNBDownloadLibraryTaskCommand : NetBrainR13Cmdlet
     {
         if (R13("Get-NBDownloadLibraryTask") is not { } r13) return;
         string id = LibraryId;
-        _ = TryWriteEach(ct => r13.DownloadLibraries.GetTasksAsync(id, ct), target: id);
+        _ = TryWriteEach(ct => r13.DownloadLibraries.ListTasksAsync(id, ct), target: id);
     }
 }

@@ -12,6 +12,17 @@ an endpoint the SDK has no method for.
 `AddNetBrainClient` registers one client per application (a singleton built on first use with the container's
 logging), or one per name for several servers, resolved as keyed services.
 
+## From configuration
+
+[!code-csharp[](../../../samples/NetBrain.Samples/Production.cs#configuration)]
+
+The section's keys are `NetBrainClientOptions`' property names, plus a `Credential` section that holds one way to
+sign in: `UserName` and `Password`, `ClientId` and `ClientSecret`, or `Token`. Keep the secret out of the file: user
+secrets, an environment variable or a vault fill the same key. A value that does not parse, or two ways to sign in,
+fails when the client is first resolved and names the key. Pass a builder action as the second argument to add what
+configuration cannot hold, such as a handler of your own. Outside a container,
+`NetBrainClient.CreateBuilder().WithConfiguration(section)` reads the same keys.
+
 ## Logging and resilience
 
 [!code-csharp[](../../../samples/NetBrain.Samples/Production.cs#logging)]

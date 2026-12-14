@@ -131,7 +131,8 @@ request. The project is alpha, so the renames are made outright, without depreca
    the API design thread's change to `NetBrainApiException`. The rule for the future: an endpoint goes on the client of the oldest family whose documentation
    has it in the same shape.
 
-2. **Check each call against the server's release, not just its family.**
+2. **Check each call against the server's release, not just its family.** *(Done, except the field-level and
+   cmdlet-help parts.)*
    - `NetBrainService.Release` answers the documentation release that the server's product version maps to, for
      example `R12.1`. `NetBrainProductVersion` already parses the version, and the mapping is one table next to
      `FamilyOf`.

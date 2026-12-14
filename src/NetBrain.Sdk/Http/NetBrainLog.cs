@@ -49,4 +49,7 @@ internal static partial class NetBrainLog
 
     [LoggerMessage(1012, LogLevel.Information, "{Server} does not serve Get Product Version, which NetBrain documents from 8.02 on: taking it for 7.1 to 8.01, the {ServiceVersion} service (WithServiceVersion pins another)")]
     public static partial void ServiceVersionAssumed(ILogger logger, string server, NetBrainServiceVersion serviceVersion);
+
+    [LoggerMessage(1013, LogLevel.Warning, "{Method} {Path} is documented from {Since}, not on the server's {ProductVersion}: refused before sending")]
+    public static partial void ReleaseRefused(ILogger logger, string method, string path, string since, string productVersion);
 }

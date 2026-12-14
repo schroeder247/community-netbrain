@@ -63,6 +63,7 @@
         'Get-NBDeviceModule',
         'Get-NBDeviceSetting',
         'Get-NBDeviceTuneResult',
+        'Get-NBDiscoveryLiveLog',
         'Get-NBDiscoveryResult',
         'Get-NBDiscoverySeed',
         'Get-NBDiscoveryTask',

@@ -9,6 +9,22 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **`Get-NBDiscoveryLiveLog`** reads the live access log of a discovery task's devices, for the addresses piped to it.
+- **Calls checked against the server's exact release**: every call, typed or not, is refused before it is sent when
+  the release the server reports is older than the first that documents the endpoint, such as an ADT call on R12.0
+  (`NetBrainApiException`, kind `NotSupported`, naming that release; log event 1013). `NetBrainService.Release` and
+  `NetBrainProductVersion.Release` name the server's documentation release; `WithReleaseCheck(false)` turns the check
+  off. A pinned family is still checked by family only.
+- **Neighbors and the One-IP table on every family**: `GetNeighborsAsync` and `EnumerateOneIpTableAsync` move from
+  `NetBrainR12TopologyClient` to `NetBrainTopologyClient`, in the `version=1` form NetBrain documents from 8.01; the
+  One-IP table is asked for once on 8.x, which has no paging, and paged by index from R10.1. `Get-NBNeighbor` and
+  `Get-NBOneIpEntry` no longer need R12. R12 adds `GetNeighborsAsync(..., excludeSharedLinks, ...)` and
+  `Get-NBNeighbor -ExcludeSharedLink` (`filterBus`). `NetBrainOneIpEntry` gains `UserFlag`, `ServerType`,
+  `SwitchType`, `VlanGroup` and `VlanGroupId`.
+- **SDK coverage report**: docs/sdk-coverage.md and .csv say, per service family, which documented endpoints have a
+  typed method and a test, list the remaining gaps, and set out the plan for checking calls by release.
+  `tools/sdk-coverage.py` regenerates the CSV; CI runs its `--check`, which also fails on any endpoint a family
+  documents without a typed method unless `ALLOW_UNTYPED` lists it with a reason.
 - **25 more reviewed defects** in docs/upstream-defects.md (NB-API-034 to NB-API-058: sites, paths, triggers, device
   attributes, users, roles and external authentication), 58 in all.
 

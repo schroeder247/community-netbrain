@@ -8825,6 +8825,149 @@ Start-NBDeviceTune core1, core2 | Get-NBDeviceTuneResult
   </command:command>
   <command:command>
     <command:details>
+      <command:name>Get-NBDiscoveryLiveLog</command:name>
+      <maml:description>
+        <maml:para>Gets the live access log of each device a discovery task reached.</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>NBDiscoveryLiveLog</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>-ManagementIp limits the logs to those addresses. Use it to see why a device's Telnet, SSH or SNMP access failed.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-NBDiscoveryLiveLog</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="Name, Id">
+          <maml:name>Task</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Ip, MgmtIp">
+          <maml:name>ManagementIp</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
+          <maml:name>Connection</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">NetBrainConnection</command:parameterValue>
+          <dev:type>
+            <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="Session">
+        <maml:name>Connection</maml:name>
+        <maml:description>
+          <maml:para>The connection to use: an object from Connect-NBServer, or its name. The current connection when left out.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">Community.NetBrain.PowerShell.NetBrainConnection</command:parameterValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="Ip, MgmtIp">
+        <maml:name>ManagementIp</maml:name>
+        <maml:description>
+          <maml:para>Only these addresses.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="Name, Id">
+        <maml:name>Task</maml:name>
+        <maml:description>
+          <maml:para>The task, by name or id.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-Task takes it from the pipeline by property name (Task, Name, Id).</maml:para>
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-ManagementIp takes it from the pipeline by property name (ManagementIp, Ip, MgmtIp).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.Discovery.NetBrainDiscoveryLiveLog</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Represents the live access log of one device in a discovery run.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- Example 1: Read why discovery could not log in to devices ---------</maml:title>
+        <maml:introduction>
+          <maml:para>Reads the log of every device the task's last run reached.</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>```powershell
+Get-NBDiscoveryLiveLog 'Nightly core'
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- Example 2: Read the logs of the devices that failed Telnet/SSH ---------</maml:title>
+        <maml:introduction>
+          <maml:para>Pipes the failed results, so each one's address binds to -ManagementIp.</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>```powershell
+Get-NBDiscoveryResult 'Nightly core' | Where-Object TelnetSsh -ne 'Success' | Get-NBDiscoveryLiveLog -Task 'Nightly core'
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://github.com/schroeder247/community-netbrain/blob/main/docs/reference/Community.NetBrain/Get-NBDiscoveryLiveLog.md</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>about_Community.NetBrain</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
       <command:name>Get-NBDiscoveryResult</command:name>
       <maml:description>
         <maml:para>Gets what a discovery task's last run found.</maml:para>
@@ -11328,13 +11471,13 @@ Get-NBTenant 'Initial Tenant' | Get-NBLicenseTemplate
     <command:details>
       <command:name>Get-NBNeighbor</command:name>
       <maml:description>
-        <maml:para>Gets devices' neighbor connections by topology (R12 and later).</maml:para>
+        <maml:para>Gets devices' neighbor connections by topology.</maml:para>
       </maml:description>
       <command:verb>Get</command:verb>
       <command:noun>NBNeighbor</command:noun>
     </command:details>
     <maml:description>
-      <maml:para>Layer 3 and layer 2 when -TopologyType is left out.</maml:para>
+      <maml:para>Layer 3 and layer 2 when -TopologyType is left out. NetBrain documents this call from 8.01; -ExcludeSharedLink needs R12 or later.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -11353,6 +11496,13 @@ Get-NBTenant 'Initial Tenant' | Get-NBLicenseTemplate
           <command:parameterValue required="true" variableLength="false">NetBrainTopologyType[]</command:parameterValue>
           <dev:type>
             <maml:name>Community.NetBrain.Topology.NetBrainTopologyType[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>ExcludeSharedLink</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
@@ -11374,6 +11524,15 @@ Get-NBTenant 'Initial Tenant' | Get-NBLicenseTemplate
         <command:parameterValue required="true" variableLength="true">Community.NetBrain.PowerShell.NetBrainConnection</command:parameterValue>
         <dev:type>
           <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>ExcludeSharedLink</maml:name>
+        <maml:description>
+          <maml:para>Leaves out the neighbors on the same link in the same medium (R12 and later).</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="none">
@@ -11419,7 +11578,7 @@ Get-NBTenant 'Initial Tenant' | Get-NBLicenseTemplate
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>With -ExcludeSharedLink on a release older than R12, it stops with a NetBrainVersion error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -11440,6 +11599,16 @@ Get-NBNeighbor core1 -TopologyType Layer3
           <maml:para>&#x80;</maml:para>
           <maml:para>```powershell
 Get-NBSiteDevice 'My Network/US/HQ' | Get-NBNeighbor
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- Example 3: Leave out neighbors on a shared link (R12 and later) ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-NBNeighbor core1 -TopologyType Layer2 -ExcludeSharedLink
 ```</maml:para>
         </maml:introduction>
         <dev:code />
@@ -11798,7 +11967,7 @@ Get-NBNetworkSetting TelnetLogin | Get-NBNetworkSettingDevice
     <command:details>
       <command:name>Get-NBOneIpEntry</command:name>
       <maml:description>
-        <maml:para>Gets One-IP table rows: where addresses live and how they connect (R12 and later).</maml:para>
+        <maml:para>Gets One-IP table rows: where addresses live and how they connect.</maml:para>
       </maml:description>
       <command:verb>Get</command:verb>
       <command:noun>NBOneIpEntry</command:noun>
@@ -11943,7 +12112,7 @@ Get-NBNetworkSetting TelnetLogin | Get-NBNetworkSettingDevice
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>The 8.x releases answer every matching row at once; R10.1 and later page the rows as they are read.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>

@@ -12,14 +12,14 @@ title: Get-NBNeighbor
 
 ## SYNOPSIS
 
-Gets devices' neighbor connections by topology (R12 and later).
+Gets devices' neighbor connections by topology.
 
 ## SYNTAX
 
 ### __AllParameterSets
 
 ```
-Get-NBNeighbor [-Hostname] <string[]> [-TopologyType <NetBrainTopologyType[]>]
+Get-NBNeighbor [-Hostname] <string[]> [-TopologyType <NetBrainTopologyType[]>] [-ExcludeSharedLink]
  [-Connection <NetBrainConnection>] [<CommonParameters>]
 ```
 
@@ -29,7 +29,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-Layer 3 and layer 2 when -TopologyType is left out.
+Layer 3 and layer 2 when -TopologyType is left out. NetBrain documents this call from 8.01; -ExcludeSharedLink needs R12 or later.
 
 ## EXAMPLES
 
@@ -47,6 +47,12 @@ Sends every piped device in one call.
 Get-NBSiteDevice 'My Network/US/HQ' | Get-NBNeighbor
 ```
 
+### Example 3: Leave out neighbors on a shared link (R12 and later)
+
+```powershell
+Get-NBNeighbor core1 -TopologyType Layer2 -ExcludeSharedLink
+```
+
 ## PARAMETERS
 
 ### -Connection
@@ -59,6 +65,27 @@ DefaultValue: ''
 SupportsWildcards: false
 Aliases:
 - Session
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -ExcludeSharedLink
+
+Leaves out the neighbors on the same link in the same medium (R12 and later).
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
 ParameterSets:
 - Name: (All)
   Position: Named
@@ -134,7 +161,7 @@ Represents one neighbor connection of a device.
 
 ## NOTES
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.
+With -ExcludeSharedLink on a release older than R12, it stops with a NetBrainVersion error before sending anything.
 
 ## RELATED LINKS
 

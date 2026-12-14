@@ -7,9 +7,9 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Finds devices whose names match a keyword, as NetBrain's search box does (R12 and later).</para>
-/// <para type="description">Writes the devices' names, for Get-NBDevice. NetBrain reads the keyword's first 10 characters and answers 50 names unless -Limit (10 to 100) says otherwise; -Index starts further into its results.</para>
+/// <para type="description">Writes every matching device's name as NetBrain answers it, for Get-NBDevice, asking 100 at a time; -First and -Skip take part of them, and reading stops once -First have been written. NetBrain reads the keyword's first 10 characters.</para>
 /// </summary>
-[Cmdlet(VerbsCommon.Find, "NBDevice")]
+[Cmdlet(VerbsCommon.Find, "NBDevice", SupportsPaging = true)]
 [OutputType(typeof(string))]
 public sealed class FindNBDeviceCommand : NetBrainServerCmdlet
 {
@@ -17,22 +17,15 @@ public sealed class FindNBDeviceCommand : NetBrainServerCmdlet
     [Parameter(Mandatory = true, Position = 0)]
     public string Keyword { get; set; } = string.Empty;
 
-    /// <summary><para type="description">How many names to answer, 10 to 100.</para></summary>
-    [Parameter]
-    [ValidateRange(10, 100)]
-    public int? Limit { get; set; }
-
-    /// <summary><para type="description">Where to start in NetBrain's results.</para></summary>
-    [Parameter]
-    [ValidateRange(0, int.MaxValue)]
-    public int? Index { get; set; }
-
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
         if (Require<NetBrainR12Service>("Find-NBDevice") is not { } r12) return;
         string keyword = Keyword;
-        int? limit = Limit, index = Index;
-        _ = TryWriteEach(ct => r12.Search.SearchDevicesAsync(keyword, limit, index, ct), target: keyword);
+        // NetBrain answers no total, so -IncludeTotalCount writes one of unknown accuracy.
+        if (PagingParameters.IncludeTotalCount) WriteObject(PagingParameters.NewTotalCount(0, 0.0));
+        int skip = (int)Math.Min(PagingParameters.Skip, int.MaxValue);
+        int first = (int)Math.Min(PagingParameters.First, int.MaxValue);
+        _ = TryStream(ct => r12.Search.SearchDevicesAsync(keyword, ct).Skip(skip).Take(first), keyword);
     }
 }

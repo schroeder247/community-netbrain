@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Management.Automation;
 using System.Net;
+using System.Text.Json;
 using Community.NetBrain.Devices;
 using Community.NetBrain.Services;
 
@@ -9,7 +10,7 @@ namespace Community.NetBrain.PowerShell.Commands;
 
 /// <summary>
 /// <para type="synopsis">Gets a device's data table from the current baseline, one object per row (R12.1 and later).</para>
-/// <para type="description">Each row's properties are the table's columns. Name the device by -Hostname or -ManagementIp; with devices from the pipeline, name the table too (-Table arpTable), as a first unnamed value would be taken for the hostname.</para>
+/// <para type="description">Each row's properties are the table's columns. Name the device by -Hostname or -ManagementIp; with devices from the pipeline, name the table too (-Table arpTable), as a first unnamed value would be taken for the hostname. Every row is read in one call unless -PageSize asks for pages, which are then written as they arrive.</para>
 /// </summary>
 [Cmdlet(VerbsCommon.Get, "NBDeviceDataTable")]
 [OutputType(typeof(PSObject))]
@@ -38,29 +39,30 @@ public sealed class GetNBDeviceDataTableCommand : NetBrainServerCmdlet
     [Alias("SubTableName")]
     public string? SubTable { get; set; }
 
+    /// <summary><para type="description">How many rows to read per call; every row in one call when left out.</para></summary>
+    [Parameter]
+    [ValidateRange(1, 100000)]
+    public int? PageSize { get; set; }
+
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
         if (Require<NetBrainR12Service>("Get-NBDeviceDataTable") is not { } r12) return;
-        NetBrainDeviceTableQuery query = new() { TableName = Table, Hostname = Hostname, ManagementIp = ManagementIp, Vrf = Vrf, SubTableName = SubTable };
-        _ = TryWriteEach(async ct => Rows(await r12.Devices.GetTableDataAsync(query, ct).ConfigureAwait(false)), target: Hostname ?? ManagementIp?.ToString());
+        NetBrainDeviceTableQuery query = new() { TableName = Table, Hostname = Hostname, ManagementIp = ManagementIp, Vrf = Vrf, SubTableName = SubTable, PageSize = PageSize ?? 0 };
+        NetBrainR12DevicesClient devices = r12.Devices;
+        _ = TryStream(ct => devices.EnumerateTableRowsAsync(query, ct).Select(Row), Hostname ?? ManagementIp?.ToString());
     }
 
-    private static IReadOnlyList<PSObject> Rows(NetBrainDeviceDataTable table)
+    private static PSObject Row(IReadOnlyList<KeyValuePair<string, JsonElement>> cells)
     {
         // A header that repeats gets a number, as a property name must be unique.
-        List<string> names = [];
-        foreach (string column in table.Columns)
+        PSObject result = new();
+        foreach (KeyValuePair<string, JsonElement> cell in cells)
         {
-            string name = column;
-            for (int n = 2; names.Contains(name, StringComparer.OrdinalIgnoreCase); n++) name = column + " (" + n.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")";
-            names.Add(name);
+            string name = cell.Key;
+            for (int n = 2; result.Properties[name] is not null; n++) name = cell.Key + " (" + n.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")";
+            result.Properties.Add(new PSNoteProperty(name, NetBrainPowerShellJson.ToPowerShell(cell.Value)));
         }
-        return [.. table.Rows.Select(row =>
-        {
-            PSObject result = new();
-            for (int i = 0; i < names.Count; i++) result.Properties.Add(new PSNoteProperty(names[i], i < row.Count ? NetBrainPowerShellJson.ToPowerShell(row[i]) : null));
-            return result;
-        })];
+        return result;
     }
 }

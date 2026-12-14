@@ -54,6 +54,26 @@ public class NetBrainDownloadLibraryClient
     public virtual Task<NetBrainDownloadUninstallResult> UninstallAsync(IEnumerable<string>? taskIds = null, CancellationToken cancellationToken = default) =>
         Libraries.UninstallAsync(LibraryId, taskIds, cancellationToken);
 
+    /// <summary>Installs the library, or some of its tasks, and waits until nothing runs on it.</summary>
+    /// <param name="taskIds">The tasks; every task not deleted when <see langword="null"/> or empty.</param>
+    /// <param name="pollInterval">How often to ask; 10 seconds when <see langword="null"/>.</param>
+    /// <param name="timeout">How long to wait in all; 1 hour when <see langword="null"/>.</param>
+    /// <param name="cancellationToken">Cancels the call or the wait (a started install goes on on the server).</param>
+    /// <returns>The library's tasks, whose states tell how the install went.</returns>
+    /// <exception cref="TimeoutException">The install was still running after <paramref name="timeout"/>.</exception>
+    public virtual Task<IReadOnlyList<NetBrainDownloadTask>> InstallAndWaitAsync(IEnumerable<string>? taskIds = null, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default) =>
+        Libraries.InstallAndWaitAsync(LibraryId, taskIds, pollInterval, timeout, cancellationToken);
+
+    /// <summary>Uninstalls the library's installed tasks, or some of them, and waits until nothing runs on it.</summary>
+    /// <param name="taskIds">The tasks; every installed task when <see langword="null"/> or empty.</param>
+    /// <param name="pollInterval">How often to ask; 10 seconds when <see langword="null"/>.</param>
+    /// <param name="timeout">How long to wait in all; 1 hour when <see langword="null"/>.</param>
+    /// <param name="cancellationToken">Cancels the call or the wait (a started uninstall goes on on the server).</param>
+    /// <returns>The library's tasks, whose states tell how the uninstall went.</returns>
+    /// <exception cref="TimeoutException">The uninstall was still running after <paramref name="timeout"/>.</exception>
+    public virtual Task<IReadOnlyList<NetBrainDownloadTask>> UninstallAndWaitAsync(IEnumerable<string>? taskIds = null, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default) =>
+        Libraries.UninstallAndWaitAsync(LibraryId, taskIds, pollInterval, timeout, cancellationToken);
+
     /// <summary>Answers whether an install or uninstall of the library is running.</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>What is running.</returns>

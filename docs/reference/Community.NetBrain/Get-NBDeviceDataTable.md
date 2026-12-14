@@ -20,7 +20,8 @@ Gets a device's data table from the current baseline, one object per row (R12.1 
 
 ```
 Get-NBDeviceDataTable [[-Hostname] <string>] [-Table] <string> [-ManagementIp <ipaddress>]
- [-Vrf <string>] [-SubTable <string>] [-Connection <NetBrainConnection>] [<CommonParameters>]
+ [-Vrf <string>] [-SubTable <string>] [-PageSize <int>] [-Connection <NetBrainConnection>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -29,7 +30,7 @@ This cmdlet has no aliases.
 
 ## DESCRIPTION
 
-Each row's properties are the table's columns. Name the device by -Hostname or -ManagementIp; with devices from the pipeline, name the table too (-Table arpTable), as a first unnamed value would be taken for the hostname.
+Each row's properties are the table's columns. Name the device by -Hostname or -ManagementIp; with devices from the pipeline, name the table too (-Table arpTable), as a first unnamed value would be taken for the hostname. Every row is read in one call unless -PageSize asks for pages, which are then written as they arrive.
 
 ## EXAMPLES
 
@@ -103,6 +104,27 @@ ParameterSets:
   IsRequired: false
   ValueFromPipeline: false
   ValueFromPipelineByPropertyName: true
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -PageSize
+
+How many rows to read per call; every row in one call when left out.
+
+```yaml
+Type: System.Nullable`1[System.Int32]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
   ValueFromRemainingArguments: false
 DontShow: false
 AcceptedValues: []

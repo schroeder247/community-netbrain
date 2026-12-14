@@ -163,12 +163,8 @@ Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Url.get -> System.Uri!
 Community.NetBrain.PowerShell.Commands.ExportNBMapCommand.Url.set -> void
 Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand
 Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.FindNBDeviceCommand() -> void
-Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.Index.get -> int?
-Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.Index.set -> void
 Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.Keyword.get -> string!
 Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.Keyword.set -> void
-Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.Limit.get -> int?
-Community.NetBrain.PowerShell.Commands.FindNBDeviceCommand.Limit.set -> void
 Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand
 Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand.Address.get -> string!
 Community.NetBrain.PowerShell.Commands.FindNBExternalGroupCommand.Address.set -> void
@@ -389,6 +385,8 @@ Community.NetBrain.PowerShell.Commands.GetNBDeviceDataTableCommand.Hostname.get 
 Community.NetBrain.PowerShell.Commands.GetNBDeviceDataTableCommand.Hostname.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDeviceDataTableCommand.ManagementIp.get -> System.Net.IPAddress?
 Community.NetBrain.PowerShell.Commands.GetNBDeviceDataTableCommand.ManagementIp.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBDeviceDataTableCommand.PageSize.get -> int?
+Community.NetBrain.PowerShell.Commands.GetNBDeviceDataTableCommand.PageSize.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDeviceDataTableCommand.SubTable.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBDeviceDataTableCommand.SubTable.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBDeviceDataTableCommand.Table.get -> string!

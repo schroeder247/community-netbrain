@@ -118,11 +118,9 @@ public class NetBrainTopologyClient
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         TimeProvider time = Transport.Time;
         string taskId = await StartBuildAsync(topology, cancellationToken).ConfigureAwait(false);
-        long started = time.GetTimestamp();
+        using NetBrainPoll poll = new(interval, limit, time);
         while (true)
         {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
             string state;
             try
             {
@@ -139,9 +137,7 @@ public class NetBrainTopologyClient
                 state = "not started";
             }
             NetBrainLog.TopologyBuildPolled(Transport.Logger, taskId, state);
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Topology build {taskId} was still {state} after {limit}."));
-            await pause.ConfigureAwait(false);
+            await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"Topology build {taskId} was still {state} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }
 

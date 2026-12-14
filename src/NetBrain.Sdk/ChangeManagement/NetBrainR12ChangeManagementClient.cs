@@ -66,7 +66,7 @@ public class NetBrainR12ChangeManagementClient : NetBrainChangeManagementClient
     public virtual Task<string> ExecuteAsync(string runbookId, TimeSpan? timeToLive = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(runbookId);
-        int? minutes = timeToLive is { } ttl ? (int)Math.Ceiling(ttl.TotalMinutes) : null;
+        int? minutes = timeToLive is { } ttl ? (int)NetBrainValues.WholeMinutes(ttl) : null;
         if (minutes is <= 1) throw new ArgumentOutOfRangeException(nameof(timeToLive), timeToLive, "NetBrain takes a time to live of more than one minute.");
         ExecuteChangeRequest body = new(runbookId, minutes);
         return Transport.SendAsync(NetBrainRequest.Post(TaskPath + "/Execute").Body(body, ChangeManagementJsonContext.Default.ExecuteChangeRequest), ChangeManagementJsonContext.Default.ExecuteChangeEnvelope,
@@ -104,17 +104,13 @@ public class NetBrainR12ChangeManagementClient : NetBrainChangeManagementClient
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         TimeProvider time = Transport.Time;
         string taskId = await ExecuteAsync(runbookId, timeToLive, cancellationToken).ConfigureAwait(false);
-        long started = time.GetTimestamp();
+        using NetBrainPoll poll = new(interval, limit, time);
         while (true)
         {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
             NetBrainChangeExecution execution = await GetExecutionAsync(taskId, cancellationToken).ConfigureAwait(false);
             NetBrainLog.ChangeExecutionPolled(Transport.Logger, taskId, execution.Status.ToString());
             if (execution.Status is NetBrainChangeTaskStatus.Finished or NetBrainChangeTaskStatus.Stopped) return execution;
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Change Management execution '{taskId}' was still {execution.Status} after {limit}."));
-            await pause.ConfigureAwait(false);
+            await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"Change Management execution '{taskId}' was still {execution.Status} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }
 

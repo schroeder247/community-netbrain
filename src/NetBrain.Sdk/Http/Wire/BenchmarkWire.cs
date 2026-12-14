@@ -55,7 +55,7 @@ internal sealed record BenchmarkTaskRequest(
         task.StartDate?.ToString("yyyy'-'MM'-'dd", CultureInfo.InvariantCulture),
         task.Schedule is null ? null : ScheduleWire.From(task.Schedule),
         task.Scope is null ? null : BenchmarkScopeWire.From(task.Scope),
-        task.TimeLimit is { } limit ? ((long)Math.Ceiling(limit.TotalMinutes)).ToString(CultureInfo.InvariantCulture) : null,
+        task.TimeLimit is { } limit ? NetBrainValues.WholeMinutes(limit).ToString(CultureInfo.InvariantCulture) : null,
         task.CliCommands,
         withR13Fields ? task.RetrieveData : null,
         task.BuildIpv4Layer3Topology,

@@ -17,7 +17,7 @@ namespace Community.NetBrain.Topology;
 /// Management/Get Device Neighbors by Topology Type API_Version_0.md:40). <see langword="default"/> has empty text and
 /// names no topology.
 /// </remarks>
-[JsonConverter(typeof(TopologyNameConverter))]
+[JsonConverter(typeof(TextValueConverter<NetBrainTopologyName>))]
 public readonly struct NetBrainTopologyName : IEquatable<NetBrainTopologyName>, IParsable<NetBrainTopologyName>
 {
     private readonly string? _value;

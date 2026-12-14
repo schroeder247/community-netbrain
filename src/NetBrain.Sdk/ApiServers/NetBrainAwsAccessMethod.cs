@@ -16,7 +16,7 @@ namespace Community.NetBrain.ApiServers;
 /// Account.md:30). <see langword="default"/> has empty text and names no access method: an account read without one has
 /// it, and NetBrain refuses it in a new account.
 /// </remarks>
-[JsonConverter(typeof(AwsAccessMethodConverter))]
+[JsonConverter(typeof(TextValueConverter<NetBrainAwsAccessMethod>))]
 public readonly struct NetBrainAwsAccessMethod : IEquatable<NetBrainAwsAccessMethod>, IParsable<NetBrainAwsAccessMethod>
 {
     private readonly string? _value;

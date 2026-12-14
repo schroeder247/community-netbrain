@@ -283,7 +283,7 @@ public class NetBrainAdtClient
             case double d: writer.WriteNumberValue(d); break;
             case float f: writer.WriteNumberValue(f); break;
             case decimal m: writer.WriteNumberValue(m); break;
-            case DateTimeOffset time: writer.WriteStringValue(time.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture)); break;
+            case DateTimeOffset time: writer.WriteStringValue(NetBrainValues.MomentText(time)); break;
             case DateTime time: writer.WriteStringValue((time.Kind == DateTimeKind.Unspecified ? DateTime.SpecifyKind(time, DateTimeKind.Local) : time).ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture)); break;
             case JsonElement element: element.WriteTo(writer); break;
             case IEnumerable<string> list:

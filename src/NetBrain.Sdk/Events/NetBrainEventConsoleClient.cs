@@ -104,5 +104,5 @@ public class NetBrainEventConsoleClient
             : 0;
 
     private static string? Utc(DateTimeOffset? time) =>
-        time?.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
+        (time is { } moment ? NetBrainValues.MomentText(moment) : null);
 }

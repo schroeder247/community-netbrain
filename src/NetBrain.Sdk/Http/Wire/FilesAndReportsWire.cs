@@ -50,6 +50,10 @@ internal sealed class AuditLogWire
 {
     public string? Time { get; set; }
 
+    /// <summary>What tells one entry from the next, to notice a page answered twice; entries have no id.</summary>
+    [JsonIgnore]
+    public string Key => string.Join('\u001f', Time, UserName?.GetRawText(), TenantName, DomainName, MachineName);
+
     /// <summary>The table types it as an integer, the examples answer text (docs/upstream-defects.md, NB-API-079).</summary>
     public JsonElement? UserName { get; set; }
 

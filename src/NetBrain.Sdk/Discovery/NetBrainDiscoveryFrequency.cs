@@ -17,7 +17,7 @@ namespace Community.NetBrain.Discovery;
 /// <c>Once</c> and <c>Weekly</c> (R12/Discovery Task Management/Get All Discovery Tasks API.md:84). <see langword="default"/>
 /// has empty text and names no frequency: a task read without one has it.
 /// </remarks>
-[JsonConverter(typeof(DiscoveryFrequencyConverter))]
+[JsonConverter(typeof(TextValueConverter<NetBrainDiscoveryFrequency>))]
 public readonly struct NetBrainDiscoveryFrequency : IEquatable<NetBrainDiscoveryFrequency>, IParsable<NetBrainDiscoveryFrequency>
 {
     private readonly string? _value;

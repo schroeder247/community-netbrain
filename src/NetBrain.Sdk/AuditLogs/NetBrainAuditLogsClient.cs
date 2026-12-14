@@ -1,6 +1,5 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
-using System.Globalization;
 using System.Runtime.CompilerServices;
 using Community.NetBrain.Http;
 using Community.NetBrain.Http.Wire;
@@ -45,6 +44,7 @@ public class NetBrainAuditLogsClient
     {
         ArgumentNullException.ThrowIfNull(query);
         if (query.End < query.Start) throw new ArgumentException("The audit log query's end comes before its start.", nameof(query));
+        string? previousFirst = null;
         for (int skip = 0; ; skip += Page)
         {
             NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/AuditLogs")
@@ -53,10 +53,14 @@ public class NetBrainAuditLogsClient
                 .Query("modules", query.Modules.Count == 0 ? null : query.Modules)
                 .Query("skip", skip).Query("limit", Page);
             List<AuditLogWire> page = await Transport.SendAsync(request, AuditLogsJsonContext.Default.AuditLogsEnvelope, static reply => reply.AuditLogs ?? [], cancellationToken).ConfigureAwait(false);
+            // A server that ignores skip answers the first page again: stop there, as the other pagers do.
+            string? first = page.Count == 0 ? null : page[0].Key;
+            if (first is null || string.Equals(first, previousFirst, StringComparison.Ordinal)) yield break;
             foreach (AuditLogWire entry in page) yield return entry.ToLog();
             if (page.Count < Page) yield break;
+            previousFirst = first;
         }
     }
 
-    private static string Utc(DateTimeOffset time) => time.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
+    private static string Utc(DateTimeOffset time) => NetBrainValues.MomentText(time);
 }

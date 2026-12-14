@@ -239,12 +239,10 @@ public class NetBrainDiscoveryClient
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         TimeProvider time = Transport.Time;
         await StartAsync(task, cancellationToken).ConfigureAwait(false);
-        long started = time.GetTimestamp();
+        using NetBrainPoll poll = new(interval, limit, time);
         bool seenRunning = false;
         for (int polls = 1; ; polls++)
         {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
             NetBrainDiscoveryTaskStatus status = await GetStatusAsync(task, cancellationToken).ConfigureAwait(false);
             NetBrainLog.TaskPolled(Transport.Logger, task, status.ToString());
             seenRunning |= status == NetBrainDiscoveryTaskStatus.Running;
@@ -256,9 +254,7 @@ public class NetBrainDiscoveryClient
                 case NetBrainDiscoveryTaskStatus.Failed or NetBrainDiscoveryTaskStatus.ManuallyStopped or NetBrainDiscoveryTaskStatus.AutomaticallyStopped when settled:
                     throw new NetBrainApiException(string.Create(CultureInfo.InvariantCulture, $"Discovery task '{task}' ended {status}."));
             }
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Discovery task '{task}' was still {status} after {limit}."));
-            await pause.ConfigureAwait(false);
+            await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"Discovery task '{task}' was still {status} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }
 

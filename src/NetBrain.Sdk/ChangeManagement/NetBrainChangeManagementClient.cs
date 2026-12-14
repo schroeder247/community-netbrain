@@ -1,6 +1,5 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
-using System.Globalization;
 using System.Runtime.ExceptionServices;
 using System.Text.Json.Serialization.Metadata;
 using Community.NetBrain.Http;
@@ -139,7 +138,7 @@ public class NetBrainChangeManagementClient
     private protected static Uri? Url(string? text) => Uri.TryCreate(text, UriKind.Absolute, out Uri? url) ? url : null;
 
     /// <summary>A time as the pages ask for it: UTC, to the millisecond, such as <c>2020-01-17T20:06:00.000Z</c>.</summary>
-    private static string Utc(DateTimeOffset time) => time.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
+    private static string Utc(DateTimeOffset time) => NetBrainValues.MomentText(time);
 
     private async Task<TResult> SendMovedAsync<TEnvelope, TResult>(Func<string, NetBrainRequest> request, JsonTypeInfo<TEnvelope> envelope, Func<TEnvelope, TResult> select, CancellationToken cancellationToken)
         where TEnvelope : NetBrainEnvelope

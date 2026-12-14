@@ -113,6 +113,21 @@ public sealed class FilesAndReportsTests
     }
 
     [Fact]
+    public async Task An_audit_log_server_that_ignores_skip_is_read_once_not_forever()
+    {
+        using FakeNetBrain fake = new();
+        string page = string.Join(',', Enumerable.Range(1, 100).Select(i => "{\"time\":\"2026-01-01T00:00:" + (i % 60).ToString("00", System.Globalization.CultureInfo.InvariantCulture) + "Z\",\"machineName\":\"m" + i + "\"}"));
+        fake.On("GET", "/V1/CMDB/AuditLogs", _ => FakeNetBrain.Ok("\"auditLogs\":[" + page + "]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+        DateTimeOffset from = new(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
+
+        int count = await (await client.GetServiceAsync(Ct)).AuditLogs.EnumerateAsync(from, from.AddDays(1), Ct).CountAsync(Ct);
+
+        Assert.Equal(100, count);
+        Assert.Equal(2, fake.Calls("GET", "/V1/CMDB/AuditLogs").Count);
+    }
+
+    [Fact]
     public async Task An_audit_log_s_address_and_time_are_typed_and_read_leniently_and_a_span_needs_no_query()
     {
         using FakeNetBrain fake = new();

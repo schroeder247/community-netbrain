@@ -115,25 +115,21 @@ public class NetBrainAssessmentLibraryClient
         TimeSpan grace = notVisibleFor ?? TimeSpan.FromSeconds(30);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
+        using NetBrainPoll poll = new(interval, limit, time);
         while (true)
         {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
             NetBrainAssessmentTask? task;
             try
             {
                 task = await GetTaskAsync(taskId, cancellationToken).ConfigureAwait(false);
             }
-            catch (NetBrainApiException refusal) when (refusal.StatusCode == NotVisibleYet && time.GetElapsedTime(started) < grace)
+            catch (NetBrainApiException refusal) when (refusal.StatusCode == NotVisibleYet && poll.Elapsed < grace)
             {
                 task = null;
             }
             NetBrainLog.AssessmentTaskPolled(Transport.Logger, taskId, task?.Status.ToString() ?? "not visible yet");
             if (task is { IsEnded: true }) return task;
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Assessment Library task '{taskId}' was still {task?.Status.ToString() ?? "not visible"} after {limit}."));
-            await pause.ConfigureAwait(false);
+            await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"Assessment Library task '{taskId}' was still {task?.Status.ToString() ?? "not visible"} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }
 

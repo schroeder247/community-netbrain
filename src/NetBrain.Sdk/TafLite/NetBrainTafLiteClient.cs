@@ -71,17 +71,13 @@ public class NetBrainTafLiteClient
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         string taskId = await RunAsync(run, cancellationToken).ConfigureAwait(false);
         TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
+        using NetBrainPoll poll = new(interval, limit, time);
         while (true)
         {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
             NetBrainTafLiteStatus status = await GetStatusAsync(run.Endpoint, taskId, cancellationToken).ConfigureAwait(false);
             NetBrainLog.TafLiteTaskPolled(Transport.Logger, taskId, status.Status?.ToString() ?? "unknown");
             if (status.Status == NetBrainTafLiteTaskStatus.Finished) return status;
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"TAF Lite task '{taskId}' was still {status.Status} after {limit}."));
-            await pause.ConfigureAwait(false);
+            await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"TAF Lite task '{taskId}' was still {status.Status} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }
 
@@ -164,5 +160,5 @@ public class NetBrainTafLiteClient
     }
 
     private static string? Utc(DateTimeOffset? time) =>
-        time?.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
+        (time is { } moment ? NetBrainValues.MomentText(moment) : null);
 }

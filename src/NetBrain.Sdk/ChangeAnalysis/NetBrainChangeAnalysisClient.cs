@@ -80,20 +80,16 @@ public class NetBrainChangeAnalysisClient
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         string taskId = await StartExportAsync(report, cancellationToken).ConfigureAwait(false);
         TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
+        using NetBrainPoll poll = new(interval, limit, time);
         while (true)
         {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
             NetBrainChangeAnalysisExportStatus status = await GetExportStatusAsync(taskId, cancellationToken).ConfigureAwait(false);
             NetBrainLog.ChangeAnalysisPolled(Transport.Logger, taskId, status.FileProcessed, status.FileTotal);
             if (status.IsDone) break;
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Change Analysis export '{taskId}' had processed {status.FileProcessed} of {status.FileTotal} files after {limit}."));
-            await pause.ConfigureAwait(false);
+            await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"Change Analysis export '{taskId}' had processed {status.FileProcessed} of {status.FileTotal} files after {limit}."), cancellationToken).ConfigureAwait(false);
         }
         return await DownloadAsync(taskId, destination, cancellationToken).ConfigureAwait(false);
     }
 
-    private static string Utc(DateTimeOffset time) => time.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
+    private static string Utc(DateTimeOffset time) => NetBrainValues.MomentText(time);
 }

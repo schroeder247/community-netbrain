@@ -15629,7 +15629,7 @@ Invoke-NBApi /V1/CMDB/Devices/Attributes -Method PUT -Body @{ hostname = 'core1'
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Map</maml:name>
         <maml:description>
-          <maml:para>How the map opens: a NetBrainTriggerDeviceMap, NetBrainTriggerSiteMap, NetBrainTriggerExistingMap, NetBrainTriggerPathMap, NetBrainTriggerEmptyMap, NetBrainTriggerLegacyContextMap, NetBrainTriggerAciContextMap, NetBrainTriggerQappMap or NetBrainTriggerDevicesMap.</maml:para>
+          <maml:para>How the map opens: a NetBrainTriggerDeviceMap, NetBrainTriggerSiteMap, NetBrainTriggerExistingMap, NetBrainTriggerPathMap, NetBrainTriggerEmptyMap, NetBrainTriggerLegacyContextMap, NetBrainTriggerAciContextMap, NetBrainTriggerQappMap or NetBrainTriggerDevicesMap, or a hashtable whose Mode names one, such as @{ Mode = 'MultipleDevices'; Devices = 'core1', 'core2' }.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">Community.NetBrain.Triggers.NetBrainTriggerMap</command:parameterValue>
         <dev:type>

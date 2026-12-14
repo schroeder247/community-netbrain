@@ -4,6 +4,7 @@ using System.Collections;
 using System.Management.Automation;
 using Community.NetBrain.Benchmark;
 using Community.NetBrain.Tenants;
+using Community.NetBrain.Triggers;
 using Community.NetBrain.Users;
 using Xunit;
 
@@ -92,5 +93,18 @@ public sealed class RecordTransformationTests
         Assert.Contains("has no field 'Plugin'", misspelt.Message, StringComparison.Ordinal);
         Assert.Contains("needs its Path", missing.Message, StringComparison.Ordinal);
         Assert.Throws<ArgumentException>(() => new NetBrainRecordTransformationAttribute(typeof(string)));
+    }
+
+    [Fact]
+    public void A_trigger_map_is_the_concrete_map_its_Mode_names()
+    {
+        NetBrainRecordTransformationAttribute maps = new(typeof(NetBrainTriggerMap));
+
+        NetBrainTriggerDevicesMap devices = Assert.IsType<NetBrainTriggerDevicesMap>(maps.Transform(null!, new Hashtable { ["Mode"] = "MultipleDevices", ["Devices"] = new object[] { "core1", "core2" } }));
+        ArgumentTransformationMetadataException modeless = Assert.Throws<ArgumentTransformationMetadataException>(() => maps.Transform(null!, new Hashtable { ["Device"] = "core1" }));
+
+        Assert.Equal(["core1", "core2"], devices.Devices);
+        Assert.Contains("needs its Mode", modeless.Message, StringComparison.Ordinal);
+        Assert.Contains("SiteMap", modeless.Message, StringComparison.Ordinal);
     }
 }

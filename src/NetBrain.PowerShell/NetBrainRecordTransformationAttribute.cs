@@ -13,18 +13,19 @@ namespace Community.NetBrain.PowerShell;
 /// Lets a parameter that takes one of the SDK's records take hashtables, nested records and lists included: PowerShell
 /// makes a record from a hashtable through its setters, but cannot turn an array into the <see cref="IReadOnlyList{T}"/>
 /// the records hold, and skips their required members. A key the record does not have is refused, so a misspelt one is
-/// not dropped, and a required member left out is named. A group parameter also takes the groups Find-NBExternalGroup
-/// writes. One input gives one record; an array or list gives an array.
+/// not dropped, and a required member left out is named. An abstract record with a <c>Mode</c>, such as a trigger's
+/// map, is made as the concrete record of the hashtable's <c>Mode</c> key. A group parameter also takes the groups
+/// Find-NBExternalGroup writes. One input gives one record; an array or list gives an array.
 /// </summary>
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field)]
 public sealed class NetBrainRecordTransformationAttribute : ArgumentTransformationAttribute
 {
     /// <summary>Initializes the transformation for a parameter of <paramref name="recordType"/> items.</summary>
-    /// <param name="recordType">A record of the SDK that has a parameterless constructor.</param>
+    /// <param name="recordType">A record of the SDK that has a parameterless constructor, or an abstract one with a <c>Mode</c>.</param>
     public NetBrainRecordTransformationAttribute(Type recordType)
     {
         ArgumentNullException.ThrowIfNull(recordType);
-        if (!IsRecord(recordType)) throw new ArgumentException("Not a record of the SDK this transformation makes: " + recordType.Name + ".", nameof(recordType));
+        if (!IsRecord(recordType) && Kinds(recordType).Count == 0) throw new ArgumentException("Not a record of the SDK this transformation makes: " + recordType.Name + ".", nameof(recordType));
         RecordType = recordType;
     }
 
@@ -53,6 +54,7 @@ public sealed class NetBrainRecordTransformationAttribute : ArgumentTransformati
         object value = Unwrap(item);
         if (type.IsInstanceOfType(value)) return value;
         if (value is not IDictionary map) throw Unexpected(Describe(type), value);
+        if (type.IsAbstract) return Build(Concrete(type, map, out IDictionary rest), rest);
         Dictionary<string, PropertyInfo> settable = type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
             .Where(static p => p.SetMethod is { IsPublic: true } && p.GetIndexParameters().Length == 0)
             .ToDictionary(static p => p.Name, StringComparer.OrdinalIgnoreCase);
@@ -105,6 +107,42 @@ public sealed class NetBrainRecordTransformationAttribute : ArgumentTransformati
         Type definition = type.GetGenericTypeDefinition();
         return definition == typeof(IEnumerable<>) || definition == typeof(IReadOnlyList<>) || definition == typeof(IReadOnlyCollection<>)
             || definition == typeof(IList<>) || definition == typeof(ICollection<>) ? type.GetGenericArguments()[0] : null;
+    }
+
+    /// <summary>The concrete record a hashtable's <c>Mode</c> names, and the hashtable without it.</summary>
+    private static Type Concrete(Type type, IDictionary map, out IDictionary rest)
+    {
+        Dictionary<object, Type> kinds = Kinds(type);
+        Type modeType = kinds.Keys.First().GetType();
+        object? mode = Find(map, "Mode");
+        object? wanted = null;
+        try
+        {
+            if (mode is not null) wanted = LanguagePrimitives.ConvertTo(mode, modeType, CultureInfo.InvariantCulture);
+        }
+        catch (PSInvalidCastException)
+        {
+        }
+        if (wanted is null || !kinds.TryGetValue(wanted, out Type? concrete))
+            throw new ArgumentTransformationMetadataException("A " + Describe(type) + " hashtable needs its Mode, one of " + string.Join(", ", kinds.Keys) + ".");
+        rest = new Hashtable(StringComparer.OrdinalIgnoreCase);
+        foreach (DictionaryEntry entry in map)
+        {
+            if (!string.Equals(LanguagePrimitives.ConvertTo<string>(entry.Key), "Mode", StringComparison.OrdinalIgnoreCase)) rest[entry.Key] = entry.Value;
+        }
+        return concrete;
+    }
+
+    /// <summary>The concrete records of an abstract one, by the <c>Mode</c> each answers; none for any other type.</summary>
+    private static Dictionary<object, Type> Kinds(Type type)
+    {
+        Dictionary<object, Type> kinds = [];
+        if (!type.IsAbstract || type.GetProperty("Mode") is null || type.Assembly != typeof(NetBrainClient).Assembly) return kinds;
+        foreach (Type concrete in type.Assembly.GetExportedTypes().Where(t => t.IsSubclassOf(type) && IsRecord(t)))
+        {
+            if (concrete.GetProperty("Mode")?.GetValue(Activator.CreateInstance(concrete)) is { } mode) kinds[mode] = concrete;
+        }
+        return kinds;
     }
 
     private static bool IsRecord(Type type) =>

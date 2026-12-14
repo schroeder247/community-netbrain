@@ -60,8 +60,9 @@ public sealed class InvokeNBTriggerCommand : NetBrainServerCmdlet
     [NetBrainDurationRange(1, 31536000)]
     public TimeSpan? MaxWaiting { get; set; }
 
-    /// <summary><para type="description">How the map opens: a NetBrainTriggerDeviceMap, NetBrainTriggerSiteMap, NetBrainTriggerExistingMap, NetBrainTriggerPathMap, NetBrainTriggerEmptyMap, NetBrainTriggerLegacyContextMap, NetBrainTriggerAciContextMap, NetBrainTriggerQappMap or NetBrainTriggerDevicesMap.</para></summary>
+    /// <summary><para type="description">How the map opens: a NetBrainTriggerDeviceMap, NetBrainTriggerSiteMap, NetBrainTriggerExistingMap, NetBrainTriggerPathMap, NetBrainTriggerEmptyMap, NetBrainTriggerLegacyContextMap, NetBrainTriggerAciContextMap, NetBrainTriggerQappMap or NetBrainTriggerDevicesMap, or a hashtable whose Mode names one, such as @{ Mode = 'MultipleDevices'; Devices = 'core1', 'core2' }.</para></summary>
     [Parameter]
+    [NetBrainRecordTransformation(typeof(NetBrainTriggerMap))]
     public NetBrainTriggerMap? Map { get; set; }
 
     /// <summary><para type="description">Further sections of the body by NetBrain's names, such as @{ ping_settings = @(@{ source_type = 2; source = 'R1'; destination = '10.0.0.1' }) }.</para></summary>

@@ -158,7 +158,7 @@ HelpMessage: ''
 
 ### -Map
 
-How the map opens: a NetBrainTriggerDeviceMap, NetBrainTriggerSiteMap, NetBrainTriggerExistingMap, NetBrainTriggerPathMap, NetBrainTriggerEmptyMap, NetBrainTriggerLegacyContextMap, NetBrainTriggerAciContextMap, NetBrainTriggerQappMap or NetBrainTriggerDevicesMap.
+How the map opens: a NetBrainTriggerDeviceMap, NetBrainTriggerSiteMap, NetBrainTriggerExistingMap, NetBrainTriggerPathMap, NetBrainTriggerEmptyMap, NetBrainTriggerLegacyContextMap, NetBrainTriggerAciContextMap, NetBrainTriggerQappMap or NetBrainTriggerDevicesMap, or a hashtable whose Mode names one, such as @{ Mode = 'MultipleDevices'; Devices = 'core1', 'core2' }.
 
 ```yaml
 Type: Community.NetBrain.Triggers.NetBrainTriggerMap

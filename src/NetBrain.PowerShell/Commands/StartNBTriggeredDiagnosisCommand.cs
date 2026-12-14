@@ -60,15 +60,17 @@ public sealed class StartNBTriggeredDiagnosisCommand : NetBrainTafCmdlet
     [Parameter]
     public SwitchParameter Wait { get; set; }
 
-    /// <summary><para type="description">Seconds between state checks while waiting.</para></summary>
+    /// <summary><para type="description">How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 5 seconds when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 3600)]
-    public int PollIntervalSec { get; set; } = 5;
+    [Alias("PollIntervalSec")]
+    [NetBrainDurationTransformation]
+    public TimeSpan PollInterval { get; set; } = TimeSpan.FromSeconds(5);
 
-    /// <summary><para type="description">Seconds to wait in all.</para></summary>
+    /// <summary><para type="description">How long to wait in all, such as 30m; a bare number is seconds. 30 minutes when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 86400)]
-    public int TimeoutSec { get; set; } = 1800;
+    [Alias("TimeoutSec")]
+    [NetBrainDurationTransformation]
+    public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(1800);
 
     /// <inheritdoc/>
     protected override void ProcessRecord()
@@ -78,8 +80,9 @@ public sealed class StartNBTriggeredDiagnosisCommand : NetBrainTafCmdlet
             ThrowTerminatingError(new ErrorRecord(new PSArgumentException("Give -DiagnosisId or -IncidentTypeName, not both."), "DiagnosisAndIncidentType", ErrorCategory.InvalidArgument, null));
         }
         if (Taf("Start-NBTriggeredDiagnosis") is not { } taf || !TryData(Data, out JsonElement data)) return;
-        NetBrainTafRequest request = new(data)
+        NetBrainTafRequest request = new()
         {
+            SpecificData = data,
             Domain = Domain,
             Source = Source,
             Category = Category,
@@ -94,7 +97,7 @@ public sealed class StartNBTriggeredDiagnosisCommand : NetBrainTafCmdlet
         Dictionary<string, string>? parameters = Pairs(Parameter);
         NetBrainTafDomain? domain = Domain;
         bool wait = Wait;
-        TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
+        TimeSpan poll = PollInterval, timeout = Timeout;
         _ = TryRun(async ct =>
         {
             NetBrainTafIncident incident = diagnosisId is not null ? await taf.TriggerManuallyAsync(request, diagnosisId, parameters, ct).ConfigureAwait(false)

@@ -12009,20 +12009,20 @@ Get-NBOneIpEntry -Mac 0050.56a1.2b3c
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>PollIntervalSec</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="PollIntervalSec">
+          <maml:name>PollInterval</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">TimeSpan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Int32</maml:name>
+            <maml:name>System.TimeSpan</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>TimeoutSec</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="TimeoutSec">
+          <maml:name>Timeout</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">TimeSpan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Int32</maml:name>
+            <maml:name>System.TimeSpan</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
@@ -12107,14 +12107,14 @@ Get-NBOneIpEntry -Mac 0050.56a1.2b3c
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>PollIntervalSec</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="PollIntervalSec">
+        <maml:name>PollInterval</maml:name>
         <maml:description>
-          <maml:para>Seconds between state checks while waiting.</maml:para>
+          <maml:para>How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 2 seconds when left out.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
         <dev:type>
-          <maml:name>System.Int32</maml:name>
+          <maml:name>System.TimeSpan</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
@@ -12136,14 +12136,14 @@ Get-NBOneIpEntry -Mac 0050.56a1.2b3c
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>TimeoutSec</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="TimeoutSec">
+        <maml:name>Timeout</maml:name>
         <maml:description>
-          <maml:para>Seconds to wait in all.</maml:para>
+          <maml:para>How long to wait in all, such as 30m; a bare number is seconds. 10 minutes when left out.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
         <dev:type>
-          <maml:name>System.Int32</maml:name>
+          <maml:name>System.TimeSpan</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
@@ -15387,7 +15387,7 @@ Invoke-NBApi /V1/CMDB/Devices/Attributes -Method PUT -Body @{ hostname = 'core1'
       <command:noun>NBTrigger</command:noun>
     </command:details>
     <maml:description>
-      <maml:para>-Map picks how the map opens, one object per mode NetBrain documents, such as [Community.NetBrain.Triggers.NetBrainTriggerSiteMap]::new('SW4') or [Community.NetBrain.Triggers.NetBrainTriggerPathMap]::new('R3', 'R2'); the stub's trigger type must match it. -Setting adds further sections by NetBrain's names (ping_settings, retrieve_settings, incident_setting and the like) as hashtables. Pipe the result to Export-NBMap.</maml:para>
+      <maml:para>-Map picks how the map opens, one object per mode NetBrain documents, such as [Community.NetBrain.Triggers.NetBrainTriggerSiteMap]@{ Device = 'SW4' } or [Community.NetBrain.Triggers.NetBrainTriggerPathMap]@{ Source = 'R3'; Destination = 'R2' }; the stub's trigger type must match it. -Setting adds further sections by NetBrain's names (ping_settings, retrieve_settings, incident_setting and the like) as hashtables. Pipe the result to Export-NBMap.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -15464,12 +15464,12 @@ Invoke-NBApi /V1/CMDB/Devices/Attributes -Method PUT -Body @{ hostname = 'core1'
             <maml:name>System.Nullable`1[Community.NetBrain.Triggers.NetBrainTriggerStubMode]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>MaxWaitingHours</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="MaxWaitingHours">
+          <maml:name>MaxWaiting</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">TimeSpan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Nullable`1[System.Int32]</maml:name>
+            <maml:name>System.Nullable`1[System.TimeSpan]</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
@@ -15572,14 +15572,14 @@ Invoke-NBApi /V1/CMDB/Devices/Attributes -Method PUT -Body @{ hostname = 'core1'
           <maml:name>Community.NetBrain.Triggers.NetBrainTriggerMap</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>MaxWaitingHours</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="MaxWaitingHours">
+        <maml:name>MaxWaiting</maml:name>
         <maml:description>
-          <maml:para>After how many hours a real-time diagnosis that has not run turns on demand.</maml:para>
+          <maml:para>How long a real-time diagnosis that has not run waits before it turns on demand, such as 2h or 1d; a bare number is hours. NetBrain takes whole hours, so it is rounded up.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.Int32]</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.TimeSpan]</command:parameterValue>
         <dev:type>
-          <maml:name>System.Nullable`1[System.Int32]</maml:name>
+          <maml:name>System.Nullable`1[System.TimeSpan]</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
@@ -38129,20 +38129,20 @@ Get-NBDiscoveryTask 'Nightly*' | Start-NBDiscoveryTask -Wait
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>PollIntervalSec</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="PollIntervalSec">
+          <maml:name>PollInterval</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">TimeSpan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Int32</maml:name>
+            <maml:name>System.TimeSpan</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>TimeoutSec</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="TimeoutSec">
+          <maml:name>Timeout</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">TimeSpan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Int32</maml:name>
+            <maml:name>System.TimeSpan</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
@@ -38258,14 +38258,14 @@ Get-NBDiscoveryTask 'Nightly*' | Start-NBDiscoveryTask -Wait
           <maml:name>System.Nullable`1[Community.NetBrain.Paths.NetBrainPathType]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>PollIntervalSec</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="PollIntervalSec">
+        <maml:name>PollInterval</maml:name>
         <maml:description>
-          <maml:para>Seconds between state checks while waiting.</maml:para>
+          <maml:para>How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 2 seconds when left out.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
         <dev:type>
-          <maml:name>System.Int32</maml:name>
+          <maml:name>System.TimeSpan</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
@@ -38308,14 +38308,14 @@ Get-NBDiscoveryTask 'Nightly*' | Start-NBDiscoveryTask -Wait
           <maml:name>System.Nullable`1[System.Int32]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>TimeoutSec</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="TimeoutSec">
+        <maml:name>Timeout</maml:name>
         <maml:description>
-          <maml:para>Seconds to wait in all.</maml:para>
+          <maml:para>How long to wait in all, such as 30m; a bare number is seconds. 10 minutes when left out.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
         <dev:type>
-          <maml:name>System.Int32</maml:name>
+          <maml:name>System.TimeSpan</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
@@ -38989,20 +38989,20 @@ Start-NBTafLiteTask core-health -PassKey $key -FilterDevice core1, core2 -DataSo
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>PollIntervalSec</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="PollIntervalSec">
+          <maml:name>PollInterval</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">TimeSpan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Int32</maml:name>
+            <maml:name>System.TimeSpan</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>TimeoutSec</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="TimeoutSec">
+          <maml:name>Timeout</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">TimeSpan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Int32</maml:name>
+            <maml:name>System.TimeSpan</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
@@ -39049,24 +39049,24 @@ Start-NBTafLiteTask core-health -PassKey $key -FilterDevice core1, core2 -DataSo
           <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>PollIntervalSec</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="PollIntervalSec">
+        <maml:name>PollInterval</maml:name>
         <maml:description>
-          <maml:para>Seconds between state checks while waiting.</maml:para>
+          <maml:para>How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 10 seconds when left out.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
         <dev:type>
-          <maml:name>System.Int32</maml:name>
+          <maml:name>System.TimeSpan</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>TimeoutSec</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="TimeoutSec">
+        <maml:name>Timeout</maml:name>
         <maml:description>
-          <maml:para>Seconds to wait in all.</maml:para>
+          <maml:para>How long to wait in all, such as 30m; a bare number is seconds. 1 hour when left out.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
         <dev:type>
-          <maml:name>System.Int32</maml:name>
+          <maml:name>System.TimeSpan</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
@@ -39241,20 +39241,20 @@ Start-NBTopologyBuild Layer3 -Wait
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>PollIntervalSec</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="PollIntervalSec">
+          <maml:name>PollInterval</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">TimeSpan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Int32</maml:name>
+            <maml:name>System.TimeSpan</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
-          <maml:name>TimeoutSec</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="TimeoutSec">
+          <maml:name>Timeout</maml:name>
           <maml:description />
-          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <command:parameterValue required="true" variableLength="false">TimeSpan</command:parameterValue>
           <dev:type>
-            <maml:name>System.Int32</maml:name>
+            <maml:name>System.TimeSpan</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
@@ -39405,14 +39405,14 @@ Start-NBTopologyBuild Layer3 -Wait
           <maml:name>System.Collections.IDictionary</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>PollIntervalSec</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="PollIntervalSec">
+        <maml:name>PollInterval</maml:name>
         <maml:description>
-          <maml:para>Seconds between state checks while waiting.</maml:para>
+          <maml:para>How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 5 seconds when left out.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
         <dev:type>
-          <maml:name>System.Int32</maml:name>
+          <maml:name>System.TimeSpan</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
@@ -39465,14 +39465,14 @@ Start-NBTopologyBuild Layer3 -Wait
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-        <maml:name>TimeoutSec</maml:name>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="TimeoutSec">
+        <maml:name>Timeout</maml:name>
         <maml:description>
-          <maml:para>Seconds to wait in all.</maml:para>
+          <maml:para>How long to wait in all, such as 30m; a bare number is seconds. 30 minutes when left out.</maml:para>
         </maml:description>
-        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
         <dev:type>
-          <maml:name>System.Int32</maml:name>
+          <maml:name>System.TimeSpan</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">

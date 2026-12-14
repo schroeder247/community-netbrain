@@ -3,9 +3,11 @@
 namespace Community.NetBrain.Aam;
 
 /// <summary>Paths to add to an application, by the application's name (Add Multiple Application Paths in Batches).</summary>
-/// <param name="ApplicationName">The application's name.</param>
-public sealed record NetBrainAamApplicationPaths(string ApplicationName)
+public sealed record NetBrainAamApplicationPaths
 {
+    /// <summary>Gets the application's name.</summary>
+    public required string ApplicationName { get; init; }
+
     /// <summary>Gets the paths.</summary>
     public IReadOnlyList<NetBrainAamPathDefinition> Paths { get; init => field = value ?? []; } = [];
 }

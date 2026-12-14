@@ -22,6 +22,7 @@ public sealed record NetBrainAamReportEntry
     public bool? PreviousCompareResult { get; init; }
 
     /// <summary>Gets when the path was last verified.</summary>
+    [JsonConverter(typeof(MomentConverter))]
     public DateTimeOffset? LastVerifiedTime { get; init; }
 
     /// <summary>Gets the task that verified it.</summary>
@@ -34,7 +35,8 @@ public sealed record NetBrainAamReportEntry
     [JsonPropertyName("pathNIStatusDetail")]
     public string? PathIntentStatusDetail { get; init; }
 
-    /// <summary>Gets the source's address.</summary>
+    /// <summary>Gets the source's address, or a device's name, as NetBrain writes it.</summary>
+    /// <remarks>Text, not an address: NetBrain's example answers devices' names in <c>sourceIp</c> and <c>desIp</c> (R13/AAM (Application Assurance Module)/Get AAM Report.md:108).</remarks>
     public string? SourceIp { get; init; }
 
     /// <summary>Gets the source port, as text whatever NetBrain sends.</summary>
@@ -44,7 +46,7 @@ public sealed record NetBrainAamReportEntry
     /// <summary>Gets the source device.</summary>
     public string? SourceDevice { get; init; }
 
-    /// <summary>Gets the destination's address (<c>desIp</c>).</summary>
+    /// <summary>Gets the destination's address, or a device's name, as NetBrain writes it (<c>desIp</c>).</summary>
     [JsonPropertyName("desIp")]
     public string? DestinationIp { get; init; }
 

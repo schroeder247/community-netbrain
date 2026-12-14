@@ -2,6 +2,8 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Community.NetBrain.Http;
+using Community.NetBrain.Interfaces;
 
 namespace Community.NetBrain.Paths;
 
@@ -16,9 +18,10 @@ public sealed record NetBrainPathHopInterface
     [JsonPropertyName("PhysicalInftName")]
     public string? Name { get; init; }
 
-    /// <summary>Gets the interface's address with its prefix length, such as <c>192.0.2.1/24</c>, when it has one.</summary>
+    /// <summary>Gets the interface's address with its prefix length, such as <c>192.0.2.1/24</c>; <see langword="null"/> when it has none or NetBrain sent no address.</summary>
     [JsonPropertyName("ipLoc")]
-    public string? IpLocation { get; init; }
+    [JsonConverter(typeof(InterfaceAddressConverter))]
+    public NetBrainInterfaceAddress? IpLocation { get; init; }
 
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]

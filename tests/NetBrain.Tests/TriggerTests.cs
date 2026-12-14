@@ -5,6 +5,7 @@ using System.Net.Sockets;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Community.NetBrain.Paths;
+using Community.NetBrain.Topology;
 using Community.NetBrain.Triggers;
 using Xunit;
 
@@ -23,7 +24,7 @@ public sealed class TriggerTests
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private static NetBrainTriggerRequest Request(NetBrainTriggerMap? map = null) => new("tenant-1", "domain-1", "stub1", "netops") { Map = map };
+    private static NetBrainTriggerRequest Request(NetBrainTriggerMap? map = null) => new() { TenantId = "tenant-1", DomainId = "domain-1", StubName = "stub1", User = "netops", Map = map };
 
     private static async Task<JsonNode> SendAsync(NetBrainTriggerRequest request)
     {
@@ -37,9 +38,11 @@ public sealed class TriggerTests
     [Fact]
     public async Task A_triggered_path_map_is_written_with_NetBrain_s_section_and_field_names()
     {
-        NetBrainTriggerPathMap map = new("R3", "R2")
+        NetBrainTriggerPathMap map = new()
         {
-            SourceGateway = "10.120.15.5",
+            Source = "R3",
+            Destination = "R2",
+            SourceGateway = IPAddress.Parse("10.120.15.5"),
             SourceGatewayDevice = "R3",
             SourceGatewayInterface = "Ethernet0/3.15",
             SourcePort = 80,
@@ -49,7 +52,7 @@ public sealed class TriggerTests
             DataSource = NetBrainTriggerDataSource.Live(TimeSpan.FromMinutes(5)),
         };
 
-        JsonNode body = await SendAsync(Request(map) with { Device = "R20", StubMode = NetBrainTriggerStubMode.OnDemand, MaxWaitingHours = 2 });
+        JsonNode body = await SendAsync(Request(map) with { Device = "R20", StubMode = NetBrainTriggerStubMode.OnDemand, MaxWaiting = TimeSpan.FromMinutes(90) });
 
         Assert.Equal("{\"tenant_id\":\"tenant-1\",\"domain_id\":\"domain-1\"}", body["domain_setting"]!.ToJsonString());
         Assert.Equal("{\"triggered_by\":\"netops\",\"user\":\"netops\",\"device\":\"R20\",\"stub_name\":\"stub1\",\"stub_setting\":{\"mode\":1,\"max_waiting_hours\":2}}",
@@ -57,7 +60,8 @@ public sealed class TriggerTests
         JsonNode setting = body["map_setting"]!;
         JsonNode para = setting["map_path_para"]!;
         Assert.Equal(3, (int)setting["map_create_mode"]!);
-        Assert.Equal(("R3", "R2", "Ethernet0/3.15", 80), ((string)para["source"]!, (string)para["destination"]!, (string)para["source_gateway_intf"]!, (int)para["source_port"]!));
+        Assert.Equal(("R3", "R2", "10.120.15.5", "Ethernet0/3.15", 80),
+            ((string)para["source"]!, (string)para["destination"]!, (string)para["source_gateway"]!, (string)para["source_gateway_intf"]!, (int)para["source_port"]!));
         Assert.Equal((1, 6, true), ((int)para["direction"]!, (int)para["protocol"]!, (bool)para["isLiveUseBaseLineConfig"]!));
         Assert.Equal("{\"calcWhenDeniedByACL\":false,\"enablePathFixup\":true}", para["advancedOption"]!.ToJsonString());
         Assert.Equal("{\"type\":1,\"recent\":{\"duration\":5,\"unit\":2}}", para["dataSource"]!.ToJsonString());
@@ -69,25 +73,26 @@ public sealed class TriggerTests
     {
         (NetBrainTriggerMap Map, int Mode, string? Para, string Json)[] variants =
         [
-            (new NetBrainTriggerDeviceMap("SW4") { IncludeNeighbors = false, Interfaces = ["e0/1"], NeighborType = "L2_Topo_Type" }, 0, "map_device_para",
+            (new NetBrainTriggerDeviceMap { Device = "SW4", IncludeNeighbors = false, Interfaces = ["e0/1"], NeighborType = NetBrainTopologyName.Layer2 }, 0, "map_device_para",
                 "{\"device\":\"SW4\",\"include_neighbor\":false,\"interfaces\":[\"e0/1\"],\"neighbor_type\":\"L2_Topo_Type\"}"),
             (new NetBrainTriggerDeviceMap(), 0, "map_device_para", "{}"),
-            (new NetBrainTriggerSiteMap("SW4") { Duplicate = false }, 1, "map_device_sitemap_para", "{\"device\":\"SW4\",\"duplicate_map\":false}"),
-            (new NetBrainTriggerExistingMap("m-9", true) { SiteId = "s-1" }, 2, "map_open_para", "{\"map_id\":\"m-9\",\"site_id\":\"s-1\",\"duplicate_map\":true}"),
+            (new NetBrainTriggerSiteMap { Device = "SW4", Duplicate = false }, 1, "map_device_sitemap_para", "{\"device\":\"SW4\",\"duplicate_map\":false}"),
+            (new NetBrainTriggerExistingMap { MapId = "m-9", Duplicate = true, SiteId = "s-1" }, 2, "map_open_para", "{\"map_id\":\"m-9\",\"site_id\":\"s-1\",\"duplicate_map\":true}"),
             (new NetBrainTriggerEmptyMap(), 4, null, string.Empty),
-            (new NetBrainTriggerLegacyContextMap("R1"), 5, "context_map_legacy_device_para", "{\"device\":\"R1\"}"),
-            (new NetBrainTriggerAciContextMap("apic1") { PodId = "1", VrfName = "prod" }, 6, "context_map_cisco_aci_device_para", "{\"apic\":\"apic1\",\"pod_id\":\"1\",\"vrf_name\":\"prod\"}"),
-            (new NetBrainTriggerQappMap("BJ-R1")
+            (new NetBrainTriggerLegacyContextMap { Device = "R1" }, 5, "context_map_legacy_device_para", "{\"device\":\"R1\"}"),
+            (new NetBrainTriggerAciContextMap { Apic = "apic1", PodId = "1", VrfName = "prod" }, 6, "context_map_cisco_aci_device_para", "{\"apic\":\"apic1\",\"pod_id\":\"1\",\"vrf_name\":\"prod\"}"),
+            (new NetBrainTriggerQappMap
             {
-                Thresholds = [new("Input Errors Occurred") { Value = "800" }],
-                InputVariables = [new("VLAN") { Value = "100" }],
+                Device = "BJ-R1",
+                Thresholds = [new() { Name = "Input Errors Occurred", Value = "800" }],
+                InputVariables = [new() { Name = "VLAN", Value = "100" }],
                 Live = false,
                 Repeat = 3,
                 RepeatInterval = TimeSpan.FromSeconds(30),
             }, 7, "map_qapp_para",
                 "{\"device\":\"BJ-R1\",\"thresholdParamters\":[{\"name\":\"Input Errors Occurred\",\"value\":\"800\"}],\"inputVariableParameters\":[{\"name\":\"VLAN\",\"value\":\"100\"}],"
                 + "\"dataSource\":{\"type\":2},\"frequency\":{\"type\":2,\"times\":3,\"interval\":{\"duration\":30,\"unit\":3}}}"),
-            (new NetBrainTriggerDevicesMap(["R1", "R2"]) { AutoLink = true, AutoLinkType = "L3_Topo_Type" }, 9, "map_devices_para",
+            (new NetBrainTriggerDevicesMap { Devices = ["R1", "R2"], AutoLink = true, AutoLinkType = NetBrainTopologyName.Layer3 }, 9, "map_devices_para",
                 "{\"devices\":[\"R1\",\"R2\"],\"auto_link\":true,\"auto_link_type\":\"L3_Topo_Type\"}"),
         ];
 
@@ -175,5 +180,20 @@ public sealed class TriggerTests
             Http.Wire.TriggerDurationWire wire = Http.Wire.TriggerDurationWire.From(span, withDays: true);
             return (wire.Duration, wire.Unit);
         }
+    }
+
+    [Fact]
+    public async Task A_map_made_without_its_required_values_as_PowerShell_can_make_one_is_refused_before_anything_is_sent()
+    {
+        using FakeNetBrain fake = new();
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainTriggersClient triggers = (await client.GetServiceAsync(Ct)).Triggers;
+        NetBrainTriggerSiteMap empty = Activator.CreateInstance<NetBrainTriggerSiteMap>();
+
+        ArgumentException refusal = await Assert.ThrowsAsync<ArgumentException>(() => triggers.RunAsync(Request(empty), Ct));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => triggers.RunAsync(Request() with { MaxWaiting = TimeSpan.Zero }, Ct));
+
+        Assert.Equal("Device", refusal.ParamName);
+        Assert.Empty(fake.Calls("POST", "/V1/Triggers/Run"));
     }
 }

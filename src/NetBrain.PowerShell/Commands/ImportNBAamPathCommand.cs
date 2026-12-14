@@ -35,8 +35,11 @@ public sealed class ImportNBAamPathCommand : NetBrainAamCmdlet
             return;
         }
         string? group = Field("Group");
-        _paths.Add((application, new NetBrainAamPathDefinition(name, source, destination)
+        _paths.Add((application, new NetBrainAamPathDefinition
         {
+            Name = name,
+            Source = source,
+            Destination = destination,
             SourcePort = Field("SourcePort"),
             DestinationPort = Field("DestinationPort", "DestPort"),
             ProtocolKeyword = Field("Protocol", "ProtocolKeyword"),
@@ -50,7 +53,7 @@ public sealed class ImportNBAamPathCommand : NetBrainAamCmdlet
     {
         if (_paths.Count > 0 && Aam("Import-NBAamPath") is { } aam && ShouldProcess(string.Join(", ", _paths.Select(p => p.Application).Distinct()), "Add " + _paths.Count + " paths"))
         {
-            List<NetBrainAamApplicationPaths> applications = [.. _paths.GroupBy(p => p.Application, StringComparer.Ordinal).Select(g => new NetBrainAamApplicationPaths(g.Key) { Paths = [.. g.Select(p => p.Path)] })];
+            List<NetBrainAamApplicationPaths> applications = [.. _paths.GroupBy(p => p.Application, StringComparer.Ordinal).Select(g => new NetBrainAamApplicationPaths { ApplicationName = g.Key, Paths = [.. g.Select(p => p.Path)] })];
             bool overwrite = Overwrite;
             _ = TryWriteEach(ct => aam.AddPathsInBatchAsync(applications, overwrite, ct));
         }

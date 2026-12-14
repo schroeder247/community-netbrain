@@ -5,11 +5,10 @@ using Community.NetBrain.Http.Wire;
 namespace Community.NetBrain.Triggers;
 
 /// <summary>Represents a map a Qapp draws (mode 7, <c>map_qapp_para</c>).</summary>
-/// <param name="Device">The device the Qapp starts from.</param>
-public sealed record NetBrainTriggerQappMap(string Device) : NetBrainTriggerMap
+public sealed record NetBrainTriggerQappMap : NetBrainTriggerMap
 {
     /// <summary>Gets the device the Qapp starts from.</summary>
-    public string Device { get; init; } = !string.IsNullOrWhiteSpace(Device) ? Device : throw new ArgumentException("Name the device.", nameof(Device));
+    public required string Device { get; init => field = !string.IsNullOrWhiteSpace(value) ? value : throw new ArgumentException("Name the device.", nameof(Device)); }
 
     /// <inheritdoc/>
     public override NetBrainTriggerMapMode Mode => NetBrainTriggerMapMode.Qapp;
@@ -42,7 +41,7 @@ public sealed record NetBrainTriggerQappMap(string Device) : NetBrainTriggerMap
         return new()
         {
             MapCreateMode = (int)Mode,
-            QappPara = new(Device, Thresholds, InputVariables, Live is { } live ? new TriggerDataSourceWire(live ? 1 : 2, null, null, null) : null, frequency),
+            QappPara = new(TriggerRunRequest.Named(Device, nameof(Device)), Thresholds, InputVariables, Live is { } live ? new TriggerDataSourceWire(live ? 1 : 2, null, null, null) : null, frequency),
         };
     }
 }

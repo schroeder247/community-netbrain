@@ -26,7 +26,13 @@ internal static class LongRunningWork
         IPAddress source = IPAddress.Parse("10.1.1.10");
         NetBrainPathGateway gateway = (await netbrain.Paths.ResolveGatewaysAsync(source.ToString(), cancellationToken))[0];
         NetBrainPathCalculation path = await netbrain.Paths.RunAndWaitAsync(
-            new NetBrainPathRequest(source, gateway, IPAddress.Parse("10.2.2.20")) { DestinationPort = 443 },
+            new NetBrainPathRequest
+            {
+                Source = source,
+                SourceGateway = gateway,
+                Destination = IPAddress.Parse("10.2.2.20"),
+                DestinationPort = 443,
+            },
             timeout: TimeSpan.FromMinutes(5), cancellationToken: cancellationToken);
         Console.WriteLine(path.TaskId);
         #endregion

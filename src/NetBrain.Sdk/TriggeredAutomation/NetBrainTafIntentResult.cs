@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.TriggeredAutomation;
 
@@ -34,8 +35,10 @@ public sealed record NetBrainTafIntentResult
     /// <summary>Gets whether it is a repeat run.</summary>
     public bool? IsRepeat { get; init; }
 
-    /// <summary>Gets the minutes between repeat runs.</summary>
-    public int? RepeatInterval { get; init; }
+    /// <summary>Gets the time between repeat runs.</summary>
+    /// <remarks>NetBrain sends it in minutes (R13/TAF (Triggered Automation Framework)/3b - Get Trigger Result V2 API.md:92).</remarks>
+    [JsonConverter(typeof(MinutesConverter))]
+    public TimeSpan? RepeatInterval { get; init; }
 
     /// <summary>Gets how many times it has run, for repeat runs (<c>currentTimes</c>).</summary>
     [JsonPropertyName("currentTimes")]
@@ -43,6 +46,7 @@ public sealed record NetBrainTafIntentResult
 
     /// <summary>Gets when the result was made (<c>niResultTime</c>).</summary>
     [JsonPropertyName("niResultTime")]
+    [JsonConverter(typeof(MomentConverter))]
     public DateTimeOffset? ResultTime { get; init; }
 
     /// <summary>Gets the Triggered Diagnosis's id.</summary>

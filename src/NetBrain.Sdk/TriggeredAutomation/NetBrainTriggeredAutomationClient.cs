@@ -193,7 +193,7 @@ public class NetBrainTriggeredAutomationClient
         ArgumentException.ThrowIfNullOrWhiteSpace(portalId);
         PortalTicketEnvelope reply = await Transport.SendLenientAsync(NetBrainRequest.Post("/V1/portal-auth-ticket").Body(new PortalTicketRequest(portalId), TriggeredAutomationJsonContext.Default.PortalTicketRequest),
             TriggeredAutomationJsonContext.Default.PortalTicketEnvelope, cancellationToken).ConfigureAwait(false);
-        return new NetBrainPortalTicket(portalId, reply.Ticket ?? throw new InvalidDataException("NetBrain answered no Incident Portal token."));
+        return new NetBrainPortalTicket { PortalId = portalId, Ticket = reply.Ticket ?? throw new InvalidDataException("NetBrain answered no Incident Portal token.") };
     }
 
     /// <summary>Answers whether the signed-in user holds privileges (<c>POST /V1/CMDB/Users/checkPermission</c>).</summary>

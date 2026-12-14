@@ -3,11 +3,10 @@
 namespace Community.NetBrain.Triggers;
 
 /// <summary>Represents a Qapp threshold or input variable a triggered Qapp map sets: a name and its value or values.</summary>
-/// <param name="Name">The threshold's or variable's name.</param>
-public sealed record NetBrainQappParameter(string Name)
+public sealed record NetBrainQappParameter
 {
     /// <summary>Gets the threshold's or variable's name.</summary>
-    public string Name { get; init; } = !string.IsNullOrWhiteSpace(Name) ? Name : throw new ArgumentException("Name the parameter.", nameof(Name));
+    public required string Name { get; init => field = !string.IsNullOrWhiteSpace(value) ? value : throw new ArgumentException("Name the parameter.", nameof(Name)); }
 
     /// <summary>Gets the value.</summary>
     public string? Value { get; init; }

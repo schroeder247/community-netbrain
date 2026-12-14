@@ -1,7 +1,9 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.Paths;
 
@@ -37,7 +39,8 @@ public sealed record NetBrainPathGateway
     public bool? IsCustomized { get; init; }
 
     /// <summary>Gets the gateway interface's IP address, in the 7.x and 8.x shape.</summary>
-    public string? Ip { get; init; }
+    [JsonConverter(typeof(AddressConverter))]
+    public IPAddress? Ip { get; init; }
 
     /// <summary>Gets the gateway device, in the 7.x and 8.x shape.</summary>
     [JsonPropertyName("devName")]
@@ -58,7 +61,7 @@ public sealed record NetBrainPathGateway
 
     /// <summary>Gets whether the gateway has the fields of the 7.x and 8.x flat form.</summary>
     internal bool HasFlatForm =>
-        !string.IsNullOrWhiteSpace(Ip) && !string.IsNullOrWhiteSpace(DeviceName) && !string.IsNullOrWhiteSpace(InterfaceName);
+        Ip is not null && !string.IsNullOrWhiteSpace(DeviceName) && !string.IsNullOrWhiteSpace(InterfaceName);
 
     [JsonExtensionData]
     [JsonInclude]

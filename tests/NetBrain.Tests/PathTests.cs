@@ -5,6 +5,7 @@ using System.Net.Sockets;
 using System.Text.Json.Nodes;
 using Community.NetBrain.Paths;
 using Community.NetBrain.Services;
+using Community.NetBrain.Topology;
 using Microsoft.Extensions.Time.Testing;
 using Xunit;
 
@@ -24,7 +25,7 @@ public sealed class PathTests
         + "\"hopId\":\"h1\",\"isComplete\":false,\"isP2P\":true,\"mediaId\":\"m1\","
         + "\"mediaInfo\":{\"mediaName\":\"192.168.0.0/22\",\"mediaType\":\"Lan\",\"neat\":false,\"topoType\":\"L3_Topo_Type\"},"
         + "\"preHopId\":\"00000000-0000-0000-0000-000000000000\",\"sequnce\":0,"
-        + "\"toDev\":{\"devId\":\"d2\",\"devName\":\"r2\",\"devType\":2001},\"topoType\":\"L3_Topo_Type\",\"policy\":\"Default\",\"techs\":[]}],"
+        + "\"toDev\":{\"devId\":\"d2\",\"devName\":\"r2\",\"devType\":2001},\"toIntf\":{\"PhysicalInftName\":\"\",\"ipLoc\":\"\"},\"topoType\":\"L3_Topo_Type\",\"policy\":\"Default\",\"techs\":[]}],"
         + "\"failure_reason\":\"Output interface was not found\",\"status\":\"Failed\",\"category\":\"Lack of related information\",\"error_code\":426,\"priority\":2}],"
         + "\"failure_reasons\":[],\"path_name\":\"L3 Path\",\"description\":\"192.168.0.10 -> 192.168.1.1\",\"status\":\"Success\"}],"
         + "\"failure_reasons\":[],\"status\":\"Success\"}]";
@@ -59,8 +60,11 @@ public sealed class PathTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
         NetBrainPathGateway gateway = await ResolveAsync(fake, service, Gateway);
-        NetBrainPathRequest request = new(IPAddress.Parse("198.51.100.25"), gateway, IPAddress.Parse("10.8.1.51"))
+        NetBrainPathRequest request = new()
         {
+            Source = IPAddress.Parse("198.51.100.25"),
+            SourceGateway = gateway,
+            Destination = IPAddress.Parse("10.8.1.51"),
             DestinationPort = 443,
             Protocol = ProtocolType.Tcp,
             Live = true,
@@ -90,10 +94,11 @@ public sealed class PathTests
         NetBrainService service = await client.GetServiceAsync(Ct);
         NetBrainPathGateway gateway = await ResolveAsync(fake, service, "{\"ip\":\"10.120.15.5\",\"devName\":\"R3\",\"intfName\":\"Ethernet0/3.15\"}");
 
-        await service.Paths.StartAsync(new NetBrainPathRequest(IPAddress.Parse("10.10.3.253"), gateway, IPAddress.Parse("172.24.32.225")) { PathType = NetBrainPathType.L2, Live = true }, Ct);
+        await service.Paths.StartAsync(new NetBrainPathRequest { Source = IPAddress.Parse("10.10.3.253"), SourceGateway = gateway, Destination = IPAddress.Parse("172.24.32.225"), PathType = NetBrainPathType.L2, Live = true }, Ct);
 
         JsonNode body = JsonNode.Parse(fake.Calls("POST", "/V1/CMDB/Path/Calculation").Single().Body)!;
         Assert.IsType<NetBrainV8PathsClient>(service.Paths);
+        Assert.Equal(IPAddress.Parse("10.120.15.5"), gateway.Ip);
         Assert.Equal(("10.120.15.5", "R3", "Ethernet0/3.15"), ((string)body["sourceGwIP"]!, (string)body["sourceGwDev"]!, (string)body["sourceGwIntf"]!));
         Assert.Equal((2, 4, 1), ((int)body["pathAnalysisSet"]!, (int)body["protocol"]!, (int)body["isLive"]!));
         Assert.False(body.AsObject().ContainsKey("sourceGateway"));
@@ -108,7 +113,7 @@ public sealed class PathTests
         NetBrainService service = await client.GetServiceAsync(Ct);
         NetBrainPathGateway gateway = await ResolveAsync(fake, service, Gateway);
 
-        await service.Paths.StartAsync(new NetBrainPathRequest(IPAddress.Parse("10.8.197.11"), gateway, IPAddress.Parse("10.8.1.51")), Ct);
+        await service.Paths.StartAsync(new NetBrainPathRequest { Source = IPAddress.Parse("10.8.197.11"), SourceGateway = gateway, Destination = IPAddress.Parse("10.8.1.51") }, Ct);
 
         JsonNode body = JsonNode.Parse(fake.Calls("POST", "/V1/CMDB/Path/Calculation").Single().Body)!;
         Assert.Equal("core1.Ethernet1/3(10.8.197.7)", (string)body["sourceGateway"]!["gatewayName"]!);
@@ -125,7 +130,7 @@ public sealed class PathTests
         NetBrainPathGateway handMade = new() { GatewayName = "core1.Ethernet1/3(10.8.197.7)" };
 
         ArgumentException refusal = await Assert.ThrowsAsync<ArgumentException>(() =>
-            service.Paths.StartAsync(new NetBrainPathRequest(IPAddress.Parse("10.0.0.1"), handMade, IPAddress.Parse("10.0.1.1")), Ct));
+            service.Paths.StartAsync(new NetBrainPathRequest { Source = IPAddress.Parse("10.0.0.1"), SourceGateway = handMade, Destination = IPAddress.Parse("10.0.1.1") }, Ct));
 
         Assert.Contains("NB-API-033", refusal.Message, StringComparison.Ordinal);
         Assert.Empty(fake.Requests);
@@ -141,9 +146,9 @@ public sealed class PathTests
         NetBrainPathGateway flat = await ResolveAsync(fake, await v8.GetServiceAsync(Ct), "{\"ip\":\"10.1.1.1\",\"devName\":\"R1\",\"intfName\":\"e0\"}");
         IPAddress a = IPAddress.Parse("10.0.0.1"), b = IPAddress.Parse("10.0.1.1");
 
-        await Assert.ThrowsAsync<NetBrainVersionException>(async () => await (await r13.GetServiceAsync(Ct)).Paths.StartAsync(new(a, modern, b) { PathType = NetBrainPathType.L3Active }, Ct));
-        await Assert.ThrowsAsync<NetBrainVersionException>(async () => await (await v8.GetServiceAsync(Ct)).Paths.StartAsync(new(a, flat, b) { Options = new() { L3ActivePath = true } }, Ct));
-        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () => await (await r13.GetServiceAsync(Ct)).Paths.StartAsync(new(a, modern, b) { DestinationPort = 70000 }, Ct));
+        await Assert.ThrowsAsync<NetBrainVersionException>(async () => await (await r13.GetServiceAsync(Ct)).Paths.StartAsync(new() { Source = a, SourceGateway = modern, Destination = b, PathType = NetBrainPathType.L3Active }, Ct));
+        await Assert.ThrowsAsync<NetBrainVersionException>(async () => await (await v8.GetServiceAsync(Ct)).Paths.StartAsync(new() { Source = a, SourceGateway = flat, Destination = b, Options = new() { L3ActivePath = true } }, Ct));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () => await (await r13.GetServiceAsync(Ct)).Paths.StartAsync(new() { Source = a, SourceGateway = modern, Destination = b, DestinationPort = 70000 }, Ct));
         Assert.Empty(fake.Calls("POST", "/V1/CMDB/Path/Calculation"));
     }
 
@@ -165,7 +170,7 @@ public sealed class PathTests
         NetBrainR12Service service = await client.GetServiceAsync<NetBrainR12Service>(Ct);
         NetBrainPathGateway gateway = await ResolveAsync(fake, service, Gateway);
 
-        NetBrainPathCalculation done = await service.Paths.RunAndWaitAsync(new(IPAddress.Parse("192.168.0.10"), gateway, IPAddress.Parse("192.168.1.1")), cancellationToken: Ct);
+        NetBrainPathCalculation done = await service.Paths.RunAndWaitAsync(new() { Source = IPAddress.Parse("192.168.0.10"), SourceGateway = gateway, Destination = IPAddress.Parse("192.168.1.1") }, cancellationToken: Ct);
 
         Assert.Equal(3, fake.Calls("GET", "/V1/CMDB/Path/Calculation/t-1/Status").Count);
         NetBrainPathDetail path = done.Overview.Single().Paths.Single();
@@ -173,9 +178,12 @@ public sealed class PathTests
         NetBrainPathHopDetail hop = branch.Hops.Single();
         Assert.Equal(("t-1", "L3 Path", "192.168.0.10 -> 192.168.1.1"), (done.TaskId, path.Name, path.Description));
         Assert.Equal(("Output interface was not found", 426, "Failed"), (branch.FailureReason, branch.ErrorCode, branch.Status));
-        Assert.Equal((0, "fw1", 10380, "mgmt", "192.168.0.10/22"), (hop.Sequence, hop.FromDevice!.Name, hop.FromDevice.Type, hop.FromInterface!.Name, hop.FromInterface.IpLocation));
+        Assert.Equal((0, "fw1", 10380, "mgmt", "192.168.0.10/22"), (hop.Sequence, hop.FromDevice!.Name, hop.FromDevice.Type, hop.FromInterface!.Name, hop.FromInterface.IpLocation?.ToString()));
         Assert.Equal(("r2", "192.168.0.0/22", true, "Default"), (hop.ToDevice!.Name, hop.Media!.Name, hop.IsPointToPoint, hop.Policy));
         Assert.True(hop.FromInterface.AdditionalProperties.ContainsKey("intfKeyObj"));
+        Assert.Equal((IPAddress.Parse("192.168.0.10"), 22), (hop.FromInterface.IpLocation!.Value.Address, hop.FromInterface.IpLocation.Value.PrefixLength));
+        Assert.Null(hop.ToInterface!.IpLocation);
+        Assert.Equal((NetBrainTopologyName.Layer3, NetBrainTopologyName.Layer3), (hop.TopologyType, hop.Media.TopologyType));
     }
 
     [Fact]
@@ -264,7 +272,8 @@ public sealed class PathTests
             int skip = int.Parse(r.QueryValues("skip").Single(), System.Globalization.CultureInfo.InvariantCulture);
             int count = skip < 20 ? 10 : 3;
             return FakeNetBrain.Ok("\"paths\":[" + string.Join(",", Enumerable.Range(skip, count).Select(i =>
-                "{\"applicationName\":\"App\",\"pathName\":\"p" + i + "\",\"sourceIP\":\"10.0.0.1\",\"compareWithGolden\":\"No Change\"}")) + "]");
+                "{\"applicationName\":\"App\",\"pathName\":\"p" + i + "\",\"sourceIP\":\"10.0.0.1\",\"compareWithGolden\":\"No Change\""
+                + (i > 20 ? ",\"compareWithLast\":\"" + (i == 22 ? "changed" : "Rerouted") + "\"" : string.Empty) + "}")) + "]");
         });
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
         NetBrainR11Service service = await client.GetServiceAsync<NetBrainR11Service>(Ct);
@@ -272,7 +281,8 @@ public sealed class PathTests
         List<NetBrainSavedPath> paths = await service.Paths.EnumerateSavedPathsAsync("App", allAttributes: true, pageSize: 10, cancellationToken: Ct).ToListAsync(Ct);
 
         Assert.Equal(23, paths.Count);
-        Assert.Equal(("p22", "10.0.0.1", "No Change"), (paths[22].Name, paths[22].SourceIp, paths[22].CompareWithGolden));
+        Assert.Equal(("p22", "10.0.0.1", NetBrainPathComparison.NoChange), (paths[22].Name, paths[22].SourceIp, paths[22].CompareWithGolden));
+        Assert.Equal((NetBrainPathComparison.Changed, "Rerouted", default(NetBrainPathComparison)), (paths[22].CompareWithLast, paths[21].CompareWithLast.ToString(), paths[20].CompareWithLast));
         IReadOnlyList<FakeNetBrain.Recorded> calls = fake.Calls("GET", "/V1/CMDB/PathBrowser/Paths");
         Assert.Equal(["0", "10", "20"], calls.Select(c => c.QueryValues("skip").Single()));
         Assert.All(calls, c => Assert.Equal(("App", "10", "1"), (c.QueryValues("application").Single(), c.QueryValues("limit").Single(), c.QueryValues("fullattr").Single())));

@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.TriggeredAutomation;
 
@@ -9,6 +10,7 @@ namespace Community.NetBrain.TriggeredAutomation;
 public sealed record NetBrainIncidentSource
 {
     /// <summary>Gets when it happened.</summary>
+    [JsonConverter(typeof(MomentConverter))]
     public DateTimeOffset? OccurredTime { get; init; }
 
     /// <summary>Gets the template's id.</summary>

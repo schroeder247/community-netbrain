@@ -94,8 +94,10 @@ internal sealed class TafResultEnvelope : NetBrainEnvelope
     [JsonPropertyName("NIResults")]
     public List<NetBrainTafIntentResult>? NIResults { get; set; }
 
+    [JsonConverter(typeof(MomentConverter))]
     public DateTimeOffset? StartTime { get; set; }
 
+    [JsonConverter(typeof(MomentConverter))]
     public DateTimeOffset? EndTime { get; set; }
 
     public bool? IsAITriggered { get; set; }

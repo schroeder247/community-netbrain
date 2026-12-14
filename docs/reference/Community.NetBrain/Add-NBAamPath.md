@@ -21,8 +21,8 @@ Adds a path to an AAM application (R12.1 and later).
 ```
 Add-NBAamPath [-ApplicationId] <string> -Name <string> -Source <string> -Destination <string>
  [-Overwrite] [-SourcePort <string>] [-DestinationPort <string>] [-Protocol <string>]
- [-Group <string>] [-Option <IDictionary>] [-Connection <NetBrainConnection>] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [-Group <string>] [-Option <NetBrainAamPathOptions>] [-Connection <NetBrainConnection>] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -201,7 +201,7 @@ HelpMessage: ''
 Advanced options, as a hashtable: DebugMode, ContinueWhenDeniedByAcl, ContinueWhenDeniedByPolicy, L3ActivePath, UseCommandsWithArguments, EnablePathFixup, ExpertSettings, UseSettingType.
 
 ```yaml
-Type: System.Collections.IDictionary
+Type: Community.NetBrain.Aam.NetBrainAamPathOptions
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []

@@ -28,6 +28,8 @@ namespace Community.NetBrain;
 public class NetBrainClient : IDisposable, IAsyncDisposable
 {
     private readonly ServiceProvider? _provider;
+    private readonly bool _containerOwned;
+    private bool _releasing;
     private readonly NetBrainTransport? _transport;
     private readonly NetBrainServiceVersion? _pinned;
     private readonly Uri? _endpoint;
@@ -40,9 +42,10 @@ public class NetBrainClient : IDisposable, IAsyncDisposable
     {
     }
 
-    internal NetBrainClient(ServiceProvider provider, NetBrainTransport transport, NetBrainClientOptions options)
+    internal NetBrainClient(ServiceProvider? ownedProvider, NetBrainTransport transport, NetBrainClientOptions options, bool containerOwned)
     {
-        _provider = provider;
+        _provider = ownedProvider;
+        _containerOwned = containerOwned;
         _transport = transport;
         _pinned = options.ServiceVersion;
         _endpoint = options.Endpoint;
@@ -53,6 +56,9 @@ public class NetBrainClient : IDisposable, IAsyncDisposable
 
     /// <summary>Gets the catalog of every endpoint NetBrain documents, release by release.</summary>
     public static NetBrainEndpointCatalog Catalog => NetBrainEndpointCatalog.Default;
+
+    /// <summary>Gets whether a caller's dispose leaves this client running: the container that made it ends it.</summary>
+    private bool Kept => _containerOwned && !_releasing;
 
     private NetBrainTransport Transport => _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
 
@@ -127,7 +133,7 @@ public class NetBrainClient : IDisposable, IAsyncDisposable
     public virtual Task SignOutAsync(CancellationToken cancellationToken = default) =>
         _transport is null || _disposed ? Task.CompletedTask : _transport.SignOutAsync(cancellationToken);
 
-    /// <summary>Signs out (see <see cref="SignOutAsync"/>) and releases the client.</summary>
+    /// <summary>Signs out (see <see cref="SignOutAsync"/>) and releases the client; a client an application's container made is left to the container.</summary>
     /// <returns>The completion.</returns>
     public async ValueTask DisposeAsync()
     {
@@ -143,23 +149,40 @@ public class NetBrainClient : IDisposable, IAsyncDisposable
         }
     }
 
-    /// <summary>Releases the client without signing out; prefer <see cref="DisposeAsync"/>, which ends the server session.</summary>
+    /// <summary>
+    /// Releases the client without signing out; prefer <see cref="DisposeAsync"/>, which ends the server session. A client
+    /// an application's container made is left running: the container ends it.
+    /// </summary>
     public void Dispose()
     {
         Dispose(disposing: true);
         GC.SuppressFinalize(this);
     }
 
+    /// <summary>Ends a client the container made, for the container (see <see cref="NetBrainClientOwner"/>).</summary>
+    internal ValueTask ReleaseAsync()
+    {
+        _releasing = true;
+        return DisposeAsync();
+    }
+
+    /// <summary>Releases a client the container made, for the container.</summary>
+    internal void Release()
+    {
+        _releasing = true;
+        Dispose();
+    }
+
     /// <summary>Signs out, for <see cref="DisposeAsync"/>.</summary>
     /// <returns>The completion.</returns>
     protected virtual ValueTask DisposeAsyncCore() =>
-        !_disposed && _transport is not null ? new ValueTask(_transport.SignOutAsync(CancellationToken.None)) : ValueTask.CompletedTask;
+        !_disposed && !Kept && _transport is not null ? new ValueTask(_transport.SignOutAsync(CancellationToken.None)) : ValueTask.CompletedTask;
 
     /// <summary>Releases the client's HTTP resources.</summary>
     /// <param name="disposing"><see langword="true"/> from <see cref="Dispose()"/>.</param>
     protected virtual void Dispose(bool disposing)
     {
-        if (_disposed) return;
+        if (_disposed || Kept) return;
         _disposed = true;
         if (disposing) _provider?.Dispose();
     }

@@ -1725,6 +1725,9 @@ Community.NetBrain.Files.NetBrainFileType.Dashboard = 21 -> Community.NetBrain.F
 Community.NetBrain.Files.NetBrainFileType.Folder = 0 -> Community.NetBrain.Files.NetBrainFileType
 Community.NetBrain.Files.NetBrainFileType.Map = 11 -> Community.NetBrain.Files.NetBrainFileType
 Community.NetBrain.Files.NetBrainFileType.WindowsFile = 999 -> Community.NetBrain.Files.NetBrainFileType
+Community.NetBrain.INetBrainClientBuilder
+Community.NetBrain.INetBrainClientBuilder.Name.get -> string!
+Community.NetBrain.INetBrainClientBuilder.Services.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
 Community.NetBrain.Interfaces.NetBrainInterface
 Community.NetBrain.Interfaces.NetBrainInterface.<Clone>$() -> Community.NetBrain.Interfaces.NetBrainInterface!
 Community.NetBrain.Interfaces.NetBrainInterface.Attributes.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -1814,26 +1817,31 @@ Community.NetBrain.NetBrainClient.Dispose() -> void
 Community.NetBrain.NetBrainClient.DisposeAsync() -> System.Threading.Tasks.ValueTask
 Community.NetBrain.NetBrainClient.NetBrainClient() -> void
 Community.NetBrain.NetBrainClientBuilder
-Community.NetBrain.NetBrainClientBuilder.AllowUnencryptedCredentials() -> Community.NetBrain.NetBrainClientBuilder!
 Community.NetBrain.NetBrainClientBuilder.Build() -> Community.NetBrain.NetBrainClient!
-Community.NetBrain.NetBrainClientBuilder.Configure(System.Action<Community.NetBrain.NetBrainClientOptions!>! configure) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.ConfigureHttpClientBuilder(System.Action<Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!>! configure) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.SkipCertificateCheck() -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.UseLogging(Microsoft.Extensions.Logging.ILoggerFactory! loggerFactory) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.UseTimeProvider(System.TimeProvider! timeProvider) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.WithApplicationName(string! name) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.WithClientSecret(string! clientId, string! clientSecret) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.WithCredential(Community.NetBrain.NetBrainCredential! credential) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.WithDomain(string! tenantName, string? domainName = null) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.WithDomainId(string! tenantId, string? domainId = null) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.WithEndpoint(string! endpoint) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.WithEndpoint(System.Uri! endpoint) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.WithLogin(string! userName, string! password, string? authenticationServer = null) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.WithLogin(System.Net.NetworkCredential! credential, string? authenticationServer = null) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.WithMaxRetries(int retries) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.WithServiceVersion(Community.NetBrain.NetBrainServiceVersion version) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.WithTimeout(System.TimeSpan timeout) -> Community.NetBrain.NetBrainClientBuilder!
-Community.NetBrain.NetBrainClientBuilder.WithTokenUser(string! token) -> Community.NetBrain.NetBrainClientBuilder!
+Community.NetBrain.NetBrainClientBuilder.Name.get -> string!
+Community.NetBrain.NetBrainClientBuilder.Services.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Community.NetBrain.NetBrainClientBuilderExtensions
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder)
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).AllowUnencryptedCredentials() -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).Bind(Microsoft.Extensions.Configuration.IConfiguration! configuration) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).Configure(System.Action<Community.NetBrain.NetBrainClientOptions!>! configure) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).ConfigureHttpClientBuilder(System.Action<Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!>! configure) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).SkipCertificateCheck() -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).UseLogging(Microsoft.Extensions.Logging.ILoggerFactory! loggerFactory) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).UseTimeProvider(System.TimeProvider! timeProvider) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).WithApplicationName(string! name) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).WithClientSecret(string! clientId, string! clientSecret) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).WithCredential(Community.NetBrain.NetBrainCredential! credential) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).WithDomain(string! tenantName, string? domainName = null) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).WithDomainId(string! tenantId, string? domainId = null) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).WithEndpoint(string! endpoint) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).WithEndpoint(System.Uri! endpoint) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).WithLogin(string! userName, string! password, string? authenticationServer = null) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).WithLogin(System.Net.NetworkCredential! credential, string? authenticationServer = null) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).WithMaxRetries(int retries) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).WithServiceVersion(Community.NetBrain.NetBrainServiceVersion version) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).WithTimeout(System.TimeSpan timeout) -> TBuilder
+Community.NetBrain.NetBrainClientBuilderExtensions.extension<TBuilder>(TBuilder).WithTokenUser(string! token) -> TBuilder
 Community.NetBrain.NetBrainClientOptions
 Community.NetBrain.NetBrainClientOptions.AllowUnencryptedCredentials.get -> bool
 Community.NetBrain.NetBrainClientOptions.AllowUnencryptedCredentials.set -> void
@@ -1860,9 +1868,16 @@ Community.NetBrain.NetBrainClientOptions.TenantName.get -> string?
 Community.NetBrain.NetBrainClientOptions.TenantName.set -> void
 Community.NetBrain.NetBrainClientOptions.Timeout.get -> System.TimeSpan
 Community.NetBrain.NetBrainClientOptions.Timeout.set -> void
+Community.NetBrain.NetBrainClientOptionsValidator
+Community.NetBrain.NetBrainClientOptionsValidator.NetBrainClientOptionsValidator() -> void
+Community.NetBrain.NetBrainClientOptionsValidator.Validate(string? name, Community.NetBrain.NetBrainClientOptions! options) -> Microsoft.Extensions.Options.ValidateOptionsResult!
 Community.NetBrain.NetBrainClientSecretCredential
 Community.NetBrain.NetBrainClientSecretCredential.ClientId.get -> string!
 Community.NetBrain.NetBrainCredential
+Community.NetBrain.NetBrainHealthCheck
+Community.NetBrain.NetBrainHealthCheck.CheckHealthAsync(Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckResult>!
+Community.NetBrain.NetBrainHealthCheck.NetBrainHealthCheck(Community.NetBrain.NetBrainClient! client) -> void
+Community.NetBrain.NetBrainHealthChecksBuilderExtensions
 Community.NetBrain.NetBrainLoginCredential
 Community.NetBrain.NetBrainLoginCredential.AuthenticationServer.get -> string?
 Community.NetBrain.NetBrainLoginCredential.UserName.get -> string!
@@ -4197,6 +4212,7 @@ const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.RouteTab
 const Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisDataTypes.StpTable = "sysTable/stpTable" -> string!
 const Community.NetBrain.Devices.NetBrainDeviceQuery.MaximumPageSize = 100 -> int
 const Community.NetBrain.Devices.NetBrainDeviceQuery.MinimumPageSize = 10 -> int
+const Community.NetBrain.NetBrainClientOptionsValidator.MostRetries = 10 -> int
 const Community.NetBrain.Sites.NetBrainSitePath.Separator = '/' -> char
 override Community.NetBrain.Aam.NetBrainAamApplication.Equals(object? obj) -> bool
 override Community.NetBrain.Aam.NetBrainAamApplication.GetHashCode() -> int
@@ -5147,14 +5163,34 @@ static Community.NetBrain.Modules.NetBrainDeviceModule.operator !=(Community.Net
 static Community.NetBrain.Modules.NetBrainDeviceModule.operator ==(Community.NetBrain.Modules.NetBrainDeviceModule? left, Community.NetBrain.Modules.NetBrainDeviceModule? right) -> bool
 static Community.NetBrain.NetBrainClient.Catalog.get -> Community.NetBrain.Catalog.NetBrainEndpointCatalog!
 static Community.NetBrain.NetBrainClient.CreateBuilder() -> Community.NetBrain.NetBrainClientBuilder!
+static Community.NetBrain.NetBrainClientBuilderExtensions.AllowUnencryptedCredentials<TBuilder>(this TBuilder builder) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.Bind<TBuilder>(this TBuilder builder, Microsoft.Extensions.Configuration.IConfiguration! configuration) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.Configure<TBuilder>(this TBuilder builder, System.Action<Community.NetBrain.NetBrainClientOptions!>! configure) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.ConfigureHttpClientBuilder<TBuilder>(this TBuilder builder, System.Action<Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!>! configure) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.SkipCertificateCheck<TBuilder>(this TBuilder builder) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.UseLogging<TBuilder>(this TBuilder builder, Microsoft.Extensions.Logging.ILoggerFactory! loggerFactory) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.UseTimeProvider<TBuilder>(this TBuilder builder, System.TimeProvider! timeProvider) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.WithApplicationName<TBuilder>(this TBuilder builder, string! name) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.WithClientSecret<TBuilder>(this TBuilder builder, string! clientId, string! clientSecret) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.WithCredential<TBuilder>(this TBuilder builder, Community.NetBrain.NetBrainCredential! credential) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.WithDomain<TBuilder>(this TBuilder builder, string! tenantName, string? domainName = null) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.WithDomainId<TBuilder>(this TBuilder builder, string! tenantId, string? domainId = null) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.WithEndpoint<TBuilder>(this TBuilder builder, string! endpoint) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.WithEndpoint<TBuilder>(this TBuilder builder, System.Uri! endpoint) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.WithLogin<TBuilder>(this TBuilder builder, string! userName, string! password, string? authenticationServer = null) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.WithLogin<TBuilder>(this TBuilder builder, System.Net.NetworkCredential! credential, string? authenticationServer = null) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.WithMaxRetries<TBuilder>(this TBuilder builder, int retries) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.WithServiceVersion<TBuilder>(this TBuilder builder, Community.NetBrain.NetBrainServiceVersion version) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.WithTimeout<TBuilder>(this TBuilder builder, System.TimeSpan timeout) -> TBuilder
+static Community.NetBrain.NetBrainClientBuilderExtensions.WithTokenUser<TBuilder>(this TBuilder builder, string! token) -> TBuilder
 static Community.NetBrain.NetBrainCredential.FromClientSecret(string! clientId, string! clientSecret) -> Community.NetBrain.NetBrainClientSecretCredential!
 static Community.NetBrain.NetBrainCredential.FromLogin(string! userName, string! password, string? authenticationServer = null) -> Community.NetBrain.NetBrainLoginCredential!
 static Community.NetBrain.NetBrainCredential.FromLogin(System.Net.NetworkCredential! credential, string? authenticationServer = null) -> Community.NetBrain.NetBrainLoginCredential!
 static Community.NetBrain.NetBrainCredential.FromTokenUser(string! token) -> Community.NetBrain.NetBrainTokenUserCredential!
+static Community.NetBrain.NetBrainHealthChecksBuilderExtensions.AddNetBrain(this Microsoft.Extensions.DependencyInjection.IHealthChecksBuilder! builder, string? clientName = null, string? name = null, Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus? failureStatus = null, System.Collections.Generic.IEnumerable<string!>? tags = null, System.TimeSpan? timeout = null) -> Microsoft.Extensions.DependencyInjection.IHealthChecksBuilder!
 static Community.NetBrain.NetBrainProductVersion.operator !=(Community.NetBrain.NetBrainProductVersion? left, Community.NetBrain.NetBrainProductVersion? right) -> bool
 static Community.NetBrain.NetBrainProductVersion.operator ==(Community.NetBrain.NetBrainProductVersion? left, Community.NetBrain.NetBrainProductVersion? right) -> bool
-static Community.NetBrain.NetBrainServiceCollectionExtensions.AddNetBrainClient(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! name, System.Action<Community.NetBrain.NetBrainClientBuilder!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
-static Community.NetBrain.NetBrainServiceCollectionExtensions.AddNetBrainClient(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Community.NetBrain.NetBrainClientBuilder!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Community.NetBrain.NetBrainServiceCollectionExtensions.AddNetBrainClient(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string? name = null) -> Community.NetBrain.INetBrainClientBuilder!
 static Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinition.operator !=(Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinition? left, Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinition? right) -> bool
 static Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinition.operator ==(Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinition? left, Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinition? right) -> bool
 static Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinitionSpec.operator !=(Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinitionSpec? left, Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinitionSpec? right) -> bool

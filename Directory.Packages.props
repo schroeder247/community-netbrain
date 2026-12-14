@@ -19,6 +19,9 @@
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="$(NetBrainRuntimeFamily)" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(NetBrainRuntimeFamily)" />
     <PackageVersion Include="Microsoft.Extensions.Options" Version="$(NetBrainRuntimeFamily)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="$(NetBrainRuntimeFamily)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="$(NetBrainRuntimeFamily)" />
+    <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="$(NetBrainRuntimeFamily)" />
   </ItemGroup>
   <ItemGroup Label="dotnet/extensions: one version, each framework's family underneath">
     <PackageVersion Include="Microsoft.Extensions.Diagnostics.Testing" Version="11.1.0" />

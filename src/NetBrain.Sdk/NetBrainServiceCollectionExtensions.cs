@@ -1,48 +1,44 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Community.NetBrain.Http;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace Community.NetBrain;
 
-/// <summary>Registers <see cref="NetBrainClient"/>s in a service collection.</summary>
+/// <summary>Registers NetBrain clients in an application's container (ADR 0009 §5).</summary>
 public static class NetBrainServiceCollectionExtensions
 {
-    /// <summary>Registers one <see cref="NetBrainClient"/>, built on first use with the container's logging.</summary>
-    /// <param name="services">The services.</param>
-    /// <param name="configure">Configures the client's builder.</param>
-    /// <returns>The services.</returns>
-    public static IServiceCollection AddNetBrainClient(this IServiceCollection services, Action<NetBrainClientBuilder> configure)
-    {
-        ArgumentNullException.ThrowIfNull(services);
-        ArgumentNullException.ThrowIfNull(configure);
-        services.AddSingleton(provider => Build(provider, configure));
-        return services;
-    }
-
     /// <summary>
-    /// Registers a named <see cref="NetBrainClient"/>, resolved as a keyed service (<c>[FromKeyedServices("prod")]</c>),
-    /// for an application that talks to several NetBrain servers.
+    /// Registers a client and answers its builder, whose verbs set it up. The client is a singleton, keyed by
+    /// <paramref name="name"/> (and also unkeyed when the name is the default), made from the container's
+    /// <see cref="IHttpClientFactory"/>, logging, <see cref="TimeProvider"/> and metrics, and ended when the container is
+    /// disposed. Its options are validated when the host starts.
     /// </summary>
-    /// <param name="services">The services.</param>
-    /// <param name="name">The client's name.</param>
-    /// <param name="configure">Configures the client's builder.</param>
-    /// <returns>The services.</returns>
-    public static IServiceCollection AddNetBrainClient(this IServiceCollection services, string name, Action<NetBrainClientBuilder> configure)
+    /// <example>
+    /// <code>
+    /// builder.Services.AddNetBrainClient("prod")
+    ///     .Bind(builder.Configuration.GetSection("NetBrain:Prod"))
+    ///     .WithApplicationName("Inventory");
+    /// NetBrainClient prod = provider.GetRequiredKeyedService&lt;NetBrainClient&gt;("prod");
+    /// </code>
+    /// </example>
+    /// <param name="services">The container's services.</param>
+    /// <param name="name">The client's name, or <see langword="null"/> for the default client.</param>
+    /// <returns>The client's builder.</returns>
+    public static INetBrainClientBuilder AddNetBrainClient(this IServiceCollection services, string? name = null)
     {
         ArgumentNullException.ThrowIfNull(services);
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
-        ArgumentNullException.ThrowIfNull(configure);
-        services.AddKeyedSingleton(name, (provider, _) => Build(provider, configure));
-        return services;
+        string key = name ?? Options.DefaultName;
+        if (name is not null) ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        NetBrainClientRegistration.AddClient(services, key, standalone: false);
+        return new Builder(key, services);
     }
 
-    private static NetBrainClient Build(IServiceProvider provider, Action<NetBrainClientBuilder> configure)
+    private sealed class Builder(string name, IServiceCollection services) : INetBrainClientBuilder
     {
-        NetBrainClientBuilder builder = NetBrainClient.CreateBuilder();
-        if (provider.GetService<ILoggerFactory>() is { } loggerFactory) builder.UseLogging(loggerFactory);
-        if (provider.GetService<TimeProvider>() is { } time) builder.UseTimeProvider(time);
-        configure(builder);
-        return builder.Build();
+        public string Name { get; } = name;
+
+        public IServiceCollection Services { get; } = services;
     }
 }

@@ -46,4 +46,7 @@ public sealed class NetBrainClientOptions
 
     /// <summary>Gets or sets a name appended to the User-Agent header, so the server's logs say which tool called.</summary>
     public string? ApplicationName { get; set; }
+
+    /// <summary>A copy, so a client keeps the options it was built with whatever changes the original later.</summary>
+    internal NetBrainClientOptions Snapshot() => (NetBrainClientOptions)MemberwiseClone();
 }

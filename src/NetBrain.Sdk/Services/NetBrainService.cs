@@ -249,7 +249,13 @@ public class NetBrainService
     }
 
     /// <summary>Creates the service for a release family.</summary>
-    internal static NetBrainService Create(NetBrainTransport transport, NetBrainServiceVersion version) => version switch
+    internal static NetBrainService Create(NetBrainTransport transport, NetBrainServiceVersion version)
+    {
+        transport.Family = version;
+        return Family(transport, version);
+    }
+
+    private static NetBrainService Family(NetBrainTransport transport, NetBrainServiceVersion version) => version switch
     {
         NetBrainServiceVersion.V8 => new NetBrainV8Service(transport),
         NetBrainServiceVersion.R11 => new NetBrainR11Service(transport),

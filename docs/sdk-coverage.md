@@ -92,7 +92,7 @@ tests with step 5 of the plan.
 | Client | Methods |
 |---|---|
 | `NetBrainChangeAnalysisClient` | `StartExportAsync`, `GetExportStatusAsync`. The export cmdlet starts the export and waits for it in one call. |
-| `NetBrainDevicesClient`, `NetBrainV8DevicesClient` | `GetGroupDevicesAsync` (a group's devices by path). `Get-NBDeviceGroupMember` reads them by group instead. |
+| `NetBrainDevicesClient`, `NetBrainV8DevicesClient` | `ListGroupDevicesAsync` (a group's devices by path). `Get-NBDeviceGroupMember` reads them by group instead. |
 | `NetBrainR11NetworkSettingsClient` | `GetTelnetLoginUsageAsync`, `RefreshTelnetLoginCountsAsync` |
 | `NetBrainSitesClient` | `CreateContainerAsync`, `CreateLeafAsync`. `New-NBSite` uses the general create call instead. |
 

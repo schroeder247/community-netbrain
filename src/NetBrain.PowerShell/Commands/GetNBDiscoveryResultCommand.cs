@@ -16,6 +16,7 @@ public sealed class GetNBDiscoveryResultCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The task, by name or id.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("Name", "Id")]
+    [ArgumentCompleter(typeof(NetBrainDiscoveryTaskCompleter))]
     public string Task { get; set; } = string.Empty;
 
     /// <summary><para type="description">Only these addresses.</para></summary>

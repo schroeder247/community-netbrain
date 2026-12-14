@@ -106,7 +106,7 @@ Represents a Change Management task as NetBrain reads it (R12.3 and later).
 
 ## NOTES
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.
 
 ## RELATED LINKS
 

@@ -16,11 +16,13 @@ public sealed class GetNBDomainCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The tenant, by name or id; every reachable tenant when left out.</para></summary>
     [Parameter(Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("TenantId", "Id")]
+    [ArgumentCompleter(typeof(NetBrainTenantCompleter))]
     public string? Tenant { get; set; }
 
     /// <summary><para type="description">The domain name; wildcards allowed.</para></summary>
     [Parameter]
     [SupportsWildcards]
+    [ArgumentCompleter(typeof(NetBrainDomainCompleter))]
     public string? Name { get; set; }
 
     /// <inheritdoc/>

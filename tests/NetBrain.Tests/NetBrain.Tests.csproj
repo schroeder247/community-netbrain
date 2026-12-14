@@ -15,4 +15,9 @@
   <ItemGroup>
     <ProjectReference Include="../../src/NetBrain.Sdk/NetBrain.Sdk.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- The learning path's samples, compiled in here as well so SampleTests can run them against the fake server:
+         an example the documentation shows that stops working fails the tests, not just a reader. -->
+    <Compile Include="../../samples/NetBrain.Samples/*.cs" LinkBase="Samples" />
+  </ItemGroup>
 </Project>

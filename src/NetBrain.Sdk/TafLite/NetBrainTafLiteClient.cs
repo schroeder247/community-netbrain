@@ -58,31 +58,36 @@ public class NetBrainTafLiteClient
 
     /// <summary>Runs an ADT view's Network Intent columns and waits for the task to finish.</summary>
     /// <param name="run">The endpoint, pass key, rows and columns.</param>
-    /// <param name="pollInterval">How often to ask for the state; 5 seconds when <see langword="null"/>.</param>
-    /// <param name="timeout">How long to wait in all; 30 minutes when <see langword="null"/>.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 5 seconds for up to 30 minutes when unset.</param>
     /// <param name="cancellationToken">Cancels the wait (the task goes on on the server).</param>
     /// <returns>The finished task's intents, with their result ids.</returns>
-    /// <exception cref="TimeoutException">The task was not finished after <paramref name="timeout"/>.</exception>
-    public virtual async Task<NetBrainTafLiteStatus> RunAndWaitAsync(NetBrainTafLiteRun run, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    /// <exception cref="TimeoutException">The task was not finished after the polling timeout.</exception>
+    public virtual async Task<NetBrainTafLiteStatus> RunAndWaitAsync(NetBrainTafLiteRun run, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(run);
-        TimeSpan interval = pollInterval ?? TimeSpan.FromSeconds(5);
-        TimeSpan limit = timeout ?? TimeSpan.FromMinutes(30);
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         string taskId = await RunAsync(run, cancellationToken).ConfigureAwait(false);
-        TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
-        while (true)
-        {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
-            NetBrainTafLiteStatus status = await GetStatusAsync(run.Endpoint, taskId, cancellationToken).ConfigureAwait(false);
-            NetBrainLog.TafLiteTaskPolled(Transport.Logger, taskId, status.Status?.ToString() ?? "unknown");
-            if (status.Status == NetBrainTafLiteTaskStatus.Finished) return status;
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"TAF Lite task '{taskId}' was still {status.Status} after {limit}."));
-            await pause.ConfigureAwait(false);
-        }
+        return await WaitAsync(run.Endpoint, taskId, polling, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Waits for a TAF Lite task this or another process started to finish, and answers its last status.</summary>
+    /// <param name="endpoint">The API trigger endpoint the task was run on.</param>
+    /// <param name="taskId">The task's id, as <see cref="RunAsync"/> answered it.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 5 seconds for up to 30 minutes when unset.</param>
+    /// <param name="cancellationToken">Cancels the wait (the task goes on on the server).</param>
+    /// <returns>The finished task's status.</returns>
+    /// <exception cref="TimeoutException">The task was not finished after the polling timeout.</exception>
+    public virtual Task<NetBrainTafLiteStatus> WaitAsync(string endpoint, string taskId, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(endpoint);
+        ArgumentException.ThrowIfNullOrWhiteSpace(taskId);
+        return NetBrainPoller.PollAsync(Transport.Time, polling, TimeSpan.FromSeconds(5), TimeSpan.FromMinutes(30), "TAF Lite task '" + taskId + "'",
+            async (_, _, ct) =>
+            {
+                NetBrainTafLiteStatus status = await GetStatusAsync(endpoint, taskId, ct).ConfigureAwait(false);
+                string state = status.Status?.ToString() ?? "unknown";
+                NetBrainLog.TafLiteTaskPolled(Transport.Logger, taskId, state);
+                return status.Status == NetBrainTafLiteTaskStatus.Finished ? NetBrainPoll<NetBrainTafLiteStatus>.Done(status, state) : NetBrainPoll<NetBrainTafLiteStatus>.Pending(state);
+            }, cancellationToken);
     }
 
     /// <summary>Answers a Network Intent result of a TAF Lite task (<c>POST /V3/TAF/Lite/result/datas</c>).</summary>

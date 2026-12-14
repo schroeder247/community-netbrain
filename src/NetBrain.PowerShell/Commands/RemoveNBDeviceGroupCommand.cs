@@ -15,6 +15,7 @@ public sealed class RemoveNBDeviceGroupCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The group's id.</para></summary>
     [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("Id", "GroupId")]
+    [ArgumentCompleter(typeof(NetBrainDeviceGroupCompleter))]
     public string Group { get; set; } = string.Empty;
 
     /// <inheritdoc/>

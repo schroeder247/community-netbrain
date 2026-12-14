@@ -129,7 +129,7 @@ Represents one domain's licence usage (`GET /V1/CMDB/Domains/LicenseUsageSummary
 
 ## NOTES
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.
 
 ## RELATED LINKS
 

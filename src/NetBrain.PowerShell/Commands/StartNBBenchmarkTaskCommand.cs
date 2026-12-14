@@ -37,7 +37,7 @@ public sealed class StartNBBenchmarkTaskCommand : NetBrainServerCmdlet
     {
         if (!ShouldProcess(Name, "Run benchmark task")) return;
         if (Wait)
-            _ = TryWrite(ct => Service.Benchmark.RunAndWaitAsync(Name, TimeSpan.FromSeconds(PollIntervalSec), TimeSpan.FromSeconds(TimeoutSec), ct), Name);
+            _ = TryWrite(ct => Service.Benchmark.RunAndWaitAsync(Name, new NetBrainPollingOptions { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) }, ct), Name);
         else
             _ = TryRun(ct => Service.Benchmark.StartAsync(Name, ct), Name);
     }

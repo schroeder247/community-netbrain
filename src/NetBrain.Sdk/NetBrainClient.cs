@@ -85,12 +85,12 @@ public class NetBrainClient : IDisposable, IAsyncDisposable
     /// <typeparam name="TService">The service, such as <see cref="NetBrainR12Service"/>.</typeparam>
     /// <param name="cancellationToken">Cancels the wait.</param>
     /// <returns>The service.</returns>
-    /// <exception cref="NetBrainVersionException">The server's family is older than <typeparamref name="TService"/>'s.</exception>
+    /// <exception cref="NetBrainApiException">Its <see cref="NetBrainApiException.Kind"/> is <see cref="NetBrainApiErrorKind.NotSupported"/>: The server's family is older than <typeparamref name="TService"/>'s.</exception>
     public virtual async Task<TService> GetServiceAsync<TService>(CancellationToken cancellationToken = default)
         where TService : NetBrainService
     {
         NetBrainService service = await GetServiceAsync(cancellationToken).ConfigureAwait(false);
-        return service as TService ?? throw new NetBrainVersionException(
+        return service as TService ?? throw new NetBrainApiException(NetBrainApiErrorKind.NotSupported,
             Endpoint.GetLeftPart(UriPartial.Authority) + " is served by " + service.GetType().Name + " (the " + service.Version
             + " family), which does not offer " + typeof(TService).Name + ".");
     }

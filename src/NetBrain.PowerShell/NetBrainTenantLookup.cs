@@ -12,7 +12,7 @@ internal static class NetBrainTenantLookup
     {
         IReadOnlyList<NetBrainTenant> all = await tenants.ListAsync(cancellationToken).ConfigureAwait(false);
         return all.FirstOrDefault(t => Matches(t.Id, nameOrId)) ?? all.FirstOrDefault(t => Matches(t.Name, nameOrId))
-            ?? throw new NetBrainNotFoundException("No tenant is named '" + nameOrId + "'; Get-NBTenant lists them.");
+            ?? throw new NetBrainApiException(NetBrainApiErrorKind.NotFound, "No tenant is named '" + nameOrId + "'; Get-NBTenant lists them.");
     }
 
     /// <summary>
@@ -31,7 +31,7 @@ internal static class NetBrainTenantLookup
         return named.Count switch
         {
             1 => named[0],
-            0 => throw new NetBrainNotFoundException((tenantNameOrId is null ? "No tenant has a domain" : "Tenant '" + tenantNameOrId + "' has no domain")
+            0 => throw new NetBrainApiException(NetBrainApiErrorKind.NotFound, (tenantNameOrId is null ? "No tenant has a domain" : "Tenant '" + tenantNameOrId + "' has no domain")
                 + " named '" + nameOrId + "'; Get-NBDomain lists them."),
             _ => throw new ArgumentException(named.Count + " tenants have a domain named '" + nameOrId + "'; name the tenant with -Tenant, or the domain by id."),
         };

@@ -42,14 +42,14 @@ public sealed class StartNBPluginCommand : NetBrainR13Cmdlet
         string path = Path;
         string? input = Input;
         bool wait = Wait;
-        TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
+        NetBrainPollingOptions polling = new() { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) };
         NetBrainPluginsClient plugins = r13.Plugins;
         _ = TryRun(async ct =>
         {
-            (string id, NetBrainPluginRunStatus status) = wait
-                ? await plugins.RunAndWaitAsync(path, input, poll, timeout, ct).ConfigureAwait(false)
-                : (await plugins.RunAsync(path, input, cancellationToken: ct).ConfigureAwait(false), NetBrainPluginRunStatus.NoStart);
-            NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(GetNBPluginRunCommand.Run(id, status)));
+            NetBrainPluginRun run = wait
+                ? await plugins.RunAndWaitAsync(path, input, polling, ct).ConfigureAwait(false)
+                : new(await plugins.RunAsync(path, input, cancellationToken: ct).ConfigureAwait(false), NetBrainPluginRunStatus.NoStart);
+            NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteObject(GetNBPluginRunCommand.Run(run.ExecutionId, run.Status)));
         }, path);
     }
 }

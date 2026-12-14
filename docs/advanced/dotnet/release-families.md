@@ -22,7 +22,7 @@ The compiler then holds every caller to the method's needs. A caller with an 8.x
 - **Pattern matching** (`is NetBrainR12Service r12`, or a `switch` over several) branches on what the server is, with
   no cast that can fail. The [several releases guide](../../guides/dotnet/several-releases.md) has a full `switch`.
 - **`GetServiceAsync<TService>()`** answers the service when the server's family is that one or newer, and throws
-  `NetBrainVersionException` otherwise. Use it where an older server is an error, not a branch.
+  `NetBrainApiException` with `Kind` `NotSupported` otherwise. Use it where an older server is an error, not a branch.
 - **Covariant overrides** give each family's areas their own types: `r12.Devices` is a `NetBrainR12DevicesClient`
   (with R12's device table calls), `r12.Topology` a `NetBrainR12TopologyClient` (with R12's
 extra neighbor options). Code typed against the base

@@ -1,6 +1,5 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
-using System.Globalization;
 using Community.NetBrain.Http;
 using Community.NetBrain.Http.Wire;
 
@@ -106,31 +105,34 @@ public class NetBrainPluginsClient
     /// <summary>Runs a plugin once and waits for the run to finish.</summary>
     /// <param name="path">The plugin's full path.</param>
     /// <param name="input">The text its <c>run(input)</c> gets, if any.</param>
-    /// <param name="pollInterval">How often to ask; 3 seconds when <see langword="null"/>.</param>
-    /// <param name="timeout">How long to wait in all, which also bounds an unknown path's wait; 10 minutes when <see langword="null"/>.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 3 seconds for up to 10 minutes when unset.</param>
     /// <param name="cancellationToken">Cancels the wait (the run goes on on the server).</param>
     /// <returns>The run's id and how it finished.</returns>
-    /// <exception cref="TimeoutException">The run had not finished after <paramref name="timeout"/>.</exception>
-    public virtual async Task<(string ExecutionId, NetBrainPluginRunStatus Status)> RunAndWaitAsync(string path, string? input = null, TimeSpan? pollInterval = null, TimeSpan? timeout = null,
-        CancellationToken cancellationToken = default)
+    /// <exception cref="TimeoutException">The run had not finished after the polling timeout.</exception>
+    public virtual async Task<NetBrainPluginRun> RunAndWaitAsync(string path, string? input = null, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
     {
-        TimeSpan interval = pollInterval ?? TimeSpan.FromSeconds(3);
-        TimeSpan limit = timeout ?? TimeSpan.FromMinutes(10);
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         string executionId = await RunAsync(path, input, null, cancellationToken).ConfigureAwait(false);
-        TimeProvider time = Transport.Time;
-        long started = time.GetTimestamp();
-        while (true)
-        {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
-            NetBrainPluginRunStatus status = await GetRunStatusAsync(executionId, cancellationToken).ConfigureAwait(false);
-            NetBrainLog.PluginRunPolled(Transport.Logger, executionId, status.ToString());
-            if (status >= NetBrainPluginRunStatus.CompletedNormally) return (executionId, status);
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Plugin run '{executionId}' was still {status} after {limit}."));
-            await pause.ConfigureAwait(false);
-        }
+        return await WaitAsync(executionId, polling, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Waits for a plugin run this or another process started to finish.</summary>
+    /// <param name="executionId">The run's execution id, as <see cref="RunAsync"/> answered it.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 3 seconds for up to 10 minutes when unset.</param>
+    /// <param name="cancellationToken">Cancels the wait (the run goes on on the server).</param>
+    /// <returns>The run's id and how it finished.</returns>
+    /// <exception cref="TimeoutException">The run had not finished after the polling timeout.</exception>
+    public virtual Task<NetBrainPluginRun> WaitAsync(string executionId, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(executionId);
+        return NetBrainPoller.PollAsync(Transport.Time, polling, TimeSpan.FromSeconds(3), TimeSpan.FromMinutes(10), "Plugin run '" + executionId + "'",
+            async (_, _, ct) =>
+            {
+                NetBrainPluginRunStatus status = await GetRunStatusAsync(executionId, ct).ConfigureAwait(false);
+                NetBrainLog.PluginRunPolled(Transport.Logger, executionId, status.ToString());
+                return status >= NetBrainPluginRunStatus.CompletedNormally
+                    ? NetBrainPoll<NetBrainPluginRun>.Done(new NetBrainPluginRun(executionId, status), status.ToString())
+                    : NetBrainPoll<NetBrainPluginRun>.Pending(status.ToString());
+            }, cancellationToken);
     }
 
     /// <summary>Answers a scheduled plugin task (<c>GET /V1/CMDB/SchedulePlugin?id=</c>).</summary>

@@ -169,7 +169,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 Asks for confirmation before it changes anything, and supports -WhatIf; -Confirm:$false skips the prompt in a script.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.
 
 ## RELATED LINKS
 

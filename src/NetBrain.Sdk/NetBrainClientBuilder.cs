@@ -1,8 +1,10 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Globalization;
 using System.Net;
 using System.Reflection;
 using Community.NetBrain.Http;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Http.Resilience;
 using Microsoft.Extensions.Logging;
@@ -192,6 +194,81 @@ public sealed class NetBrainClientBuilder
         ArgumentNullException.ThrowIfNull(timeProvider);
         _time = timeProvider;
         return this;
+    }
+
+    /// <summary>
+    /// Takes every setting a configuration section names, such as the <c>NetBrain</c> section of <c>appsettings.json</c>,
+    /// over what was set before; a key the section leaves out keeps its value.
+    /// </summary>
+    /// <param name="configuration">The section. Its keys are <see cref="NetBrainClientOptions"/>' property names
+    /// (<c>Endpoint</c>, <c>ServiceVersion</c>, <c>TenantName</c>, <c>DomainName</c>, <c>TenantId</c>, <c>DomainId</c>,
+    /// <c>Timeout</c>, <c>MaxRetries</c>, <c>CheckRelease</c>, <c>ApplicationName</c>, <c>SkipCertificateCheck</c>,
+    /// <c>AllowUnencryptedCredentials</c>), and a <c>Credential</c> subsection with exactly one of <c>UserName</c> and
+    /// <c>Password</c> (and <c>AuthenticationServer</c>), <c>ClientId</c> and <c>ClientSecret</c>, or <c>Token</c>.</param>
+    /// <returns>This builder.</returns>
+    /// <exception cref="InvalidOperationException">A value does not parse, or the credential names more than one way to sign in, or half of one.</exception>
+    /// <remarks>Keep the secret out of the file: user secrets, an environment variable (<c>NetBrain__Credential__ClientSecret</c>) or a vault fill the same key.</remarks>
+    public NetBrainClientBuilder WithConfiguration(IConfiguration configuration)
+    {
+        ArgumentNullException.ThrowIfNull(configuration);
+        string where = configuration is IConfigurationSection section ? section.Path : "the configuration";
+        if (Value(nameof(NetBrainClientOptions.Endpoint)) is { } endpoint) WithEndpoint(endpoint);
+        if (Value(nameof(NetBrainClientOptions.ServiceVersion)) is { } version)
+        {
+            WithServiceVersion(Enum.TryParse(version, ignoreCase: true, out NetBrainServiceVersion family) && Enum.IsDefined(family)
+                ? family : throw Invalid(nameof(NetBrainClientOptions.ServiceVersion), version, "V8, R11, R12 or R13"));
+        }
+        if (Value(nameof(NetBrainClientOptions.TenantId)) is { } tenantId) WithDomainId(tenantId, Value(nameof(NetBrainClientOptions.DomainId)));
+        else if (Value(nameof(NetBrainClientOptions.TenantName)) is { } tenantName) WithDomain(tenantName, Value(nameof(NetBrainClientOptions.DomainName)));
+        else if ((Value(nameof(NetBrainClientOptions.DomainId)) ?? Value(nameof(NetBrainClientOptions.DomainName))) is not null)
+            throw new InvalidOperationException(where + " names a domain without its tenant: set TenantName or TenantId too.");
+        if (Value(nameof(NetBrainClientOptions.Timeout)) is { } timeout)
+        {
+            WithTimeout(TimeSpan.TryParse(timeout, CultureInfo.InvariantCulture, out TimeSpan time) && time > TimeSpan.Zero
+                ? time : throw Invalid(nameof(NetBrainClientOptions.Timeout), timeout, "a positive time such as 00:01:30"));
+        }
+        if (Value(nameof(NetBrainClientOptions.MaxRetries)) is { } retries)
+        {
+            WithMaxRetries(int.TryParse(retries, NumberStyles.None, CultureInfo.InvariantCulture, out int count) && count <= 10
+                ? count : throw Invalid(nameof(NetBrainClientOptions.MaxRetries), retries, "a whole number from 0 to 10"));
+        }
+        if (Flag(nameof(NetBrainClientOptions.CheckRelease)) is { } check) WithReleaseCheck(check);
+        if (Value(nameof(NetBrainClientOptions.ApplicationName)) is { } application) WithApplicationName(application);
+        if (Flag(nameof(NetBrainClientOptions.SkipCertificateCheck)) is { } skip) _options.SkipCertificateCheck = skip;
+        if (Flag(nameof(NetBrainClientOptions.AllowUnencryptedCredentials)) is { } plain) _options.AllowUnencryptedCredentials = plain;
+        if (CredentialFrom(configuration.GetSection(nameof(NetBrainClientOptions.Credential)), where) is { } credential) WithCredential(credential);
+        return this;
+
+        string? Value(string key) => configuration[key] is { Length: > 0 } value ? value : null;
+
+        bool? Flag(string key) => Value(key) is not { } value ? null
+            : bool.TryParse(value, out bool flag) ? flag : throw Invalid(key, value, "true or false");
+
+        InvalidOperationException Invalid(string key, string value, string expected) =>
+            new(where + ":" + key + " is '" + value + "'; it takes " + expected + ".");
+    }
+
+    private static NetBrainCredential? CredentialFrom(IConfiguration credential, string where)
+    {
+        string? userName = credential["UserName"], password = credential["Password"], clientId = credential["ClientId"],
+            clientSecret = credential["ClientSecret"], token = credential["Token"];
+        bool login = userName is not null || password is not null, secret = clientId is not null || clientSecret is not null;
+        int ways = (login ? 1 : 0) + (secret ? 1 : 0) + (token is not null ? 1 : 0);
+        if (ways > 1)
+            throw new InvalidOperationException(where + ":Credential names more than one way to sign in; keep one of UserName and Password, ClientId and ClientSecret, or Token.");
+        if (login)
+        {
+            return userName is { Length: > 0 } && password is { Length: > 0 }
+                ? NetBrainCredential.FromLogin(userName, password, credential["AuthenticationServer"] is { Length: > 0 } server ? server : null)
+                : throw new InvalidOperationException(where + ":Credential needs both UserName and Password.");
+        }
+        if (secret)
+        {
+            return clientId is { Length: > 0 } && clientSecret is { Length: > 0 }
+                ? NetBrainCredential.FromClientSecret(clientId, clientSecret)
+                : throw new InvalidOperationException(where + ":Credential needs both ClientId and ClientSecret.");
+        }
+        return token is { Length: > 0 } ? NetBrainCredential.FromTokenUser(token) : null;
     }
 
     /// <summary>Changes the options directly.</summary>

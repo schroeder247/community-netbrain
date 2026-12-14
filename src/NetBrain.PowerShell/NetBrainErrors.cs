@@ -9,7 +9,7 @@ namespace Community.NetBrain.PowerShell;
 internal static class NetBrainErrors
 {
     /// <summary>Answers whether <paramref name="exception"/> is a failure a command reports as an error record.</summary>
-    public static bool IsReportable(Exception exception) => exception is NetBrainApiException or NetBrainVersionException or NetBrainNotFoundException
+    public static bool IsReportable(Exception exception) => exception is NetBrainApiException
         or HttpRequestException or TimeoutException or ArgumentException or InvalidOperationException or InvalidDataException
         or JsonException or NotSupportedException;
 
@@ -26,10 +26,9 @@ internal static class NetBrainErrors
                 NetBrainApiErrorKind.Permission => ErrorCategory.PermissionDenied,
                 NetBrainApiErrorKind.Busy => ErrorCategory.ResourceBusy,
                 NetBrainApiErrorKind.NotEnabled => ErrorCategory.NotEnabled,
+                NetBrainApiErrorKind.NotSupported => ErrorCategory.NotImplemented,
                 _ => ErrorCategory.ProtocolError,
             }),
-            NetBrainVersionException => ("NetBrainVersion", ErrorCategory.NotImplemented),
-            NetBrainNotFoundException => ("NetBrainNotFound", ErrorCategory.ObjectNotFound),
             HttpRequestException => ("NetBrainUnreachable", ErrorCategory.ConnectionError),
             TimeoutException => ("NetBrainTimeout", ErrorCategory.OperationTimeout),
             ArgumentException => ("NetBrainArgument", ErrorCategory.InvalidArgument),

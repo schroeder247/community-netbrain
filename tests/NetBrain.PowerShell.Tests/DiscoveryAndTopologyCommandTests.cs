@@ -46,7 +46,7 @@ public sealed class DiscoveryAndTopologyCommandTests
 
         Assert.False(plain.HadErrors, string.Join("; ", plain.Streams.Error));
         Assert.Equal("core2", Assert.IsType<NetBrainNeighbor>(Assert.Single(output).BaseObject).NeighborDevice);
-        Assert.StartsWith("NetBrainVersion", Assert.Single(excluding.Streams.Error).FullyQualifiedErrorId, StringComparison.Ordinal);
+        Assert.StartsWith("NetBrainRefused.NotSupported", Assert.Single(excluding.Streams.Error).FullyQualifiedErrorId, StringComparison.Ordinal);
         Assert.Single(server.Calls("GET", "/V1/CMDB/Topology/Devices/Neighbors"));
     }
 }

@@ -193,6 +193,6 @@ public sealed class DeviceDataTests
 
         Assert.IsNotType<NetBrainR12DevicesClient>(older.Devices, exactMatch: false);
         Assert.IsType<NetBrainR12DevicesClient>(newer.Devices);
-        await Assert.ThrowsAsync<NetBrainVersionException>(() => older.SendAsync(HttpMethod.Get, "/V1/CMDB/Devices/DeviceTableData", cancellationToken: Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, (await Assert.ThrowsAsync<NetBrainApiException>(() => older.SendAsync(HttpMethod.Get, "/V1/CMDB/Devices/DeviceTableData", cancellationToken: Ct))).Kind);
     }
 }

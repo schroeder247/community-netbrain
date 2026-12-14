@@ -37,7 +37,7 @@ public sealed class R13AreasTests
         await using NetBrainClient client = fake.Builder().UseTimeProvider(time).WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainDownloadLibrariesClient libraries = (await R13Async(client)).DownloadLibraries;
 
-        NetBrainDownloadLibrary library = Assert.Single(await libraries.GetLibrariesAsync("Cisco Assessment Library", Ct));
+        NetBrainDownloadLibrary library = Assert.Single(await libraries.ListAsync("Cisco Assessment Library", Ct));
         IReadOnlyList<string> started = await libraries.InstallAsync(library.Id!, ["6a01", "6a01"], Ct);
         IReadOnlyList<NetBrainDownloadTask> tasks = await libraries.WaitAsync(library.Id!, cancellationToken: Ct);
         NetBrainDownloadUninstall uninstall = await libraries.UninstallAsync(library.Id!, cancellationToken: Ct);
@@ -71,7 +71,7 @@ public sealed class R13AreasTests
         await using NetBrainClient client = fake.Builder().UseTimeProvider(time).WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainAssessmentLibraryClient library = (await R13Async(client)).AssessmentLibrary;
 
-        NetBrainAssessmentAsset af = Assert.Single(await library.GetAssetsAsync(new() { LibraryVersions = ["1.0", "2.0"] }, Ct));
+        NetBrainAssessmentAsset af = Assert.Single(await library.ListAssetsAsync(new() { LibraryVersions = ["1.0", "2.0"] }, Ct));
         string taskId = await library.GenerateAsync(new() { Selection = new() { AfIds = ["af1"] }, RunMemberIntent = false, ImportAIInsight = true }, Ct);
         NetBrainAssessmentTask ended = await library.WaitAsync(taskId, cancellationToken: Ct);
 

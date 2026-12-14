@@ -59,7 +59,7 @@ public sealed class GetNBPathCalculationCommand : NetBrainServerCmdlet
             case OverviewSet when Wait:
                 if (Require<NetBrainR11Service>("Get-NBPathCalculation -Wait") is { } waiting)
                 {
-                    _ = TryWriteEach(async ct => (await waiting.Paths.WaitAsync(TaskId, TimeSpan.FromSeconds(PollIntervalSec), TimeSpan.FromSeconds(TimeoutSec), ct)
+                    _ = TryWriteEach(async ct => (await waiting.Paths.WaitAsync(TaskId, new NetBrainPollingOptions { Interval = TimeSpan.FromSeconds(PollIntervalSec), Timeout = TimeSpan.FromSeconds(TimeoutSec) }, ct)
                         .ConfigureAwait(false)).Overview, target: TaskId);
                 }
                 break;

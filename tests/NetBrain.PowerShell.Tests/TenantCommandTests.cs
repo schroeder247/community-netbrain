@@ -180,7 +180,7 @@ public sealed class TenantCommandTests
 
         await InvokeAsync(shell);
 
-        Assert.IsType<NetBrainVersionException>(Assert.Single(shell.Streams.Error).Exception);
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, Assert.IsType<NetBrainApiException>(Assert.Single(shell.Streams.Error).Exception).Kind);
         Assert.Empty(server.Requests);
     }
 

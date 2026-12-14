@@ -27,6 +27,6 @@ public sealed class GetNBSiteDeviceCommand : NetBrainServerCmdlet
     protected override void ProcessRecord()
     {
         NetBrainSiteSelector site = ParameterSetName == "ById" ? NetBrainSiteSelector.ById(SiteId) : NetBrainSiteSelector.ByPath(Path);
-        _ = TryWriteEach(ct => Service.Sites.GetDevicesAsync(site, ct), target: site.ToString());
+        _ = TryWriteEach(ct => Service.Sites.ListDevicesAsync(site, ct), target: site.ToString());
     }
 }

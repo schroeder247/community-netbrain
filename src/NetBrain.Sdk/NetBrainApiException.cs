@@ -5,8 +5,10 @@ using System.Globalization;
 namespace Community.NetBrain;
 
 /// <summary>
-/// The exception thrown when NetBrain refuses a request: its reply carried a status code other than 790200, or an HTTP
-/// error. Failures to reach the server stay the BCL's own (<see cref="HttpRequestException"/>, <see cref="TimeoutException"/>).
+/// The one exception for a request NetBrain refuses: its reply carried a status code other than 790200, or an HTTP
+/// error; or the SDK refused it first because the server's release lacks the call (<see cref="NetBrainApiErrorKind.NotSupported"/>)
+/// or a name matched nothing (<see cref="NetBrainApiErrorKind.NotFound"/>). Branch on <see cref="Kind"/>. Failures to
+/// reach the server stay the BCL's own (<see cref="HttpRequestException"/>, <see cref="TimeoutException"/>).
 /// </summary>
 public sealed class NetBrainApiException : Exception
 {
@@ -30,6 +32,16 @@ public sealed class NetBrainApiException : Exception
         : base(message, innerException)
     {
     }
+
+    /// <summary>
+    /// Initializes a new instance of a class of refusal that was decided here, before or without NetBrain's answer: a
+    /// call the server's release lacks (<see cref="NetBrainApiErrorKind.NotSupported"/>), or a name that matches nothing
+    /// (<see cref="NetBrainApiErrorKind.NotFound"/>).
+    /// </summary>
+    /// <param name="kind">The refusal's class.</param>
+    /// <param name="message">The message.</param>
+    public NetBrainApiException(NetBrainApiErrorKind kind, string message)
+        : base(message) => _kind = kind;
 
     /// <summary>Initializes a new instance for a refusal NetBrain answered.</summary>
     /// <param name="message">The message.</param>

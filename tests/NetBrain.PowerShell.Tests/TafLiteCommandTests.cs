@@ -67,7 +67,7 @@ public sealed class TafLiteCommandTests
         Assert.Equal("SJC - BOS", row.Properties["Path"].Value);
         Assert.Equal(["R1", "R2"], ((object[])row.Properties["Devices"].Value).Cast<string>());
         Assert.Contains("\"pageSize\":10", server.Body("POST", "/V3/TAF/Lite/adt/data"), StringComparison.Ordinal);
-        Assert.IsType<NetBrainVersionException>(Assert.Single(old.Streams.Error).Exception);
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, Assert.IsType<NetBrainApiException>(Assert.Single(old.Streams.Error).Exception).Kind);
     }
 
     [Fact]

@@ -84,43 +84,49 @@ public class NetBrainTopologyClient
     /// task not started yet), the wait goes on.
     /// </summary>
     /// <param name="topology"><see cref="NetBrainTopologyType.Layer2"/> or <see cref="NetBrainTopologyType.Layer3"/>.</param>
-    /// <param name="pollInterval">How often to ask for the state; 10 seconds when <see langword="null"/>.</param>
-    /// <param name="timeout">How long to wait in all; 1 hour when <see langword="null"/>.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 10 seconds for up to 1 hour when unset.</param>
     /// <param name="cancellationToken">Cancels the wait (the build goes on on the server).</param>
     /// <returns>The build task's id.</returns>
-    /// <exception cref="TimeoutException">The build did not finish within <paramref name="timeout"/>.</exception>
-    public virtual async Task<string> RunBuildAndWaitAsync(NetBrainTopologyType topology, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    /// <exception cref="TimeoutException">The build did not finish within the polling timeout.</exception>
+    public virtual async Task<string> RunBuildAndWaitAsync(NetBrainTopologyType topology, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
     {
-        TimeSpan interval = pollInterval ?? TimeSpan.FromSeconds(10);
-        TimeSpan limit = timeout ?? TimeSpan.FromHours(1);
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
-        TimeProvider time = Transport.Time;
         string taskId = await StartBuildAsync(topology, cancellationToken).ConfigureAwait(false);
-        long started = time.GetTimestamp();
-        while (true)
-        {
-            // The pause runs while the state is asked for, so polls start an interval apart however long a reply takes.
-            Task pause = Task.Delay(interval, time, cancellationToken);
-            string state;
-            try
+        return await WaitForBuildAsync(taskId, polling, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Waits for a topology build this or another process started to finish. While NetBrain answers that the task does
+    /// not exist yet (791006, which its page gives for a task not started yet), the wait goes on.
+    /// </summary>
+    /// <param name="taskId">The build's task id, as <see cref="StartBuildAsync"/> answered it.</param>
+    /// <param name="polling">How often to ask and how long to wait; every 10 seconds for up to 1 hour when unset.</param>
+    /// <param name="cancellationToken">Cancels the wait (the build goes on on the server).</param>
+    /// <returns>The build task's id.</returns>
+    /// <exception cref="TimeoutException">The build did not finish within the polling timeout.</exception>
+    public virtual Task<string> WaitForBuildAsync(string taskId, NetBrainPollingOptions? polling = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(taskId);
+        return NetBrainPoller.PollAsync(Transport.Time, polling, TimeSpan.FromSeconds(10), TimeSpan.FromHours(1), "Topology build " + taskId,
+            async (_, _, ct) =>
             {
-                NetBrainTopologyBuildStatus status = await GetBuildStatusAsync(taskId, cancellationToken).ConfigureAwait(false);
-                if (status == NetBrainTopologyBuildStatus.Finished)
+                string state;
+                try
                 {
-                    NetBrainLog.TopologyBuildPolled(Transport.Logger, taskId, status.ToString());
-                    return taskId;
+                    NetBrainTopologyBuildStatus status = await GetBuildStatusAsync(taskId, ct).ConfigureAwait(false);
+                    state = status.ToString();
+                    if (status == NetBrainTopologyBuildStatus.Finished)
+                    {
+                        NetBrainLog.TopologyBuildPolled(Transport.Logger, taskId, state);
+                        return NetBrainPoll<string>.Done(taskId, state);
+                    }
                 }
-                state = status.ToString();
-            }
-            catch (NetBrainApiException refusal) when (refusal.Kind == NetBrainApiErrorKind.NotFound)
-            {
-                state = "not started";
-            }
-            NetBrainLog.TopologyBuildPolled(Transport.Logger, taskId, state);
-            if (time.GetElapsedTime(started) >= limit)
-                throw new TimeoutException(string.Create(CultureInfo.InvariantCulture, $"Topology build {taskId} was still {state} after {limit}."));
-            await pause.ConfigureAwait(false);
-        }
+                catch (NetBrainApiException refusal) when (refusal.Kind == NetBrainApiErrorKind.NotFound)
+                {
+                    state = "not started";
+                }
+                NetBrainLog.TopologyBuildPolled(Transport.Logger, taskId, state);
+                return NetBrainPoll<string>.Pending(state);
+            }, cancellationToken);
     }
 
     /// <summary>The most devices Get Device Neighbors answers per call (10 to 100; 50 when not asked).</summary>
@@ -153,7 +159,7 @@ public class NetBrainTopologyClient
         ArgumentNullException.ThrowIfNull(hostnames);
         if (hostnames.Count == 0) throw new ArgumentException("Name at least one device.", nameof(hostnames));
         IReadOnlyList<NetBrainTopologyType> topologies = types is { Count: > 0 } ? types : [NetBrainTopologyType.Layer3, NetBrainTopologyType.Layer2];
-        string[] topoTypes = [.. topologies.Select(t => ((int)t).ToString(System.Globalization.CultureInfo.InvariantCulture))];
+        string[] topoTypes = [.. topologies.Select(t => ((int)t).ToString(CultureInfo.InvariantCulture))];
         List<NetBrainNeighbor> neighbors = [];
         foreach (string[] batch in hostnames.Chunk(NeighborPage))
         {

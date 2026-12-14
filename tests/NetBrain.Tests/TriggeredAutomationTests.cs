@@ -103,7 +103,7 @@ public sealed class TriggeredAutomationTests
         NetBrainTriggeredAutomationClient taf = await TafAsync(client);
         NetBrainTafRequest request = new(Data()) { Domain = new() { Scope = "Demo" }, Source = "https://src", Category = "Event", IncidentId = "100155", TaskId = "t-0" };
 
-        NetBrainTafDiagnosis diagnosis = Assert.Single(await taf.GetDiagnosesAsync(NetBrainTafManualKind.Map, cancellationToken: Ct));
+        NetBrainTafDiagnosis diagnosis = Assert.Single(await taf.ListDiagnosesAsync(NetBrainTafManualKind.Map, cancellationToken: Ct));
         await taf.TriggerManuallyAsync(request, diagnosis.Id!, new Dictionary<string, string> { ["NIDevice"] = "US-BOS-R1" }, Ct);
         await taf.RunDiagnosisAsync(request, "Python Sample", Ct);
         await taf.UpdateIncidentAsync(request with { TaskId = null }, Ct);
@@ -120,7 +120,7 @@ public sealed class TriggeredAutomationTests
         await Assert.ThrowsAsync<ArgumentException>(() => taf.TriggerManuallyAsync(request with { Source = null }, "dg-1", cancellationToken: Ct));
         await Assert.ThrowsAsync<ArgumentException>(() => taf.UpdateIncidentAsync(request with { IncidentId = null, TaskId = null }, Ct));
         await Assert.ThrowsAsync<ArgumentException>(() => taf.TriggerAsync(new(Data("[1]")), Ct));
-        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => taf.GetDiagnosesAsync(NetBrainTafManualKind.None, cancellationToken: Ct));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => taf.ListDiagnosesAsync(NetBrainTafManualKind.None, cancellationToken: Ct));
     }
 
     [Fact]
@@ -185,7 +185,7 @@ public sealed class TriggeredAutomationTests
         await using NetBrainClient v8 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         await using NetBrainClient r13 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        await Assert.ThrowsAsync<NetBrainVersionException>(() => v8.GetServiceAsync<NetBrainR11Service>(Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, (await Assert.ThrowsAsync<NetBrainApiException>(() => v8.GetServiceAsync<NetBrainR11Service>(Ct))).Kind);
         Assert.NotNull((await r13.GetServiceAsync<NetBrainR11Service>(Ct)).TriggeredAutomation);
     }
 }

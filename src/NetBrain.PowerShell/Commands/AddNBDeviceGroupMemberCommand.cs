@@ -15,6 +15,7 @@ public sealed class AddNBDeviceGroupMemberCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The group's id.</para></summary>
     [Parameter(Mandatory = true, Position = 0)]
     [Alias("Id", "GroupId")]
+    [ArgumentCompleter(typeof(NetBrainDeviceGroupCompleter))]
     public string Group { get; set; } = string.Empty;
 
     /// <summary><para type="description">The devices' hostnames.</para></summary>

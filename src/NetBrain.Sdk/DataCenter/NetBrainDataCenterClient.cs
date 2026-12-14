@@ -47,7 +47,7 @@ public class NetBrainDataCenterClient
     /// <summary>Lists the Front Servers, registered and connected or not (<c>GET /V1/CMDB/fs/list</c>, R12.3 and later); NetBrain may take a while.</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The Front Servers.</returns>
-    public virtual Task<IReadOnlyList<NetBrainFrontServer>> GetFrontServersAsync(CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainFrontServer>> ListFrontServersAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/fs/list"), DataCenterJsonContext.Default.FrontServersEnvelope,
             static reply => (IReadOnlyList<NetBrainFrontServer>)(reply.Items ?? []), cancellationToken);
 
@@ -55,7 +55,7 @@ public class NetBrainDataCenterClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The controllers.</returns>
     /// <remarks>Their tenants are read from <c>tenants</c>, as the examples answer them, or the table's <c>tenantInfo</c> (docs/upstream-defects.md, NB-API-083).</remarks>
-    public virtual Task<IReadOnlyList<NetBrainFrontServerController>> GetFrontServerControllersAsync(CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainFrontServerController>> ListFrontServerControllersAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/fsc/list"), DataCenterJsonContext.Default.FrontServerControllersEnvelope,
             static reply => (IReadOnlyList<NetBrainFrontServerController>)[.. (reply.Items ?? []).Select(c => c.ToController())], cancellationToken);
 

@@ -19,5 +19,5 @@ public sealed class GetNBBenchmarkTaskRunCommand : NetBrainServerCmdlet
     public string Name { get; set; } = string.Empty;
 
     /// <inheritdoc/>
-    protected override void ProcessRecord() => _ = TryWriteEach(ct => Service.Benchmark.GetRunsAsync(Name, ct), target: Name);
+    protected override void ProcessRecord() => _ = TryWriteEach(ct => Service.Benchmark.ListRunsAsync(Name, ct), target: Name);
 }

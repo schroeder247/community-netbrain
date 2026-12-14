@@ -34,7 +34,7 @@ public sealed class GetNBEventCommand : NetBrainServerCmdlet
     protected override void ProcessRecord()
     {
         NetBrainEventQuery query = new() { Scopes = Scope ?? [], Levels = Level ?? [], Start = Moment(Start), End = Moment(End) };
-        _ = TryWriteEach(ct => Service.EventConsole.GetEventsAsync(query, ct));
+        _ = TryWriteEach(ct => Service.EventConsole.ListAsync(query, ct));
     }
 
     private static DateTimeOffset? Moment(DateTime? time) =>

@@ -16,20 +16,20 @@ namespace Community.NetBrain.PowerShell.Commands;
 public sealed class NewNBUserCommand : NetBrainServerCmdlet
 {
     /// <summary><para type="description">The user name.</para></summary>
-    [Parameter(Mandatory = true, Position = 0)]
+    [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("UserName")]
     public string Name { get; set; } = string.Empty;
 
     /// <summary><para type="description">The email address.</para></summary>
-    [Parameter(Mandatory = true)]
+    [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true)]
     public string Email { get; set; } = string.Empty;
 
     /// <summary><para type="description">The first name.</para></summary>
-    [Parameter(Mandatory = true)]
+    [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true)]
     public string FirstName { get; set; } = string.Empty;
 
     /// <summary><para type="description">The last name.</para></summary>
-    [Parameter(Mandatory = true)]
+    [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true)]
     public string LastName { get; set; } = string.Empty;
 
     /// <summary><para type="description">The password (6 to 128 characters by default).</para></summary>
@@ -37,7 +37,7 @@ public sealed class NewNBUserCommand : NetBrainServerCmdlet
     public SecureString? Password { get; set; }
 
     /// <summary><para type="description">The authentication server of an external account.</para></summary>
-    [Parameter]
+    [Parameter(ValueFromPipelineByPropertyName = true)]
     public string? AuthenticationServer { get; set; }
 
     /// <summary><para type="description">The account's identity on its external authentication server.</para></summary>
@@ -45,15 +45,15 @@ public sealed class NewNBUserCommand : NetBrainServerCmdlet
     public string? ExternalUserIdentity { get; set; }
 
     /// <summary><para type="description">The phone number.</para></summary>
-    [Parameter]
+    [Parameter(ValueFromPipelineByPropertyName = true)]
     public string? PhoneNumber { get; set; }
 
     /// <summary><para type="description">The department.</para></summary>
-    [Parameter]
+    [Parameter(ValueFromPipelineByPropertyName = true)]
     public string? Department { get; set; }
 
     /// <summary><para type="description">The description.</para></summary>
-    [Parameter]
+    [Parameter(ValueFromPipelineByPropertyName = true)]
     public string? Description { get; set; }
 
     /// <summary><para type="description">Lets the user change their own password.</para></summary>

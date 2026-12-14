@@ -17,6 +17,7 @@ public sealed class GetNBLicenseTemplateCommand : NetBrainServerCmdlet
     /// <summary><para type="description">The tenant whose new domains the template is for, by name or id.</para></summary>
     [Parameter(Position = 0, ValueFromPipelineByPropertyName = true)]
     [Alias("TenantId", "Id")]
+    [ArgumentCompleter(typeof(NetBrainTenantCompleter))]
     public string? Tenant { get; set; }
 
     /// <inheritdoc/>

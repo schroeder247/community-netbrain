@@ -72,6 +72,26 @@ public sealed class TriggeredAutomationTests
     }
 
     [Fact]
+    public async Task A_repeat_interval_is_read_as_minutes_and_the_times_leniently()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("POST", "/V1/TAF/ResultV2", _ => FakeNetBrain.Ok("\"status\":1,\"startTime\":\"6/4/2026 12:00:00 PM\",\"endTime\":\"\",\"NIResults\":["
+            + "{\"id\":\"a\",\"isRepeat\":true,\"repeatInterval\":15,\"niResultTime\":\"2026-06-04T12:01:10Z\"},"
+            + "{\"id\":\"b\",\"isRepeat\":true,\"repeatInterval\":\"30\",\"niResultTime\":\"\"},"
+            + "{\"id\":\"c\",\"repeatInterval\":0},{\"id\":\"d\",\"repeatInterval\":\"\"}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        NetBrainTafResult result = await (await TafAsync(client)).GetResultV2Async("t-1", cancellationToken: Ct);
+
+        IReadOnlyList<NetBrainTafIntentResult> intents = result.IntentResults;
+        Assert.Equal([TimeSpan.FromMinutes(15), TimeSpan.FromMinutes(30), TimeSpan.Zero, null], intents.Select(i => i.RepeatInterval));
+        Assert.Equal(new DateTimeOffset(2026, 6, 4, 12, 1, 10, TimeSpan.Zero), intents[0].ResultTime);
+        Assert.Null(intents[1].ResultTime);
+        Assert.Equal(new DateTimeOffset(2026, 6, 4, 12, 0, 0, TimeSpan.Zero), result.StartTime);
+        Assert.Null(result.EndTime);
+    }
+
+    [Fact]
     public async Task Waiting_asks_for_the_first_results_until_the_task_stops_running()
     {
         FakeTimeProvider time = new();
@@ -157,6 +177,7 @@ public sealed class TriggeredAutomationTests
         await taf.GetIncidentReportAsync(cancellationToken: Ct);
 
         Assert.Equal(("100001", "Embedded", 1, true, "46b4"), (incident.Id, incident.Name, incident.DeviceCount, incident.EnablePortal, incident.Source?.TaskId));
+        Assert.Equal(new DateTimeOffset(2024, 3, 26, 1, 39, 29, 791, TimeSpan.Zero), incident.Source?.OccurredTime);
         Assert.True(incident.AdditionalProperties.ContainsKey("invitees"));
         Assert.Equal("{\"timeRange\":{\"from\":\"2024-03-24T01:57:00.000Z\"}}", fake.Calls("POST", "/V1/CMDB/Incident/list")[0].Body);
         Assert.Equal("{}", fake.Calls("POST", "/V1/CMDB/Incident/list")[1].Body);

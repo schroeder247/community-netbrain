@@ -237,8 +237,8 @@ Tenants and Domains Management,Add Tenant,POST,/V3/CMDB/Tenants,R10.1,,typed,typ
 Tenants and Domains Management,Update Tenant,PUT,/V3/CMDB/Tenants,R10.1,,typed,typed,typed,yes
 Tenants and Domains Management,Get Tenant License Template,GET,/V3/CMDB/Tenants/LicenseTemplate,R10.1,,typed,typed,typed,yes
 Tenants and Domains Management,License Node Information,GET,/V3/System/nodeinfo,R10.1,,typed,typed,typed,yes
-Topology Management,Get Device Neighbors by Topology Type,GET,/V1/CMDB/Topology/Devices/Neighbors,V7.1a1,untyped,untyped,typed,typed,yes
-Topology Management,Get One IP Table,GET,/V1/CMDB/Topology/OneIPTable,V7.1a1,untyped,untyped,typed,typed,yes
+Topology Management,Get Device Neighbors by Topology Type,GET,/V1/CMDB/Topology/Devices/Neighbors,V7.1a1,typed,typed,typed,typed,yes
+Topology Management,Get One IP Table,GET,/V1/CMDB/Topology/OneIPTable,V7.1a1,typed,typed,typed,typed,yes
 Topology Management,Build L2 Topology,POST,/V1/CMDB/Topology/Tasks/L2,V7.1a1,typed,typed,typed,typed,yes
 Topology Management,Build L3 Topology,POST,/V1/CMDB/Topology/Tasks/L3,V7.1a1,typed,typed,typed,typed,yes
 Topology Management,Get Topology Build Task Status,GET,/V1/CMDB/Topology/Tasks/{taskId}/Status,V7.1a1,typed,typed,typed,typed,yes

@@ -28,8 +28,8 @@ An endpoint counts as tested when a test's fake server answers it.
 | | V8 (7.1 – R10.0a) | R11 (R10.1 – R11.1b) | R12 (R12 – R12.3a) | R13 |
 |---|--:|--:|--:|--:|
 | Endpoints the family documents | 136 | 173 | 228 | 245 |
-| Typed | 134 | 171 | **228** | **245** |
-| Untyped | 2 | 2 | 0 | 0 |
+| Typed | **136** | **173** | **228** | **245** |
+| Untyped | 0 | 0 | 0 | 0 |
 
 - **236 of 258** distinct endpoints are answered by a test. The other 22 are listed [below](#endpoints-no-test-calls).
 - **262 of 271** public area-client methods have a cmdlet that calls them. The other 9 are listed
@@ -41,13 +41,8 @@ An endpoint counts as tested when a test's fake server answers it.
 
 ### Endpoints without a typed method
 
-| Endpoint | Families missing it | Why |
-|---|---|---|
-| `GET /V1/CMDB/Topology/Devices/Neighbors` | V8, R11 | Typed only on `NetBrainR12TopologyClient`. Since 8.01, NetBrain documents a `version=1` form with `hostname`, `topoType`, `skip` and `limit`. That form is the R12 call without `filterBus` and topology type 5. |
-| `GET /V1/CMDB/Topology/OneIPTable` | V8, R11 | Typed only on R12. Every release documents it. R12.1 changed the request (2 fields added, 1 removed) and the reply (7 added, 2 removed). |
-
-Both endpoints are in all four families, so they belong in the core, with only what R12 changed on the R12 client.
-The README's line "neighbors and the One-IP table on R12 and later" would then go.
+None. Every endpoint each family documents has a typed method. The last two gaps, neighbors and the One-IP table on
+V8 and R11, closed when both moved to `NetBrainTopologyClient` (step 1 of the plan below).
 
 One more endpoint shows as typed through an alias. R11.1b documents `GET /V1/CM/Tasks/ScheduledTask` under a heading
 that its own examples don't call. The SDK calls `/V1/CM/Tasks/ScheduleTask`, as those examples do, and retries
@@ -64,8 +59,7 @@ but none of them has a typed property yet.
 
 | Endpoint | Field | Since | What it would give |
 |---|---|---|---|
-| `GET /V1/CMDB/Topology/Devices/Neighbors` | request `filterBus` | R12 | Leave out neighbors in the same link and medium. |
-| `GET /V1/CMDB/Topology/OneIPTable` | reply `switchType`, `userFlag`, `vlanGroupId`, `extSwitchPorts` | all; the last two R12.1 | How each entry was learned (`userFlag`), the VLAN group and external switch ports. |
+| `GET /V1/CMDB/Topology/OneIPTable` | reply `extSwitchPorts` | R12.1 | External switch ports, a list beside the rows. |
 | `POST /V1/GES/Assessment-Library/{Generate,Analyze,Uninstall}` | refusal `runningTaskId` | R13 | On 794001 (a task is already running), the id of the running task, which a caller could wait on instead of failing. |
 | `GET /V1/CMDB/Path/Gateways`, `…/Calculation/{id}/OverView` | reply `transIp` | all | A gateway's translated IP. |
 | `POST /V3/AAM/Application/Path`, `PUT …`, `POST /V3/AAM/Batch/Add` | request `advancedOption.useCommandWithArguments` | R12.1 | A path option. |
@@ -130,11 +124,11 @@ The plan keeps ADR 0002 and adds three things to it: a check against the server'
 interfaces where a feature does not follow the family chain, and a coverage gate. Each step below is one pull
 request. The project is alpha, so the renames are made outright, without deprecation.
 
-1. **Put shared endpoints at their lowest common family.** Move `GetNeighborsAsync` and the One-IP table to
+1. **Put shared endpoints at their lowest common family.** *(Done.)* Move `GetNeighborsAsync` and the One-IP table to
    `NetBrainTopologyClient` in the `version=1` form NetBrain documents from 8.01. `NetBrainR12TopologyClient` keeps only
-   what R12 added: `filterBus`, topology type 5 and R12.1's One-IP fields. Add the unmodelled fields from the table
-   above as properties, and `runningTaskId` to the GES refusal so `RunAndWait`-style helpers can wait on the task
-   already running. The rule for the future: an endpoint goes on the client of the oldest family whose documentation
+   what R12 added: `filterBus` (`excludeSharedLinks`). The One-IP entry gained `UserFlag`, `ServerType`, `SwitchType`,
+   `VlanGroup` and `VlanGroupId`. Still open from the field table: `runningTaskId` on the GES refusal, which waits on
+   the API design thread's change to `NetBrainApiException`. The rule for the future: an endpoint goes on the client of the oldest family whose documentation
    has it in the same shape.
 
 2. **Check each call against the server's release, not just its family.**

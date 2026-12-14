@@ -9,6 +9,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **Neighbors and the One-IP table on every family**: `GetNeighborsAsync` and `EnumerateOneIpTableAsync` move from
+  `NetBrainR12TopologyClient` to `NetBrainTopologyClient`, in the `version=1` form NetBrain documents from 8.01; the
+  One-IP table is asked for once on 8.x, which has no paging, and paged by index from R10.1. `Get-NBNeighbor` and
+  `Get-NBOneIpEntry` no longer need R12. R12 adds `GetNeighborsAsync(..., excludeSharedLinks, ...)` and
+  `Get-NBNeighbor -ExcludeSharedLink` (`filterBus`). `NetBrainOneIpEntry` gains `UserFlag`, `ServerType`,
+  `SwitchType`, `VlanGroup` and `VlanGroupId`.
 - **SDK coverage report**: docs/sdk-coverage.md and .csv say, per service family, which documented endpoints have a
   typed method and a test, list the remaining gaps, and set out the plan for checking calls by release.
   `tools/sdk-coverage.py` regenerates the CSV (`--check`, `--summary`).

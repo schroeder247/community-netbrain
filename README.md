@@ -30,7 +30,7 @@ Use it to:
 - manage users, roles, device access policies and (R12.3+) external authentication;
 - create, change and delete tenants and domains in the licence form each release takes, give users access to them, read
   licences and their usage, and share automation resources between tenants;
-- read topology (neighbors and the One-IP table on R12 and later);
+- read topology: neighbors by topology type and the One-IP table, on every release that documents them;
 - call **every documented endpoint** of your server's release, typed or not, with a version check before it is sent.
 
 This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain is a trademark of
@@ -71,10 +71,10 @@ The SDK has a service per family, each derived from the one before:
 
 | Service | NetBrain releases | Adds |
 |---|---|---|
-| `NetBrainService` (core) | all | devices, interfaces, modules, device groups, shared device settings, network settings (add, change, delete), device access tuning, sites, discovery, topology builds, benchmarks, paths, maps, triggers, users, roles, device access, tenants and domains, Change Management, the Event Console and event-driven triggers, file downloads, Change Analysis, audit logs, API servers |
+| `NetBrainService` (core) | all | devices, interfaces, modules, device groups, shared device settings, network settings (add, change, delete), device access tuning, sites, discovery, topology builds, neighbors and the One-IP table, benchmarks, paths, maps, triggers, users, roles, device access, tenants and domains, Change Management, the Event Console and event-driven triggers, file downloads, Change Analysis, audit logs, API servers |
 | `NetBrainV8Service` | 7.1 – R10.0a | the 8.x form of what R10.1 changed: group devices, Calculate Path's flat body, benchmark and attribute shapes, tenants and domains licensed by node count, the system's licence nodes per tenant and domain |
 | `NetBrainR11Service` | R10.1 – R11.1b | base of the modern line: site properties and dynamic search, path state and Path Browser, benchmark results, AD/LDAP user sync, network settings listed with their devices, licence templates, the system licence, automation resource sharing, Triggered Automation (TAF) and incident reports |
-| `NetBrainR12Service` | R12 – R12.3a | OAuth and Token User sign-in, neighbors, One-IP table, device data tables, domain licence usage, TAF Lite, search, every network setting at once and CLI password changes; ADT manual tables and AAM (R12.1); external authentication, Change Management tasks, network definitions and data center operation (R12.3) |
+| `NetBrainR12Service` | R12 – R12.3a | OAuth and Token User sign-in, neighbors without shared links, device data tables, domain licence usage, TAF Lite, search, every network setting at once and CLI password changes; ADT manual tables and AAM (R12.1); external authentication, Change Management tasks, network definitions and data center operation (R12.3) |
 | `NetBrainR13Service` | R13 | NetBrain Download libraries, the GES Assessment Library, plugins and their schedules, benchmark tasks that retrieve built-in live data and run Analysis Plugins |
 
 The client asks the server which release it runs, or you pin a family. [docs/api-versions.md](docs/api-versions.md) shows

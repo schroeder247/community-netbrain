@@ -303,7 +303,7 @@ Gets the licence a new tenant, or a new domain of a tenant, can be given (R10.1 
 
 ### [Get-NBNeighbor](Get-NBNeighbor.md)
 
-Gets devices' neighbor connections by topology (R12 and later).
+Gets devices' neighbor connections by topology.
 
 ### [Get-NBNetworkDefinition](Get-NBNetworkDefinition.md)
 
@@ -319,7 +319,7 @@ Gets the devices that use a Telnet/SSH login, by hostname (R11.1 and later).
 
 ### [Get-NBOneIpEntry](Get-NBOneIpEntry.md)
 
-Gets One-IP table rows: where addresses live and how they connect (R12 and later).
+Gets One-IP table rows: where addresses live and how they connect.
 
 ### [Get-NBPathCalculation](Get-NBPathCalculation.md)
 

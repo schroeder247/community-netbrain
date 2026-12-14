@@ -11328,13 +11328,13 @@ Get-NBTenant 'Initial Tenant' | Get-NBLicenseTemplate
     <command:details>
       <command:name>Get-NBNeighbor</command:name>
       <maml:description>
-        <maml:para>Gets devices' neighbor connections by topology (R12 and later).</maml:para>
+        <maml:para>Gets devices' neighbor connections by topology.</maml:para>
       </maml:description>
       <command:verb>Get</command:verb>
       <command:noun>NBNeighbor</command:noun>
     </command:details>
     <maml:description>
-      <maml:para>Layer 3 and layer 2 when -TopologyType is left out.</maml:para>
+      <maml:para>Layer 3 and layer 2 when -TopologyType is left out. NetBrain documents this call from 8.01; -ExcludeSharedLink needs R12 or later.</maml:para>
     </maml:description>
     <command:syntax>
       <command:syntaxItem>
@@ -11353,6 +11353,13 @@ Get-NBTenant 'Initial Tenant' | Get-NBLicenseTemplate
           <command:parameterValue required="true" variableLength="false">NetBrainTopologyType[]</command:parameterValue>
           <dev:type>
             <maml:name>Community.NetBrain.Topology.NetBrainTopologyType[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>ExcludeSharedLink</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
@@ -11374,6 +11381,15 @@ Get-NBTenant 'Initial Tenant' | Get-NBLicenseTemplate
         <command:parameterValue required="true" variableLength="true">Community.NetBrain.PowerShell.NetBrainConnection</command:parameterValue>
         <dev:type>
           <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>ExcludeSharedLink</maml:name>
+        <maml:description>
+          <maml:para>Leaves out the neighbors on the same link in the same medium (R12 and later).</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="none">
@@ -11419,7 +11435,7 @@ Get-NBTenant 'Initial Tenant' | Get-NBLicenseTemplate
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>With -ExcludeSharedLink on a release older than R12, it stops with a NetBrainVersion error before sending anything.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>
@@ -11440,6 +11456,16 @@ Get-NBNeighbor core1 -TopologyType Layer3
           <maml:para>&#x80;</maml:para>
           <maml:para>```powershell
 Get-NBSiteDevice 'My Network/US/HQ' | Get-NBNeighbor
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- Example 3: Leave out neighbors on a shared link (R12 and later) ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-NBNeighbor core1 -TopologyType Layer2 -ExcludeSharedLink
 ```</maml:para>
         </maml:introduction>
         <dev:code />
@@ -11798,7 +11824,7 @@ Get-NBNetworkSetting TelnetLogin | Get-NBNetworkSettingDevice
     <command:details>
       <command:name>Get-NBOneIpEntry</command:name>
       <maml:description>
-        <maml:para>Gets One-IP table rows: where addresses live and how they connect (R12 and later).</maml:para>
+        <maml:para>Gets One-IP table rows: where addresses live and how they connect.</maml:para>
       </maml:description>
       <command:verb>Get</command:verb>
       <command:noun>NBOneIpEntry</command:noun>
@@ -11943,7 +11969,7 @@ Get-NBNetworkSetting TelnetLogin | Get-NBNetworkSettingDevice
     </command:returnValues>
     <maml:alertSet>
       <maml:alert>
-        <maml:para>On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.</maml:para>
+        <maml:para>The 8.x releases answer every matching row at once; R10.1 and later page the rows as they are read.</maml:para>
       </maml:alert>
     </maml:alertSet>
     <command:examples>

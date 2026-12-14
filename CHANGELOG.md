@@ -61,7 +61,8 @@ These follow ADR 0009 (docs/adr/0009-typed-bcl-fluent-api.md) and break 0.1.0-al
   `00:30:00` or a bare number in the parameter's unit, and checks its range when bound; the old `…Sec`, `…Minutes` and
   `…Hours` names stay as aliases.
 - **Records from hashtables**: every cmdlet parameter that takes a record builds it from a hashtable, nested records
-  and lists included, refusing a misspelt key and naming a required one left out.
+  and lists included, refusing a misspelt key and naming a required one left out; `Invoke-NBTrigger -Map` takes
+  `@{ Mode = 'MultipleDevices'; Devices = 'core1', 'core2' }` and makes the map its `Mode` names.
 - **25 more reviewed defects** in docs/upstream-defects.md (NB-API-034 to NB-API-058: sites, paths, triggers, device
   attributes, users, roles and external authentication), 58 in all.
 

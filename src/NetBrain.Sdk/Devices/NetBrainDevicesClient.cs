@@ -121,7 +121,7 @@ public class NetBrainDevicesClient
     /// <param name="groupPath">The group's full path, such as <c>Shared Device Groups/Core</c>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The devices (id, hostname and management address).</returns>
-    public virtual Task<IReadOnlyList<NetBrainDevice>> GetGroupDevicesAsync(string groupPath, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainDevice>> ListGroupDevicesAsync(string groupPath, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(groupPath);
         return Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/Devices/GroupDevices").Query("path", groupPath),

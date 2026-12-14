@@ -31,7 +31,7 @@ public class NetBrainDownloadLibrariesClient
     /// <param name="name">Only the library of this exact name, case ignored; every library when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The libraries; none when no name matches.</returns>
-    public virtual Task<IReadOnlyList<NetBrainDownloadLibrary>> GetLibrariesAsync(string? name = null, CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainDownloadLibrary>> ListAsync(string? name = null, CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get(Libraries).Query("name", string.IsNullOrEmpty(name) ? null : name), DownloadLibrariesJsonContext.Default.DownloadLibrariesEnvelope,
             static reply => (IReadOnlyList<NetBrainDownloadLibrary>)(reply.Libraries ?? []), cancellationToken);
 
@@ -39,7 +39,7 @@ public class NetBrainDownloadLibrariesClient
     /// <param name="libraryId">The library's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The tasks.</returns>
-    public virtual Task<IReadOnlyList<NetBrainDownloadTask>> GetTasksAsync(string libraryId, CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainDownloadTask>> ListTasksAsync(string libraryId, CancellationToken cancellationToken = default) =>
         Transport.SendAsync(Library(NetBrainRequest.Get(Libraries + "/{libraryId}/Tasks"), libraryId), DownloadLibrariesJsonContext.Default.DownloadTasksEnvelope,
             static reply => (IReadOnlyList<NetBrainDownloadTask>)(reply.Tasks ?? []), cancellationToken);
 
@@ -84,7 +84,7 @@ public class NetBrainDownloadLibrariesClient
                 NetBrainDownloadActivity activity = await GetActivityAsync(libraryId, ct).ConfigureAwait(false);
                 NetBrainLog.DownloadLibraryPolled(Transport.Logger, libraryId, activity.ToString());
                 return activity == NetBrainDownloadActivity.Idle
-                    ? NetBrainPoll<IReadOnlyList<NetBrainDownloadTask>>.Done(await GetTasksAsync(libraryId, ct).ConfigureAwait(false), activity.ToString())
+                    ? NetBrainPoll<IReadOnlyList<NetBrainDownloadTask>>.Done(await ListTasksAsync(libraryId, ct).ConfigureAwait(false), activity.ToString())
                     : NetBrainPoll<IReadOnlyList<NetBrainDownloadTask>>.Pending(activity.ToString());
             }, cancellationToken);
     }

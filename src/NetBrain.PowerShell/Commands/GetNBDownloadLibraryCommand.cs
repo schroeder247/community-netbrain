@@ -22,6 +22,6 @@ public sealed class GetNBDownloadLibraryCommand : NetBrainR13Cmdlet
     {
         if (R13("Get-NBDownloadLibrary") is not { } r13) return;
         string? name = Name;
-        _ = TryWriteEach(ct => r13.DownloadLibraries.GetLibrariesAsync(name, ct));
+        _ = TryWriteEach(ct => r13.DownloadLibraries.ListAsync(name, ct));
     }
 }

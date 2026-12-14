@@ -103,8 +103,8 @@ public sealed class ServiceVersionTests
 
         NetBrainService old = await v8.GetServiceAsync(Ct);
         NetBrainService modern = await r11.GetServiceAsync(Ct);
-        IReadOnlyList<NetBrainDevice> a = await old.Devices.GetGroupDevicesAsync("Shared Device Groups/Core", Ct);
-        IReadOnlyList<NetBrainDevice> b = await modern.Devices.GetGroupDevicesAsync("Shared Device Groups/Core", Ct);
+        IReadOnlyList<NetBrainDevice> a = await old.Devices.ListGroupDevicesAsync("Shared Device Groups/Core", Ct);
+        IReadOnlyList<NetBrainDevice> b = await modern.Devices.ListGroupDevicesAsync("Shared Device Groups/Core", Ct);
 
         Assert.IsType<NetBrainV8DevicesClient>(old.Devices);
         Assert.Equal("r1", a.Single().Hostname);

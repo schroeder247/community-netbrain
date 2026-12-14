@@ -76,7 +76,7 @@ public class NetBrainDiscoveryClient
     /// <param name="task">The task's id or name.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The addresses.</returns>
-    public virtual Task<IReadOnlyList<string>> GetSeedsAsync(string task, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<string>> ListSeedsAsync(string task, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(task);
         return Transport.SendAsync(NetBrainRequest.Get(TaskPath + "/Seeds").Route("task", task), NetBrainJsonContext.Default.SeedsEnvelope,

@@ -18,5 +18,5 @@ public sealed class GetNBDeviceGroupMemberCommand : NetBrainServerCmdlet
     public string Group { get; set; } = string.Empty;
 
     /// <inheritdoc/>
-    protected override void ProcessRecord() => _ = TryWriteEach(ct => Service.DeviceGroups.GetMembersAsync(Group, ct), target: Group);
+    protected override void ProcessRecord() => _ = TryWriteEach(ct => Service.DeviceGroups.ListMembersAsync(Group, ct), target: Group);
 }

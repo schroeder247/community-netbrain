@@ -23,6 +23,6 @@ public sealed class GetNBDeviceAccessPolicyUserCommand : NetBrainServerCmdlet
     {
         string name = Name;
         NetBrainDeviceAccessPoliciesClient policies = Service.DeviceAccessPolicies;
-        _ = TryWriteEach(ct => policies.GetPolicyUsersAsync(name, ct), target: name);
+        _ = TryWriteEach(ct => policies.ListPolicyUsersAsync(name, ct), target: name);
     }
 }

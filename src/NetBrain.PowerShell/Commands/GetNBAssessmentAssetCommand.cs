@@ -26,6 +26,6 @@ public sealed class GetNBAssessmentAssetCommand : NetBrainR13Cmdlet
     {
         if (R13("Get-NBAssessmentAsset") is not { } r13) return;
         NetBrainAssessmentSelection selection = new() { LibraryVersions = LibraryVersion ?? [], AfIds = AfId ?? [] };
-        _ = TryWriteEach(ct => r13.AssessmentLibrary.GetAssetsAsync(selection, ct));
+        _ = TryWriteEach(ct => r13.AssessmentLibrary.ListAssetsAsync(selection, ct));
     }
 }

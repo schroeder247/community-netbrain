@@ -76,8 +76,8 @@ public sealed class NetworkDefinitionsAndDataCenterTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainDataCenterClient center = (await R12Async(client)).DataCenter;
 
-        NetBrainFrontServer server = Assert.Single(await center.GetFrontServersAsync(Ct));
-        IReadOnlyList<NetBrainFrontServerController> controllers = await center.GetFrontServerControllersAsync(Ct);
+        NetBrainFrontServer server = Assert.Single(await center.ListFrontServersAsync(Ct));
+        IReadOnlyList<NetBrainFrontServerController> controllers = await center.ListFrontServerControllersAsync(Ct);
 
         Assert.Equal(("FS1", true, "Tenant1"), (server.Id, server.Connected!.Value, server.Tenant!.Name));
         Assert.Equal(("FSC", 9095, "5", "rrrr", "Tenant1"), (controllers[0].Name, controllers[0].Port!.Value, controllers[0].Timeout, controllers[0].Description, controllers[0].Tenants.Single().Name));

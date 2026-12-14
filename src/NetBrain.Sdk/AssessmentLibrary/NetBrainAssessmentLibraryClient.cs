@@ -35,7 +35,7 @@ public class NetBrainAssessmentLibraryClient
     /// <param name="selection">Library versions and AFs to narrow to; every asset when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The AFs, in the page's order.</returns>
-    public virtual Task<IReadOnlyList<NetBrainAssessmentAsset>> GetAssetsAsync(NetBrainAssessmentSelection? selection = null, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainAssessmentAsset>> ListAssetsAsync(NetBrainAssessmentSelection? selection = null, CancellationToken cancellationToken = default)
     {
         NetBrainRequest request = NetBrainRequest.Get(Library + "Assets")
             .Query("libraryVersions", Values(selection?.LibraryVersions, "selection"))

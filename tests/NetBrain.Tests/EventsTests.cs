@@ -24,8 +24,8 @@ public sealed class EventsTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainEventConsoleClient console = (await client.GetServiceAsync(Ct)).EventConsole;
 
-        IReadOnlyList<NetBrainEvent> events = await console.GetEventsAsync(cancellationToken: Ct);
-        await console.GetEventsAsync(new() { Scopes = [NetBrainEventScope.Mine], Levels = [NetBrainEventLevel.Error], Start = new DateTimeOffset(2019, 5, 2, 6, 0, 0, TimeSpan.FromHours(2)) }, Ct);
+        IReadOnlyList<NetBrainEvent> events = await console.ListAsync(cancellationToken: Ct);
+        await console.ListAsync(new() { Scopes = [NetBrainEventScope.Mine], Levels = [NetBrainEventLevel.Error], Start = new DateTimeOffset(2019, 5, 2, 6, 0, 0, TimeSpan.FromHours(2)) }, Ct);
 
         Assert.Equal(("e-1", "Interface is down.", true, false, NetBrainEventTaskType.RunQapp), (events[0].EventId, events[0].Description, events[0].Acknowledged, events[0].Open, events[0].TaskType));
         Assert.Equal(new DateTimeOffset(2019, 7, 11, 17, 37, 25, TimeSpan.Zero), events[0].FirstTime);
@@ -35,7 +35,7 @@ public sealed class EventsTests
         Assert.Equal(("1,2,3", "0,1,2"), (Assert.Single(all.QueryValues("eventType")), Assert.Single(all.QueryValues("eventLevel"))));
         Assert.Empty(all.QueryValues("startTime"));
         Assert.Equal(("1", "2", "2019-05-02T04:00:00.000Z"), (Assert.Single(narrow.QueryValues("eventType")), Assert.Single(narrow.QueryValues("eventLevel")), Assert.Single(narrow.QueryValues("startTime"))));
-        await Assert.ThrowsAsync<ArgumentException>(() => console.GetEventsAsync(new() { Scopes = [NetBrainEventScope.None] }, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => console.ListAsync(new() { Scopes = [NetBrainEventScope.None] }, Ct));
     }
 
     [Fact]

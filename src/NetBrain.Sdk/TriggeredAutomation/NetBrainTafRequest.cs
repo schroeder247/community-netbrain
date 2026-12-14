@@ -8,9 +8,11 @@ namespace Community.NetBrain.TriggeredAutomation;
 /// An event from a third-party system for TAF (Triggered Automation Framework) to act on: its raw data and how to match
 /// it. Each call sends only the fields it takes.
 /// </summary>
-/// <param name="SpecificData">The event's raw data, a JSON object, as the third-party system has it.</param>
-public sealed record NetBrainTafRequest(JsonElement SpecificData)
+public sealed record NetBrainTafRequest
 {
+    /// <summary>Gets the event's raw data, a JSON object, as the third-party system has it.</summary>
+    public required JsonElement SpecificData { get; init; }
+
     /// <summary>Gets where the call works; NetBrain's only domain when <see langword="null"/>.</summary>
     public NetBrainTafDomain? Domain { get; init; }
 

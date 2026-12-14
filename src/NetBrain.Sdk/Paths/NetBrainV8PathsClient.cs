@@ -61,7 +61,7 @@ public class NetBrainV8PathsClient : NetBrainPathsClient
         if (request.PathType is NetBrainPathType.None) throw new ArgumentException("PathType None is not a path type NetBrain takes.", nameof(request));
         NetBrainPathGateway gateway = request.SourceGateway;
         return NetBrainRequest.Post(CalculationPath).Body(
-            new CalculatePathV8Request(request.Source.ToString(), request.SourcePort, gateway.Ip!, gateway.DeviceName!, gateway.InterfaceName!,
+            new CalculatePathV8Request(request.Source.ToString(), request.SourcePort, gateway.Ip!.ToString(), gateway.DeviceName!, gateway.InterfaceName!,
                 request.Destination.ToString(), request.DestinationPort, (int)(request.PathType ?? NetBrainPathType.L3), (int)request.Protocol, request.Live ? 1 : 0),
             PathsJsonContext.Default.CalculatePathV8Request);
     }

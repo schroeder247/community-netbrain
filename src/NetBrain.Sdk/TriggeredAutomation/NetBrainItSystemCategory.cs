@@ -3,9 +3,11 @@
 namespace Community.NetBrain.TriggeredAutomation;
 
 /// <summary>A category of an Integrated IT System data model.</summary>
-/// <param name="Name">The category's name.</param>
-public sealed record NetBrainItSystemCategory(string Name)
+public sealed record NetBrainItSystemCategory
 {
+    /// <summary>Gets the category's name.</summary>
+    public required string Name { get; init; }
+
     /// <summary>Gets the category's fields.</summary>
     public IReadOnlyList<NetBrainItSystemField> Fields { get; init => field = value ?? []; } = [];
 }

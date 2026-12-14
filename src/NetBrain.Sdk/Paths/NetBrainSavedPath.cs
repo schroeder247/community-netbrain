@@ -16,11 +16,15 @@ public sealed record NetBrainSavedPath
     [JsonPropertyName("pathName")]
     public string? Name { get; init; }
 
-    /// <summary>Gets the source address.</summary>
+    /// <summary>Gets the source's address, as NetBrain writes it.</summary>
+    /// <remarks>
+    /// Text, not an address: Path Browser lists AAM's application paths, whose source and destination NetBrain also
+    /// answers as a device's name (R13/AAM (Application Assurance Module)/Add Path to Application.md:148).
+    /// </remarks>
     [JsonPropertyName("sourceIP")]
     public string? SourceIp { get; init; }
 
-    /// <summary>Gets the destination address.</summary>
+    /// <summary>Gets the destination's address, as NetBrain writes it.</summary>
     [JsonPropertyName("destinationIP")]
     public string? DestinationIp { get; init; }
 
@@ -33,11 +37,11 @@ public sealed record NetBrainSavedPath
     /// <summary>Gets how the path's last run ended, such as <c>Succeeded</c>.</summary>
     public string? LastResult { get; init; }
 
-    /// <summary>Gets how the latest path compares with the golden path: <c>No Change</c>, <c>Changed</c> or <c>Unknown</c> (R12.1 and later).</summary>
-    public string? CompareWithGolden { get; init; }
+    /// <summary>Gets how the latest path compares with the golden path (R12.1 and later); <see langword="default"/> when NetBrain sent none.</summary>
+    public NetBrainPathComparison CompareWithGolden { get; init; }
 
-    /// <summary>Gets how the latest path compares with the one before: <c>No Change</c>, <c>Changed</c> or <c>Unknown</c> (R12.1 and later).</summary>
-    public string? CompareWithLast { get; init; }
+    /// <summary>Gets how the latest path compares with the one before (R12.1 and later); <see langword="default"/> when NetBrain sent none.</summary>
+    public NetBrainPathComparison CompareWithLast { get; init; }
 
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]

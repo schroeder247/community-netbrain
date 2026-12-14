@@ -82,7 +82,7 @@ public class NetBrainR11PathsClient : NetBrainPathsClient
             switch (status)
             {
                 case NetBrainPathCalculationStatus.Succeeded:
-                    return new NetBrainPathCalculation(taskId, await GetOverviewAsync(taskId, cancellationToken).ConfigureAwait(false));
+                    return new NetBrainPathCalculation { TaskId = taskId, Overview = await GetOverviewAsync(taskId, cancellationToken).ConfigureAwait(false) };
                 case NetBrainPathCalculationStatus.Failed or NetBrainPathCalculationStatus.Canceled:
                     throw new NetBrainApiException(string.Create(CultureInfo.InvariantCulture,
                         $"Path calculation {taskId} ended {status}; its overview may say why (GetOverviewAsync)."));

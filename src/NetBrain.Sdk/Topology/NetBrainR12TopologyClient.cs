@@ -1,5 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Net;
+using System.Net.NetworkInformation;
 using System.Runtime.CompilerServices;
 using Community.NetBrain.Http;
 using Community.NetBrain.Http.Wire;
@@ -67,8 +69,15 @@ public class NetBrainR12TopologyClient : NetBrainTopologyClient
                     more = true;
                     foreach (NeighborWire neighbor in entry.Neighbors ?? [])
                     {
-                        neighbors.Add(new NetBrainNeighbor(hostname, neighbor.Interface, neighbor.Media, neighbor.Topology,
-                            neighbor.ConnectedDevice?.Device, neighbor.ConnectedDevice?.Interface));
+                        neighbors.Add(new NetBrainNeighbor
+                        {
+                            Device = hostname,
+                            Interface = neighbor.Interface,
+                            Media = neighbor.Media,
+                            Topology = NetBrainTopologyName.TryParse(neighbor.Topology, out NetBrainTopologyName topology) ? topology : default,
+                            NeighborDevice = neighbor.ConnectedDevice?.Device,
+                            NeighborInterface = neighbor.ConnectedDevice?.Interface,
+                        });
                     }
                 }
                 if (!more || answered.Count >= asked) break;
@@ -88,6 +97,26 @@ public class NetBrainR12TopologyClient : NetBrainTopologyClient
         return OneIpPagesAsync(query, cancellationToken);
     }
 
+    /// <summary>Lists the One-IP table rows of an IP address: where it lives and how it connects.</summary>
+    /// <param name="ip">The address.</param>
+    /// <param name="cancellationToken">Cancels the listing.</param>
+    /// <returns>The rows.</returns>
+    public virtual IAsyncEnumerable<NetBrainOneIpEntry> EnumerateOneIpTableAsync(IPAddress ip, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(ip);
+        return EnumerateOneIpTableAsync(new NetBrainOneIpQuery { Ip = ip }, cancellationToken);
+    }
+
+    /// <summary>Lists the One-IP table rows of a MAC address: the addresses it holds and the switch ports it is on.</summary>
+    /// <param name="mac">The MAC address.</param>
+    /// <param name="cancellationToken">Cancels the listing.</param>
+    /// <returns>The rows.</returns>
+    public virtual IAsyncEnumerable<NetBrainOneIpEntry> EnumerateOneIpTableAsync(PhysicalAddress mac, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(mac);
+        return EnumerateOneIpTableAsync(new NetBrainOneIpQuery { Mac = mac }, cancellationToken);
+    }
+
     private async IAsyncEnumerable<NetBrainOneIpEntry> OneIpPagesAsync(NetBrainOneIpQuery query, [EnumeratorCancellation] CancellationToken cancellationToken)
     {
         string? after = null;
@@ -95,8 +124,15 @@ public class NetBrainR12TopologyClient : NetBrainTopologyClient
         while (true)
         {
             NetBrainRequest request = NetBrainRequest.Get("/V1/CMDB/Topology/OneIPTable")
-                .Query("ip", query.Ip).Query("lan", query.LanSegment).Query("mac", query.Mac).Query("switch_name", query.SwitchName)
-                .Query("dns", query.Dns).Query("source", query.Source).Query("count", query.PageSize).Query("afterId", after).Query("beginIndex", begin);
+                .Query("ip", query.Ip?.ToString())
+                .Query("lan", query.LanSegment?.ToString())
+                .Query("mac", query.Mac is null ? null : NetBrainValues.MacText(query.Mac))
+                .Query("switch_name", query.SwitchName)
+                .Query("dns", query.Dns)
+                .Query("source", query.Source == default ? null : query.Source.ToString())
+                .Query("count", query.PageSize)
+                .Query("afterId", after)
+                .Query("beginIndex", begin);
             OneIpEnvelope page = await Transport.SendAsync(request, NetBrainJsonContext.Default.OneIpEnvelope, static reply => reply, cancellationToken).ConfigureAwait(false);
             List<NetBrainOneIpEntry> entries = page.Entries ?? [];
             foreach (NetBrainOneIpEntry entry in entries) yield return entry;

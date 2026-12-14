@@ -27,7 +27,9 @@ internal sealed class TriggerRunRequest
 
     public static TriggerRunRequest From(NetBrainTriggerRequest request)
     {
-        if (request.MaxWaitingHours is < 1) throw new ArgumentOutOfRangeException(nameof(request), request.MaxWaitingHours, "MaxWaitingHours must be at least 1.");
+        if (request.MaxWaiting is { } wait && wait <= TimeSpan.Zero) throw new ArgumentOutOfRangeException(nameof(request), wait, "MaxWaiting must be positive.");
+        string tenantId = Named(request.TenantId, nameof(request.TenantId)), domainId = Named(request.DomainId, nameof(request.DomainId));
+        string stubName = Named(request.StubName, nameof(request.StubName)), user = Named(request.User, nameof(request.User));
         foreach (string name in request.AdditionalSettings?.Keys ?? [])
         {
             if (s_typed.Contains(name, StringComparer.OrdinalIgnoreCase) || (request.Map is not null && string.Equals(name, "map_setting", StringComparison.OrdinalIgnoreCase)))
@@ -35,13 +37,18 @@ internal sealed class TriggerRunRequest
         }
         return new TriggerRunRequest
         {
-            DomainSetting = new TriggerDomainWire(request.TenantId, request.DomainId),
-            BasicSetting = new TriggerBasicWire(request.TriggeredBy ?? request.User, request.UserId, request.User, request.Device, request.Interface, request.StubName,
-                request.StubMode is null && request.MaxWaitingHours is null ? null : new TriggerStubSettingWire((int?)request.StubMode, request.MaxWaitingHours)),
+            DomainSetting = new TriggerDomainWire(tenantId, domainId),
+            BasicSetting = new TriggerBasicWire(request.TriggeredBy ?? user, request.UserId, user, request.Device, request.Interface, stubName,
+                request.StubMode is null && request.MaxWaiting is null ? null
+                    : new TriggerStubSettingWire((int?)request.StubMode, request.MaxWaiting is { } hours ? (int)Math.Ceiling(hours.TotalHours) : null)),
             MapSetting = request.Map?.ToWire(),
             Sections = request.AdditionalSettings is { Count: > 0 } extra ? new Dictionary<string, JsonElement>(extra, StringComparer.Ordinal) : null,
         };
     }
+
+    /// <summary>Refuses a value a request must carry that is missing, as when PowerShell made the request from a hashtable.</summary>
+    internal static string Named(string? value, string name) =>
+        !string.IsNullOrWhiteSpace(value) ? value : throw new ArgumentException("NetBrain needs " + name + ".", name);
 }
 
 internal sealed record TriggerDomainWire(

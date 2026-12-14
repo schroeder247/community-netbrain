@@ -16,22 +16,20 @@ Community.NetBrain.Aam.NetBrainAamApplication.RelatedDevices.get -> System.Colle
 Community.NetBrain.Aam.NetBrainAamApplication.RelatedDevices.init -> void
 Community.NetBrain.Aam.NetBrainAamApplicationDefinition
 Community.NetBrain.Aam.NetBrainAamApplicationDefinition.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamApplicationDefinition!
-Community.NetBrain.Aam.NetBrainAamApplicationDefinition.Deconstruct(out string! Name) -> void
 Community.NetBrain.Aam.NetBrainAamApplicationDefinition.Description.get -> string?
 Community.NetBrain.Aam.NetBrainAamApplicationDefinition.Description.init -> void
 Community.NetBrain.Aam.NetBrainAamApplicationDefinition.Equals(Community.NetBrain.Aam.NetBrainAamApplicationDefinition? other) -> bool
 Community.NetBrain.Aam.NetBrainAamApplicationDefinition.Name.get -> string!
 Community.NetBrain.Aam.NetBrainAamApplicationDefinition.Name.init -> void
-Community.NetBrain.Aam.NetBrainAamApplicationDefinition.NetBrainAamApplicationDefinition(string! Name) -> void
+Community.NetBrain.Aam.NetBrainAamApplicationDefinition.NetBrainAamApplicationDefinition() -> void
 Community.NetBrain.Aam.NetBrainAamApplicationDefinition.RelatedDevices.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Aam.NetBrainAamDevice!>!
 Community.NetBrain.Aam.NetBrainAamApplicationDefinition.RelatedDevices.init -> void
 Community.NetBrain.Aam.NetBrainAamApplicationPaths
 Community.NetBrain.Aam.NetBrainAamApplicationPaths.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamApplicationPaths!
 Community.NetBrain.Aam.NetBrainAamApplicationPaths.ApplicationName.get -> string!
 Community.NetBrain.Aam.NetBrainAamApplicationPaths.ApplicationName.init -> void
-Community.NetBrain.Aam.NetBrainAamApplicationPaths.Deconstruct(out string! ApplicationName) -> void
 Community.NetBrain.Aam.NetBrainAamApplicationPaths.Equals(Community.NetBrain.Aam.NetBrainAamApplicationPaths? other) -> bool
-Community.NetBrain.Aam.NetBrainAamApplicationPaths.NetBrainAamApplicationPaths(string! ApplicationName) -> void
+Community.NetBrain.Aam.NetBrainAamApplicationPaths.NetBrainAamApplicationPaths() -> void
 Community.NetBrain.Aam.NetBrainAamApplicationPaths.Paths.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Aam.NetBrainAamPathDefinition!>!
 Community.NetBrain.Aam.NetBrainAamApplicationPaths.Paths.init -> void
 Community.NetBrain.Aam.NetBrainAamBatchPath
@@ -106,7 +104,6 @@ Community.NetBrain.Aam.NetBrainAamPath.SourceIp.get -> string?
 Community.NetBrain.Aam.NetBrainAamPath.SourceIp.init -> void
 Community.NetBrain.Aam.NetBrainAamPathDefinition
 Community.NetBrain.Aam.NetBrainAamPathDefinition.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamPathDefinition!
-Community.NetBrain.Aam.NetBrainAamPathDefinition.Deconstruct(out string! Name, out string! Source, out string! Destination) -> void
 Community.NetBrain.Aam.NetBrainAamPathDefinition.Destination.get -> string!
 Community.NetBrain.Aam.NetBrainAamPathDefinition.Destination.init -> void
 Community.NetBrain.Aam.NetBrainAamPathDefinition.DestinationPort.get -> string?
@@ -118,7 +115,7 @@ Community.NetBrain.Aam.NetBrainAamPathDefinition.LiveUsesBaselineConfig.get -> b
 Community.NetBrain.Aam.NetBrainAamPathDefinition.LiveUsesBaselineConfig.init -> void
 Community.NetBrain.Aam.NetBrainAamPathDefinition.Name.get -> string!
 Community.NetBrain.Aam.NetBrainAamPathDefinition.Name.init -> void
-Community.NetBrain.Aam.NetBrainAamPathDefinition.NetBrainAamPathDefinition(string! Name, string! Source, string! Destination) -> void
+Community.NetBrain.Aam.NetBrainAamPathDefinition.NetBrainAamPathDefinition() -> void
 Community.NetBrain.Aam.NetBrainAamPathDefinition.Options.get -> Community.NetBrain.Aam.NetBrainAamPathOptions?
 Community.NetBrain.Aam.NetBrainAamPathDefinition.Options.init -> void
 Community.NetBrain.Aam.NetBrainAamPathDefinition.ProtocolKeyword.get -> string?
@@ -154,9 +151,8 @@ Community.NetBrain.Aam.NetBrainAamPathSelection
 Community.NetBrain.Aam.NetBrainAamPathSelection.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamPathSelection!
 Community.NetBrain.Aam.NetBrainAamPathSelection.Application.get -> string!
 Community.NetBrain.Aam.NetBrainAamPathSelection.Application.init -> void
-Community.NetBrain.Aam.NetBrainAamPathSelection.Deconstruct(out string! Application) -> void
 Community.NetBrain.Aam.NetBrainAamPathSelection.Equals(Community.NetBrain.Aam.NetBrainAamPathSelection? other) -> bool
-Community.NetBrain.Aam.NetBrainAamPathSelection.NetBrainAamPathSelection(string! Application) -> void
+Community.NetBrain.Aam.NetBrainAamPathSelection.NetBrainAamPathSelection() -> void
 Community.NetBrain.Aam.NetBrainAamPathSelection.Paths.get -> System.Collections.Generic.IReadOnlyList<string!>!
 Community.NetBrain.Aam.NetBrainAamPathSelection.Paths.init -> void
 Community.NetBrain.Aam.NetBrainAamReportEntry
@@ -1631,9 +1627,8 @@ Community.NetBrain.Events.NetBrainEventChangeResult
 Community.NetBrain.Events.NetBrainEventChangeResult.<Clone>$() -> Community.NetBrain.Events.NetBrainEventChangeResult!
 Community.NetBrain.Events.NetBrainEventChangeResult.Complete.get -> bool
 Community.NetBrain.Events.NetBrainEventChangeResult.Complete.init -> void
-Community.NetBrain.Events.NetBrainEventChangeResult.Deconstruct(out bool Complete, out string? Warning) -> void
 Community.NetBrain.Events.NetBrainEventChangeResult.Equals(Community.NetBrain.Events.NetBrainEventChangeResult? other) -> bool
-Community.NetBrain.Events.NetBrainEventChangeResult.NetBrainEventChangeResult(bool Complete, string? Warning) -> void
+Community.NetBrain.Events.NetBrainEventChangeResult.NetBrainEventChangeResult() -> void
 Community.NetBrain.Events.NetBrainEventChangeResult.Warning.get -> string?
 Community.NetBrain.Events.NetBrainEventChangeResult.Warning.init -> void
 Community.NetBrain.Events.NetBrainEventConsoleClient
@@ -2156,9 +2151,8 @@ Community.NetBrain.Paths.NetBrainPathBranch.Status.get -> string?
 Community.NetBrain.Paths.NetBrainPathBranch.Status.init -> void
 Community.NetBrain.Paths.NetBrainPathCalculation
 Community.NetBrain.Paths.NetBrainPathCalculation.<Clone>$() -> Community.NetBrain.Paths.NetBrainPathCalculation!
-Community.NetBrain.Paths.NetBrainPathCalculation.Deconstruct(out string! TaskId, out System.Collections.Generic.IReadOnlyList<Community.NetBrain.Paths.NetBrainPathOverview!>! Overview) -> void
 Community.NetBrain.Paths.NetBrainPathCalculation.Equals(Community.NetBrain.Paths.NetBrainPathCalculation? other) -> bool
-Community.NetBrain.Paths.NetBrainPathCalculation.NetBrainPathCalculation(string! TaskId, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Paths.NetBrainPathOverview!>! Overview) -> void
+Community.NetBrain.Paths.NetBrainPathCalculation.NetBrainPathCalculation() -> void
 Community.NetBrain.Paths.NetBrainPathCalculation.Overview.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Paths.NetBrainPathOverview!>!
 Community.NetBrain.Paths.NetBrainPathCalculation.Overview.init -> void
 Community.NetBrain.Paths.NetBrainPathCalculation.TaskId.get -> string!
@@ -2170,6 +2164,10 @@ Community.NetBrain.Paths.NetBrainPathCalculationStatus.Initialized = 0 -> Commun
 Community.NetBrain.Paths.NetBrainPathCalculationStatus.Running = 1 -> Community.NetBrain.Paths.NetBrainPathCalculationStatus
 Community.NetBrain.Paths.NetBrainPathCalculationStatus.Succeeded = 2 -> Community.NetBrain.Paths.NetBrainPathCalculationStatus
 Community.NetBrain.Paths.NetBrainPathCalculationStatus.Unknown = -1 -> Community.NetBrain.Paths.NetBrainPathCalculationStatus
+Community.NetBrain.Paths.NetBrainPathComparison
+Community.NetBrain.Paths.NetBrainPathComparison.Equals(Community.NetBrain.Paths.NetBrainPathComparison other) -> bool
+Community.NetBrain.Paths.NetBrainPathComparison.NetBrainPathComparison() -> void
+Community.NetBrain.Paths.NetBrainPathComparison.NetBrainPathComparison(string! value) -> void
 Community.NetBrain.Paths.NetBrainPathDetail
 Community.NetBrain.Paths.NetBrainPathDetail.<Clone>$() -> Community.NetBrain.Paths.NetBrainPathDetail!
 Community.NetBrain.Paths.NetBrainPathDetail.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -2195,7 +2193,7 @@ Community.NetBrain.Paths.NetBrainPathGateway.GatewayName.get -> string?
 Community.NetBrain.Paths.NetBrainPathGateway.GatewayName.init -> void
 Community.NetBrain.Paths.NetBrainPathGateway.InterfaceName.get -> string?
 Community.NetBrain.Paths.NetBrainPathGateway.InterfaceName.init -> void
-Community.NetBrain.Paths.NetBrainPathGateway.Ip.get -> string?
+Community.NetBrain.Paths.NetBrainPathGateway.Ip.get -> System.Net.IPAddress?
 Community.NetBrain.Paths.NetBrainPathGateway.Ip.init -> void
 Community.NetBrain.Paths.NetBrainPathGateway.IsCustomized.get -> bool?
 Community.NetBrain.Paths.NetBrainPathGateway.IsCustomized.init -> void
@@ -2262,7 +2260,7 @@ Community.NetBrain.Paths.NetBrainPathHopDetail.ToDevice.get -> Community.NetBrai
 Community.NetBrain.Paths.NetBrainPathHopDetail.ToDevice.init -> void
 Community.NetBrain.Paths.NetBrainPathHopDetail.ToInterface.get -> Community.NetBrain.Paths.NetBrainPathHopInterface?
 Community.NetBrain.Paths.NetBrainPathHopDetail.ToInterface.init -> void
-Community.NetBrain.Paths.NetBrainPathHopDetail.TopologyType.get -> string?
+Community.NetBrain.Paths.NetBrainPathHopDetail.TopologyType.get -> Community.NetBrain.Topology.NetBrainTopologyName
 Community.NetBrain.Paths.NetBrainPathHopDetail.TopologyType.init -> void
 Community.NetBrain.Paths.NetBrainPathHopDevice
 Community.NetBrain.Paths.NetBrainPathHopDevice.<Clone>$() -> Community.NetBrain.Paths.NetBrainPathHopDevice!
@@ -2281,7 +2279,7 @@ Community.NetBrain.Paths.NetBrainPathHopInterface
 Community.NetBrain.Paths.NetBrainPathHopInterface.<Clone>$() -> Community.NetBrain.Paths.NetBrainPathHopInterface!
 Community.NetBrain.Paths.NetBrainPathHopInterface.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
 Community.NetBrain.Paths.NetBrainPathHopInterface.Equals(Community.NetBrain.Paths.NetBrainPathHopInterface? other) -> bool
-Community.NetBrain.Paths.NetBrainPathHopInterface.IpLocation.get -> string?
+Community.NetBrain.Paths.NetBrainPathHopInterface.IpLocation.get -> Community.NetBrain.Interfaces.NetBrainInterfaceAddress?
 Community.NetBrain.Paths.NetBrainPathHopInterface.IpLocation.init -> void
 Community.NetBrain.Paths.NetBrainPathHopInterface.Name.get -> string?
 Community.NetBrain.Paths.NetBrainPathHopInterface.Name.init -> void
@@ -2293,7 +2291,7 @@ Community.NetBrain.Paths.NetBrainPathMedia.Equals(Community.NetBrain.Paths.NetBr
 Community.NetBrain.Paths.NetBrainPathMedia.Name.get -> string?
 Community.NetBrain.Paths.NetBrainPathMedia.Name.init -> void
 Community.NetBrain.Paths.NetBrainPathMedia.NetBrainPathMedia() -> void
-Community.NetBrain.Paths.NetBrainPathMedia.TopologyType.get -> string?
+Community.NetBrain.Paths.NetBrainPathMedia.TopologyType.get -> Community.NetBrain.Topology.NetBrainTopologyName
 Community.NetBrain.Paths.NetBrainPathMedia.TopologyType.init -> void
 Community.NetBrain.Paths.NetBrainPathMedia.Type.get -> string?
 Community.NetBrain.Paths.NetBrainPathMedia.Type.init -> void
@@ -2326,7 +2324,6 @@ Community.NetBrain.Paths.NetBrainPathOverview.Status.get -> string?
 Community.NetBrain.Paths.NetBrainPathOverview.Status.init -> void
 Community.NetBrain.Paths.NetBrainPathRequest
 Community.NetBrain.Paths.NetBrainPathRequest.<Clone>$() -> Community.NetBrain.Paths.NetBrainPathRequest!
-Community.NetBrain.Paths.NetBrainPathRequest.Deconstruct(out System.Net.IPAddress! Source, out Community.NetBrain.Paths.NetBrainPathGateway! SourceGateway, out System.Net.IPAddress! Destination) -> void
 Community.NetBrain.Paths.NetBrainPathRequest.Destination.get -> System.Net.IPAddress!
 Community.NetBrain.Paths.NetBrainPathRequest.Destination.init -> void
 Community.NetBrain.Paths.NetBrainPathRequest.DestinationPort.get -> int?
@@ -2336,7 +2333,7 @@ Community.NetBrain.Paths.NetBrainPathRequest.Group.get -> string?
 Community.NetBrain.Paths.NetBrainPathRequest.Group.init -> void
 Community.NetBrain.Paths.NetBrainPathRequest.Live.get -> bool
 Community.NetBrain.Paths.NetBrainPathRequest.Live.init -> void
-Community.NetBrain.Paths.NetBrainPathRequest.NetBrainPathRequest(System.Net.IPAddress! Source, Community.NetBrain.Paths.NetBrainPathGateway! SourceGateway, System.Net.IPAddress! Destination) -> void
+Community.NetBrain.Paths.NetBrainPathRequest.NetBrainPathRequest() -> void
 Community.NetBrain.Paths.NetBrainPathRequest.Options.get -> Community.NetBrain.Paths.NetBrainPathOptions?
 Community.NetBrain.Paths.NetBrainPathRequest.Options.init -> void
 Community.NetBrain.Paths.NetBrainPathRequest.PathType.get -> Community.NetBrain.Paths.NetBrainPathType?
@@ -2371,9 +2368,9 @@ Community.NetBrain.Paths.NetBrainSavedPath.<Clone>$() -> Community.NetBrain.Path
 Community.NetBrain.Paths.NetBrainSavedPath.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
 Community.NetBrain.Paths.NetBrainSavedPath.ApplicationName.get -> string?
 Community.NetBrain.Paths.NetBrainSavedPath.ApplicationName.init -> void
-Community.NetBrain.Paths.NetBrainSavedPath.CompareWithGolden.get -> string?
+Community.NetBrain.Paths.NetBrainSavedPath.CompareWithGolden.get -> Community.NetBrain.Paths.NetBrainPathComparison
 Community.NetBrain.Paths.NetBrainSavedPath.CompareWithGolden.init -> void
-Community.NetBrain.Paths.NetBrainSavedPath.CompareWithLast.get -> string?
+Community.NetBrain.Paths.NetBrainSavedPath.CompareWithLast.get -> Community.NetBrain.Paths.NetBrainPathComparison
 Community.NetBrain.Paths.NetBrainSavedPath.CompareWithLast.init -> void
 Community.NetBrain.Paths.NetBrainSavedPath.DestinationIp.get -> string?
 Community.NetBrain.Paths.NetBrainSavedPath.DestinationIp.init -> void
@@ -3155,18 +3152,16 @@ Community.NetBrain.Tenants.NetBrainV8TenantsClient
 Community.NetBrain.Tenants.NetBrainV8TenantsClient.NetBrainV8TenantsClient() -> void
 Community.NetBrain.Topology.NetBrainConnectedSwitchPort
 Community.NetBrain.Topology.NetBrainConnectedSwitchPort.<Clone>$() -> Community.NetBrain.Topology.NetBrainConnectedSwitchPort!
-Community.NetBrain.Topology.NetBrainConnectedSwitchPort.Deconstruct(out string! EndSystem, out string! Hostname, out string! Interface) -> void
-Community.NetBrain.Topology.NetBrainConnectedSwitchPort.EndSystem.get -> string!
+Community.NetBrain.Topology.NetBrainConnectedSwitchPort.EndSystem.get -> System.Net.IPAddress!
 Community.NetBrain.Topology.NetBrainConnectedSwitchPort.EndSystem.init -> void
 Community.NetBrain.Topology.NetBrainConnectedSwitchPort.Equals(Community.NetBrain.Topology.NetBrainConnectedSwitchPort? other) -> bool
 Community.NetBrain.Topology.NetBrainConnectedSwitchPort.Hostname.get -> string!
 Community.NetBrain.Topology.NetBrainConnectedSwitchPort.Hostname.init -> void
 Community.NetBrain.Topology.NetBrainConnectedSwitchPort.Interface.get -> string!
 Community.NetBrain.Topology.NetBrainConnectedSwitchPort.Interface.init -> void
-Community.NetBrain.Topology.NetBrainConnectedSwitchPort.NetBrainConnectedSwitchPort(string! EndSystem, string! Hostname, string! Interface) -> void
+Community.NetBrain.Topology.NetBrainConnectedSwitchPort.NetBrainConnectedSwitchPort() -> void
 Community.NetBrain.Topology.NetBrainNeighbor
 Community.NetBrain.Topology.NetBrainNeighbor.<Clone>$() -> Community.NetBrain.Topology.NetBrainNeighbor!
-Community.NetBrain.Topology.NetBrainNeighbor.Deconstruct(out string! Device, out string? Interface, out string? Media, out string? Topology, out string? NeighborDevice, out string? NeighborInterface) -> void
 Community.NetBrain.Topology.NetBrainNeighbor.Device.get -> string!
 Community.NetBrain.Topology.NetBrainNeighbor.Device.init -> void
 Community.NetBrain.Topology.NetBrainNeighbor.Equals(Community.NetBrain.Topology.NetBrainNeighbor? other) -> bool
@@ -3178,8 +3173,8 @@ Community.NetBrain.Topology.NetBrainNeighbor.NeighborDevice.get -> string?
 Community.NetBrain.Topology.NetBrainNeighbor.NeighborDevice.init -> void
 Community.NetBrain.Topology.NetBrainNeighbor.NeighborInterface.get -> string?
 Community.NetBrain.Topology.NetBrainNeighbor.NeighborInterface.init -> void
-Community.NetBrain.Topology.NetBrainNeighbor.NetBrainNeighbor(string! Device, string? Interface, string? Media, string? Topology, string? NeighborDevice, string? NeighborInterface) -> void
-Community.NetBrain.Topology.NetBrainNeighbor.Topology.get -> string?
+Community.NetBrain.Topology.NetBrainNeighbor.NetBrainNeighbor() -> void
+Community.NetBrain.Topology.NetBrainNeighbor.Topology.get -> Community.NetBrain.Topology.NetBrainTopologyName
 Community.NetBrain.Topology.NetBrainNeighbor.Topology.init -> void
 Community.NetBrain.Topology.NetBrainOneIpEntry
 Community.NetBrain.Topology.NetBrainOneIpEntry.<Clone>$() -> Community.NetBrain.Topology.NetBrainOneIpEntry!
@@ -3197,22 +3192,22 @@ Community.NetBrain.Topology.NetBrainOneIpEntry.Gateway.get -> string?
 Community.NetBrain.Topology.NetBrainOneIpEntry.Gateway.init -> void
 Community.NetBrain.Topology.NetBrainOneIpEntry.InterfaceName.get -> string?
 Community.NetBrain.Topology.NetBrainOneIpEntry.InterfaceName.init -> void
-Community.NetBrain.Topology.NetBrainOneIpEntry.Ip.get -> string?
+Community.NetBrain.Topology.NetBrainOneIpEntry.Ip.get -> System.Net.IPAddress?
 Community.NetBrain.Topology.NetBrainOneIpEntry.Ip.init -> void
-Community.NetBrain.Topology.NetBrainOneIpEntry.LanSegment.get -> string?
+Community.NetBrain.Topology.NetBrainOneIpEntry.LanSegment.get -> System.Net.IPNetwork?
 Community.NetBrain.Topology.NetBrainOneIpEntry.LanSegment.init -> void
-Community.NetBrain.Topology.NetBrainOneIpEntry.Mac.get -> string?
+Community.NetBrain.Topology.NetBrainOneIpEntry.Mac.get -> System.Net.NetworkInformation.PhysicalAddress?
 Community.NetBrain.Topology.NetBrainOneIpEntry.Mac.init -> void
 Community.NetBrain.Topology.NetBrainOneIpEntry.NetBrainOneIpEntry() -> void
 Community.NetBrain.Topology.NetBrainOneIpEntry.PortName.get -> string?
 Community.NetBrain.Topology.NetBrainOneIpEntry.PortName.init -> void
-Community.NetBrain.Topology.NetBrainOneIpEntry.Source.get -> string?
+Community.NetBrain.Topology.NetBrainOneIpEntry.Source.get -> Community.NetBrain.Topology.NetBrainOneIpSource
 Community.NetBrain.Topology.NetBrainOneIpEntry.Source.init -> void
 Community.NetBrain.Topology.NetBrainOneIpEntry.SourceDevice.get -> string?
 Community.NetBrain.Topology.NetBrainOneIpEntry.SourceDevice.init -> void
 Community.NetBrain.Topology.NetBrainOneIpEntry.SwitchName.get -> string?
 Community.NetBrain.Topology.NetBrainOneIpEntry.SwitchName.init -> void
-Community.NetBrain.Topology.NetBrainOneIpEntry.UpdateTime.get -> string?
+Community.NetBrain.Topology.NetBrainOneIpEntry.UpdateTime.get -> System.DateTimeOffset?
 Community.NetBrain.Topology.NetBrainOneIpEntry.UpdateTime.init -> void
 Community.NetBrain.Topology.NetBrainOneIpEntry.Vendor.get -> string?
 Community.NetBrain.Topology.NetBrainOneIpEntry.Vendor.init -> void
@@ -3223,19 +3218,23 @@ Community.NetBrain.Topology.NetBrainOneIpQuery.<Clone>$() -> Community.NetBrain.
 Community.NetBrain.Topology.NetBrainOneIpQuery.Dns.get -> string?
 Community.NetBrain.Topology.NetBrainOneIpQuery.Dns.init -> void
 Community.NetBrain.Topology.NetBrainOneIpQuery.Equals(Community.NetBrain.Topology.NetBrainOneIpQuery? other) -> bool
-Community.NetBrain.Topology.NetBrainOneIpQuery.Ip.get -> string?
+Community.NetBrain.Topology.NetBrainOneIpQuery.Ip.get -> System.Net.IPAddress?
 Community.NetBrain.Topology.NetBrainOneIpQuery.Ip.init -> void
-Community.NetBrain.Topology.NetBrainOneIpQuery.LanSegment.get -> string?
+Community.NetBrain.Topology.NetBrainOneIpQuery.LanSegment.get -> System.Net.IPNetwork?
 Community.NetBrain.Topology.NetBrainOneIpQuery.LanSegment.init -> void
-Community.NetBrain.Topology.NetBrainOneIpQuery.Mac.get -> string?
+Community.NetBrain.Topology.NetBrainOneIpQuery.Mac.get -> System.Net.NetworkInformation.PhysicalAddress?
 Community.NetBrain.Topology.NetBrainOneIpQuery.Mac.init -> void
 Community.NetBrain.Topology.NetBrainOneIpQuery.NetBrainOneIpQuery() -> void
 Community.NetBrain.Topology.NetBrainOneIpQuery.PageSize.get -> int
 Community.NetBrain.Topology.NetBrainOneIpQuery.PageSize.init -> void
-Community.NetBrain.Topology.NetBrainOneIpQuery.Source.get -> string?
+Community.NetBrain.Topology.NetBrainOneIpQuery.Source.get -> Community.NetBrain.Topology.NetBrainOneIpSource
 Community.NetBrain.Topology.NetBrainOneIpQuery.Source.init -> void
 Community.NetBrain.Topology.NetBrainOneIpQuery.SwitchName.get -> string?
 Community.NetBrain.Topology.NetBrainOneIpQuery.SwitchName.init -> void
+Community.NetBrain.Topology.NetBrainOneIpSource
+Community.NetBrain.Topology.NetBrainOneIpSource.Equals(Community.NetBrain.Topology.NetBrainOneIpSource other) -> bool
+Community.NetBrain.Topology.NetBrainOneIpSource.NetBrainOneIpSource() -> void
+Community.NetBrain.Topology.NetBrainOneIpSource.NetBrainOneIpSource(string! value) -> void
 Community.NetBrain.Topology.NetBrainR12TopologyClient
 Community.NetBrain.Topology.NetBrainR12TopologyClient.NetBrainR12TopologyClient() -> void
 Community.NetBrain.Topology.NetBrainTopologyBuildStatus
@@ -3244,6 +3243,10 @@ Community.NetBrain.Topology.NetBrainTopologyBuildStatus.Running = 1 -> Community
 Community.NetBrain.Topology.NetBrainTopologyBuildStatus.Unknown = 0 -> Community.NetBrain.Topology.NetBrainTopologyBuildStatus
 Community.NetBrain.Topology.NetBrainTopologyClient
 Community.NetBrain.Topology.NetBrainTopologyClient.NetBrainTopologyClient() -> void
+Community.NetBrain.Topology.NetBrainTopologyName
+Community.NetBrain.Topology.NetBrainTopologyName.Equals(Community.NetBrain.Topology.NetBrainTopologyName other) -> bool
+Community.NetBrain.Topology.NetBrainTopologyName.NetBrainTopologyName() -> void
+Community.NetBrain.Topology.NetBrainTopologyName.NetBrainTopologyName(string! value) -> void
 Community.NetBrain.Topology.NetBrainTopologyType
 Community.NetBrain.Topology.NetBrainTopologyType.Ipv6Layer3 = 3 -> Community.NetBrain.Topology.NetBrainTopologyType
 Community.NetBrain.Topology.NetBrainTopologyType.Layer2 = 2 -> Community.NetBrain.Topology.NetBrainTopologyType
@@ -3299,16 +3302,14 @@ Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.TemplatePath.get -
 Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.TemplatePath.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory!
-Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.Deconstruct(out string! Name) -> void
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.Equals(Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory? other) -> bool
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.Fields.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TriggeredAutomation.NetBrainItSystemField!>!
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.Fields.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.Name.get -> string!
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.Name.init -> void
-Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.NetBrainItSystemCategory(string! Name) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory.NetBrainItSystemCategory() -> void
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemField
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainItSystemField!
-Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Deconstruct(out string! Name, out string! Label) -> void
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Equals(Community.NetBrain.TriggeredAutomation.NetBrainItSystemField? other) -> bool
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Label.get -> string!
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Label.init -> void
@@ -3316,34 +3317,31 @@ Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Mappings.get -> Sys
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Mappings.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Name.get -> string!
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.Name.init -> void
-Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.NetBrainItSystemField(string! Name, string! Label) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemField.NetBrainItSystemField() -> void
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel!
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Categories.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.TriggeredAutomation.NetBrainItSystemCategory!>!
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Categories.init -> void
-Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Deconstruct(out string! Name, out string! Source) -> void
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Description.get -> string?
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Description.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Equals(Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel? other) -> bool
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Name.get -> string!
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Name.init -> void
-Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.NetBrainItSystemModel(string! Name, string! Source) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.NetBrainItSystemModel() -> void
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Source.get -> string!
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemModel.Source.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping!
-Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.Deconstruct(out int Value, out string! Label) -> void
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.Equals(Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping? other) -> bool
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.Label.get -> string!
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.Label.init -> void
-Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.NetBrainItSystemValueMapping(int Value, string! Label) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.NetBrainItSystemValueMapping() -> void
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.Value.get -> int
 Community.NetBrain.TriggeredAutomation.NetBrainItSystemValueMapping.Value.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket
 Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket!
-Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.Deconstruct(out string! PortalId, out string! Ticket) -> void
 Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.Equals(Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket? other) -> bool
-Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.NetBrainPortalTicket(string! PortalId, string! Ticket) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.NetBrainPortalTicket() -> void
 Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.PortalId.get -> string!
 Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.PortalId.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainPortalTicket.Ticket.get -> string!
@@ -3359,11 +3357,10 @@ Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.Runbooks.get -> S
 Community.NetBrain.TriggeredAutomation.NetBrainTafChangeResult.Runbooks.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint
 Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint!
-Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Deconstruct(out int? Step, out string? Description, out string? Result) -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Description.get -> string?
 Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Description.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint? other) -> bool
-Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.NetBrainTafCheckpoint(int? Step, string? Description, string? Result) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.NetBrainTafCheckpoint() -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Result.get -> string?
 Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Result.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafCheckpoint.Step.get -> int?
@@ -3442,7 +3439,6 @@ Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.KeyFindings.init -> vo
 Community.NetBrain.TriggeredAutomation.NetBrainTafInsight.NetBrainTafInsight() -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap
 Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap!
-Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.Deconstruct(out string? MapId, out string? MapName, out int? MapType) -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap? other) -> bool
 Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.MapId.get -> string?
 Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.MapId.init -> void
@@ -3450,7 +3446,7 @@ Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.MapName.get -> stri
 Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.MapName.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.MapType.get -> int?
 Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.MapType.init -> void
-Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.NetBrainTafInsightMap(string? MapId, string? MapName, int? MapType) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafInsightMap.NetBrainTafInsightMap() -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult
 Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult!
 Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -3486,7 +3482,7 @@ Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.OutputMapId.get -
 Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.OutputMapId.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.OutputMapName.get -> string?
 Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.OutputMapName.init -> void
-Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.RepeatInterval.get -> int?
+Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.RepeatInterval.get -> System.TimeSpan?
 Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.RepeatInterval.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.ResultId.get -> string?
 Community.NetBrain.TriggeredAutomation.NetBrainTafIntentResult.ResultId.init -> void
@@ -3500,11 +3496,10 @@ Community.NetBrain.TriggeredAutomation.NetBrainTafManualKind.Map = 1 -> Communit
 Community.NetBrain.TriggeredAutomation.NetBrainTafManualKind.None = 0 -> Community.NetBrain.TriggeredAutomation.NetBrainTafManualKind
 Community.NetBrain.TriggeredAutomation.NetBrainTafMessage
 Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.<Clone>$() -> Community.NetBrain.TriggeredAutomation.NetBrainTafMessage!
-Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.Deconstruct(out Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType? Type, out string? Message) -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafMessage? other) -> bool
 Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.Message.get -> string?
 Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.Message.init -> void
-Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.NetBrainTafMessage(Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType? Type, string? Message) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.NetBrainTafMessage() -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.Type.get -> Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType?
 Community.NetBrain.TriggeredAutomation.NetBrainTafMessage.Type.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafMessageType
@@ -3517,13 +3512,12 @@ Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.AccessCode.get -> stri
 Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.AccessCode.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Category.get -> string?
 Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Category.init -> void
-Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Deconstruct(out System.Text.Json.JsonElement SpecificData) -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Domain.get -> Community.NetBrain.TriggeredAutomation.NetBrainTafDomain?
 Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Domain.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Equals(Community.NetBrain.TriggeredAutomation.NetBrainTafRequest? other) -> bool
 Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.IncidentId.get -> string?
 Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.IncidentId.init -> void
-Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.NetBrainTafRequest(System.Text.Json.JsonElement SpecificData) -> void
+Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.NetBrainTafRequest() -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Source.get -> string?
 Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.Source.init -> void
 Community.NetBrain.TriggeredAutomation.NetBrainTafRequest.SpecificData.get -> System.Text.Json.JsonElement
@@ -3585,11 +3579,10 @@ Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient
 Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.NetBrainTriggeredAutomationClient() -> void
 Community.NetBrain.Triggers.NetBrainQappParameter
 Community.NetBrain.Triggers.NetBrainQappParameter.<Clone>$() -> Community.NetBrain.Triggers.NetBrainQappParameter!
-Community.NetBrain.Triggers.NetBrainQappParameter.Deconstruct(out string! Name) -> void
 Community.NetBrain.Triggers.NetBrainQappParameter.Equals(Community.NetBrain.Triggers.NetBrainQappParameter? other) -> bool
 Community.NetBrain.Triggers.NetBrainQappParameter.Name.get -> string!
 Community.NetBrain.Triggers.NetBrainQappParameter.Name.init -> void
-Community.NetBrain.Triggers.NetBrainQappParameter.NetBrainQappParameter(string! Name) -> void
+Community.NetBrain.Triggers.NetBrainQappParameter.NetBrainQappParameter() -> void
 Community.NetBrain.Triggers.NetBrainQappParameter.Value.get -> string?
 Community.NetBrain.Triggers.NetBrainQappParameter.Value.init -> void
 Community.NetBrain.Triggers.NetBrainQappParameter.Values.get -> System.Collections.Generic.IReadOnlyList<string!>?
@@ -3599,11 +3592,10 @@ Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.Apic.get -> string!
 Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.Apic.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.ApplicationName.get -> string?
 Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.ApplicationName.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.Deconstruct(out string! Apic) -> void
 Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.Device.get -> string?
 Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.Device.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerAciContextMap? other) -> bool
-Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.NetBrainTriggerAciContextMap(string! Apic) -> void
+Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.NetBrainTriggerAciContextMap() -> void
 Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.PodId.get -> string?
 Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.PodId.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerAciContextMap.TenantName.get -> string?
@@ -3626,7 +3618,6 @@ Community.NetBrain.Triggers.NetBrainTriggerDataSourceType.Live = 1 -> Community.
 Community.NetBrain.Triggers.NetBrainTriggerDataSourceType.None = 0 -> Community.NetBrain.Triggers.NetBrainTriggerDataSourceType
 Community.NetBrain.Triggers.NetBrainTriggerDataSourceType.Range = 3 -> Community.NetBrain.Triggers.NetBrainTriggerDataSourceType
 Community.NetBrain.Triggers.NetBrainTriggerDeviceMap
-Community.NetBrain.Triggers.NetBrainTriggerDeviceMap.Deconstruct(out string? Device) -> void
 Community.NetBrain.Triggers.NetBrainTriggerDeviceMap.Device.get -> string?
 Community.NetBrain.Triggers.NetBrainTriggerDeviceMap.Device.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerDeviceMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerDeviceMap? other) -> bool
@@ -3634,28 +3625,26 @@ Community.NetBrain.Triggers.NetBrainTriggerDeviceMap.IncludeNeighbors.get -> boo
 Community.NetBrain.Triggers.NetBrainTriggerDeviceMap.IncludeNeighbors.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerDeviceMap.Interfaces.get -> System.Collections.Generic.IReadOnlyList<string!>?
 Community.NetBrain.Triggers.NetBrainTriggerDeviceMap.Interfaces.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerDeviceMap.NeighborType.get -> string?
+Community.NetBrain.Triggers.NetBrainTriggerDeviceMap.NeighborType.get -> Community.NetBrain.Topology.NetBrainTopologyName
 Community.NetBrain.Triggers.NetBrainTriggerDeviceMap.NeighborType.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerDeviceMap.NetBrainTriggerDeviceMap(string? Device = null) -> void
+Community.NetBrain.Triggers.NetBrainTriggerDeviceMap.NetBrainTriggerDeviceMap() -> void
 Community.NetBrain.Triggers.NetBrainTriggerDevicesMap
 Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.AutoLink.get -> bool?
 Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.AutoLink.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.AutoLinkType.get -> string?
+Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.AutoLinkType.get -> Community.NetBrain.Topology.NetBrainTopologyName
 Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.AutoLinkType.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.Deconstruct(out System.Collections.Generic.IReadOnlyList<string!>! Devices) -> void
 Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.Devices.get -> System.Collections.Generic.IReadOnlyList<string!>!
 Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.Devices.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerDevicesMap? other) -> bool
 Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.IncludeNeighbors.get -> bool?
 Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.IncludeNeighbors.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.NeighborType.get -> string?
+Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.NeighborType.get -> Community.NetBrain.Topology.NetBrainTopologyName
 Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.NeighborType.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.NetBrainTriggerDevicesMap(System.Collections.Generic.IReadOnlyList<string!>! Devices) -> void
+Community.NetBrain.Triggers.NetBrainTriggerDevicesMap.NetBrainTriggerDevicesMap() -> void
 Community.NetBrain.Triggers.NetBrainTriggerEmptyMap
 Community.NetBrain.Triggers.NetBrainTriggerEmptyMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerEmptyMap? other) -> bool
 Community.NetBrain.Triggers.NetBrainTriggerEmptyMap.NetBrainTriggerEmptyMap() -> void
 Community.NetBrain.Triggers.NetBrainTriggerExistingMap
-Community.NetBrain.Triggers.NetBrainTriggerExistingMap.Deconstruct(out string! MapId, out bool Duplicate) -> void
 Community.NetBrain.Triggers.NetBrainTriggerExistingMap.DeviceGroupId.get -> string?
 Community.NetBrain.Triggers.NetBrainTriggerExistingMap.DeviceGroupId.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerExistingMap.Duplicate.get -> bool
@@ -3663,15 +3652,14 @@ Community.NetBrain.Triggers.NetBrainTriggerExistingMap.Duplicate.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerExistingMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerExistingMap? other) -> bool
 Community.NetBrain.Triggers.NetBrainTriggerExistingMap.MapId.get -> string!
 Community.NetBrain.Triggers.NetBrainTriggerExistingMap.MapId.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerExistingMap.NetBrainTriggerExistingMap(string! MapId, bool Duplicate) -> void
+Community.NetBrain.Triggers.NetBrainTriggerExistingMap.NetBrainTriggerExistingMap() -> void
 Community.NetBrain.Triggers.NetBrainTriggerExistingMap.SiteId.get -> string?
 Community.NetBrain.Triggers.NetBrainTriggerExistingMap.SiteId.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerLegacyContextMap
-Community.NetBrain.Triggers.NetBrainTriggerLegacyContextMap.Deconstruct(out string? Device) -> void
 Community.NetBrain.Triggers.NetBrainTriggerLegacyContextMap.Device.get -> string?
 Community.NetBrain.Triggers.NetBrainTriggerLegacyContextMap.Device.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerLegacyContextMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerLegacyContextMap? other) -> bool
-Community.NetBrain.Triggers.NetBrainTriggerLegacyContextMap.NetBrainTriggerLegacyContextMap(string? Device = null) -> void
+Community.NetBrain.Triggers.NetBrainTriggerLegacyContextMap.NetBrainTriggerLegacyContextMap() -> void
 Community.NetBrain.Triggers.NetBrainTriggerMap
 Community.NetBrain.Triggers.NetBrainTriggerMap.NetBrainTriggerMap(Community.NetBrain.Triggers.NetBrainTriggerMap! original) -> void
 Community.NetBrain.Triggers.NetBrainTriggerMapMode
@@ -3691,10 +3679,9 @@ Community.NetBrain.Triggers.NetBrainTriggerPathDirection.RoundTrip = 2 -> Commun
 Community.NetBrain.Triggers.NetBrainTriggerPathMap
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.DataSource.get -> Community.NetBrain.Triggers.NetBrainTriggerDataSource?
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.DataSource.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerPathMap.Deconstruct(out string! Source, out string! Destination) -> void
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.Destination.get -> string!
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.Destination.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerPathMap.DestinationGateway.get -> string?
+Community.NetBrain.Triggers.NetBrainTriggerPathMap.DestinationGateway.get -> System.Net.IPAddress?
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.DestinationGateway.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.DestinationGatewayDevice.get -> string?
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.DestinationGatewayDevice.init -> void
@@ -3709,7 +3696,7 @@ Community.NetBrain.Triggers.NetBrainTriggerPathMap.Group.get -> string?
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.Group.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.LiveUseBaselineConfig.get -> bool?
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.LiveUseBaselineConfig.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerPathMap.NetBrainTriggerPathMap(string! Source, string! Destination) -> void
+Community.NetBrain.Triggers.NetBrainTriggerPathMap.NetBrainTriggerPathMap() -> void
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.Options.get -> Community.NetBrain.Paths.NetBrainPathOptions?
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.Options.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.PathAnalysisSet.get -> string?
@@ -3724,7 +3711,7 @@ Community.NetBrain.Triggers.NetBrainTriggerPathMap.RoutingScheme.get -> Communit
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.RoutingScheme.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.Source.get -> string!
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.Source.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerPathMap.SourceGateway.get -> string?
+Community.NetBrain.Triggers.NetBrainTriggerPathMap.SourceGateway.get -> System.Net.IPAddress?
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.SourceGateway.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.SourceGatewayDevice.get -> string?
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.SourceGatewayDevice.init -> void
@@ -3733,7 +3720,6 @@ Community.NetBrain.Triggers.NetBrainTriggerPathMap.SourceGatewayInterface.init -
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.SourcePort.get -> int?
 Community.NetBrain.Triggers.NetBrainTriggerPathMap.SourcePort.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerQappMap
-Community.NetBrain.Triggers.NetBrainTriggerQappMap.Deconstruct(out string! Device) -> void
 Community.NetBrain.Triggers.NetBrainTriggerQappMap.Device.get -> string!
 Community.NetBrain.Triggers.NetBrainTriggerQappMap.Device.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerQappMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerQappMap? other) -> bool
@@ -3741,7 +3727,7 @@ Community.NetBrain.Triggers.NetBrainTriggerQappMap.InputVariables.get -> System.
 Community.NetBrain.Triggers.NetBrainTriggerQappMap.InputVariables.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerQappMap.Live.get -> bool?
 Community.NetBrain.Triggers.NetBrainTriggerQappMap.Live.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerQappMap.NetBrainTriggerQappMap(string! Device) -> void
+Community.NetBrain.Triggers.NetBrainTriggerQappMap.NetBrainTriggerQappMap() -> void
 Community.NetBrain.Triggers.NetBrainTriggerQappMap.Repeat.get -> int?
 Community.NetBrain.Triggers.NetBrainTriggerQappMap.Repeat.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerQappMap.RepeatInterval.get -> System.TimeSpan?
@@ -3752,7 +3738,6 @@ Community.NetBrain.Triggers.NetBrainTriggerRequest
 Community.NetBrain.Triggers.NetBrainTriggerRequest.<Clone>$() -> Community.NetBrain.Triggers.NetBrainTriggerRequest!
 Community.NetBrain.Triggers.NetBrainTriggerRequest.AdditionalSettings.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>?
 Community.NetBrain.Triggers.NetBrainTriggerRequest.AdditionalSettings.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerRequest.Deconstruct(out string! TenantId, out string! DomainId, out string! StubName, out string! User) -> void
 Community.NetBrain.Triggers.NetBrainTriggerRequest.Device.get -> string?
 Community.NetBrain.Triggers.NetBrainTriggerRequest.Device.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerRequest.DomainId.get -> string!
@@ -3762,9 +3747,9 @@ Community.NetBrain.Triggers.NetBrainTriggerRequest.Interface.get -> string?
 Community.NetBrain.Triggers.NetBrainTriggerRequest.Interface.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerRequest.Map.get -> Community.NetBrain.Triggers.NetBrainTriggerMap?
 Community.NetBrain.Triggers.NetBrainTriggerRequest.Map.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerRequest.MaxWaitingHours.get -> int?
-Community.NetBrain.Triggers.NetBrainTriggerRequest.MaxWaitingHours.init -> void
-Community.NetBrain.Triggers.NetBrainTriggerRequest.NetBrainTriggerRequest(string! TenantId, string! DomainId, string! StubName, string! User) -> void
+Community.NetBrain.Triggers.NetBrainTriggerRequest.MaxWaiting.get -> System.TimeSpan?
+Community.NetBrain.Triggers.NetBrainTriggerRequest.MaxWaiting.init -> void
+Community.NetBrain.Triggers.NetBrainTriggerRequest.NetBrainTriggerRequest() -> void
 Community.NetBrain.Triggers.NetBrainTriggerRequest.StubMode.get -> Community.NetBrain.Triggers.NetBrainTriggerStubMode?
 Community.NetBrain.Triggers.NetBrainTriggerRequest.StubMode.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerRequest.StubName.get -> string!
@@ -3797,13 +3782,12 @@ Community.NetBrain.Triggers.NetBrainTriggerResult.TaskId.init -> void
 Community.NetBrain.Triggers.NetBrainTriggersClient
 Community.NetBrain.Triggers.NetBrainTriggersClient.NetBrainTriggersClient() -> void
 Community.NetBrain.Triggers.NetBrainTriggerSiteMap
-Community.NetBrain.Triggers.NetBrainTriggerSiteMap.Deconstruct(out string! Device) -> void
 Community.NetBrain.Triggers.NetBrainTriggerSiteMap.Device.get -> string!
 Community.NetBrain.Triggers.NetBrainTriggerSiteMap.Device.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerSiteMap.Duplicate.get -> bool?
 Community.NetBrain.Triggers.NetBrainTriggerSiteMap.Duplicate.init -> void
 Community.NetBrain.Triggers.NetBrainTriggerSiteMap.Equals(Community.NetBrain.Triggers.NetBrainTriggerSiteMap? other) -> bool
-Community.NetBrain.Triggers.NetBrainTriggerSiteMap.NetBrainTriggerSiteMap(string! Device) -> void
+Community.NetBrain.Triggers.NetBrainTriggerSiteMap.NetBrainTriggerSiteMap() -> void
 Community.NetBrain.Triggers.NetBrainTriggerStubMode
 Community.NetBrain.Triggers.NetBrainTriggerStubMode.OnDemand = 1 -> Community.NetBrain.Triggers.NetBrainTriggerStubMode
 Community.NetBrain.Triggers.NetBrainTriggerStubMode.RealTime = 0 -> Community.NetBrain.Triggers.NetBrainTriggerStubMode
@@ -4533,6 +4517,9 @@ override Community.NetBrain.Paths.NetBrainPathBranch.ToString() -> string!
 override Community.NetBrain.Paths.NetBrainPathCalculation.Equals(object? obj) -> bool
 override Community.NetBrain.Paths.NetBrainPathCalculation.GetHashCode() -> int
 override Community.NetBrain.Paths.NetBrainPathCalculation.ToString() -> string!
+override Community.NetBrain.Paths.NetBrainPathComparison.Equals(object? obj) -> bool
+override Community.NetBrain.Paths.NetBrainPathComparison.GetHashCode() -> int
+override Community.NetBrain.Paths.NetBrainPathComparison.ToString() -> string!
 override Community.NetBrain.Paths.NetBrainPathDetail.Equals(object? obj) -> bool
 override Community.NetBrain.Paths.NetBrainPathDetail.GetHashCode() -> int
 override Community.NetBrain.Paths.NetBrainPathDetail.ToString() -> string!
@@ -4750,6 +4737,12 @@ override Community.NetBrain.Topology.NetBrainOneIpEntry.ToString() -> string!
 override Community.NetBrain.Topology.NetBrainOneIpQuery.Equals(object? obj) -> bool
 override Community.NetBrain.Topology.NetBrainOneIpQuery.GetHashCode() -> int
 override Community.NetBrain.Topology.NetBrainOneIpQuery.ToString() -> string!
+override Community.NetBrain.Topology.NetBrainOneIpSource.Equals(object? obj) -> bool
+override Community.NetBrain.Topology.NetBrainOneIpSource.GetHashCode() -> int
+override Community.NetBrain.Topology.NetBrainOneIpSource.ToString() -> string!
+override Community.NetBrain.Topology.NetBrainTopologyName.Equals(object? obj) -> bool
+override Community.NetBrain.Topology.NetBrainTopologyName.GetHashCode() -> int
+override Community.NetBrain.Topology.NetBrainTopologyName.ToString() -> string!
 override Community.NetBrain.TriggeredAutomation.NetBrainIncident.Equals(object? obj) -> bool
 override Community.NetBrain.TriggeredAutomation.NetBrainIncident.GetHashCode() -> int
 override Community.NetBrain.TriggeredAutomation.NetBrainIncident.ToString() -> string!
@@ -5183,6 +5176,13 @@ static Community.NetBrain.Paths.NetBrainPathBranch.operator !=(Community.NetBrai
 static Community.NetBrain.Paths.NetBrainPathBranch.operator ==(Community.NetBrain.Paths.NetBrainPathBranch? left, Community.NetBrain.Paths.NetBrainPathBranch? right) -> bool
 static Community.NetBrain.Paths.NetBrainPathCalculation.operator !=(Community.NetBrain.Paths.NetBrainPathCalculation? left, Community.NetBrain.Paths.NetBrainPathCalculation? right) -> bool
 static Community.NetBrain.Paths.NetBrainPathCalculation.operator ==(Community.NetBrain.Paths.NetBrainPathCalculation? left, Community.NetBrain.Paths.NetBrainPathCalculation? right) -> bool
+static Community.NetBrain.Paths.NetBrainPathComparison.Changed.get -> Community.NetBrain.Paths.NetBrainPathComparison
+static Community.NetBrain.Paths.NetBrainPathComparison.NoChange.get -> Community.NetBrain.Paths.NetBrainPathComparison
+static Community.NetBrain.Paths.NetBrainPathComparison.operator !=(Community.NetBrain.Paths.NetBrainPathComparison left, Community.NetBrain.Paths.NetBrainPathComparison right) -> bool
+static Community.NetBrain.Paths.NetBrainPathComparison.operator ==(Community.NetBrain.Paths.NetBrainPathComparison left, Community.NetBrain.Paths.NetBrainPathComparison right) -> bool
+static Community.NetBrain.Paths.NetBrainPathComparison.Parse(string! s) -> Community.NetBrain.Paths.NetBrainPathComparison
+static Community.NetBrain.Paths.NetBrainPathComparison.TryParse(string? s, out Community.NetBrain.Paths.NetBrainPathComparison result) -> bool
+static Community.NetBrain.Paths.NetBrainPathComparison.Unknown.get -> Community.NetBrain.Paths.NetBrainPathComparison
 static Community.NetBrain.Paths.NetBrainPathDetail.operator !=(Community.NetBrain.Paths.NetBrainPathDetail? left, Community.NetBrain.Paths.NetBrainPathDetail? right) -> bool
 static Community.NetBrain.Paths.NetBrainPathDetail.operator ==(Community.NetBrain.Paths.NetBrainPathDetail? left, Community.NetBrain.Paths.NetBrainPathDetail? right) -> bool
 static Community.NetBrain.Paths.NetBrainPathGateway.operator !=(Community.NetBrain.Paths.NetBrainPathGateway? left, Community.NetBrain.Paths.NetBrainPathGateway? right) -> bool
@@ -5330,6 +5330,29 @@ static Community.NetBrain.Topology.NetBrainOneIpEntry.operator !=(Community.NetB
 static Community.NetBrain.Topology.NetBrainOneIpEntry.operator ==(Community.NetBrain.Topology.NetBrainOneIpEntry? left, Community.NetBrain.Topology.NetBrainOneIpEntry? right) -> bool
 static Community.NetBrain.Topology.NetBrainOneIpQuery.operator !=(Community.NetBrain.Topology.NetBrainOneIpQuery? left, Community.NetBrain.Topology.NetBrainOneIpQuery? right) -> bool
 static Community.NetBrain.Topology.NetBrainOneIpQuery.operator ==(Community.NetBrain.Topology.NetBrainOneIpQuery? left, Community.NetBrain.Topology.NetBrainOneIpQuery? right) -> bool
+static Community.NetBrain.Topology.NetBrainOneIpSource.ArpTable.get -> Community.NetBrain.Topology.NetBrainOneIpSource
+static Community.NetBrain.Topology.NetBrainOneIpSource.Auto.get -> Community.NetBrain.Topology.NetBrainOneIpSource
+static Community.NetBrain.Topology.NetBrainOneIpSource.DeviceInterface.get -> Community.NetBrain.Topology.NetBrainOneIpSource
+static Community.NetBrain.Topology.NetBrainOneIpSource.Driver.get -> Community.NetBrain.Topology.NetBrainOneIpSource
+static Community.NetBrain.Topology.NetBrainOneIpSource.MacTable.get -> Community.NetBrain.Topology.NetBrainOneIpSource
+static Community.NetBrain.Topology.NetBrainOneIpSource.Manual.get -> Community.NetBrain.Topology.NetBrainOneIpSource
+static Community.NetBrain.Topology.NetBrainOneIpSource.NdpAndMacTable.get -> Community.NetBrain.Topology.NetBrainOneIpSource
+static Community.NetBrain.Topology.NetBrainOneIpSource.NdpTable.get -> Community.NetBrain.Topology.NetBrainOneIpSource
+static Community.NetBrain.Topology.NetBrainOneIpSource.operator !=(Community.NetBrain.Topology.NetBrainOneIpSource left, Community.NetBrain.Topology.NetBrainOneIpSource right) -> bool
+static Community.NetBrain.Topology.NetBrainOneIpSource.operator ==(Community.NetBrain.Topology.NetBrainOneIpSource left, Community.NetBrain.Topology.NetBrainOneIpSource right) -> bool
+static Community.NetBrain.Topology.NetBrainOneIpSource.Parse(string! s) -> Community.NetBrain.Topology.NetBrainOneIpSource
+static Community.NetBrain.Topology.NetBrainOneIpSource.ProvideOutside.get -> Community.NetBrain.Topology.NetBrainOneIpSource
+static Community.NetBrain.Topology.NetBrainOneIpSource.TryParse(string? s, out Community.NetBrain.Topology.NetBrainOneIpSource result) -> bool
+static Community.NetBrain.Topology.NetBrainTopologyName.Ipv6Layer3.get -> Community.NetBrain.Topology.NetBrainTopologyName
+static Community.NetBrain.Topology.NetBrainTopologyName.Layer2.get -> Community.NetBrain.Topology.NetBrainTopologyName
+static Community.NetBrain.Topology.NetBrainTopologyName.Layer2Overlay.get -> Community.NetBrain.Topology.NetBrainTopologyName
+static Community.NetBrain.Topology.NetBrainTopologyName.Layer3.get -> Community.NetBrain.Topology.NetBrainTopologyName
+static Community.NetBrain.Topology.NetBrainTopologyName.Layer3Vpn.get -> Community.NetBrain.Topology.NetBrainTopologyName
+static Community.NetBrain.Topology.NetBrainTopologyName.operator !=(Community.NetBrain.Topology.NetBrainTopologyName left, Community.NetBrain.Topology.NetBrainTopologyName right) -> bool
+static Community.NetBrain.Topology.NetBrainTopologyName.operator ==(Community.NetBrain.Topology.NetBrainTopologyName left, Community.NetBrain.Topology.NetBrainTopologyName right) -> bool
+static Community.NetBrain.Topology.NetBrainTopologyName.Parse(string! s) -> Community.NetBrain.Topology.NetBrainTopologyName
+static Community.NetBrain.Topology.NetBrainTopologyName.TryParse(string? s, out Community.NetBrain.Topology.NetBrainTopologyName result) -> bool
+static Community.NetBrain.Topology.NetBrainTopologyName.Vpn.get -> Community.NetBrain.Topology.NetBrainTopologyName
 static Community.NetBrain.TriggeredAutomation.NetBrainIncident.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainIncident? left, Community.NetBrain.TriggeredAutomation.NetBrainIncident? right) -> bool
 static Community.NetBrain.TriggeredAutomation.NetBrainIncident.operator ==(Community.NetBrain.TriggeredAutomation.NetBrainIncident? left, Community.NetBrain.TriggeredAutomation.NetBrainIncident? right) -> bool
 static Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource.operator !=(Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource? left, Community.NetBrain.TriggeredAutomation.NetBrainIncidentSource? right) -> bool
@@ -5448,6 +5471,10 @@ virtual Community.NetBrain.Aam.NetBrainAamClient.CreateApplicationAsync(Communit
 virtual Community.NetBrain.Aam.NetBrainAamClient.DeleteApplicationAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Aam.NetBrainAamClient.DeletePathAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Aam.NetBrainAamClient.DeletePathsInBatchAsync(System.Collections.Generic.IEnumerable<Community.NetBrain.Aam.NetBrainAamPathSelection!>! selections, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Aam.NetBrainAamPathSelection!>!>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.FindApplicationAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamApplication?>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.FindApplicationByNameAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamApplication?>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.FindPathAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamPath?>!
+virtual Community.NetBrain.Aam.NetBrainAamClient.FindPathByNameAsync(string! applicationName, string! pathName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamPath?>!
 virtual Community.NetBrain.Aam.NetBrainAamClient.GetApplicationAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamApplication!>!
 virtual Community.NetBrain.Aam.NetBrainAamClient.GetApplicationByNameAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamApplication!>!
 virtual Community.NetBrain.Aam.NetBrainAamClient.GetPathAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Aam.NetBrainAamPath!>!
@@ -5576,6 +5603,7 @@ virtual Community.NetBrain.Events.NetBrainEventConsoleClient.DeleteAsync(System.
 virtual Community.NetBrain.Events.NetBrainEventConsoleClient.GetEventsAsync(Community.NetBrain.Events.NetBrainEventQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Events.NetBrainEvent!>!>!
 virtual Community.NetBrain.Events.NetBrainEventConsoleClient.UpdateAsync(System.Collections.Generic.IEnumerable<string!>! eventIds, Community.NetBrain.Events.NetBrainEventChange change, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Events.NetBrainEventChangeResult!>!
 virtual Community.NetBrain.Events.NetBrainTriggeredEventsClient.CreateAsync(System.Text.Json.JsonElement ticket, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+virtual Community.NetBrain.Events.NetBrainTriggeredEventsClient.FindAsync(string! eventId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Events.NetBrainTriggeredEvent?>!
 virtual Community.NetBrain.Events.NetBrainTriggeredEventsClient.GetAsync(string! eventId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Events.NetBrainTriggeredEvent!>!
 virtual Community.NetBrain.Files.NetBrainFilesClient.DownloadAsync(string! fileIdOrFolderId, System.IO.Stream! destination, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string?>!
 virtual Community.NetBrain.Files.NetBrainFilesClient.GetFolderIdAsync(string! folderPath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
@@ -5730,9 +5758,12 @@ virtual Community.NetBrain.Tenants.NetBrainTenantsClient.UpdateAsync(string! ten
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.UpdateDomainAsync(string! tenantId, string! domainId, Community.NetBrain.Tenants.NetBrainDomainDefinition! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Tenants.NetBrainV8TenantsClient.GetSystemLicenseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainLicenseNodes!>!
 virtual Community.NetBrain.Topology.NetBrainR12TopologyClient.EnumerateOneIpTableAsync(Community.NetBrain.Topology.NetBrainOneIpQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.Topology.NetBrainOneIpEntry!>!
+virtual Community.NetBrain.Topology.NetBrainR12TopologyClient.EnumerateOneIpTableAsync(System.Net.IPAddress! ip, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.Topology.NetBrainOneIpEntry!>!
+virtual Community.NetBrain.Topology.NetBrainR12TopologyClient.EnumerateOneIpTableAsync(System.Net.NetworkInformation.PhysicalAddress! mac, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.Topology.NetBrainOneIpEntry!>!
 virtual Community.NetBrain.Topology.NetBrainR12TopologyClient.GetNeighborsAsync(System.Collections.Generic.IReadOnlyList<string!>! hostnames, System.Collections.Generic.IReadOnlyList<Community.NetBrain.Topology.NetBrainTopologyType>? types = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Topology.NetBrainNeighbor!>!>!
+virtual Community.NetBrain.Topology.NetBrainTopologyClient.FindConnectedSwitchPortAsync(System.Net.IPAddress! ip, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Topology.NetBrainConnectedSwitchPort?>!
 virtual Community.NetBrain.Topology.NetBrainTopologyClient.GetBuildStatusAsync(string! taskId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Topology.NetBrainTopologyBuildStatus>!
-virtual Community.NetBrain.Topology.NetBrainTopologyClient.GetConnectedSwitchPortAsync(string! ip, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Topology.NetBrainConnectedSwitchPort!>!
+virtual Community.NetBrain.Topology.NetBrainTopologyClient.GetConnectedSwitchPortAsync(System.Net.IPAddress! ip, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Topology.NetBrainConnectedSwitchPort!>!
 virtual Community.NetBrain.Topology.NetBrainTopologyClient.RunBuildAndWaitAsync(Community.NetBrain.Topology.NetBrainTopologyType topology, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.Topology.NetBrainTopologyClient.StartBuildAsync(Community.NetBrain.Topology.NetBrainTopologyType topology, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.TriggeredAutomation.NetBrainTriggeredAutomationClient.CheckPermissionsAsync(System.Collections.Generic.IEnumerable<string!>! permissions, string? tenantId = null, string? domainId = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<string!, bool>!>!

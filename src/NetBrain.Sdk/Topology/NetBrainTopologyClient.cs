@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Globalization;
+using System.Net;
 using System.Text.Json;
 using Community.NetBrain.Http;
 
@@ -9,6 +10,9 @@ namespace Community.NetBrain.Topology;
 /// <summary>Reads and builds NetBrain's topology (Topology Management): the calls every release family shares.</summary>
 public class NetBrainTopologyClient
 {
+    /// <summary>The status code with which NetBrain answers an address it finds no connected switch for.</summary>
+    private const int NoConnectedSwitch = 792011;
+
     private readonly NetBrainTransport? _transport;
 
     /// <summary>Initializes a client for a mock, which overrides the members it uses.</summary>
@@ -21,16 +25,41 @@ public class NetBrainTopologyClient
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
 
-    /// <summary>Answers the switch port an end system is connected to.</summary>
+    /// <summary>Answers the switch port an end system is connected to (<c>GET /V1/CMDB/Topology/Devices/{ip}/ConnectedSwitchPort</c>).</summary>
     /// <param name="ip">The end system's IP address.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The switch and port.</returns>
-    public virtual Task<NetBrainConnectedSwitchPort> GetConnectedSwitchPortAsync(string ip, CancellationToken cancellationToken = default)
+    /// <exception cref="NetBrainNotFoundException">NetBrain answered no switch.</exception>
+    /// <exception cref="NetBrainApiException">NetBrain finds no switch the address connects to (792011), or refused.</exception>
+    public virtual Task<NetBrainConnectedSwitchPort> GetConnectedSwitchPortAsync(IPAddress ip, CancellationToken cancellationToken = default)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(ip);
-        return Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/Topology/Devices/{ip}/ConnectedSwitchPort").Route("ip", ip),
+        ArgumentNullException.ThrowIfNull(ip);
+        return Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/Topology/Devices/{ip}/ConnectedSwitchPort").Route("ip", ip.ToString()),
             NetBrainJsonContext.Default.ConnectedSwitchPortEnvelope,
-            reply => new NetBrainConnectedSwitchPort(ip, reply.Hostname ?? string.Empty, reply.Interface ?? string.Empty), cancellationToken);
+            reply => string.IsNullOrEmpty(reply.Hostname)
+                ? throw new NetBrainNotFoundException("NetBrain answered no switch that " + ip + " connects to.")
+                : new NetBrainConnectedSwitchPort { EndSystem = ip, Hostname = reply.Hostname, Interface = reply.Interface ?? string.Empty },
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Answers the switch port an end system is connected to, or <see langword="null"/> when NetBrain finds none
+    /// (<c>GET /V1/CMDB/Topology/Devices/{ip}/ConnectedSwitchPort</c>).
+    /// </summary>
+    /// <param name="ip">The end system's IP address.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The switch and port, or <see langword="null"/>.</returns>
+    /// <remarks>NetBrain's page answers 792011 for an address it finds no switch for (R13/Topology Management/Get Connected Switch Port API.md:150).</remarks>
+    public virtual async Task<NetBrainConnectedSwitchPort?> FindConnectedSwitchPortAsync(IPAddress ip, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            return await NetBrainFind.OrNullAsync(GetConnectedSwitchPortAsync(ip, cancellationToken)).ConfigureAwait(false);
+        }
+        catch (NetBrainApiException refused) when (refused.StatusCode == NoConnectedSwitch)
+        {
+            return null;
+        }
     }
 
     /// <summary>

@@ -47,8 +47,11 @@ public abstract class NetBrainAamPathCmdlet : NetBrainAamCmdlet
     public IDictionary? Option { get; set; }
 
     /// <summary>Gets the path as the SDK takes it.</summary>
-    private protected NetBrainAamPathDefinition Definition => new(Name, Source, Destination)
+    private protected NetBrainAamPathDefinition Definition => new()
     {
+        Name = Name,
+        Source = Source,
+        Destination = Destination,
         SourcePort = SourcePort,
         DestinationPort = DestinationPort,
         ProtocolKeyword = Protocol,

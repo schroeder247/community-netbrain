@@ -35,7 +35,7 @@ public sealed class SetNBAamApplicationCommand : NetBrainAamCmdlet
         NetBrainAamApplicationDefinition definition;
         try
         {
-            definition = new(Name) { Description = Description, RelatedDevices = [.. (Device ?? []).Select(ReadDevice)] };
+            definition = new() { Name = Name, Description = Description, RelatedDevices = [.. (Device ?? []).Select(ReadDevice)] };
         }
         catch (PSArgumentException e)
         {

@@ -29,7 +29,7 @@ public sealed class AamTests
         fake.On("GET", Application + "/ddc7", _ => FakeNetBrain.Ok(App));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
         NetBrainAamClient aam = await AamAsync(client);
-        NetBrainAamApplicationDefinition definition = new("App01") { Description = "worker", RelatedDevices = [new() { DeviceName = "BJ*POP", Weight = 10 }, new() { DeviceName = "BJ-R1" }] };
+        NetBrainAamApplicationDefinition definition = new() { Name = "App01", Description = "worker", RelatedDevices = [new() { DeviceName = "BJ*POP", Weight = 10 }, new() { DeviceName = "BJ-R1" }] };
 
         NetBrainAamApplication created = await aam.CreateApplicationAsync(definition, overwrite: true, Ct);
         NetBrainAamApplication byName = await aam.GetApplicationByNameAsync("ADT", Ct);
@@ -55,7 +55,7 @@ public sealed class AamTests
         fake.On("DELETE", Path + "/1d23", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainAamClient aam = await AamAsync(client);
-        NetBrainAamPathDefinition definition = new("p1", "172.24.10.10", "BJ-R3") { ProtocolKeyword = "IPv4", DestinationPort = "443", Options = new() { UseCommandsWithArguments = true, CalcWhenDeniedByAcl = false } };
+        NetBrainAamPathDefinition definition = new() { Name = "p1", Source = "172.24.10.10", Destination = "BJ-R3", ProtocolKeyword = "IPv4", DestinationPort = "443", Options = new() { UseCommandsWithArguments = true, CalcWhenDeniedByAcl = false } };
 
         NetBrainAamPath added = Assert.Single(await aam.AddPathsAsync("ddc7", [definition], cancellationToken: Ct));
         NetBrainAamPath byId = await aam.GetPathAsync("1d23", Ct);
@@ -84,10 +84,10 @@ public sealed class AamTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
         NetBrainAamClient aam = await AamAsync(client);
 
-        NetBrainAamBatchPath added = Assert.Single(await aam.AddPathsInBatchAsync([new("testApp1") { Paths = [new("testPath1", "10.10.0.17", "10.10.19.11")] }], cancellationToken: Ct));
-        IReadOnlyList<NetBrainAamPathSelection> deleted = await aam.DeletePathsInBatchAsync([new("testApp1"), new("testApp2") { Paths = ["testPath1"] }], Ct);
+        NetBrainAamBatchPath added = Assert.Single(await aam.AddPathsInBatchAsync([new() { ApplicationName = "testApp1", Paths = [new() { Name = "testPath1", Source = "10.10.0.17", Destination = "10.10.19.11" }] }], cancellationToken: Ct));
+        IReadOnlyList<NetBrainAamPathSelection> deleted = await aam.DeletePathsInBatchAsync([new() { Application = "testApp1" }, new() { Application = "testApp2", Paths = ["testPath1"] }], Ct);
         NetBrainAamReportEntry row = Assert.Single(await aam.GetReportAsync(cancellationToken: Ct));
-        await aam.GetReportAsync([new("testApp2") { Paths = ["testPath1"] }], Ct);
+        await aam.GetReportAsync([new() { Application = "testApp2", Paths = ["testPath1"] }], Ct);
 
         Assert.Equal("{\"applicationPaths\":[{\"name\":\"testApp1\",\"paths\":[{\"name\":\"testPath1\",\"source\":\"10.10.0.17\",\"dest\":\"10.10.19.11\"}]}],\"overwrite\":false}", fake.Calls("POST", "/V3/AAM/Batch/Add").Single().Body);
         Assert.Equal(("testApp1", "35c0", "10.10.19.11", 0), (added.ApplicationName, added.ApplicationId, added.DestinationName, added.AdditionalProperties["goldenPathType"].GetInt32()));
@@ -105,7 +105,7 @@ public sealed class AamTests
         fake.On("PUT", Application, _ => FakeNetBrain.Refuse(791007, "The application with name xxx already exists."));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        NetBrainApiException refusal = await Assert.ThrowsAsync<NetBrainApiException>(async () => await (await AamAsync(client)).UpdateApplicationAsync("ddc7", new("xxx"), Ct));
+        NetBrainApiException refusal = await Assert.ThrowsAsync<NetBrainApiException>(async () => await (await AamAsync(client)).UpdateApplicationAsync("ddc7", new() { Name = "xxx" }, Ct));
 
         Assert.Equal((791007, HttpStatusCode.OK), (refusal.StatusCode, (HttpStatusCode)refusal.HttpStatus));
     }

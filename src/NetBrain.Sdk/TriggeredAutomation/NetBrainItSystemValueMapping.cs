@@ -3,6 +3,11 @@
 namespace Community.NetBrain.TriggeredAutomation;
 
 /// <summary>How one numbered value of an Integrated IT System field reads in NetBrain.</summary>
-/// <param name="Value">The value in the third-party system.</param>
-/// <param name="Label">How NetBrain shows it.</param>
-public sealed record NetBrainItSystemValueMapping(int Value, string Label);
+public sealed record NetBrainItSystemValueMapping
+{
+    /// <summary>Gets the value in the third-party system.</summary>
+    public required int Value { get; init; }
+
+    /// <summary>Gets how NetBrain shows it.</summary>
+    public required string Label { get; init; }
+}

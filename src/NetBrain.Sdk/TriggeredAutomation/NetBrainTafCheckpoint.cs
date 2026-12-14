@@ -3,7 +3,14 @@
 namespace Community.NetBrain.TriggeredAutomation;
 
 /// <summary>A step of an AI diagnosis: what it checked and what it found.</summary>
-/// <param name="Step">The step's number.</param>
-/// <param name="Description">What the step checked.</param>
-/// <param name="Result">What the step found.</param>
-public sealed record NetBrainTafCheckpoint(int? Step, string? Description, string? Result);
+public sealed record NetBrainTafCheckpoint
+{
+    /// <summary>Gets the step's number.</summary>
+    public int? Step { get; init; }
+
+    /// <summary>Gets what the step checked.</summary>
+    public string? Description { get; init; }
+
+    /// <summary>Gets what the step found.</summary>
+    public string? Result { get; init; }
+}

@@ -38,7 +38,7 @@ public sealed class SetNBItSystemDataModelCommand : NetBrainTafCmdlet
         NetBrainItSystemModel model;
         try
         {
-            model = new(Name, Source) { Description = Description, Categories = [.. Category.Cast<DictionaryEntry>().Select(Read)] };
+            model = new() { Name = Name, Source = Source, Description = Description, Categories = [.. Category.Cast<DictionaryEntry>().Select(Read)] };
         }
         catch (PSArgumentException e)
         {
@@ -53,7 +53,7 @@ public sealed class SetNBItSystemDataModelCommand : NetBrainTafCmdlet
     {
         object? fields = category.Value is PSObject p ? p.BaseObject : category.Value;
         IEnumerable<object?> list = fields is IEnumerable many and not string and not IDictionary ? many.Cast<object?>() : [fields];
-        return new(Text(category.Key)) { Fields = [.. list.Select(Field)] };
+        return new() { Name = Text(category.Key), Fields = [.. list.Select(Field)] };
     }
 
     private static NetBrainItSystemField Field(object? value)
@@ -62,15 +62,19 @@ public sealed class SetNBItSystemDataModelCommand : NetBrainTafCmdlet
         if (value is not IDictionary table)
         {
             string name = Text(value);
-            return new(name, name);
+            return new() { Name = name, Label = name };
         }
         string fieldName = Text(Entry(table, "Name") ?? throw new PSArgumentException("A field's hashtable needs a Name."));
         IDictionary? mappings = (Entry(table, "Mappings") is PSObject m ? m.BaseObject : Entry(table, "Mappings")) as IDictionary;
-        return new(fieldName, Entry(table, "Label") is { } label ? Text(label) : fieldName)
+        return new()
         {
-            Mappings = mappings is null ? [] : [.. mappings.Cast<DictionaryEntry>().Select(e => new NetBrainItSystemValueMapping(
-                int.TryParse(Text(e.Key), NumberStyles.Integer, CultureInfo.InvariantCulture, out int n) ? n : throw new PSArgumentException("A mapping's value must be a whole number, not '" + Text(e.Key) + "'."),
-                Text(e.Value)))],
+            Name = fieldName,
+            Label = Entry(table, "Label") is { } label ? Text(label) : fieldName,
+            Mappings = mappings is null ? [] : [.. mappings.Cast<DictionaryEntry>().Select(e => new NetBrainItSystemValueMapping
+            {
+                Value = int.TryParse(Text(e.Key), NumberStyles.Integer, CultureInfo.InvariantCulture, out int n) ? n : throw new PSArgumentException("A mapping's value must be a whole number, not '" + Text(e.Key) + "'."),
+                Label = Text(e.Value),
+            })],
         };
     }
 

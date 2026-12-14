@@ -3,6 +3,11 @@
 namespace Community.NetBrain.TriggeredAutomation;
 
 /// <summary>A Network Intent's status code message: alerts only, when it raised any.</summary>
-/// <param name="Type">The message's kind.</param>
-/// <param name="Message">The message.</param>
-public sealed record NetBrainTafMessage(NetBrainTafMessageType? Type, string? Message);
+public sealed record NetBrainTafMessage
+{
+    /// <summary>Gets the message's kind.</summary>
+    public NetBrainTafMessageType? Type { get; init; }
+
+    /// <summary>Gets the message.</summary>
+    public string? Message { get; init; }
+}

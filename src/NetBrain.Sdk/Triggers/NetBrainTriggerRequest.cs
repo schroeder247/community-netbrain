@@ -8,23 +8,19 @@ namespace Community.NetBrain.Triggers;
 /// Represents a diagnosis to trigger through an API stub (<c>POST /V1/Triggers/Run</c>): who triggers it, in which domain,
 /// the map it opens (<see cref="Map"/>) and any further sections NetBrain documents, written as given.
 /// </summary>
-/// <param name="TenantId">The tenant's id (<c>domain_setting.tenant_id</c>).</param>
-/// <param name="DomainId">The domain's id (<c>domain_setting.domain_id</c>).</param>
-/// <param name="StubName">The API stub, as set up in NetBrain's API Stub Manager.</param>
-/// <param name="User">The NetBrain user the diagnosis runs as; <c>&lt;authentication server&gt;\&lt;user&gt;</c> for an external account.</param>
-public sealed record NetBrainTriggerRequest(string TenantId, string DomainId, string StubName, string User)
+public sealed record NetBrainTriggerRequest
 {
-    /// <summary>Gets the tenant's id.</summary>
-    public string TenantId { get; init; } = Required(TenantId, nameof(TenantId));
+    /// <summary>Gets the tenant's id (<c>domain_setting.tenant_id</c>).</summary>
+    public required string TenantId { get; init => field = Required(value, nameof(TenantId)); }
 
-    /// <summary>Gets the domain's id.</summary>
-    public string DomainId { get; init; } = Required(DomainId, nameof(DomainId));
+    /// <summary>Gets the domain's id (<c>domain_setting.domain_id</c>).</summary>
+    public required string DomainId { get; init => field = Required(value, nameof(DomainId)); }
 
-    /// <summary>Gets the API stub.</summary>
-    public string StubName { get; init; } = Required(StubName, nameof(StubName));
+    /// <summary>Gets the API stub, as set up in NetBrain's API Stub Manager.</summary>
+    public required string StubName { get; init => field = Required(value, nameof(StubName)); }
 
-    /// <summary>Gets the NetBrain user the diagnosis runs as.</summary>
-    public string User { get; init; } = Required(User, nameof(User));
+    /// <summary>Gets the NetBrain user the diagnosis runs as; <c>&lt;authentication server&gt;\&lt;user&gt;</c> for an external account.</summary>
+    public required string User { get; init => field = Required(value, nameof(User)); }
 
     /// <summary>Gets who or what triggered the diagnosis, such as the system that called; <see cref="User"/> when <see langword="null"/>.</summary>
     public string? TriggeredBy { get; init; }
@@ -41,8 +37,8 @@ public sealed record NetBrainTriggerRequest(string TenantId, string DomainId, st
     /// <summary>Gets when the diagnosis runs.</summary>
     public NetBrainTriggerStubMode? StubMode { get; init; }
 
-    /// <summary>Gets after how many hours a real-time diagnosis that has not run turns on demand.</summary>
-    public int? MaxWaitingHours { get; init; }
+    /// <summary>Gets how long a real-time diagnosis that has not run waits before it turns on demand; sent in whole hours, rounded up.</summary>
+    public TimeSpan? MaxWaiting { get; init; }
 
     /// <summary>Gets the map the diagnosis opens (<c>map_setting</c>); the stub's trigger type must match its mode.</summary>
     public NetBrainTriggerMap? Map { get; init; }

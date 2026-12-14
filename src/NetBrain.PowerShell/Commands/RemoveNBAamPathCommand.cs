@@ -34,7 +34,7 @@ public sealed class RemoveNBAamPathCommand : NetBrainAamCmdlet
             string application = Application;
             string[] paths = PathName ?? [];
             if (!ShouldProcess(application, paths.Length == 0 ? "Delete every path of the application" : "Delete paths " + string.Join(", ", paths))) return;
-            _ = TryWriteEach(ct => aam.DeletePathsInBatchAsync([new NetBrainAamPathSelection(application) { Paths = paths }], ct), target: application);
+            _ = TryWriteEach(ct => aam.DeletePathsInBatchAsync([new NetBrainAamPathSelection { Application = application, Paths = paths }], ct), target: application);
             return;
         }
         string id = Id;

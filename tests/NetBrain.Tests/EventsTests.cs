@@ -53,7 +53,7 @@ public sealed class EventsTests
         Assert.False(changed.Complete);
         Assert.Contains("[e-9] not found", changed.Warning, StringComparison.Ordinal);
         Assert.Equal("{\"eventIDs\":[{\"eventID\":\"e-1\",\"eventStatus\":[1,2]},{\"eventID\":\"e-9\",\"eventStatus\":[1,2]}]}", fake.Calls("PUT", Console).Single().Body);
-        Assert.Equal(new NetBrainEventChangeResult(true, null), deleted);
+        Assert.Equal(new NetBrainEventChangeResult { Complete = true, Warning = null }, deleted);
         Assert.Equal("{\"eventIDs\":[{\"eventID\":\"e-1\"}]}", fake.Calls("DELETE", Console).Single().Body);
     }
 

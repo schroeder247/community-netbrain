@@ -68,15 +68,17 @@ public sealed class StartNBPathCalculationCommand : NetBrainServerCmdlet
     [Parameter]
     public SwitchParameter Wait { get; set; }
 
-    /// <summary><para type="description">Seconds between state checks while waiting.</para></summary>
+    /// <summary><para type="description">How long to pause between state checks while waiting, such as 30s; a bare number is seconds. 2 seconds when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 3600)]
-    public int PollIntervalSec { get; set; } = 2;
+    [Alias("PollIntervalSec")]
+    [NetBrainDurationTransformation]
+    public TimeSpan PollInterval { get; set; } = TimeSpan.FromSeconds(2);
 
-    /// <summary><para type="description">Seconds to wait in all.</para></summary>
+    /// <summary><para type="description">How long to wait in all, such as 30m; a bare number is seconds. 10 minutes when left out.</para></summary>
     [Parameter]
-    [ValidateRange(1, 86400)]
-    public int TimeoutSec { get; set; } = 600;
+    [Alias("TimeoutSec")]
+    [NetBrainDurationTransformation]
+    public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(600);
 
     /// <inheritdoc/>
     protected override void ProcessRecord()
@@ -88,8 +90,11 @@ public sealed class StartNBPathCalculationCommand : NetBrainServerCmdlet
         _ = TryWrite<object>(async ct =>
         {
             NetBrainPathGateway gateway = Gateway ?? await FirstGatewayAsync(ct).ConfigureAwait(false);
-            NetBrainPathRequest request = new(Source, gateway, Destination)
+            NetBrainPathRequest request = new()
             {
+                Source = Source,
+                SourceGateway = gateway,
+                Destination = Destination,
                 SourcePort = SourcePort,
                 DestinationPort = DestinationPort,
                 Protocol = Protocol,
@@ -101,7 +106,7 @@ public sealed class StartNBPathCalculationCommand : NetBrainServerCmdlet
             };
             return waiting is null
                 ? (object)await Service.Paths.StartAsync(request, ct).ConfigureAwait(false)
-                : await waiting.Paths.RunAndWaitAsync(request, TimeSpan.FromSeconds(PollIntervalSec), TimeSpan.FromSeconds(TimeoutSec), ct).ConfigureAwait(false);
+                : await waiting.Paths.RunAndWaitAsync(request, PollInterval, Timeout, ct).ConfigureAwait(false);
         }, target);
     }
 

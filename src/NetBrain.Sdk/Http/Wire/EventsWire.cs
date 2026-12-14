@@ -1,6 +1,5 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
-using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Community.NetBrain.Events;
@@ -47,8 +46,8 @@ internal sealed class EventWire
         EventId = EventId ?? string.Empty,
         Device = Device,
         Description = Event,
-        FirstTime = Time(FirstTime),
-        LastTime = Time(LastTime),
+        FirstTime = NetBrainValues.Moment(FirstTime),
+        LastTime = NetBrainValues.Moment(LastTime),
         Count = Count,
         Acknowledged = Acknowledged ?? Acknowleged,
         Open = Status,
@@ -57,9 +56,6 @@ internal sealed class EventWire
         TaskType = (NetBrainEventTaskType?)TaskType,
         Extra = Rest,
     };
-
-    private static DateTimeOffset? Time(string? text) =>
-        DateTimeOffset.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out DateTimeOffset time) ? time : null;
 }
 
 /// <summary>Acknowledge, Close and Delete Event Alert's body: <c>eventIDs</c>, each an <c>eventID</c> with, to change it, its <c>eventStatus</c>.</summary>

@@ -5,12 +5,13 @@ using Community.NetBrain.Http.Wire;
 namespace Community.NetBrain.Triggers;
 
 /// <summary>Represents a map that exists already (mode 2, <c>map_open_para</c>).</summary>
-/// <param name="MapId">The map's id.</param>
-/// <param name="Duplicate">Whether a copy of the map is opened rather than the map itself; NetBrain refuses a map id without it.</param>
-public sealed record NetBrainTriggerExistingMap(string MapId, bool Duplicate) : NetBrainTriggerMap
+public sealed record NetBrainTriggerExistingMap : NetBrainTriggerMap
 {
     /// <summary>Gets the map's id.</summary>
-    public string MapId { get; init; } = !string.IsNullOrWhiteSpace(MapId) ? MapId : throw new ArgumentException("Name the map by its id.", nameof(MapId));
+    public required string MapId { get; init => field = !string.IsNullOrWhiteSpace(value) ? value : throw new ArgumentException("Name the map by its id.", nameof(MapId)); }
+
+    /// <summary>Gets whether a copy of the map is opened rather than the map itself; NetBrain refuses a map id without it.</summary>
+    public required bool Duplicate { get; init; }
 
     /// <inheritdoc/>
     public override NetBrainTriggerMapMode Mode => NetBrainTriggerMapMode.ExistingMap;
@@ -24,6 +25,6 @@ public sealed record NetBrainTriggerExistingMap(string MapId, bool Duplicate) : 
     internal override TriggerMapWire ToWire() => new()
     {
         MapCreateMode = (int)Mode,
-        OpenPara = new(MapId, SiteId, DeviceGroupId, Duplicate),
+        OpenPara = new(TriggerRunRequest.Named(MapId, nameof(MapId)), SiteId, DeviceGroupId, Duplicate),
     };
 }

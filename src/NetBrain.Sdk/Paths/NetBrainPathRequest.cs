@@ -10,24 +10,21 @@ namespace Community.NetBrain.Paths;
 /// <see cref="Destination"/>. Resolve the gateway first (<see cref="NetBrainPathsClient.ResolveGatewaysAsync"/>) and pass
 /// one of its answers unchanged: NetBrain accepts a gateway built by hand and then fails the calculation.
 /// </summary>
-/// <param name="Source">The source address.</param>
-/// <param name="SourceGateway">The source's gateway, as <see cref="NetBrainPathsClient.ResolveGatewaysAsync"/> answered it.</param>
-/// <param name="Destination">The destination address.</param>
 /// <remarks>
 /// To calculate from a client whose gateway NetBrain cannot resolve, resolve the gateways of an unused address in the
-/// subnet of the gateway interface you want and pass that entry with the client's own <paramref name="Source"/>;
+/// subnet of the gateway interface you want and pass that entry with the client's own <see cref="Source"/>;
 /// resolving the gateway device's own address makes the path start at the gateway instead (R13's documentation).
 /// </remarks>
-public sealed record NetBrainPathRequest(IPAddress Source, NetBrainPathGateway SourceGateway, IPAddress Destination)
+public sealed record NetBrainPathRequest
 {
     /// <summary>Gets the source address.</summary>
-    public IPAddress Source { get; init; } = Source ?? throw new ArgumentNullException(nameof(Source));
+    public required IPAddress Source { get; init => field = value ?? throw new ArgumentNullException(nameof(Source)); }
 
-    /// <summary>Gets the source's gateway.</summary>
-    public NetBrainPathGateway SourceGateway { get; init; } = SourceGateway ?? throw new ArgumentNullException(nameof(SourceGateway));
+    /// <summary>Gets the source's gateway, as <see cref="NetBrainPathsClient.ResolveGatewaysAsync"/> answered it.</summary>
+    public required NetBrainPathGateway SourceGateway { get; init => field = value ?? throw new ArgumentNullException(nameof(SourceGateway)); }
 
     /// <summary>Gets the destination address.</summary>
-    public IPAddress Destination { get; init; } = Destination ?? throw new ArgumentNullException(nameof(Destination));
+    public required IPAddress Destination { get; init => field = value ?? throw new ArgumentNullException(nameof(Destination)); }
 
     /// <summary>Gets the source port, for TCP or UDP; <see langword="null"/> for none.</summary>
     public int? SourcePort { get; init; }

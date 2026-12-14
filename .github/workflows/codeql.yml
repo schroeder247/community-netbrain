@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   analyze:
-    name: Analyze (${{ matrix.language }})
+    name: CodeQL
     if: vars.CODE_SCANNING == 'true'
     strategy:
       fail-fast: false

@@ -37,7 +37,7 @@ public sealed partial class HelpTests
 
     private static IReadOnlyList<CmdletInfo> LoadCmdlets()
     {
-        using SmaPowerShell shell = SmaPowerShell.Create();
+        using SmaPowerShell shell = ModuleHarness.Shell();
         shell.AddCommand("Import-Module").AddParameter("Name", Path.Combine(s_folder, "Community.NetBrain.psd1")).AddParameter("PassThru").Invoke();
         shell.Commands.Clear();
         return [.. shell.AddCommand("Get-Command").AddParameter("Module", "Community.NetBrain").AddParameter("CommandType", CommandTypes.Cmdlet)
@@ -241,7 +241,7 @@ public sealed partial class HelpTests
     [Fact]
     public void Get_Help_reads_the_shipped_synopsis_examples_and_about_topic()
     {
-        using SmaPowerShell shell = SmaPowerShell.Create();
+        using SmaPowerShell shell = ModuleHarness.Shell();
         shell.AddCommand("Import-Module").AddParameter("Name", Path.Combine(s_folder, "Community.NetBrain.psd1")).Invoke();
         shell.Commands.Clear();
         shell.AddCommand("Get-Help").AddParameter("Name", "Get-NBDevice").AddParameter("Full");

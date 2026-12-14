@@ -18,6 +18,7 @@ public sealed class ModuleFaultTests
     public async Task A_pipeline_a_later_command_stops_stops_the_work_behind_it_too()
     {
         InitialSessionState state = InitialSessionState.CreateDefault2();
+        if (OperatingSystem.IsWindows()) state.ExecutionPolicy = Microsoft.PowerShell.ExecutionPolicy.Bypass;   // only Windows has execution policies
         state.Commands.Add(new SessionStateCmdletEntry("Test-NBPipelineStop", typeof(TestNBPipelineStopCommand), null));
         using Runspace runspace = RunspaceFactory.CreateRunspace(state);
         runspace.Open();
@@ -37,7 +38,7 @@ public sealed class ModuleFaultTests
         server.Answer("GET", "/V1/CMDB/Devices", "\"devices\":[]");
         await using NetBrainClient client = Client(server, NetBrainServiceVersion.R13);
         NetBrainConnection connection = await ConnectAsync(client);
-        using SmaPowerShell shell = SmaPowerShell.Create();
+        using SmaPowerShell shell = ModuleHarness.Shell();
         shell.AddCommand("Import-Module").AddParameter("Name", Path.Combine(Path.GetDirectoryName(typeof(NetBrainCmdlet).Assembly.Location)!, "Community.NetBrain.psd1"));
         await shell.InvokeAsync();
         shell.Commands.Clear();
@@ -73,7 +74,7 @@ public sealed class ModuleFaultTests
     [Fact]
     public async Task A_domain_without_its_tenant_is_refused_before_anything_is_sent()
     {
-        using SmaPowerShell shell = SmaPowerShell.Create();
+        using SmaPowerShell shell = ModuleHarness.Shell();
         shell.AddCommand("Import-Module").AddParameter("Name", Path.Combine(Path.GetDirectoryName(typeof(NetBrainCmdlet).Assembly.Location)!, "Community.NetBrain.psd1"));
         await shell.InvokeAsync();
         shell.Commands.Clear();

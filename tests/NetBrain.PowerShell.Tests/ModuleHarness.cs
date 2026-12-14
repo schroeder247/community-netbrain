@@ -2,6 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Collections.Concurrent;
 using System.Management.Automation;
+using System.Management.Automation.Runspaces;
 using System.Net;
 using System.Text;
 using Microsoft.Extensions.DependencyInjection;
@@ -28,9 +29,21 @@ internal static class ModuleHarness
     public static async Task<NetBrainConnection> ConnectAsync(NetBrainClient client) =>
         new("test", client, await client.GetServiceAsync(Ct), "automation", sessionPerCommand: false);
 
+    /// <summary>
+    /// A shell whose runspace can load the module anywhere. A runspace hosted outside pwsh starts under the Restricted
+    /// execution policy on Windows, which refuses the module's format file; pwsh itself defaults to RemoteSigned. Elsewhere
+    /// there are no execution policies, and setting one throws.
+    /// </summary>
+    public static SmaPowerShell Shell()
+    {
+        InitialSessionState state = InitialSessionState.CreateDefault();
+        if (OperatingSystem.IsWindows()) state.ExecutionPolicy = Microsoft.PowerShell.ExecutionPolicy.Bypass;   // only Windows has execution policies
+        return SmaPowerShell.Create(state);
+    }
+
     public static SmaPowerShell Command(string name, NetBrainConnection connection)
     {
-        SmaPowerShell shell = SmaPowerShell.Create();
+        SmaPowerShell shell = Shell();
         shell.AddCommand("Import-Module").AddParameter("Name", s_module).Invoke();
         shell.Commands.Clear();
         shell.AddCommand(name).AddParameter("Connection", connection);

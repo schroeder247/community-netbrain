@@ -23,7 +23,7 @@ public sealed class ModuleShapeTests
 
     private static Hashtable Manifest()
     {
-        using SmaPowerShell shell = SmaPowerShell.Create();
+        using SmaPowerShell shell = ModuleHarness.Shell();
         return (Hashtable)shell.AddCommand("Import-PowerShellDataFile").AddParameter("Path", Path.Combine(s_folder, "Community.NetBrain.psd1")).Invoke()[0].BaseObject;
     }
 
@@ -62,7 +62,7 @@ public sealed class ModuleShapeTests
     [Fact]
     public void The_module_imports_into_a_runspace_and_lists_the_catalog()
     {
-        using SmaPowerShell shell = SmaPowerShell.Create();
+        using SmaPowerShell shell = ModuleHarness.Shell();
         shell.AddCommand("Import-Module").AddParameter("Name", Path.Combine(s_folder, "Community.NetBrain.psd1")).AddStatement()
             .AddCommand("Get-NBApiEndpoint").AddParameter("ServiceVersion", NetBrainServiceVersion.R13);
 
@@ -75,7 +75,7 @@ public sealed class ModuleShapeTests
     [Fact]
     public void A_server_that_cannot_be_reached_is_one_error_record_and_no_connection()
     {
-        using SmaPowerShell shell = SmaPowerShell.Create();
+        using SmaPowerShell shell = ModuleHarness.Shell();
         PSCredential credential = new("demo", new NetworkCredentialSecret("x").Value);
         shell.AddCommand("Import-Module").AddParameter("Name", Path.Combine(s_folder, "Community.NetBrain.psd1")).AddStatement()
             .AddCommand("Connect-NBServer").AddParameter("Server", "127.0.0.1").AddParameter("Port", 9).AddParameter("Credential", credential)

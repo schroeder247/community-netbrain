@@ -180,8 +180,10 @@ public sealed class R13AreasTests
     [Fact]
     public void A_schedule_built_from_local_dates_starts_at_the_time_zone_s_midnight_in_UTC()
     {
-        // The tests run with invariant globalization, where only IANA ids resolve: the overload that takes the zone works anywhere.
-        TimeZoneInfo newYork = TimeZoneInfo.FindSystemTimeZoneById("America/New_York");
+        // The tests run with invariant globalization, where neither kind of id is turned into the other: Linux and macOS resolve
+        // only the IANA id, Windows only its own. The overload that takes the zone works anywhere.
+        TimeZoneInfo newYork = TimeZoneInfo.TryFindSystemTimeZoneById("America/New_York", out TimeZoneInfo? iana) ? iana
+            : TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
         NetBrainPluginSchedule schedule = NetBrainPluginSchedule.Starting(new DateOnly(2026, 1, 1), newYork, "Eastern Standard Time", NetBrainPluginFrequency.Daily(1, TimeSpan.FromHours(8)), new DateOnly(2026, 7, 1));
 
         Assert.Equal(("2026-01-01", "Eastern Standard Time", "2026-07-01", true), (schedule.StartDate, schedule.TimeZone, schedule.EndDate, schedule.EnableEnd!.Value));

@@ -96,7 +96,7 @@ public sealed class ViewTests
     [Fact]
     public void Every_view_formats_an_empty_record_without_an_error()
     {
-        using SmaPowerShell shell = SmaPowerShell.Create();
+        using SmaPowerShell shell = ModuleHarness.Shell();
         shell.AddCommand("Import-Module").AddParameter("Name", Path.Combine(s_folder, "Community.NetBrain.psd1")).Invoke();
         foreach (string type in Columns().Select(c => c.Type).Distinct())
         {

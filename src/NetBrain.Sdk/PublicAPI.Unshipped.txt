@@ -129,8 +129,6 @@ Community.NetBrain.Aam.NetBrainAamPathDefinition.SourcePort.init -> void
 Community.NetBrain.Aam.NetBrainAamPathOptions
 Community.NetBrain.Aam.NetBrainAamPathOptions.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamPathOptions!
 Community.NetBrain.Aam.NetBrainAamPathOptions.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
-Community.NetBrain.Aam.NetBrainAamPathOptions.L3ActivePath.get -> bool?
-Community.NetBrain.Aam.NetBrainAamPathOptions.L3ActivePath.init -> void
 Community.NetBrain.Aam.NetBrainAamPathOptions.ContinueWhenDeniedByAcl.get -> bool?
 Community.NetBrain.Aam.NetBrainAamPathOptions.ContinueWhenDeniedByAcl.init -> void
 Community.NetBrain.Aam.NetBrainAamPathOptions.ContinueWhenDeniedByPolicy.get -> bool?
@@ -142,6 +140,8 @@ Community.NetBrain.Aam.NetBrainAamPathOptions.EnablePathFixup.init -> void
 Community.NetBrain.Aam.NetBrainAamPathOptions.Equals(Community.NetBrain.Aam.NetBrainAamPathOptions? other) -> bool
 Community.NetBrain.Aam.NetBrainAamPathOptions.ExpertSettings.get -> string?
 Community.NetBrain.Aam.NetBrainAamPathOptions.ExpertSettings.init -> void
+Community.NetBrain.Aam.NetBrainAamPathOptions.L3ActivePath.get -> bool?
+Community.NetBrain.Aam.NetBrainAamPathOptions.L3ActivePath.init -> void
 Community.NetBrain.Aam.NetBrainAamPathOptions.NetBrainAamPathOptions() -> void
 Community.NetBrain.Aam.NetBrainAamPathOptions.UseCommandsWithArguments.get -> bool?
 Community.NetBrain.Aam.NetBrainAamPathOptions.UseCommandsWithArguments.init -> void
@@ -2361,7 +2361,7 @@ Community.NetBrain.Paths.NetBrainPathRequest.RoutingScheme.get -> Community.NetB
 Community.NetBrain.Paths.NetBrainPathRequest.RoutingScheme.init -> void
 Community.NetBrain.Paths.NetBrainPathRequest.Source.get -> System.Net.IPAddress!
 Community.NetBrain.Paths.NetBrainPathRequest.Source.init -> void
-Community.NetBrain.Paths.NetBrainPathRequest.SourceGateway.get -> Community.NetBrain.Paths.NetBrainPathGateway!
+Community.NetBrain.Paths.NetBrainPathRequest.SourceGateway.get -> Community.NetBrain.Paths.NetBrainPathGateway?
 Community.NetBrain.Paths.NetBrainPathRequest.SourceGateway.init -> void
 Community.NetBrain.Paths.NetBrainPathRequest.SourcePort.get -> int?
 Community.NetBrain.Paths.NetBrainPathRequest.SourcePort.init -> void
@@ -5839,7 +5839,8 @@ virtual Community.NetBrain.NetBrainClient.Endpoint.get -> System.Uri!
 virtual Community.NetBrain.NetBrainClient.GetProductVersionAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.NetBrainProductVersion!>!
 virtual Community.NetBrain.NetBrainClient.GetServiceAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Services.NetBrainService!>!
 virtual Community.NetBrain.NetBrainClient.GetServiceAsync<TService>(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<TService!>!
-virtual Community.NetBrain.NetBrainClient.SetWorkingDomainAsync(string! tenantId, string? domainId = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.NetBrainClient.SetWorkingDomainAsync(string! tenantName, string? domainName = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.NetBrainClient.SetWorkingDomainIdAsync(string! tenantId, string? domainId = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.NetBrainClient.SignOutAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinitionsClient.CreateAsync(Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinitionSpec! definition, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinitionsClient.DeleteAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
@@ -5857,11 +5858,14 @@ virtual Community.NetBrain.NetworkSettings.NetBrainR12NetworkSettingsClient.Upda
 virtual Community.NetBrain.Paths.NetBrainPathsClient.GetOverviewAsync(string! taskId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Paths.NetBrainPathOverview!>!>!
 virtual Community.NetBrain.Paths.NetBrainPathsClient.GetResultAsync(string! taskId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Paths.NetBrainPathHop!>!>!
 virtual Community.NetBrain.Paths.NetBrainPathsClient.ResolveGatewaysAsync(string! ipOrHost, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Paths.NetBrainPathGateway!>!>!
+virtual Community.NetBrain.Paths.NetBrainPathsClient.ResolveGatewaysAsync(System.Net.IPAddress! source, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Paths.NetBrainPathGateway!>!>!
 virtual Community.NetBrain.Paths.NetBrainPathsClient.StartAsync(Community.NetBrain.Paths.NetBrainPathRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+virtual Community.NetBrain.Paths.NetBrainPathsClient.StartAsync(System.Net.IPAddress! source, System.Net.IPAddress! destination, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.Paths.NetBrainPathsClient.StopAsync(string! taskId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
 virtual Community.NetBrain.Paths.NetBrainR11PathsClient.EnumerateSavedPathsAsync(string? application = null, bool allAttributes = false, int pageSize = 100, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.Paths.NetBrainSavedPath!>!
 virtual Community.NetBrain.Paths.NetBrainR11PathsClient.GetStatusAsync(string! taskId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Paths.NetBrainPathCalculationStatus>!
 virtual Community.NetBrain.Paths.NetBrainR11PathsClient.RunAndWaitAsync(Community.NetBrain.Paths.NetBrainPathRequest! request, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Paths.NetBrainPathCalculation!>!
+virtual Community.NetBrain.Paths.NetBrainR11PathsClient.RunAndWaitAsync(System.Net.IPAddress! source, System.Net.IPAddress! destination, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Paths.NetBrainPathCalculation!>!
 virtual Community.NetBrain.Paths.NetBrainR11PathsClient.WaitAsync(string! taskId, System.TimeSpan? pollInterval = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Paths.NetBrainPathCalculation!>!
 virtual Community.NetBrain.Plugins.NetBrainPluginClient.FindAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Plugins.NetBrainPlugin?>!
 virtual Community.NetBrain.Plugins.NetBrainPluginClient.GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Plugins.NetBrainPlugin!>!
@@ -5936,6 +5940,7 @@ virtual Community.NetBrain.Sites.NetBrainSiteClient.Path.get -> Community.NetBra
 virtual Community.NetBrain.Sites.NetBrainSiteClient.RemoveDevicesAsync(System.Collections.Generic.IReadOnlyList<string!>! hostnames, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Sites.NetBrainSiteClient.ReplaceDevicesAsync(System.Collections.Generic.IReadOnlyList<string!>! hostnames, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Sites.NetBrainSitesClient.AddDevicesAsync(Community.NetBrain.Sites.NetBrainSiteSelector! site, System.Collections.Generic.IReadOnlyList<string!>! hostnames, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+virtual Community.NetBrain.Sites.NetBrainSitesClient.BeginTransactionAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Community.NetBrain.Sites.NetBrainSiteTransaction!>!
 virtual Community.NetBrain.Sites.NetBrainSitesClient.BeginTransactionAsync(System.TimeSpan? heartbeatInterval = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Sites.NetBrainSiteTransaction!>!
 virtual Community.NetBrain.Sites.NetBrainSitesClient.CreateAsync(System.Collections.Generic.IReadOnlyList<Community.NetBrain.Sites.NetBrainSiteDefinition!>! sites, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Sites.NetBrainSitesClient.CreateContainerAsync(Community.NetBrain.Sites.NetBrainSitePath sitePath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
@@ -5970,7 +5975,9 @@ virtual Community.NetBrain.Tenants.NetBrainTenantClient.AddUsersAsync(System.Col
 virtual Community.NetBrain.Tenants.NetBrainTenantClient.CreateDomainAsync(Community.NetBrain.Tenants.NetBrainDomainDefinition! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.Tenants.NetBrainTenantClient.DeleteAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Tenants.NetBrainTenantClient.FindAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainTenant?>!
+virtual Community.NetBrain.Tenants.NetBrainTenantClient.FindDomainByNameAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainDomain?>!
 virtual Community.NetBrain.Tenants.NetBrainTenantClient.GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainTenant!>!
+virtual Community.NetBrain.Tenants.NetBrainTenantClient.GetDomainByNameAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainDomain!>!
 virtual Community.NetBrain.Tenants.NetBrainTenantClient.GetDomainsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainDomain!>!>!
 virtual Community.NetBrain.Tenants.NetBrainTenantClient.TenantId.get -> string!
 virtual Community.NetBrain.Tenants.NetBrainTenantClient.UpdateAsync(Community.NetBrain.Tenants.NetBrainTenantDefinition! tenant, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
@@ -5982,8 +5989,12 @@ virtual Community.NetBrain.Tenants.NetBrainTenantsClient.CreateDomainAsync(strin
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.DeleteAsync(string! tenantId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.DeleteDomainAsync(string! domainId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.FindAsync(string! tenantId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainTenant?>!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.FindByNameAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainTenant?>!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.FindDomainByNameAsync(string! tenantId, string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainDomain?>!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainTenant!>!>!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.GetAsync(string! tenantId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainTenant!>!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.GetByNameAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainTenant!>!
+virtual Community.NetBrain.Tenants.NetBrainTenantsClient.GetDomainByNameAsync(string! tenantId, string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Tenants.NetBrainDomain!>!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.GetDomainsAsync(string! tenantId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Tenants.NetBrainDomain!>!>!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.RemoveDomainUsersAsync(string? domainId, System.Collections.Generic.IReadOnlyList<string!>! userNames, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Tenants.NetBrainTenantsClient.this[string! tenantId].get -> Community.NetBrain.Tenants.NetBrainTenantClient!

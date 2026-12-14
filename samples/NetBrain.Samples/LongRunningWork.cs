@@ -23,18 +23,23 @@ internal static class LongRunningWork
     internal static async Task PathAsync(NetBrainR11Service netbrain, CancellationToken cancellationToken)
     {
         #region path
+        // Through the first gateway NetBrain resolves for the source.
+        NetBrainPathCalculation quick = await netbrain.Paths.RunAndWaitAsync(
+            IPAddress.Parse("10.1.1.10"), IPAddress.Parse("10.2.2.20"), cancellationToken: cancellationToken);
+
+        // Through a gateway you chose, for HTTPS.
         IPAddress source = IPAddress.Parse("10.1.1.10");
-        NetBrainPathGateway gateway = (await netbrain.Paths.ResolveGatewaysAsync(source.ToString(), cancellationToken))[0];
+        IReadOnlyList<NetBrainPathGateway> gateways = await netbrain.Paths.ResolveGatewaysAsync(source, cancellationToken);
         NetBrainPathCalculation path = await netbrain.Paths.RunAndWaitAsync(
             new NetBrainPathRequest
             {
                 Source = source,
-                SourceGateway = gateway,
+                SourceGateway = gateways[^1],
                 Destination = IPAddress.Parse("10.2.2.20"),
                 DestinationPort = 443,
             },
             timeout: TimeSpan.FromMinutes(5), cancellationToken: cancellationToken);
-        Console.WriteLine(path.TaskId);
+        Console.WriteLine($"{quick.TaskId} {path.TaskId}");
         #endregion
     }
 }

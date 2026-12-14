@@ -93,11 +93,10 @@ public sealed class StartNBPathCalculationCommand : NetBrainServerCmdlet
         if (Wait && (waiting = Require<NetBrainR11Service>("Start-NBPathCalculation -Wait")) is null) return;
         _ = TryWrite<object>(async ct =>
         {
-            NetBrainPathGateway gateway = Gateway ?? await FirstGatewayAsync(ct).ConfigureAwait(false);
             NetBrainPathRequest request = new()
             {
                 Source = Source,
-                SourceGateway = gateway,
+                SourceGateway = Gateway,
                 Destination = Destination,
                 SourcePort = SourcePort,
                 DestinationPort = DestinationPort,
@@ -112,15 +111,5 @@ public sealed class StartNBPathCalculationCommand : NetBrainServerCmdlet
                 ? (object)await Service.Paths.StartAsync(request, ct).ConfigureAwait(false)
                 : await waiting.Paths.RunAndWaitAsync(request, PollInterval, Timeout, ct).ConfigureAwait(false);
         }, target);
-    }
-
-    private async Task<NetBrainPathGateway> FirstGatewayAsync(CancellationToken cancellationToken)
-    {
-        IReadOnlyList<NetBrainPathGateway> gateways = await Service.Paths.ResolveGatewaysAsync(Source.ToString(), cancellationToken).ConfigureAwait(false);
-        if (gateways.Count == 0) throw new NetBrainNotFoundException("NetBrain resolves no gateway for " + Source + "; pipe one from Resolve-NBGateway.");
-        NetBrainPathGateway first = gateways[0];
-        string name = first.GatewayName ?? first.DeviceName + "." + first.InterfaceName;
-        NetBrainPipeline.Current?.Post(cmdlet => cmdlet.WriteVerbose("Using gateway " + name + ", the first of " + gateways.Count + " NetBrain resolved for " + Source + "."));
-        return first;
     }
 }

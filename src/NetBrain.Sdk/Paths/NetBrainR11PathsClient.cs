@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Globalization;
+using System.Net;
 using System.Runtime.CompilerServices;
 using Community.NetBrain.Http;
 
@@ -42,7 +43,10 @@ public class NetBrainR11PathsClient : NetBrainPathsClient
     /// Starts a path calculation, waits for it to finish and answers what it found. Each calculation has a task id of
     /// its own, so the state read is always this calculation's.
     /// </summary>
-    /// <param name="request">The path; its gateway as <see cref="NetBrainPathsClient.ResolveGatewaysAsync"/> answered it.</param>
+    /// <param name="request">
+    /// The path; its gateway as <see cref="NetBrainPathsClient.ResolveGatewaysAsync(IPAddress, CancellationToken)"/>
+    /// answered it, or none for the first gateway NetBrain resolves for the source.
+    /// </param>
     /// <param name="pollInterval">How often to ask for the state; 2 seconds when <see langword="null"/>.</param>
     /// <param name="timeout">How long to wait in all; 10 minutes when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the wait (the calculation goes on on the server).</param>
@@ -56,6 +60,22 @@ public class NetBrainR11PathsClient : NetBrainPathsClient
         string taskId = await StartAsync(request, cancellationToken).ConfigureAwait(false);
         return await WaitAsync(taskId, pollInterval, timeout, cancellationToken).ConfigureAwait(false);
     }
+
+    /// <summary>
+    /// Starts a path calculation from <paramref name="source"/>, through the first gateway NetBrain resolves for it, to
+    /// <paramref name="destination"/>, waits for it to finish and answers what it found.
+    /// </summary>
+    /// <param name="source">The source address.</param>
+    /// <param name="destination">The destination address.</param>
+    /// <param name="pollInterval">How often to ask for the state; 2 seconds when <see langword="null"/>.</param>
+    /// <param name="timeout">How long to wait in all; 10 minutes when <see langword="null"/>.</param>
+    /// <param name="cancellationToken">Cancels the wait (the calculation goes on on the server).</param>
+    /// <returns>The calculation's task id and overview.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain resolves no gateway for the source.</exception>
+    /// <exception cref="NetBrainApiException">The calculation failed or was stopped.</exception>
+    /// <exception cref="TimeoutException">The calculation did not finish within <paramref name="timeout"/>.</exception>
+    public virtual Task<NetBrainPathCalculation> RunAndWaitAsync(IPAddress source, IPAddress destination, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default) =>
+        RunAndWaitAsync(new NetBrainPathRequest { Source = source, Destination = destination }, pollInterval, timeout, cancellationToken);
 
     /// <summary>Waits for a calculation already started to finish and answers what it found.</summary>
     /// <param name="taskId">The calculation's task id.</param>

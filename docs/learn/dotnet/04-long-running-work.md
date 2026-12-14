@@ -17,6 +17,9 @@ cancelled token stops the wait, not the task.
 
 [!code-csharp[](../../../samples/NetBrain.Samples/LongRunningWork.cs#path)]
 
+A request without `SourceGateway` takes the first gateway NetBrain resolves for its source, and logs which; resolve
+them yourself (`ResolveGatewaysAsync`) to choose another.
+
 Most areas that run tasks also have the parts separately (`StartAsync`, `GetStatusAsync`, `WaitAsync`), for code
 that stores a task id and comes back for it later.
 

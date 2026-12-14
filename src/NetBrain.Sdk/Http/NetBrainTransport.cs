@@ -138,16 +138,18 @@ internal sealed class NetBrainTransport
         return SendAuthenticatedAsync(request, (r, token, ct) => DownloadOnceAsync(r, token, destination, ct), cancellationToken);
     }
 
-    /// <summary>Changes the working tenant and domain: on the current session now, and on every later sign-in.</summary>
-    public async Task SetWorkingDomainAsync(string tenantId, string? domainId, CancellationToken cancellationToken)
+    /// <summary>
+    /// Changes the working tenant and domain, by name (looked up once, an id matching first) or by id: on the current
+    /// session now, and on every later sign-in.
+    /// </summary>
+    public async Task SetWorkingDomainAsync(string tenant, string? domain, bool byName, CancellationToken cancellationToken)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(tenantId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(tenant);
+        if (domain is not null) ArgumentException.ThrowIfNullOrWhiteSpace(domain);
         lock (_gate)
         {
-            _tenantId = tenantId;
-            _tenantName = null;
-            _domainId = domainId;
-            _domainName = null;
+            (_tenantId, _tenantName) = byName ? ((string?)null, tenant) : (tenant, (string?)null);
+            (_domainId, _domainName) = byName ? ((string?)null, domain) : (domain, (string?)null);
         }
         Session session = await GetSessionAsync(cancellationToken).ConfigureAwait(false);
         try

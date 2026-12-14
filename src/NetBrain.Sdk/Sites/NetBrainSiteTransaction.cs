@@ -6,7 +6,7 @@ using Community.NetBrain.Http.Wire;
 namespace Community.NetBrain.Sites;
 
 /// <summary>
-/// An open NetBrain site transaction (<see cref="NetBrainSitesClient.BeginTransactionAsync"/>): every site change is made
+/// An open NetBrain site transaction (<see cref="NetBrainSitesClient.BeginTransactionAsync(CancellationToken)"/>): every site change is made
 /// inside one, and nothing it changes takes effect until <see cref="CommitAsync"/>. Dispose it with <c>await using</c>:
 /// disposing ends it whatever happened, so an exception, a cancellation or a forgotten commit discards the changes and
 /// releases NetBrain's site lock instead of leaving it held.

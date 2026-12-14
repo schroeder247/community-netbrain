@@ -10,7 +10,7 @@ namespace Community.NetBrain.Sites;
 /// <summary>
 /// Reads and changes NetBrain's site tree (Site Management); the same in every release family, and
 /// <see cref="NetBrainR11SitesClient"/> adds what R11.1a added. Reads stand alone; every change is made inside a site
-/// transaction (<see cref="BeginTransactionAsync"/>) and takes effect when it is committed.
+/// transaction (<see cref="BeginTransactionAsync(CancellationToken)"/>) and takes effect when it is committed.
 /// </summary>
 /// <remarks>
 /// NetBrain's pages say each change "needs to be invoked in a site transaction" and refuse it otherwise (792100), so a
@@ -113,6 +113,17 @@ public class NetBrainSitesClient
         return Transport.SendAsync(WithSite(NetBrainRequest.Get(DevicesPath), site), NetBrainJsonContext.Default.DevicesEnvelope,
             static reply => (IReadOnlyList<NetBrainDevice>)[.. (reply.Devices ?? []).Select(d => d.ToDevice())], cancellationToken);
     }
+
+    /// <summary>
+    /// Opens a site transaction (<c>POST /V1/CMDB/Sites/Transactions</c>), inside which this client's changes are made,
+    /// with a heartbeat every 10 seconds. Use it with <c>await using</c>, and commit it: disposing it ends it either way
+    /// (see <see cref="NetBrainSiteTransaction"/>).
+    /// </summary>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The open transaction.</returns>
+    /// <exception cref="InvalidOperationException">This client already has an open site transaction: NetBrain keeps one per session.</exception>
+    public virtual Task<NetBrainSiteTransaction> BeginTransactionAsync(CancellationToken cancellationToken) =>
+        BeginTransactionAsync(null, cancellationToken);
 
     /// <summary>
     /// Opens a site transaction (<c>POST /V1/CMDB/Sites/Transactions</c>), inside which this client's changes are made.

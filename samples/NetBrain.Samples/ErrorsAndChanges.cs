@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using Community.NetBrain.Devices;
 using Community.NetBrain.Services;
 using Community.NetBrain.Sites;
 
@@ -33,6 +34,10 @@ internal static class ErrorsAndChanges
     internal static async Task NotFoundAsync(NetBrainService netbrain)
     {
         #region notfound
+        // A Get… throws when nothing matches; the Find… beside it answers null for the same reply.
+        NetBrainDevice? device = await netbrain.Devices.FindAsync("core1");
+        if (device is null) Console.WriteLine("No device named core1.");
+
         try
         {
             await netbrain.Users.DeleteAsync("someone-who-left");

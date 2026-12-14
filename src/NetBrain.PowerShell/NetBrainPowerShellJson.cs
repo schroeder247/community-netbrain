@@ -9,6 +9,8 @@ namespace Community.NetBrain.PowerShell;
 /// <summary>Turns JSON from NetBrain into what PowerShell shows and pipes: objects with properties, arrays, numbers, text.</summary>
 internal static class NetBrainPowerShellJson
 {
+    // Walked by hand rather than through ConvertFrom-Json: the SDK already holds the parsed JsonElement, and the cmdlet
+    // would have to write it back to text for PowerShell to parse it again.
     public static object? ToPowerShell(JsonElement value) => value.ValueKind switch
     {
         JsonValueKind.Object => Object(value),

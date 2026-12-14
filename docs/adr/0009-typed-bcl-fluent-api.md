@@ -73,6 +73,7 @@ NetBrain's documentation writes the same kind of value in several forms, and no 
 | A network | `IPNetwork` | LAN segments, network definitions' ranges where they are CIDR blocks |
 | A moment | `DateTimeOffset` | logins, logouts, updates, next runs, executions |
 | A day | `DateOnly` | dates without a time |
+| A time of day | `TimeOnly` | discovery and plugin schedules' start times |
 | A duration | `TimeSpan` | timeouts, intervals, spent, online and session times |
 
 A reply is read leniently: each documented form parses, and an empty, missing or unknown value is `null`, never an
@@ -110,6 +111,10 @@ file), has no `required` member: its non-nullable members get defaults, and the 
 carry before it sends it. PowerShell's `[Record]@{...}` cast skips `required` too, which those checks also catch. A
 record the SDK builds itself from what the caller asked (a connected switch port's end system) may use `required`.
 
+PowerShell also cannot turn an array into the `IReadOnlyList<T>` a record holds, so a cast with a list in it fails. A
+cmdlet parameter that takes a record carries `NetBrainRecordTransformation`, which builds any SDK record from a
+hashtable, nested records and lists included, refuses a key the record lacks and names a `required` member left out.
+
 ### 5. One builder shape, in and out of dependency injection
 
 ```csharp
@@ -146,7 +151,8 @@ key, so there is one implementation of each. Area methods that take a key remain
 ### 7. Every read by key has a `Find…` beside its `Get…`
 
 `GetAsync` throws `NetBrainNotFoundException`; `FindAsync` returns `null` for the same reply. Handles have both, and so
-does each area read by key.
+does each area read by key. A lookup in what was already read is not a read: a device's `GetAttribute(name)` answers
+`null` for a name it lacks, as `Type.GetProperty` does, beside the dictionary's indexer and `TryGetValue`.
 
 ### 8. Metrics through `IMeterFactory`
 
@@ -174,6 +180,18 @@ handle's `GetDataAsync(NetBrainDeviceDataKind.CommandOutput, command: "show vers
 compiler report a mistyped filter against the wrong type. The device filter keeps compiling a lambda to NetBrain's
 filter. Everything after a stream is LINQ over `IAsyncEnumerable<T>`, from .NET 10's `System.Linq.AsyncEnumerable`,
 and no SDK type wraps a stream.
+
+Verbs follow the BCL's and the Azure guidelines' meanings: `Get` materializes and `Enumerate` streams; `Start` submits
+work and answers its id, and `RunAndWait` follows it to the end (`Triggers.RunAsync`, which NetBrain answers only when
+done, keeps `Run`); `Create` makes a new object, `Update` changes one, `Set` replaces a singleton setting, and `Add`
+and `Replace` change a membership. A write NetBrain answers with `success: false` throws, as a refusal does; no write
+answers a `bool`. A boolean reads as a statement (`Enabled`, `HasEndDate`, `IsCompleted`), keeping NetBrain's field
+name on the wire.
+
+A factory a script calls (a schedule, a benchmark scope, a device query's `With…`) takes arrays: PowerShell binds the
+trailing arguments of a call to a `params` array but not to a C# 13 `params` collection, and binds an untyped array
+to `T[]` but not to `IReadOnlyList<T>` or `IEnumerable<T>`. A test holds every `params` parameter of the SDK to an
+array.
 
 ## Rejected
 

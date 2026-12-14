@@ -76,18 +76,20 @@ public sealed class TransportFaultTests
         Assert.DoesNotContain(fake.Requests, r => r.Method == "DELETE");
     }
 
-    [Fact]
-    public async Task A_status_code_written_as_text_is_still_a_refusal_on_an_untyped_call()
+    [Theory]
+    [InlineData("{\"statusCode\":\"791006\",\"statusDescription\":\"No such site.\"}")]
+    [InlineData("{\"statusCode\":791006,\"statusDescription\":\"No such site.\"}")]
+    public async Task A_status_code_written_as_text_or_a_number_is_a_refusal_on_an_untyped_call(string reply)
     {
         using FakeNetBrain fake = new();
-        fake.On("GET", "/V1/CMDB/Sites/ChildSites", _ => (HttpStatusCode.OK, "{\"statusCode\":\"791006\",\"statusDescription\":\"No such site.\"}"));
+        fake.On("GET", "/V1/CMDB/Sites/ChildSites", _ => (HttpStatusCode.OK, reply));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
 
         NetBrainApiException refusal = await Assert.ThrowsAsync<NetBrainApiException>(async () =>
             await service.SendAsync(HttpMethod.Get, "/V1/CMDB/Sites/ChildSites", [new("sitePath", "My Network/Gone")], cancellationToken: Ct));
 
-        Assert.Equal((791006, NetBrainApiErrorKind.NotFound), (refusal.StatusCode, refusal.Kind));
+        Assert.Equal((791006, NetBrainApiErrorKind.NotFound, "No such site."), (refusal.StatusCode, refusal.Kind, refusal.StatusDescription));
     }
 
     [Theory]

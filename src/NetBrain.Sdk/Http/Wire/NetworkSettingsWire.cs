@@ -128,6 +128,8 @@ internal static class NetworkSettingReader
 
     private static readonly string[] s_named = ["alias", "ID", "userName", "username", "enableUserName", "deviceCount", "refCount", "cliMode", "snmpVersion", "keyName", "ipAddr", "port", "snmpPort"];
 
+    // Read by hand, not by a contract: one record serves every kind of setting, and the kinds name the same field
+    // differently (alias or name, userName or enableUserName, deviceCount or refCount, port or snmpPort).
     public static NetBrainNetworkSetting Read(NetBrainNetworkSettingKind kind, JsonElement item)
     {
         Dictionary<string, JsonElement> fields = new(StringComparer.OrdinalIgnoreCase);

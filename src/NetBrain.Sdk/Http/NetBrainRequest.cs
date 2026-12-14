@@ -99,6 +99,8 @@ internal sealed class NetBrainRequest
     /// <summary>Answers the path with its parameters filled in and its query appended, relative to <c>/ServicesAPI/API</c>.</summary>
     public string BuildPath()
     {
+        // Expanded by hand: .NET has no URI template type, and string.Format would bind by position and escape nothing.
+        // Each value is escaped as one path segment, and a template parameter left without a value is an error.
         StringBuilder path = new(Template.Length + 32);
         int i = 0;
         while (i < Template.Length)

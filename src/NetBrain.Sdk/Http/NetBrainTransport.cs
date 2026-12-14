@@ -209,6 +209,9 @@ internal sealed class NetBrainTransport
         }
     }
 
+    // One sign-in shared under a lock, rather than a SemaphoreSlim (banned here) or a Lazy<Task> (which keeps a failure):
+    // every caller waits on the same attempt, each on its own token, and a failed attempt is forgotten so the next call
+    // signs in afresh.
     private async Task<Session> GetSessionAsync(CancellationToken cancellationToken)
     {
         Task<Session> pending;
@@ -559,11 +562,13 @@ internal sealed class NetBrainTransport
         description = null;
         if (reply.ValueKind != JsonValueKind.Object) return 0;
         int status = 0;
+        // Names compared exactly: the Incident list answers an envelope of its own, "StatusCode": 200, which is not
+        // NetBrain's status code. The code is read as a number or as text, as the typed replies read it.
         foreach (JsonProperty property in reply.EnumerateObject())
         {
-            if (property.NameEquals("statusCode") && property.Value.ValueKind == JsonValueKind.Number) status = property.Value.GetInt32();
-            // Some pages answer the code as text ("790200"); the typed replies read it either way, so must this.
-            else if (property.NameEquals("statusCode") && property.Value.ValueKind == JsonValueKind.String
+            bool isCode = property.NameEquals("statusCode");
+            if (isCode && property.Value.ValueKind == JsonValueKind.Number && property.Value.TryGetInt32(out int code)) status = code;
+            else if (isCode && property.Value.ValueKind == JsonValueKind.String
                 && int.TryParse(property.Value.GetString(), NumberStyles.None, CultureInfo.InvariantCulture, out int parsed)) status = parsed;
             else if (property.NameEquals("statusDescription") && property.Value.ValueKind == JsonValueKind.String) description = property.Value.GetString();
         }

@@ -62,7 +62,7 @@ public sealed class ApiServerCommandTests
         Assert.Equal("{\"accountId\":\"222\",\"name\":\"AWS ROLE\",\"AccessMethod\":\"RoleBased\",\"RoleName\":\"Monitor\",\"ExternalId\":\"ext-1\",\"frontServerAndGroupId\":\"fs\"}",
             server.Body("POST", "/V1/CMDB/ApiServers/AWSAccounts"));
         Assert.Equal("{\"id\":\"b928\",\"AWS_SERVER_SECRET_KEY\":\"new-key\"}", server.Body("PATCH", "/V1/CMDB/ApiServers/AWSAccounts"));
-        Assert.Equal("RoleBased", ((NetBrainAwsAccount)Assert.Single(accounts).BaseObject).AccessMethod);
+        Assert.Equal(NetBrainAwsAccessMethod.RoleBased, ((NetBrainAwsAccount)Assert.Single(accounts).BaseObject).AccessMethod);
     }
 
     [Fact]

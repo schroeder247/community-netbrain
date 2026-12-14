@@ -56,8 +56,12 @@ public sealed class NewNBAwsAccountCommand : NetBrainServerCmdlet
     {
         if (!ShouldProcess(Name, "Add an AWS account")) return;
         bool keys = ParameterSetName == "KeyBased";
-        NetBrainAwsAccountDefinition account = new(AccountId, Name, FrontServer, keys ? NetBrainAwsAccessMethod.KeyBased : NetBrainAwsAccessMethod.RoleBased)
+        NetBrainAwsAccountDefinition account = new()
         {
+            AccountId = AccountId,
+            Name = Name,
+            FrontServerAndGroupId = FrontServer,
+            AccessMethod = keys ? NetBrainAwsAccessMethod.KeyBased : NetBrainAwsAccessMethod.RoleBased,
             Description = Description,
             AccessKeyId = keys ? AccessKeyId : null,
             SecretAccessKey = keys ? new NetworkCredential(string.Empty, SecretAccessKey).Password : null,

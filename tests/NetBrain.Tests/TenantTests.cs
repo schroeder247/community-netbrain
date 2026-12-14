@@ -30,7 +30,7 @@ public sealed class TenantTests
         NetBrainTenantsClient tenants = (await client.GetServiceAsync(Ct)).Tenants;
         NetBrainDatabaseConnection data = new() { Servers = ["10.0.0.5:27017"], ReplicaSet = "rs0", User = "nb", Password = "s3cret" };
 
-        string id = await tenants.CreateAsync(new NetBrainTenantDefinition("Lab") { Description = "Test lab", License = License(), DatabaseOptions = new() { TenantData = data } }, Ct);
+        string id = await tenants.CreateAsync(new NetBrainTenantDefinition { Name = "Lab", Description = "Test lab", License = License(), DatabaseOptions = new() { TenantData = data } }, Ct);
 
         Assert.Equal("t-9", id);
         Assert.Equal(
@@ -52,9 +52,9 @@ public sealed class TenantTests
         NetBrainTenantsClient tenants = (await client.GetServiceAsync(Ct)).Tenants;
         NetBrainLicenseInfo foundation = new() { Module = [new NetBrainLicenseItem { Name = "Foundation", Amount = 20 }] };
 
-        await tenants.UpdateAsync("t-9", new NetBrainTenantDefinition("Lab 2") { License = foundation }, Ct);
-        string domainId = await tenants.CreateDomainAsync("t-9", new NetBrainDomainDefinition("Core") { License = foundation }, Ct);
-        await tenants.UpdateDomainAsync("t-9", domainId, new NetBrainDomainDefinition("Core network") { Description = "WAN", License = foundation }, Ct);
+        await tenants.UpdateAsync("t-9", new NetBrainTenantDefinition { Name = "Lab 2", License = foundation }, Ct);
+        string domainId = await tenants.CreateDomainAsync("t-9", new NetBrainDomainDefinition { Name = "Core", License = foundation }, Ct);
+        await tenants.UpdateDomainAsync("t-9", domainId, new NetBrainDomainDefinition { Name = "Core network", Description = "WAN", License = foundation }, Ct);
 
         Assert.Equal("{\"tenantId\":\"t-9\",\"tenantName\":\"Lab 2\",\"licenseInfo\":{\"modules\":[{\"name\":\"Foundation\",\"amount\":20}]}}",
             fake.Calls("PUT", "/V3/CMDB/Tenants").Single().Body);
@@ -72,8 +72,8 @@ public sealed class TenantTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
         NetBrainTenantsClient tenants = (await client.GetServiceAsync(Ct)).Tenants;
 
-        await Assert.ThrowsAsync<ArgumentException>(() => tenants.CreateAsync(new NetBrainTenantDefinition("Lab") { MaximumNodes = 100 }, Ct));
-        await Assert.ThrowsAsync<ArgumentException>(() => tenants.UpdateDomainAsync("t-9", "d-3", new NetBrainDomainDefinition("Core"), Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => tenants.CreateAsync(new NetBrainTenantDefinition { Name = "Lab", MaximumNodes = 100 }, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => tenants.UpdateDomainAsync("t-9", "d-3", new NetBrainDomainDefinition { Name = "Core" }, Ct));
 
         Assert.DoesNotContain(fake.Requests, r => r.Path.Contains("/CMDB/", StringComparison.Ordinal));
     }
@@ -87,13 +87,13 @@ public sealed class TenantTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainV8TenantsClient tenants = (await client.GetServiceAsync<NetBrainV8Service>(Ct)).Tenants;
 
-        string id = await tenants.CreateAsync(new NetBrainTenantDefinition("Lab") { MaximumNodes = 100, Description = "Test lab" }, Ct);
-        await tenants.UpdateAsync(id, new NetBrainTenantDefinition("Lab 2"), Ct);
+        string id = await tenants.CreateAsync(new NetBrainTenantDefinition { Name = "Lab", MaximumNodes = 100, Description = "Test lab" }, Ct);
+        await tenants.UpdateAsync(id, new NetBrainTenantDefinition { Name = "Lab 2" }, Ct);
 
         Assert.Equal("t-1", id);
         Assert.Equal("{\"tenantName\":\"Lab\",\"maximumNodes\":100,\"description\":\"Test lab\"}", fake.Calls("POST", "/V1/CMDB/Tenants").Single().Body);
         Assert.Equal("{\"tenantId\":\"t-1\",\"tenantName\":\"Lab 2\"}", fake.Calls("PUT", "/V1/CMDB/Tenants").Single().Body);
-        await Assert.ThrowsAsync<ArgumentException>(() => tenants.CreateAsync(new NetBrainTenantDefinition("Lab") { License = License() }, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => tenants.CreateAsync(new NetBrainTenantDefinition { Name = "Lab", License = License() }, Ct));
     }
 
     [Fact]
@@ -106,7 +106,7 @@ public sealed class TenantTests
         fake.On("POST", "/V2/CMDB/Domains", _ => FakeNetBrain.Ok("\"domainId\":\"d-7\""));
         await using NetBrainClient client = fake.Builder(logging).WithServiceVersion(NetBrainServiceVersion.V8).Build();
 
-        string id = await (await client.GetServiceAsync(Ct)).Tenants.CreateDomainAsync("t-1", new NetBrainDomainDefinition("Core") { MaximumNodes = 5 }, Ct);
+        string id = await (await client.GetServiceAsync(Ct)).Tenants.CreateDomainAsync("t-1", new NetBrainDomainDefinition { Name = "Core", MaximumNodes = 5 }, Ct);
 
         Assert.Equal("d-7", id);
         Assert.Equal(fake.Calls("POST", "/V1/CMDB/Domains").Single().Body, fake.Calls("POST", "/V2/CMDB/Domains").Single().Body);
@@ -123,7 +123,7 @@ public sealed class TenantTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
 
         NetBrainApiException refusal = await Assert.ThrowsAsync<NetBrainApiException>(async () =>
-            await (await client.GetServiceAsync(Ct)).Tenants.CreateAsync(new NetBrainTenantDefinition("Lab") { MaximumNodes = 1 }, Ct));
+            await (await client.GetServiceAsync(Ct)).Tenants.CreateAsync(new NetBrainTenantDefinition { Name = "Lab", MaximumNodes = 1 }, Ct));
 
         Assert.Equal((404, "/V1/CMDB/Tenants"), (refusal.HttpStatus, refusal.Path));
     }
@@ -135,7 +135,7 @@ public sealed class TenantTests
         fake.On("PUT", "/V1/CMDB/Domains", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
 
-        await (await client.GetServiceAsync(Ct)).Tenants.UpdateDomainAsync("t-1", "d-7", new NetBrainDomainDefinition("Core") { MaximumNodes = 9 }, Ct);
+        await (await client.GetServiceAsync(Ct)).Tenants.UpdateDomainAsync("t-1", "d-7", new NetBrainDomainDefinition { Name = "Core", MaximumNodes = 9 }, Ct);
 
         Assert.Equal("{\"DomainId\":\"d-7\",\"domainName\":\"Core\",\"maximumNodes\":9}", fake.Calls("PUT", "/V1/CMDB/Domains").Single().Body);
         Assert.Empty(fake.Calls("PUT", "/V3/CMDB/Domains"));
@@ -167,15 +167,15 @@ public sealed class TenantTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         NetBrainTenantsClient tenants = (await client.GetServiceAsync(Ct)).Tenants;
 
-        await tenants.AssignUsersAsync("t-1", [new NetBrainTenantUserAssignment("alice") { IsTenantAdmin = true }, new NetBrainTenantUserAssignment("bob")], Ct);
-        await tenants.AssignDomainUsersAsync(null, [new NetBrainDomainUserAssignment("bob") { Roles = [NetBrainDomainRole.Engineer, NetBrainDomainRole.NetworkChangeCreator] }], Ct);
+        await tenants.AssignUsersAsync("t-1", [new NetBrainTenantUserAssignment { UserName = "alice", IsTenantAdmin = true }, new NetBrainTenantUserAssignment { UserName = "bob" }], Ct);
+        await tenants.AssignDomainUsersAsync(null, [new NetBrainDomainUserAssignment { UserName = "bob", Roles = [NetBrainDomainRole.Engineer, NetBrainDomainRole.NetworkChangeCreator] }], Ct);
         await tenants.RemoveDomainUsersAsync("d-7", ["bob", "carol"], Ct);
 
         Assert.Equal("{\"tenantId\":\"t-1\",\"users\":[{\"userName\":\"alice\",\"isTenantAdmin\":true},{\"userName\":\"bob\"}]}", fake.Calls("POST", "/V1/CMDB/Tenants/Users").Single().Body);
         Assert.Equal("{\"users\":[{\"userName\":\"bob\",\"roles\":[7,9]}]}", fake.Calls("POST", "/V1/CMDB/Domains/Users").Single().Body);
         Assert.Equal("{\"domainId\":\"d-7\",\"users\":[\"bob\",\"carol\"]}", fake.Calls("PUT", "/V1/CMDB/Domains/Users").Single().Body);
         await Assert.ThrowsAsync<ArgumentException>(() => tenants.RemoveDomainUsersAsync("d-7", [], Ct));
-        await Assert.ThrowsAsync<ArgumentException>(() => tenants.AssignUsersAsync("t-1", [new NetBrainTenantUserAssignment(" ")], Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => tenants.AssignUsersAsync("t-1", [new NetBrainTenantUserAssignment { UserName = " " }], Ct));
     }
 
     [Fact]
@@ -307,13 +307,13 @@ public sealed class TenantTests
         NetBrainR11TenantsClient tenants = (await client.GetServiceAsync<NetBrainR11Service>(Ct)).Tenants;
 
         IReadOnlyList<NetBrainSharedAutomationResource> shared = await tenants.ShareAutomationResourcesAsync(
-            [new NetBrainAutomationResource("Parser", "Shared Parsers in Tenant/system") { SourceIsFolder = true, Overwrite = false }], ["Lab", "Prod"], Ct);
+            [new NetBrainAutomationResource { Type = "Parser", SourcePath = "Shared Parsers in Tenant/system", SourceIsFolder = true, Overwrite = false }], ["Lab", "Prod"], Ct);
 
         NetBrainSharedAutomationResource result = Assert.Single(shared);
         Assert.Equal(("Success", "Failed"), (result.Tenants["Lab"], result.Tenants["Prod"]));
         Assert.Equal("{\"resources\":[{\"type\":\"Parser\",\"sourcePath\":\"Shared Parsers in Tenant/system\",\"sourceIsFolder\":true,\"overwrite\":false}],\"tenants\":[\"Lab\",\"Prod\"]}",
             fake.Calls("POST", "/V1/CMDB/Tenants/AutomationResources").Single().Body);
-        await Assert.ThrowsAsync<ArgumentException>(() => tenants.ShareAutomationResourcesAsync([new NetBrainAutomationResource("Parser", " ")], null, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => tenants.ShareAutomationResourcesAsync([new NetBrainAutomationResource { Type = "Parser", SourcePath = " " }], null, Ct));
     }
 
     [Fact]
@@ -352,5 +352,73 @@ public sealed class TenantTests
         Assert.IsType<NetBrainV8TenantsClient>((await v8.GetServiceAsync(Ct)).Tenants);
         Assert.IsType<NetBrainR11TenantsClient>((await r11.GetServiceAsync(Ct)).Tenants);
         Assert.IsType<NetBrainR12TenantsClient>((await r13.GetServiceAsync(Ct)).Tenants);
+    }
+
+    [Fact]
+    public async Task A_tenant_handle_makes_no_call_until_asked_and_then_sends_its_id()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Tenants", _ => FakeNetBrain.Ok("\"tenants\":[{\"tenantId\":\"t-9\",\"tenantName\":\"Lab\"}]"));
+        fake.On("GET", "/V1/CMDB/Domains", _ => FakeNetBrain.Ok("\"domains\":[{\"domainId\":\"d-1\",\"domainName\":\"Core\",\"tenantId\":\"t-9\"}]"));
+        fake.On("PUT", "/V3/CMDB/Tenants", _ => FakeNetBrain.Ok());
+        fake.On("DELETE", "/V1/CMDB/Tenants/t-9", _ => FakeNetBrain.Ok());
+        fake.On("POST", "/V1/CMDB/Tenants/Users", _ => FakeNetBrain.Ok());
+        fake.On("POST", "/V3/CMDB/Domains", _ => FakeNetBrain.Ok("\"domainId\":\"d-2\""));
+        fake.On("PUT", "/V3/CMDB/Domains", _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R12).Build();
+        NetBrainTenantsClient tenants = (await client.GetServiceAsync(Ct)).Tenants;
+        NetBrainLicenseInfo foundation = new() { Module = [new NetBrainLicenseItem { Name = "Foundation", Amount = 20 }] };
+        int before = fake.Requests.Count;
+
+        NetBrainTenantClient lab = tenants["t-9"];
+
+        Assert.Equal(before, fake.Requests.Count);
+        Assert.Equal(("t-9", "t-9"), (lab.TenantId, lab.ToString()));
+        Assert.Throws<ArgumentException>(() => tenants[""]);
+        Assert.Equal("Lab", (await lab.GetAsync(Ct)).Name);
+        Assert.Equal("d-1", Assert.Single(await lab.ListDomainsAsync(Ct)).Id);
+        await lab.UpdateAsync(new NetBrainTenantDefinition { Name = "Lab 2", License = foundation }, Ct);
+        await lab.AssignUsersAsync([new NetBrainTenantUserAssignment { UserName = "alice" }], Ct);
+        Assert.Equal("d-2", await lab.CreateDomainAsync(new NetBrainDomainDefinition { Name = "Edge", License = foundation }, Ct));
+        await lab.UpdateDomainAsync("d-2", new NetBrainDomainDefinition { Name = "Edge 2", License = foundation }, Ct);
+        await lab.DeleteAsync(Ct);
+
+        Assert.Equal(["t-9"], fake.Calls("GET", "/V1/CMDB/Domains").Single().QueryValues("tenantId"));
+        Assert.StartsWith("{\"tenantId\":\"t-9\",", fake.Calls("PUT", "/V3/CMDB/Tenants").Single().Body, StringComparison.Ordinal);
+        Assert.Equal("{\"tenantId\":\"t-9\",\"users\":[{\"userName\":\"alice\"}]}", fake.Calls("POST", "/V1/CMDB/Tenants/Users").Single().Body);
+        Assert.StartsWith("{\"tenantId\":\"t-9\",\"domainName\":\"Edge\"", fake.Calls("POST", "/V3/CMDB/Domains").Single().Body, StringComparison.Ordinal);
+        Assert.StartsWith("{\"tenantId\":\"t-9\",\"domainId\":\"d-2\"", fake.Calls("PUT", "/V3/CMDB/Domains").Single().Body, StringComparison.Ordinal);
+        Assert.Single(fake.Calls("DELETE", "/V1/CMDB/Tenants/t-9"));
+    }
+
+    [Fact]
+    public async Task A_tenant_the_user_cannot_reach_is_null_to_Find_and_an_error_to_Get()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Tenants", _ => FakeNetBrain.Ok("\"tenants\":[{\"tenantId\":\"T-9\",\"tenantName\":\"Lab\"}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainTenantsClient tenants = (await client.GetServiceAsync(Ct)).Tenants;
+
+        Assert.Equal("Lab", (await tenants.FindAsync("t-9", Ct))?.Name);
+        Assert.Null(await tenants.FindAsync("t-0", Ct));
+        NetBrainNotFoundException missing = await Assert.ThrowsAsync<NetBrainNotFoundException>(() => tenants["t-0"].GetAsync(Ct));
+        Assert.Contains("t-0", missing.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task The_8_x_family_s_tenant_handle_sends_the_8_x_bodies()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("PUT", "/V1/CMDB/Tenants", _ => FakeNetBrain.Ok());
+        fake.On("POST", "/V1/CMDB/Domains", _ => FakeNetBrain.Ok("\"domainId\":\"d-7\""));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
+        NetBrainTenantClient lab = (await client.GetServiceAsync(Ct)).Tenants["t-1"];
+
+        await lab.UpdateAsync(new NetBrainTenantDefinition { Name = "Lab 2" }, Ct);
+        string domainId = await lab.CreateDomainAsync(new NetBrainDomainDefinition { Name = "Core", MaximumNodes = 5 }, Ct);
+
+        Assert.Equal("d-7", domainId);
+        Assert.Equal("{\"tenantId\":\"t-1\",\"tenantName\":\"Lab 2\"}", fake.Calls("PUT", "/V1/CMDB/Tenants").Single().Body);
+        Assert.Equal("{\"tenantId\":\"t-1\",\"domainName\":\"Core\",\"maximumNodes\":5}", fake.Calls("POST", "/V1/CMDB/Domains").Single().Body);
     }
 }

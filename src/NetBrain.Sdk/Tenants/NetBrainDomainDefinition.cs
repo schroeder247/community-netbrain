@@ -7,9 +7,11 @@ namespace Community.NetBrain.Tenants;
 /// <see cref="MaximumNodes"/>; R10.1 and later read a licence per module and network technology, <see cref="License"/>.
 /// From R10.1 NetBrain replaces what it is sent, so a change carries the domain's name and licence whole.
 /// </summary>
-/// <param name="Name">The domain's name.</param>
-public sealed record NetBrainDomainDefinition(string Name)
+public sealed record NetBrainDomainDefinition
 {
+    /// <summary>Gets the domain's name.</summary>
+    public required string Name { get; init; }
+
     /// <summary>Gets the description.</summary>
     public string? Description { get; init; }
 

@@ -2,7 +2,7 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Community.NetBrain.Http.Wire;
+using Community.NetBrain.Http;
 
 namespace Community.NetBrain.Users;
 
@@ -47,11 +47,11 @@ public sealed record NetBrainUser
     public bool? IsSystemManager { get; init; }
 
     /// <summary>Gets when the account was created.</summary>
-    [JsonConverter(typeof(LenientTimeConverter))]
+    [JsonConverter(typeof(MomentConverter))]
     public DateTimeOffset? CreationTime { get; init; }
 
     /// <summary>Gets when the account was last changed.</summary>
-    [JsonConverter(typeof(LenientTimeConverter))]
+    [JsonConverter(typeof(MomentConverter))]
     public DateTimeOffset? LastUpdateTime { get; init; }
 
     /// <summary>Gets the account's state.</summary>
@@ -60,8 +60,9 @@ public sealed record NetBrainUser
     /// <summary>Gets how the account signs in.</summary>
     public NetBrainAuthenticationType? AuthenticationType { get; init; }
 
-    /// <summary>Gets when the account expires, as the server writes it.</summary>
-    public string? DeactivatedTime { get; init; }
+    /// <summary>Gets when the account expires; <see langword="null"/> when it never does, or the server sent no time it could read.</summary>
+    [JsonConverter(typeof(MomentConverter))]
+    public DateTimeOffset? DeactivatedTime { get; init; }
 
     /// <summary>Gets the tenants the user can reach, with the user's roles in each (<c>TenantAndRole</c>).</summary>
     [JsonPropertyName("TenantAndRole")]

@@ -81,8 +81,7 @@ public sealed class SetNBExternalAuthenticationCommand : NetBrainServerCmdlet
         NetBrainExternalAuthenticationClient client = r12.ExternalAuthentication;
         _ = TryRun(async ct =>
         {
-            NetBrainExternalAuthentication current = await client.GetAsync(name, ct).ConfigureAwait(false)
-                ?? throw new NetBrainNotFoundException("NetBrain has no external authentication named '" + name + "'.");
+            NetBrainExternalAuthentication current = await client.GetAsync(name, ct).ConfigureAwait(false);
             NetBrainExternalServer server = current.Server with
             {
                 Address = address ?? current.Server.Address,

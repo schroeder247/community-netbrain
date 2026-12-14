@@ -43,8 +43,26 @@ public sealed class ApiServersTests
         fake.On("POST", Aws, _ => FakeNetBrain.Ok("\"id\":\"b928\""));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
         NetBrainApiServersClient servers = (await client.GetServiceAsync(Ct)).ApiServers;
-        NetBrainAwsAccountDefinition keys = new("111111111111", "AWS API TEST", "netbrainfs", NetBrainAwsAccessMethod.KeyBased) { AccessKeyId = "AKIA1", SecretAccessKey = "wJalr-s3cret", RoleName = "ignored" };
-        NetBrainAwsAccountDefinition role = new("222222222222", "AWS ROLE", "netbrainfs", NetBrainAwsAccessMethod.RoleBased) { RoleName = "Monitor", ExternalId = "ext-1", SessionName = "NetbrainMonitor" };
+        NetBrainAwsAccountDefinition keys = new()
+        {
+            AccountId = "111111111111",
+            Name = "AWS API TEST",
+            FrontServerAndGroupId = "netbrainfs",
+            AccessMethod = NetBrainAwsAccessMethod.KeyBased,
+            AccessKeyId = "AKIA1",
+            SecretAccessKey = "wJalr-s3cret",
+            RoleName = "ignored",
+        };
+        NetBrainAwsAccountDefinition role = new()
+        {
+            AccountId = "222222222222",
+            Name = "AWS ROLE",
+            FrontServerAndGroupId = "netbrainfs",
+            AccessMethod = NetBrainAwsAccessMethod.RoleBased,
+            RoleName = "Monitor",
+            ExternalId = "ext-1",
+            SessionName = "NetbrainMonitor",
+        };
 
         string id = await servers.AddAwsAccountAsync(keys, Ct);
         await servers.AddAwsAccountAsync(role, Ct);
@@ -57,6 +75,8 @@ public sealed class ApiServersTests
         Assert.DoesNotContain("s3cret", keys.ToString(), StringComparison.Ordinal);
         await Assert.ThrowsAsync<ArgumentException>(() => servers.AddAwsAccountAsync(role with { ExternalId = null }, Ct));
         await Assert.ThrowsAsync<ArgumentException>(() => servers.AddAwsAccountAsync(keys with { SecretAccessKey = null }, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => servers.AddAwsAccountAsync(keys with { AccessMethod = default }, Ct));
+        Assert.Equal(2, fake.Calls("POST", Aws).Count);
     }
 
     [Fact]
@@ -75,9 +95,9 @@ public sealed class ApiServersTests
         await servers.UpdateAwsAccountKeysAsync("fdf2", null, "new-s3cret", Ct);
         await servers.DeleteAwsAccountAsync("fdf2", Ct);
 
-        Assert.Equal(("RoleBased", "Monitor"), (listed.AccessMethod, listed.RoleName));
+        Assert.Equal((NetBrainAwsAccessMethod.RoleBased, "Monitor"), (listed.AccessMethod, listed.RoleName));
         Assert.Equal("AWS3", Assert.Single(fake.Calls("GET", Aws).Single().QueryValues("name")));
-        Assert.Equal(("KeyBased", "AKIA1"), (one.AccessMethod, one.AccessKeyId));
+        Assert.Equal((NetBrainAwsAccessMethod.KeyBased, "AKIA1"), (one.AccessMethod, one.AccessKeyId));
         Assert.Equal("{\"id\":\"fdf2\",\"AWS_SERVER_SECRET_KEY\":\"new-s3cret\"}", fake.Calls("PATCH", Aws).Single().Body);
         Assert.Single(fake.Calls("DELETE", Aws + "/fdf2"));
         await Assert.ThrowsAsync<ArgumentException>(() => servers.UpdateAwsAccountKeysAsync("fdf2", null, "", Ct));
@@ -100,5 +120,53 @@ public sealed class ApiServersTests
         Assert.Equal(("client-1", "tenant-1", "vnet-dev"), (account.AccountId, account.TenantId, account.ExcludedVirtualNetworks));
         Assert.Equal("{\"id\":\"az1\",\"EXCLUDED_VIRTUAL_NETWORKS\":\"vnet-dev,vnet-test\"}", fake.Calls("PATCH", Azure).Single().Body);
         Assert.Single(fake.Calls("DELETE", "/V1/CMDB/TechInstance/AWS/111111111111"));
+    }
+
+    [Fact]
+    public async Task An_AWS_account_NetBrain_has_not_is_null_to_Find_and_an_error_to_Get()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", Aws + "/gone", _ => FakeNetBrain.Refuse(793404, "Not found"));
+        fake.On("GET", Aws + "/empty", _ => FakeNetBrain.Ok());
+        fake.On("GET", Aws + "/fdf2", _ => FakeNetBrain.Ok("\"account\":{\"id\":\"fdf2\",\"AccessMethod\":\"KeyBased\"}"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainApiServersClient servers = (await client.GetServiceAsync(Ct)).ApiServers;
+
+        Assert.Null(await servers.FindAwsAccountAsync("gone", Ct));
+        Assert.Null(await servers.FindAwsAccountAsync("empty", Ct));
+        Assert.Equal("fdf2", (await servers.FindAwsAccountAsync("fdf2", Ct))?.Id);
+        NetBrainApiException refused = await Assert.ThrowsAsync<NetBrainApiException>(() => servers.GetAwsAccountAsync("gone", Ct));
+        NetBrainNotFoundException missing = await Assert.ThrowsAsync<NetBrainNotFoundException>(() => servers.GetAwsAccountAsync("empty", Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotFound, refused.Kind);
+        Assert.Contains("empty", missing.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void An_AWS_access_method_is_its_documented_text_and_keeps_any_other()
+    {
+        NetBrainAwsAccessMethod future = NetBrainAwsAccessMethod.Parse("SsoBased");
+
+        Assert.Equal(("KeyBased", "RoleBased"), (NetBrainAwsAccessMethod.KeyBased.ToString(), NetBrainAwsAccessMethod.RoleBased.ToString()));
+        Assert.Equal(NetBrainAwsAccessMethod.KeyBased, NetBrainAwsAccessMethod.Parse("KeyBased"));
+        Assert.Equal("SsoBased", future.ToString());
+        Assert.True(future != NetBrainAwsAccessMethod.KeyBased && future == new NetBrainAwsAccessMethod("SsoBased"));
+        Assert.NotEqual(NetBrainAwsAccessMethod.KeyBased, NetBrainAwsAccessMethod.Parse("keybased"));
+        Assert.Equal(string.Empty, default(NetBrainAwsAccessMethod).ToString());
+        Assert.False(NetBrainAwsAccessMethod.TryParse(" ", out _));
+        Assert.Throws<FormatException>(() => NetBrainAwsAccessMethod.Parse(""));
+    }
+
+    [Fact]
+    public async Task An_AWS_account_reads_an_unknown_access_method_as_it_came_and_none_as_default()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", Aws, _ => FakeNetBrain.Ok("\"accounts\":[{\"id\":\"a\",\"AccessMethod\":\"SsoBased\"},{\"id\":\"b\",\"AccessMethod\":\"\"},{\"id\":\"c\",\"AccessMethod\":null},{\"id\":\"d\"}]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        IReadOnlyList<NetBrainAwsAccount> accounts = await (await client.GetServiceAsync(Ct)).ApiServers.GetAwsAccountsAsync(cancellationToken: Ct);
+
+        Assert.Equal(["SsoBased", "", "", ""], accounts.Select(a => a.AccessMethod.ToString()));
+        Assert.Equal(new NetBrainAwsAccessMethod("SsoBased"), accounts[0].AccessMethod);
+        Assert.All(accounts.Skip(1), a => Assert.Equal(default, a.AccessMethod));
     }
 }

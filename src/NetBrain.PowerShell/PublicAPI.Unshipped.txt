@@ -878,7 +878,7 @@ Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Privilege.
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.Privilege.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.SiteId.get -> string![]!
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.SiteId.set -> void
-Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.SitePath.get -> string![]!
+Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.SitePath.get -> Community.NetBrain.Sites.NetBrainSitePath[]!
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAccessPolicyCommand.SitePath.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAttributeDefinitionCommand
 Community.NetBrain.PowerShell.Commands.NewNBDeviceAttributeDefinitionCommand.Column.get -> Community.NetBrain.Devices.NetBrainAttributeColumn![]?
@@ -1029,7 +1029,7 @@ Community.NetBrain.PowerShell.Commands.NewNBUserCommand.AllowCredentialChange.ge
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.AllowCredentialChange.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.AuthenticationServer.get -> string?
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.AuthenticationServer.set -> void
-Community.NetBrain.PowerShell.Commands.NewNBUserCommand.DeactivatedTime.get -> string?
+Community.NetBrain.PowerShell.Commands.NewNBUserCommand.DeactivatedTime.get -> System.DateTime?
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.DeactivatedTime.set -> void
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.Department.get -> string?
 Community.NetBrain.PowerShell.Commands.NewNBUserCommand.Department.set -> void
@@ -1324,7 +1324,7 @@ Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.Privilege.
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.SetNBDeviceAccessPolicyCommand() -> void
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.SiteId.get -> string![]!
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.SiteId.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.SitePath.get -> string![]!
+Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.SitePath.get -> Community.NetBrain.Sites.NetBrainSitePath[]!
 Community.NetBrain.PowerShell.Commands.SetNBDeviceAccessPolicyCommand.SitePath.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBDeviceApiServerCommand
 Community.NetBrain.PowerShell.Commands.SetNBDeviceApiServerCommand.ApiServer.get -> string?
@@ -1633,7 +1633,7 @@ Community.NetBrain.PowerShell.Commands.SetNBUserCommand.AllowCredentialChange.ge
 Community.NetBrain.PowerShell.Commands.SetNBUserCommand.AllowCredentialChange.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBUserCommand.AuthenticationServer.get -> string?
 Community.NetBrain.PowerShell.Commands.SetNBUserCommand.AuthenticationServer.set -> void
-Community.NetBrain.PowerShell.Commands.SetNBUserCommand.DeactivatedTime.get -> string?
+Community.NetBrain.PowerShell.Commands.SetNBUserCommand.DeactivatedTime.get -> System.DateTime?
 Community.NetBrain.PowerShell.Commands.SetNBUserCommand.DeactivatedTime.set -> void
 Community.NetBrain.PowerShell.Commands.SetNBUserCommand.Department.get -> string?
 Community.NetBrain.PowerShell.Commands.SetNBUserCommand.Department.set -> void

@@ -37,7 +37,28 @@ public class NetBrainDeviceAccessPoliciesClient
         Transport.SendAsync(NetBrainRequest.Get(PoliciesPath), UsersJsonContext.Default.DeviceAccessPoliciesEnvelope,
             static reply => (IReadOnlyList<NetBrainDeviceAccessPolicy>)(reply.Policies ?? []), cancellationToken);
 
-    /// <summary>Answers the policy named <paramref name="name"/>, or <see langword="null"/>.</summary>
+    /// <summary>Gets a handle on the policy named <paramref name="name"/>; no call is made until one of its methods is.</summary>
+    /// <param name="name">The policy name.</param>
+    /// <returns>The handle.</returns>
+    public virtual NetBrainDeviceAccessPolicyClient this[string name]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(name);
+            return new NetBrainDeviceAccessPolicyClient(this, name);
+        }
+    }
+
+    /// <summary>Answers the policy named <paramref name="name"/>.</summary>
+    /// <param name="name">The policy name.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The policy.</returns>
+    /// <exception cref="NetBrainNotFoundException">The current domain has no policy by that name.</exception>
+    public virtual async Task<NetBrainDeviceAccessPolicy> GetAsync(string name, CancellationToken cancellationToken = default) =>
+        await FindAsync(name, cancellationToken).ConfigureAwait(false)
+        ?? throw new NetBrainNotFoundException("The current domain has no device access policy named '" + name + "'.");
+
+    /// <summary>Answers the policy named <paramref name="name"/>, or <see langword="null"/> when the current domain has none by that name.</summary>
     /// <param name="name">The policy name.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The policy, or <see langword="null"/>.</returns>
@@ -45,7 +66,7 @@ public class NetBrainDeviceAccessPoliciesClient
     /// NetBrain's page lists <c>name</c> under path parameters, but its examples send it as a query parameter, which
     /// this follows.
     /// </remarks>
-    public virtual async Task<NetBrainDeviceAccessPolicy?> GetAsync(string name, CancellationToken cancellationToken = default)
+    public virtual async Task<NetBrainDeviceAccessPolicy?> FindAsync(string name, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         try
@@ -177,6 +198,8 @@ public class NetBrainDeviceAccessPoliciesClient
         if (policy.Privileges is not { Count: > 0 }) throw new ArgumentException("Give the policy at least one privilege.", nameof(policy));
         if (policy.SiteIds is { Count: > 0 } && policy.SitePaths is { Count: > 0 })
             throw new ArgumentException("Name the policy's sites by id or by path, not both: NetBrain would ignore the paths.", nameof(policy));
+        if (policy.SitePaths is { } paths && paths.Any(p => p.IsEmpty))
+            throw new ArgumentException("The empty path names no site.", nameof(policy));
     }
 
     private static void RequireSome(IReadOnlyList<string> policies)

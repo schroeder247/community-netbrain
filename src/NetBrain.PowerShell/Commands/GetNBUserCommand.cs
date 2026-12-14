@@ -30,8 +30,7 @@ public sealed class GetNBUserCommand : NetBrainServerCmdlet
         if (Name is { } name && !WildcardPattern.ContainsWildcardCharacters(name))
         {
             string? server = AuthenticationServer;
-            _ = TryWrite(async ct => await users.GetAsync(name, server, ct).ConfigureAwait(false)
-                ?? throw new NetBrainNotFoundException("NetBrain has no user named '" + name + "'."), name);
+            _ = TryWrite(ct => users.GetAsync(name, server, ct), name);
             return;
         }
         WildcardPattern? pattern = Name is null ? null : new WildcardPattern(Name, WildcardOptions.IgnoreCase);

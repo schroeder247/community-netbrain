@@ -1,6 +1,5 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
-using System.Globalization;
 using Community.NetBrain.Http;
 using Community.NetBrain.Http.Wire;
 
@@ -40,12 +39,34 @@ public class NetBrainUsersClient
         Transport.SendAsync(NetBrainRequest.Get(UsersPath), UsersJsonContext.Default.UsersEnvelope,
             static reply => (IReadOnlyList<NetBrainUser>)(reply.UserData ?? []), cancellationToken);
 
-    /// <summary>Answers the account named <paramref name="userName"/>, or <see langword="null"/>.</summary>
+    /// <summary>Gets a handle on the account named <paramref name="userName"/>; no call is made until one of its methods is.</summary>
+    /// <param name="userName">The user name.</param>
+    /// <returns>The handle.</returns>
+    public virtual NetBrainUserClient this[string userName]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(userName);
+            return new NetBrainUserClient(this, userName);
+        }
+    }
+
+    /// <summary>Answers the account named <paramref name="userName"/>.</summary>
     /// <param name="userName">The user name.</param>
     /// <param name="authenticationServer">The account's authentication server (<c>NetBrain</c> for a local one), when two servers have the name.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>The account, or <see langword="null"/> when NetBrain has none by that name.</returns>
-    public virtual async Task<NetBrainUser?> GetAsync(string userName, string? authenticationServer = null, CancellationToken cancellationToken = default)
+    /// <returns>The account.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain has no account by that name.</exception>
+    public virtual async Task<NetBrainUser> GetAsync(string userName, string? authenticationServer = null, CancellationToken cancellationToken = default) =>
+        await FindAsync(userName, authenticationServer, cancellationToken).ConfigureAwait(false)
+        ?? throw new NetBrainNotFoundException("NetBrain has no user named '" + userName + "'.");
+
+    /// <summary>Answers the account named <paramref name="userName"/>, or <see langword="null"/> when NetBrain has none by that name.</summary>
+    /// <param name="userName">The user name.</param>
+    /// <param name="authenticationServer">The account's authentication server (<c>NetBrain</c> for a local one), when two servers have the name.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The account, or <see langword="null"/>.</returns>
+    public virtual async Task<NetBrainUser?> FindAsync(string userName, string? authenticationServer = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userName);
         NetBrainRequest request = NetBrainRequest.Get(UsersPath).Query("username", userName).Query("authenticationServer", authenticationServer);
@@ -107,8 +128,7 @@ public class NetBrainUsersClient
         ArgumentException.ThrowIfNullOrWhiteSpace(userName);
         if (string.IsNullOrWhiteSpace(authenticationServer))
         {
-            NetBrainUser user = await GetAsync(userName, cancellationToken: cancellationToken).ConfigureAwait(false)
-                ?? throw new NetBrainNotFoundException("NetBrain has no user named '" + userName + "'.");
+            NetBrainUser user = await GetAsync(userName, cancellationToken: cancellationToken).ConfigureAwait(false);
             authenticationServer = user.AuthenticationType is null or NetBrainAuthenticationType.Local ? LocalServer : null;
         }
         NetBrainRequest alone = NetBrainRequest.Delete(UsersPath + "/{userName}").Route("userName", userName);
@@ -175,9 +195,5 @@ public class NetBrainUsersClient
     }
 
     private static NetBrainRequest Period(NetBrainRequest request, string? tenantId, string? domainId, DateTimeOffset? since, DateTimeOffset? until) =>
-        request.Query("tenantId", tenantId).Query("domainId", domainId).Query("fromDate", Time(since)).Query("toDate", Time(until));
-
-    // The form NetBrain's pages give (2018-03-07T04:59:59Z); a value it cannot read silently becomes year 1.
-    private static string? Time(DateTimeOffset? value) =>
-        value?.ToUniversalTime().ToString("yyyy'-'MM'-'dd'T'HH':'mm':'ss'Z'", CultureInfo.InvariantCulture);
+        request.Query("tenantId", tenantId).Query("domainId", domainId).Query("fromDate", UserTime.Text(since)).Query("toDate", UserTime.Text(until));
 }

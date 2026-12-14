@@ -31,7 +31,7 @@ public sealed class AddNBTenantUserCommand : NetBrainServerCmdlet
         string names = string.Join(", ", UserName);
         if (!ShouldProcess(Tenant ?? "the working tenant", "Give access to " + names)) return;
         bool? admin = MyInvocation.BoundParameters.ContainsKey(nameof(TenantAdmin)) ? TenantAdmin.IsPresent : null;
-        NetBrainTenantUserAssignment[] users = [.. UserName.Select(u => new NetBrainTenantUserAssignment(u) { IsTenantAdmin = admin })];
+        NetBrainTenantUserAssignment[] users = [.. UserName.Select(u => new NetBrainTenantUserAssignment { UserName = u, IsTenantAdmin = admin })];
         string? wanted = Tenant;
         NetBrainTenantsClient tenants = Service.Tenants;
         _ = TryRun(async ct =>

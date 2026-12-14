@@ -9,6 +9,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **Ready for the public.** A Code of Conduct, issue and pull request templates, private vulnerability reporting in
+  SECURITY.md, and the full licence, trademark and warranty disclaimer in docs/LEGAL.md and the README.
+
 - **A client from configuration.** `services.AddNetBrainClient(configuration.GetSection("NetBrain"))` (and its keyed
   form) and `NetBrainClientBuilder.WithConfiguration` read the endpoint, release, tenant and domain, timeouts and one
   credential from `appsettings.json`, user secrets or the environment, and name the key when a value does not parse.

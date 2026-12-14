@@ -231,7 +231,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   can now take up a wait from any process: `DeviceTuning.WaitAsync`, `TafLite.WaitAsync`, `Plugins.WaitAsync` and
   `ChangeManagement.WaitAsync` join the existing ones. `Plugins.RunAndWaitAsync` answers a `NetBrainPluginRun` record
   instead of a tuple, and `AssessmentLibrary.WaitAsync` no longer takes `notVisibleFor` (it is 30 seconds, as
-  NetBrain's example waits). Topology builds follow in a later change.
+  NetBrain's example waits). `Topology.RunBuildAndWaitAsync` takes one too, and the new
+  `Topology.WaitForBuildAsync` takes up a build that another process started.
 
 - **The public API files are listed once**: the analyzer package adds `PublicAPI.Shipped.txt` and
   `PublicAPI.Unshipped.txt` itself, and `Directory.Build.targets` listed them a second time.

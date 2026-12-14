@@ -42,7 +42,7 @@ public class NetBrainTenantsClient
     /// <summary>Answers the tenants the user can reach.</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The tenants.</returns>
-    public virtual Task<IReadOnlyList<NetBrainTenant>> ListAsync(CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainTenant>> GetAllAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get(TenantsPath), NetBrainJsonContext.Default.TenantsEnvelope,
             static reply => (IReadOnlyList<NetBrainTenant>)(reply.Tenants ?? []), cancellationToken);
 
@@ -65,7 +65,7 @@ public class NetBrainTenantsClient
     public virtual async Task<NetBrainTenant?> FindAsync(string tenantId, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(tenantId);
-        IReadOnlyList<NetBrainTenant> tenants = await ListAsync(cancellationToken).ConfigureAwait(false);
+        IReadOnlyList<NetBrainTenant> tenants = await GetAllAsync(cancellationToken).ConfigureAwait(false);
         return tenants.FirstOrDefault(t => string.Equals(t.Id, tenantId, StringComparison.OrdinalIgnoreCase));
     }
 
@@ -73,7 +73,7 @@ public class NetBrainTenantsClient
     /// <param name="tenantId">The tenant's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The domains.</returns>
-    public virtual Task<IReadOnlyList<NetBrainDomain>> ListDomainsAsync(string tenantId, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainDomain>> GetDomainsAsync(string tenantId, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(tenantId);
         return Transport.SendAsync(NetBrainRequest.Get(DomainsPath).Query("tenantId", tenantId), NetBrainJsonContext.Default.DomainsEnvelope,
@@ -95,7 +95,7 @@ public class NetBrainTenantsClient
 
     /// <summary>
     /// Changes a tenant (<c>PUT /V3/CMDB/Tenants</c>). NetBrain sets the name, description and licence to what it is sent,
-    /// so <paramref name="tenant"/> carries them whole: read the tenant first (<see cref="ListAsync"/>) to keep what
+    /// so <paramref name="tenant"/> carries them whole: read the tenant first (<see cref="GetAllAsync"/>) to keep what
     /// does not change.
     /// </summary>
     /// <param name="tenantId">The tenant's id.</param>
@@ -156,7 +156,7 @@ public class NetBrainTenantsClient
 
     /// <summary>
     /// Changes a domain (<c>PUT /V3/CMDB/Domains</c>). NetBrain sets the name, description and licence to what it is sent,
-    /// so <paramref name="domain"/> carries them whole: read the domain first (<see cref="ListDomainsAsync"/>).
+    /// so <paramref name="domain"/> carries them whole: read the domain first (<see cref="GetDomainsAsync"/>).
     /// </summary>
     /// <param name="tenantId">The id of the domain's tenant.</param>
     /// <param name="domainId">The domain's id.</param>

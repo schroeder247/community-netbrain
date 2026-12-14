@@ -28,7 +28,7 @@ public class NetBrainModulesClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The module names.</returns>
     /// <remarks>NetBrain's table names the list <c>moudules</c>, its sample <c>modules</c> (docs/upstream-defects.md); both are read.</remarks>
-    public virtual Task<IReadOnlyList<string>> ListAsync(string hostname, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<string>> GetNamesAsync(string hostname, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(hostname);
         return Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/Modules").Query("hostname", hostname), DeviceDataJsonContext.Default.ModulesEnvelope,

@@ -32,13 +32,13 @@ public sealed class GetNBFileCommand : NetBrainServerCmdlet
         if (ParameterSetName == "Path")
         {
             string path = FolderPath;
-            _ = TryWriteEach(ct => files.ListByPathAsync(path, ct), target: path);
+            _ = TryWriteEach(ct => files.GetAllByPathAsync(path, ct), target: path);
         }
         else
         {
             string? folderId = FolderId;
             NetBrainFileType[]? types = Type;
-            _ = TryWriteEach(ct => files.ListAsync(folderId, types, ct), target: folderId);
+            _ = TryWriteEach(ct => files.GetAllAsync(folderId, types, ct), target: folderId);
         }
     }
 }

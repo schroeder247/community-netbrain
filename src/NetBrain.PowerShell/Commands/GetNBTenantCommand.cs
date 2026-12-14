@@ -22,6 +22,6 @@ public sealed class GetNBTenantCommand : NetBrainServerCmdlet
     protected override void ProcessRecord()
     {
         WildcardPattern? pattern = Name is null ? null : new WildcardPattern(Name, WildcardOptions.IgnoreCase);
-        _ = TryWriteEach(ct => Service.Tenants.ListAsync(ct), t => pattern?.IsMatch(t.Name) ?? true, Server);
+        _ = TryWriteEach(ct => Service.Tenants.GetAllAsync(ct), t => pattern?.IsMatch(t.Name) ?? true, Server);
     }
 }

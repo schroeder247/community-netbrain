@@ -74,7 +74,7 @@ public sealed class NetworkSettingsTests
             """));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
 
-        IReadOnlyList<NetBrainNetworkSetting> logins = await (await client.GetServiceAsync<NetBrainR11Service>(Ct)).NetworkSettings.ListTelnetLoginsAsync(userName: "netbrain", cancellationToken: Ct);
+        IReadOnlyList<NetBrainNetworkSetting> logins = await (await client.GetServiceAsync<NetBrainR11Service>(Ct)).NetworkSettings.GetTelnetLoginsAsync(userName: "netbrain", cancellationToken: Ct);
 
         Assert.Equal(("Test1", "netbrain", 25, NetBrainCliLoginMode.PublicKey, "testKey"), (logins[0].Alias, logins[0].UserName, logins[0].DeviceCount, logins[0].CliMode, logins[0].KeyName));
         Assert.Equal(("ROOT", "root", NetBrainNetworkSettingKind.TelnetLogin), (logins[1].Alias, logins[1].UserName, logins[1].Kind));
@@ -139,7 +139,7 @@ public sealed class NetworkSettingsTests
             """));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        IReadOnlyList<NetBrainNetworkSetting> all = await (await client.GetServiceAsync<NetBrainR12Service>(Ct)).NetworkSettings.ListAsync(Ct);
+        IReadOnlyList<NetBrainNetworkSetting> all = await (await client.GetServiceAsync<NetBrainR12Service>(Ct)).NetworkSettings.GetAllAsync(Ct);
 
         Assert.Equal([NetBrainNetworkSettingKind.JumpBox, NetBrainNetworkSettingKind.JumpBox, NetBrainNetworkSettingKind.Snmp, NetBrainNetworkSettingKind.PrivateKey, NetBrainNetworkSettingKind.PrivilegeLogin], all.Select(s => s.Kind));
         Assert.Equal((IPAddress.Parse("10.10.5.141"), 22, 0), (all[0].IpAddress, all[0].Port, all[0].DeviceCount));

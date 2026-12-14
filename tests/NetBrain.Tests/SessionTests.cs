@@ -21,7 +21,7 @@ public sealed class SessionTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
 
-        await Task.WhenAll(Enumerable.Range(0, 20).Select(_ => service.Tenants.ListAsync(Ct)));
+        await Task.WhenAll(Enumerable.Range(0, 20).Select(_ => service.Tenants.GetAllAsync(Ct)));
 
         Assert.Equal(1, fake.Logins);
         Assert.All(fake.Calls("GET", "/V1/CMDB/Tenants"), r => Assert.Equal("fake-token-1", r.Token));
@@ -37,7 +37,7 @@ public sealed class SessionTests
         fake.On("GET", "/V1/CMDB/DeviceGroups", _ => FakeNetBrain.Ok("\"deviceGroups\":[]"));
         await using NetBrainClient client = fake.Builder().WithDomain("initial tenant", "PRODUCTION").WithServiceVersion(NetBrainServiceVersion.R12).Build();
 
-        await (await client.GetServiceAsync(Ct)).DeviceGroups.ListAsync(Ct);
+        await (await client.GetServiceAsync(Ct)).DeviceGroups.GetAllAsync(Ct);
 
         string[] order = [.. fake.Requests.Select(r => r.Method + " " + r.Path)];
         Assert.Equal(["POST /V1/Session", "GET /V1/CMDB/Tenants", "GET /V1/CMDB/Domains", "PUT /V1/Session/CurrentDomain", "GET /V1/CMDB/DeviceGroups"], order);
@@ -55,7 +55,7 @@ public sealed class SessionTests
             : FakeNetBrain.Ok("\"tenants\":[{\"tenantId\":\"t1\",\"tenantName\":\"A\"}]"));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
 
-        var tenants = await (await client.GetServiceAsync(Ct)).Tenants.ListAsync(Ct);
+        var tenants = await (await client.GetServiceAsync(Ct)).Tenants.GetAllAsync(Ct);
 
         Assert.Single(tenants);
         Assert.Equal(2, fake.Logins);
@@ -68,7 +68,7 @@ public sealed class SessionTests
         using FakeNetBrain fake = new();
         fake.On("GET", "/V1/CMDB/Tenants", _ => FakeNetBrain.Ok("\"tenants\":[]"));
         NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
-        await (await client.GetServiceAsync(Ct)).Tenants.ListAsync(Ct);
+        await (await client.GetServiceAsync(Ct)).Tenants.GetAllAsync(Ct);
 
         await client.DisposeAsync();
 
@@ -82,10 +82,10 @@ public sealed class SessionTests
         fake.On("GET", "/V1/CMDB/Tenants", _ => FakeNetBrain.Ok("\"tenants\":[]"));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
-        await service.Tenants.ListAsync(Ct);
+        await service.Tenants.GetAllAsync(Ct);
 
         await client.SignOutAsync(Ct);
-        await service.Tenants.ListAsync(Ct);
+        await service.Tenants.GetAllAsync(Ct);
 
         Assert.Equal(2, fake.Logins);
         Assert.Single(fake.Calls("DELETE", "/V1/Session"));
@@ -100,7 +100,7 @@ public sealed class SessionTests
         fake.On("GET", "/V1/CMDB/Tenants", _ => FakeNetBrain.Refuse(795003, "Insufficient permissions"));
         await using NetBrainClient client = fake.Builder(logging).WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        await Assert.ThrowsAsync<NetBrainApiException>(async () => await (await client.GetServiceAsync(Ct)).Tenants.ListAsync(Ct));
+        await Assert.ThrowsAsync<NetBrainApiException>(async () => await (await client.GetServiceAsync(Ct)).Tenants.GetAllAsync(Ct));
 
         Assert.NotEmpty(collector.GetSnapshot());
         Assert.All(collector.GetSnapshot(), record =>
@@ -135,7 +135,7 @@ public sealed class SessionTests
             .ConfigureHttpClientBuilder(http => http.ConfigurePrimaryHttpMessageHandler(() => new OAuthServer(fake, body => form = body)))
             .Build();
 
-        await (await client.GetServiceAsync(Ct)).Tenants.ListAsync(Ct);
+        await (await client.GetServiceAsync(Ct)).Tenants.GetAllAsync(Ct);
 
         Assert.Equal("grant_type=client_credentials&client_id=svc&client_secret=very-secret", form);
         Assert.Equal("jwt-access", fake.Calls("GET", "/V1/CMDB/Tenants").Single().Token);

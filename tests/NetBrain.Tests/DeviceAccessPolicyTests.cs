@@ -20,7 +20,7 @@ public sealed class DeviceAccessPolicyTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainDeviceAccessPoliciesClient policies = (await client.GetServiceAsync(Ct)).DeviceAccessPolicies;
 
-        NetBrainDeviceAccessPolicy listed = Assert.Single(await policies.ListAsync(Ct));
+        NetBrainDeviceAccessPolicy listed = Assert.Single(await policies.GetAllAsync(Ct));
         NetBrainDeviceAccessPolicy? named = await policies.FindAsync("boston", Ct);
         NetBrainDeviceAccessPolicy? other = await policies.FindAsync("Denver", Ct);
 

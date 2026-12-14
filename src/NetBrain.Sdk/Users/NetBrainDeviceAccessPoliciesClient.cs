@@ -33,7 +33,7 @@ public class NetBrainDeviceAccessPoliciesClient
     /// <summary>Answers every device access policy of the current domain.</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The policies.</returns>
-    public virtual Task<IReadOnlyList<NetBrainDeviceAccessPolicy>> ListAsync(CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainDeviceAccessPolicy>> GetAllAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get(PoliciesPath), UsersJsonContext.Default.DeviceAccessPoliciesEnvelope,
             static reply => (IReadOnlyList<NetBrainDeviceAccessPolicy>)(reply.Policies ?? []), cancellationToken);
 

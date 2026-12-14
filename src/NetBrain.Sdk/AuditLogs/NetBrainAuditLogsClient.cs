@@ -30,8 +30,8 @@ public class NetBrainAuditLogsClient
     /// <param name="latest">The latest time.</param>
     /// <param name="cancellationToken">Cancels reading.</param>
     /// <returns>The entries.</returns>
-    public virtual IAsyncEnumerable<NetBrainAuditLog> GetAuditLogsAsync(DateTimeOffset earliest, DateTimeOffset latest, CancellationToken cancellationToken = default) =>
-        GetAuditLogsAsync(new NetBrainAuditLogQuery { Start = earliest, End = latest }, cancellationToken);
+    public virtual IAsyncEnumerable<NetBrainAuditLog> EnumerateAsync(DateTimeOffset earliest, DateTimeOffset latest, CancellationToken cancellationToken = default) =>
+        EnumerateAsync(new NetBrainAuditLogQuery { Start = earliest, End = latest }, cancellationToken);
 
     /// <summary>Reads audit log entries (<c>GET /V1/CMDB/AuditLogs</c>), 100 to a call, as they are enumerated.</summary>
     /// <param name="query">The time span, and optionally a tenant, a domain and modules.</param>
@@ -41,7 +41,7 @@ public class NetBrainAuditLogsClient
     /// The span is sent as <c>From</c> and <c>To</c>, as the examples send it (the table writes them lowercase); <c>limit</c>
     /// stays within 10 to 100, as the page's last note asks (docs/upstream-defects.md, NB-API-079).
     /// </remarks>
-    public virtual async IAsyncEnumerable<NetBrainAuditLog> GetAuditLogsAsync(NetBrainAuditLogQuery query, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    public virtual async IAsyncEnumerable<NetBrainAuditLog> EnumerateAsync(NetBrainAuditLogQuery query, [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
         if (query.End < query.Start) throw new ArgumentException("The audit log query's end comes before its start.", nameof(query));

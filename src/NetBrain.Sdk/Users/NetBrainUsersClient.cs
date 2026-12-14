@@ -35,7 +35,7 @@ public class NetBrainUsersClient
     /// <summary>Answers every user account.</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The accounts.</returns>
-    public virtual Task<IReadOnlyList<NetBrainUser>> ListAsync(CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainUser>> GetAllAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get(UsersPath), UsersJsonContext.Default.UsersEnvelope,
             static reply => (IReadOnlyList<NetBrainUser>)(reply.UserData ?? []), cancellationToken);
 

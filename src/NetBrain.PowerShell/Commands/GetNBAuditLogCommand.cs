@@ -38,7 +38,7 @@ public sealed class GetNBAuditLogCommand : NetBrainServerCmdlet
     {
         NetBrainAuditLogQuery query = new() { Start = Moment(Start), End = Moment(End), Tenant = Tenant, Domain = Domain, Modules = Module ?? [] };
         NetBrainAuditLogsClient logs = Service.AuditLogs;
-        _ = TryStream(ct => logs.GetAuditLogsAsync(query, ct));
+        _ = TryStream(ct => logs.EnumerateAsync(query, ct));
     }
 
     private static DateTimeOffset Moment(DateTime time) =>

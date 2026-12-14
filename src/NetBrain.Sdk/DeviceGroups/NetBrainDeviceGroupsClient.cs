@@ -35,11 +35,11 @@ public class NetBrainDeviceGroupsClient
     /// <summary>Answers every device group the user can see.</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The groups.</returns>
-    public virtual Task<IReadOnlyList<NetBrainDeviceGroup>> ListAsync(CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainDeviceGroup>> GetAllAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/DeviceGroups"), NetBrainJsonContext.Default.DeviceGroupsEnvelope,
             static reply => (IReadOnlyList<NetBrainDeviceGroup>)(reply.DeviceGroups ?? []), cancellationToken);
 
-    /// <summary>Answers the device group <paramref name="groupId"/>, from <see cref="ListAsync"/>.</summary>
+    /// <summary>Answers the device group <paramref name="groupId"/>, from <see cref="GetAllAsync"/>.</summary>
     /// <param name="groupId">The group's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The group.</returns>
@@ -48,14 +48,14 @@ public class NetBrainDeviceGroupsClient
         await FindAsync(groupId, cancellationToken).ConfigureAwait(false)
         ?? throw new NetBrainNotFoundException("NetBrain lists no device group with the id '" + groupId + "'.");
 
-    /// <summary>Answers the device group <paramref name="groupId"/>, from <see cref="ListAsync"/>, or <see langword="null"/> when NetBrain lists none the user can see.</summary>
+    /// <summary>Answers the device group <paramref name="groupId"/>, from <see cref="GetAllAsync"/>, or <see langword="null"/> when NetBrain lists none the user can see.</summary>
     /// <param name="groupId">The group's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The group, or <see langword="null"/>.</returns>
     public virtual async Task<NetBrainDeviceGroup?> FindAsync(string groupId, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(groupId);
-        IReadOnlyList<NetBrainDeviceGroup> groups = await ListAsync(cancellationToken).ConfigureAwait(false);
+        IReadOnlyList<NetBrainDeviceGroup> groups = await GetAllAsync(cancellationToken).ConfigureAwait(false);
         return groups.FirstOrDefault(g => string.Equals(g.Id, groupId, StringComparison.Ordinal));
     }
 

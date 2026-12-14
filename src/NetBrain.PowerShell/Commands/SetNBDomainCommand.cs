@@ -37,13 +37,13 @@ public sealed class SetNBDomainCommand : NetBrainServerCmdlet
             await Server.Client.SetWorkingDomainAsync(domain.TenantId, domain.Id, ct).ConfigureAwait(false);
             return;
         }
-        IReadOnlyList<NetBrainTenant> tenants = await Service.Tenants.ListAsync(ct).ConfigureAwait(false);
+        IReadOnlyList<NetBrainTenant> tenants = await Service.Tenants.GetAllAsync(ct).ConfigureAwait(false);
         NetBrainTenant tenant = tenants.FirstOrDefault(t => Matches(t.Id, t.Name, Tenant))
             ?? throw new NetBrainNotFoundException("No tenant is named '" + Tenant + "'; Get-NBTenant lists them.");
         string? domainId = null;
         if (Domain is not null)
         {
-            IReadOnlyList<NetBrainDomain> domains = await Service.Tenants.ListDomainsAsync(tenant.Id, ct).ConfigureAwait(false);
+            IReadOnlyList<NetBrainDomain> domains = await Service.Tenants.GetDomainsAsync(tenant.Id, ct).ConfigureAwait(false);
             domainId = domains.FirstOrDefault(d => Matches(d.Id, d.Name, Domain))?.Id
                 ?? throw new NetBrainNotFoundException("Tenant '" + tenant.Name + "' has no domain named '" + Domain + "'.");
         }

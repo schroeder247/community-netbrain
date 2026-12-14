@@ -17,6 +17,6 @@ public sealed class GetNBNetworkDefinitionCommand : NetBrainR12Cmdlet
     protected override void ProcessRecord()
     {
         if (R12("Get-NBNetworkDefinition") is not { } r12) return;
-        _ = TryStream(ct => r12.NetworkDefinitions.GetDefinitionsAsync(ct));
+        _ = TryStream(ct => r12.NetworkDefinitions.EnumerateAsync(ct));
     }
 }

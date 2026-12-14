@@ -35,18 +35,18 @@ public sealed class GetNBNetworkSettingCommand : NetBrainServerCmdlet
             {
                 try
                 {
-                    return await r12.NetworkSettings.ListAsync(ct).ConfigureAwait(false);
+                    return await r12.NetworkSettings.GetAllAsync(ct).ConfigureAwait(false);
                 }
                 catch (NetBrainApiException missing) when (missing.HttpStatus == 404 && kind is null or NetBrainNetworkSettingKind.TelnetLogin)
                 {
                     // The list of every setting arrived in R12.3; R12 and R12.1 have the Telnet/SSH logins alone.
-                    return await r12.NetworkSettings.ListTelnetLoginsAsync(cancellationToken: ct).ConfigureAwait(false);
+                    return await r12.NetworkSettings.GetTelnetLoginsAsync(cancellationToken: ct).ConfigureAwait(false);
                 }
             }, Keep, Server);
             return;
         }
         if (kind is not (null or NetBrainNetworkSettingKind.TelnetLogin) && Require<NetBrainR12Service>("Get-NBNetworkSetting -Kind " + kind) is null) return;
         if (Require<NetBrainR11Service>("Get-NBNetworkSetting") is not { } r11) return;
-        _ = TryWriteEach(ct => r11.NetworkSettings.ListTelnetLoginsAsync(cancellationToken: ct), Keep, Server);
+        _ = TryWriteEach(ct => r11.NetworkSettings.GetTelnetLoginsAsync(cancellationToken: ct), Keep, Server);
     }
 }

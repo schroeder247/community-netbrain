@@ -28,7 +28,7 @@ public class NetBrainRolesClient
     /// <summary>Answers every role, NetBrain's own and those created since.</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The roles.</returns>
-    public virtual Task<IReadOnlyList<NetBrainRole>> ListAsync(CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainRole>> GetAllAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get(RolesPath), UsersJsonContext.Default.RolesEnvelope,
             static reply => (IReadOnlyList<NetBrainRole>)(reply.RoleData ?? []), cancellationToken);
 

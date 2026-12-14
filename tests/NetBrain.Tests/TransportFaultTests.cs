@@ -44,7 +44,7 @@ public sealed class TransportFaultTests
         await using NetBrainClient client = fake.Builder().WithDomain("Missing").WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
 
-        await Assert.ThrowsAsync<NetBrainNotFoundException>(async () => await service.DeviceGroups.ListAsync(Ct));
+        await Assert.ThrowsAsync<NetBrainNotFoundException>(async () => await service.DeviceGroups.GetAllAsync(Ct));
 
         Assert.Equal("fake-token-1", Assert.Single(fake.Calls("DELETE", "/V1/Session")).Token);
     }
@@ -56,7 +56,7 @@ public sealed class TransportFaultTests
         fake.On("GET", "/V1/CMDB/DeviceGroups", _ => FakeNetBrain.Ok("\"deviceGroups\":[]"));
         fake.On("DELETE", "/V1/Session", _ => (HttpStatusCode.OK, "<html>Maintenance</html>"));
         NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
-        await (await client.GetServiceAsync(Ct)).DeviceGroups.ListAsync(Ct);
+        await (await client.GetServiceAsync(Ct)).DeviceGroups.GetAllAsync(Ct);
 
         await client.DisposeAsync();
 
@@ -107,7 +107,7 @@ public sealed class TransportFaultTests
         fake.On("GET", "/V1/CMDB/DeviceGroups", _ => FakeNetBrain.Ok("\"deviceGroups\":[]"));
         fake.On("PUT", "/V1/Session/CurrentDomain", r => r.Token == "fake-token-1" ? FakeNetBrain.Refuse(795005, "Token expired.") : FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
-        await (await client.GetServiceAsync(Ct)).DeviceGroups.ListAsync(Ct);
+        await (await client.GetServiceAsync(Ct)).DeviceGroups.GetAllAsync(Ct);
 
         await client.SetWorkingDomainAsync("t2", "d2", Ct);
 

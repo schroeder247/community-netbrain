@@ -24,10 +24,10 @@ public sealed class FilesAndReportsTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainFilesClient files = (await client.GetServiceAsync(Ct)).Files;
 
-        IReadOnlyList<NetBrainFileItem> root = await files.ListAsync(types: [NetBrainFileType.Folder, NetBrainFileType.Map], cancellationToken: Ct);
-        await files.ListAsync(cancellationToken: Ct);
+        IReadOnlyList<NetBrainFileItem> root = await files.GetAllAsync(types: [NetBrainFileType.Folder, NetBrainFileType.Map], cancellationToken: Ct);
+        await files.GetAllAsync(cancellationToken: Ct);
         string folderId = await files.GetFolderIdAsync("Public/test", Ct);
-        NetBrainFileItem file = Assert.Single(await files.ListByPathAsync("Public/test", Ct));
+        NetBrainFileItem file = Assert.Single(await files.GetAllByPathAsync("Public/test", Ct));
         using MemoryStream content = new();
         string? name = await files.DownloadAsync(file.Id!, content, Ct);
 
@@ -89,7 +89,7 @@ public sealed class FilesAndReportsTests
         };
 
         List<NetBrainAuditLog> logs = [];
-        await foreach (NetBrainAuditLog log in (await client.GetServiceAsync(Ct)).AuditLogs.GetAuditLogsAsync(query, Ct)) logs.Add(log);
+        await foreach (NetBrainAuditLog log in (await client.GetServiceAsync(Ct)).AuditLogs.EnumerateAsync(query, Ct)) logs.Add(log);
 
         Assert.Equal(130, logs.Count);
         Assert.Equal(("user0", null, "Login", new DateTimeOffset(2025, 8, 28, 14, 19, 57, 476, TimeSpan.Zero)), (logs[0].UserName, logs[0].TenantName, logs[0].Module, logs[0].Time!.Value));
@@ -124,7 +124,7 @@ public sealed class FilesAndReportsTests
         DateTimeOffset from = new(2020, 5, 26, 0, 0, 0, TimeSpan.Zero);
 
         List<NetBrainAuditLog> logs = [];
-        await foreach (NetBrainAuditLog log in (await client.GetServiceAsync(Ct)).AuditLogs.GetAuditLogsAsync(from, from.AddYears(6), Ct)) logs.Add(log);
+        await foreach (NetBrainAuditLog log in (await client.GetServiceAsync(Ct)).AuditLogs.EnumerateAsync(from, from.AddYears(6), Ct)) logs.Add(log);
 
         Assert.Equal([System.Net.IPAddress.Parse("96.237.64.81"), System.Net.IPAddress.Parse("2607:fea8:60e2:6f00:cdbd:100c:327d:e6f6"), null, null], logs.Select(l => l.IpAddress));
         Assert.Equal([new DateTimeOffset(2020, 5, 26, 14, 18, 22, 785, TimeSpan.Zero), new DateTimeOffset(2025, 8, 28, 14, 19, 57, 476, TimeSpan.Zero), null, null], logs.Select(l => l.Time));

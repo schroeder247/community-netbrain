@@ -42,7 +42,7 @@ public sealed class GetNBDeviceAccessPolicyCommand : NetBrainServerCmdlet
             _ = TryWriteEach<NetBrainDeviceAccessPolicy>(async ct =>
             {
                 HashSet<string> held = new(await policies.GetUserPoliciesAsync(userName, server, ct).ConfigureAwait(false), StringComparer.OrdinalIgnoreCase);
-                return held.Count == 0 ? [] : [.. (await policies.ListAsync(ct).ConfigureAwait(false)).Where(p => held.Contains(p.Name))];
+                return held.Count == 0 ? [] : [.. (await policies.GetAllAsync(ct).ConfigureAwait(false)).Where(p => held.Contains(p.Name))];
             }, target: userName);
             return;
         }
@@ -52,6 +52,6 @@ public sealed class GetNBDeviceAccessPolicyCommand : NetBrainServerCmdlet
             return;
         }
         WildcardPattern? pattern = Name is null ? null : new WildcardPattern(Name, WildcardOptions.IgnoreCase);
-        _ = TryWriteEach(ct => policies.ListAsync(ct), p => pattern?.IsMatch(p.Name) ?? true, Server);
+        _ = TryWriteEach(ct => policies.GetAllAsync(ct), p => pattern?.IsMatch(p.Name) ?? true, Server);
     }
 }

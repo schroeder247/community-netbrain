@@ -30,7 +30,7 @@ public sealed class NetworkDefinitionsAndDataCenterTests
         NetBrainNetworkDefinitionsClient definitions = (await R12Async(client)).NetworkDefinitions;
 
         List<NetBrainNetworkDefinition> all = [];
-        await foreach (NetBrainNetworkDefinition d in definitions.GetDefinitionsAsync(Ct)) all.Add(d);
+        await foreach (NetBrainNetworkDefinition d in definitions.EnumerateAsync(Ct)) all.Add(d);
         bool created = await definitions.CreateAsync(new() { DeviceTypeName = "Cisco Router", DriverName = "Cisco Router", IpAddressRange = "172.24.31.0-172.24.32.0" }, Ct);
         bool updated = await definitions.UpdateAsync("bf94", new() { DeviceTypeName = "APC UPS", DriverName = "APC UPS", IpAddressRange = "172.24.31.0", IsRegex = false }, Ct);
         await definitions.DeleteAsync("bf94", Ct);
@@ -55,7 +55,7 @@ public sealed class NetworkDefinitionsAndDataCenterTests
         NetBrainDataCenterClient center = (await R12Async(client)).DataCenter;
 
         NetBrainDataCenterStatus status = await center.GetStatusAsync(TimeSpan.FromSeconds(45), Ct);
-        bool switched = await center.SwitchAsync(activate: false, TimeSpan.FromSeconds(30), Ct);
+        bool switched = await center.DeactivateAsync(TimeSpan.FromSeconds(30), Ct);
         bool migrated = await center.MigrateTenantsAsync(["QA Tenant", "PROD Tenant"], "FSC_East", Ct);
         bool transferred = await center.TransferTenantsAsync("FSC_West", "FSC_East", Ct);
 

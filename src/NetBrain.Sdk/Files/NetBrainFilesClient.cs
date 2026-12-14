@@ -31,7 +31,7 @@ public class NetBrainFilesClient
     /// <param name="types">The kinds to list; every kind when <see langword="null"/> or empty.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The items, named by their full paths.</returns>
-    public virtual Task<IReadOnlyList<NetBrainFileItem>> ListAsync(string? folderId = null, IEnumerable<NetBrainFileType>? types = null, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainFileItem>> GetAllAsync(string? folderId = null, IEnumerable<NetBrainFileType>? types = null, CancellationToken cancellationToken = default)
     {
         int[] kinds = [.. (types?.Distinct().ToArray() is { Length: > 0 } chosen ? chosen : s_every).Select(t => (int)t)];
         return Transport.SendAsync(NetBrainRequest.Post("/V1/CMDB/Files/").Body(new FileListRequest(folderId ?? string.Empty, kinds), FilesJsonContext.Default.FileListRequest),
@@ -62,7 +62,7 @@ public class NetBrainFilesClient
     /// <param name="folderPath">The folder's path, such as <c>Public/OpenTopo</c>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The files, named by their full paths.</returns>
-    public virtual Task<IReadOnlyList<NetBrainFileItem>> ListByPathAsync(string folderPath, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainFileItem>> GetAllByPathAsync(string folderPath, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(folderPath);
         return Transport.SendAsync(NetBrainRequest.Post("/V1/CMDB/Files/BinaryFiles/GetAllFilesByFolderPath").Body(new FolderPathRequest(folderPath), FilesJsonContext.Default.FolderPathRequest),

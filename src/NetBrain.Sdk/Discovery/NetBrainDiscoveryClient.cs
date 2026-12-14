@@ -41,11 +41,11 @@ public class NetBrainDiscoveryClient
     /// <summary>Answers every discovery task.</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The tasks.</returns>
-    public virtual Task<IReadOnlyList<NetBrainDiscoveryTask>> ListAsync(CancellationToken cancellationToken = default) =>
+    public virtual Task<IReadOnlyList<NetBrainDiscoveryTask>> GetAllAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/Discovery/Tasks"), NetBrainJsonContext.Default.DiscoveryTasksEnvelope,
             static reply => (IReadOnlyList<NetBrainDiscoveryTask>)(reply.Tasks ?? []), cancellationToken);
 
-    /// <summary>Answers the discovery task whose id or name is <paramref name="task"/>, from <see cref="ListAsync"/>.</summary>
+    /// <summary>Answers the discovery task whose id or name is <paramref name="task"/>, from <see cref="GetAllAsync"/>.</summary>
     /// <param name="task">The task's id or exact name.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The task.</returns>
@@ -55,7 +55,7 @@ public class NetBrainDiscoveryClient
         ?? throw new NetBrainNotFoundException("NetBrain lists no discovery task with the id or name '" + task + "'.");
 
     /// <summary>
-    /// Answers the discovery task whose id or name is <paramref name="task"/>, from <see cref="ListAsync"/>, or
+    /// Answers the discovery task whose id or name is <paramref name="task"/>, from <see cref="GetAllAsync"/>, or
     /// <see langword="null"/> when NetBrain lists none.
     /// </summary>
     /// <param name="task">The task's id or exact name.</param>
@@ -64,7 +64,7 @@ public class NetBrainDiscoveryClient
     public virtual async Task<NetBrainDiscoveryTask?> FindAsync(string task, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(task);
-        IReadOnlyList<NetBrainDiscoveryTask> tasks = await ListAsync(cancellationToken).ConfigureAwait(false);
+        IReadOnlyList<NetBrainDiscoveryTask> tasks = await GetAllAsync(cancellationToken).ConfigureAwait(false);
         return tasks.FirstOrDefault(t => string.Equals(t.Id, task, StringComparison.Ordinal))
             ?? tasks.FirstOrDefault(t => string.Equals(t.Name, task, StringComparison.Ordinal));
     }

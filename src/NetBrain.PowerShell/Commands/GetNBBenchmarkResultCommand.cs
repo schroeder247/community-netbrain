@@ -47,7 +47,7 @@ public sealed class GetNBBenchmarkResultCommand : NetBrainServerCmdlet
         if (Require<NetBrainR11Service>("Get-NBBenchmarkResult") is not { } r11) return;
         if (NameOnly)
         {
-            _ = TryWriteEach(ct => r11.Benchmark.GetResultDevicesAsync(Task, RunId, Filter, IncludeDeviceGroup, ExcludeDeviceGroup, ct), target: Task);
+            _ = TryWriteEach(ct => r11.Benchmark.ListResultDevicesAsync(Task, new() { RunId = RunId, Filter = Filter, IncludeDeviceGroup = IncludeDeviceGroup, ExcludeDeviceGroup = ExcludeDeviceGroup }, ct), target: Task);
             return;
         }
         _ = TryStream(ct => DetailsAsync(r11, ct), Task);
@@ -55,7 +55,7 @@ public sealed class GetNBBenchmarkResultCommand : NetBrainServerCmdlet
 
     private async IAsyncEnumerable<NetBrainBenchmarkDeviceResult> DetailsAsync(NetBrainR11Service r11, [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        IReadOnlyList<string> devices = await r11.Benchmark.GetResultDevicesAsync(Task, RunId, Filter, IncludeDeviceGroup, ExcludeDeviceGroup, cancellationToken).ConfigureAwait(false);
+        IReadOnlyList<string> devices = await r11.Benchmark.ListResultDevicesAsync(Task, new() { RunId = RunId, Filter = Filter, IncludeDeviceGroup = IncludeDeviceGroup, ExcludeDeviceGroup = ExcludeDeviceGroup }, cancellationToken).ConfigureAwait(false);
         // The details are asked for a batch of devices at a time, so a large run is neither one huge reply nor one call per device.
         foreach (string[] batch in devices.Chunk(Batch))
         {

@@ -21,26 +21,23 @@ public class NetBrainR11BenchmarkClient : NetBrainBenchmarkClient
 
     /// <summary>Answers the devices of a run's result that a filter selects (<c>POST /V1/CMDB/Benchmark/Result/DeviceList</c>).</summary>
     /// <param name="task">The task's name.</param>
-    /// <param name="runId">The run, or <see langword="null"/> for the task's last run.</param>
-    /// <param name="filter">Which devices.</param>
-    /// <param name="includeDeviceGroup">Only the devices of this group (its full path).</param>
-    /// <param name="excludeDeviceGroup">Not the devices of this group (its full path); not with <paramref name="includeDeviceGroup"/>.</param>
+    /// <param name="query">Which run and which of its devices; the last run's devices when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The devices' hostnames.</returns>
-    public virtual Task<IReadOnlyList<string>> GetResultDevicesAsync(string task, string? runId = null, NetBrainBenchmarkResultFilter filter = NetBrainBenchmarkResultFilter.AllDevices,
-        string? includeDeviceGroup = null, string? excludeDeviceGroup = null, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<string>> ListResultDevicesAsync(string task, NetBrainBenchmarkResultQuery? query = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(task);
-        if (!string.IsNullOrWhiteSpace(includeDeviceGroup) && !string.IsNullOrWhiteSpace(excludeDeviceGroup))
-            throw new ArgumentException("NetBrain takes a group to include or a group to exclude, not both.", nameof(excludeDeviceGroup));
-        BenchmarkDeviceListRequest body = new(task, Blank(runId), (int)filter, Blank(includeDeviceGroup), Blank(excludeDeviceGroup));
+        query ??= new NetBrainBenchmarkResultQuery();
+        if (!string.IsNullOrWhiteSpace(query.IncludeDeviceGroup) && !string.IsNullOrWhiteSpace(query.ExcludeDeviceGroup))
+            throw new ArgumentException("NetBrain takes a group to include or a group to exclude, not both.", nameof(query));
+        BenchmarkDeviceListRequest body = new(task, Blank(query.RunId), (int)query.Filter, Blank(query.IncludeDeviceGroup), Blank(query.ExcludeDeviceGroup));
         return Transport.SendAsync(NetBrainRequest.Post("/V1/CMDB/Benchmark/Result/DeviceList").Body(body, DeviceDataJsonContext.Default.BenchmarkDeviceListRequest),
             DeviceDataJsonContext.Default.BenchmarkDeviceListEnvelope, static reply => (IReadOnlyList<string>)(reply.Devices ?? []), cancellationToken);
     }
 
     /// <summary>Answers how a run went for each of some devices (<c>POST /V1/CMDB/Benchmark/Result/DeviceInfo</c>).</summary>
     /// <param name="task">The task's name.</param>
-    /// <param name="devices">The devices' hostnames, as <see cref="GetResultDevicesAsync"/> answers them.</param>
+    /// <param name="devices">The devices' hostnames, as <see cref="ListResultDevicesAsync"/> answers them.</param>
     /// <param name="runId">The run, or <see langword="null"/> for the task's last run.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>One result per device.</returns>

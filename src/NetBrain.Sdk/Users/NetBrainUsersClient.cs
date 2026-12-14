@@ -130,15 +130,12 @@ public class NetBrainUsersClient
     }
 
     /// <summary>Answers every user's usage summary: sign-ins, first and last session, time online.</summary>
-    /// <param name="tenantId">Only this tenant; all when <see langword="null"/>.</param>
-    /// <param name="domainId">Only this domain; all of the tenant's when <see langword="null"/>.</param>
-    /// <param name="since">The start of the period; NetBrain's installation when <see langword="null"/>.</param>
-    /// <param name="until">The end of the period; now when <see langword="null"/>.</param>
+    /// <param name="query">Where and over what period; everywhere since installation when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>One line per user.</returns>
-    public virtual Task<IReadOnlyList<NetBrainUserUsage>> GetUsageReportAsync(string? tenantId = null, string? domainId = null, DateTimeOffset? since = null, DateTimeOffset? until = null, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainUserUsage>> GetUsageReportAsync(NetBrainUsageQuery? query = null, CancellationToken cancellationToken = default)
     {
-        NetBrainRequest request = Period(NetBrainRequest.Get(UsersPath + "/UsageReport"), tenantId, domainId, since, until);
+        NetBrainRequest request = Period(NetBrainRequest.Get(UsersPath + "/UsageReport"), query);
         return Transport.SendAsync(request, UsersJsonContext.Default.UsageReportEnvelope,
             static reply => (IReadOnlyList<NetBrainUserUsage>)(reply.UsageReport ?? []), cancellationToken);
     }
@@ -146,20 +143,17 @@ public class NetBrainUsersClient
     /// <summary>Answers one user's sessions: each sign-in with its tenant, domain, machine and duration.</summary>
     /// <param name="userName">The user name.</param>
     /// <param name="authenticationServer">The account's authentication server, when two servers have the name.</param>
-    /// <param name="tenantId">Only this tenant; all when <see langword="null"/>.</param>
-    /// <param name="domainId">Only this domain; all of the tenant's when <see langword="null"/>.</param>
-    /// <param name="since">The start of the period; NetBrain's installation when <see langword="null"/>.</param>
-    /// <param name="until">The end of the period; now when <see langword="null"/>.</param>
+    /// <param name="query">Where and over what period; everywhere since installation when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>One line per session.</returns>
     /// <remarks>
     /// NetBrain's page heads this call with the summary's path, <c>/V1/CMDB/Users/UsageReport</c>; its URL line and
     /// examples use <c>/V1/CMDB/Users/DetailUsageReport</c>, which this follows (docs/upstream-defects.md, NB-API-019).
     /// </remarks>
-    public virtual Task<IReadOnlyList<NetBrainUserSession>> GetUsageDetailsAsync(string userName, string? authenticationServer = null, string? tenantId = null, string? domainId = null, DateTimeOffset? since = null, DateTimeOffset? until = null, CancellationToken cancellationToken = default)
+    public virtual Task<IReadOnlyList<NetBrainUserSession>> GetUsageDetailsAsync(string userName, string? authenticationServer = null, NetBrainUsageQuery? query = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userName);
-        NetBrainRequest request = Period(NetBrainRequest.Get(UsersPath + "/DetailUsageReport").Query("username", userName), tenantId, domainId, since, until)
+        NetBrainRequest request = Period(NetBrainRequest.Get(UsersPath + "/DetailUsageReport").Query("username", userName), query)
             .Query("authenticationServer", authenticationServer);
         return Transport.SendAsync(request, UsersJsonContext.Default.UsageDetailsEnvelope,
             static reply => (IReadOnlyList<NetBrainUserSession>)(reply.UsageDetails ?? []), cancellationToken);
@@ -174,8 +168,8 @@ public class NetBrainUsersClient
         ArgumentException.ThrowIfNullOrWhiteSpace(user.LastName, nameof(user));
     }
 
-    private static NetBrainRequest Period(NetBrainRequest request, string? tenantId, string? domainId, DateTimeOffset? since, DateTimeOffset? until) =>
-        request.Query("tenantId", tenantId).Query("domainId", domainId).Query("fromDate", Time(since)).Query("toDate", Time(until));
+    private static NetBrainRequest Period(NetBrainRequest request, NetBrainUsageQuery? query) =>
+        request.Query("tenantId", query?.TenantId).Query("domainId", query?.DomainId).Query("fromDate", Time(query?.Since)).Query("toDate", Time(query?.Until));
 
     // The form NetBrain's pages give (2018-03-07T04:59:59Z); a value it cannot read silently becomes year 1.
     private static string? Time(DateTimeOffset? value) =>

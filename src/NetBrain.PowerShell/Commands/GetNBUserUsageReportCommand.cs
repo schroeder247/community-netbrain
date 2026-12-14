@@ -47,18 +47,22 @@ public sealed class GetNBUserUsageReportCommand : NetBrainServerCmdlet
     protected override void ProcessRecord()
     {
         NetBrainUsersClient users = Service.Users;
-        string? tenantId = TenantId, domainId = DomainId;
-        DateTimeOffset? since = Since is { } start ? new DateTimeOffset(start) : null;
-        DateTimeOffset? until = Until is { } end ? new DateTimeOffset(end) : null;
+        NetBrainUsageQuery query = new()
+        {
+            TenantId = TenantId,
+            DomainId = DomainId,
+            Since = Since is { } start ? new DateTimeOffset(start) : null,
+            Until = Until is { } end ? new DateTimeOffset(end) : null,
+        };
         if (ParameterSetName == DetailSet)
         {
             string userName = UserName;
             string? server = AuthenticationServer;
-            _ = TryWriteEach(ct => users.GetUsageDetailsAsync(userName, server, tenantId, domainId, since, until, ct), target: userName);
+            _ = TryWriteEach(ct => users.GetUsageDetailsAsync(userName, server, query, ct), target: userName);
         }
         else
         {
-            _ = TryWriteEach(ct => users.GetUsageReportAsync(tenantId, domainId, since, until, ct), target: Server);
+            _ = TryWriteEach(ct => users.GetUsageReportAsync(query, ct), target: Server);
         }
     }
 }

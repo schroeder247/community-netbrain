@@ -26,6 +26,6 @@ public sealed class RemoveNBDeviceCommand : NetBrainServerCmdlet
     {
         string target = string.Join(", ", (Hostname ?? []).Concat(ManagementIp ?? []));
         if (!ShouldProcess(target, "Delete from NetBrain's inventory")) return;
-        _ = TryRun(ct => Service.Devices.DeleteAsync(ManagementIp, Hostname, ct), target);
+        _ = TryRun(ct => Service.Devices.DeleteAsync(Hostname, ManagementIp, ct), target);
     }
 }

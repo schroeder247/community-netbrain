@@ -42,9 +42,10 @@ Ranked by how often a user meets the problem, then by how much it costs to chang
    every other failure NetBrain or the SDK reports is a `NetBrainApiException` with a `Kind`, including `NotFound`
    and `NotSupported` (today's `NetBrainVersionException`). Transport failures stay the BCL's.
 4. **Request records instead of long optional lists.** `Users.GetUsageDetailsAsync` takes six optional parameters,
-   `GetUsageReportAsync` and `R11Benchmark.GetResultDevicesAsync` five, and `Devices.DeleteAsync` two nullable
-   lists of which one must be set. Fix: a query record with `init` properties where a method takes four or more
-   options; overloads (`DeleteByHostnameAsync`, `DeleteByManagementIpAsync`) where exactly one of two must be given.
+   `GetUsageReportAsync` and `R11Benchmark.GetResultDevicesAsync` five, and `Devices.DeleteAsync` takes two nullable
+   lists, addresses first, of which one must be set. Fix: a query record with `init` properties where a method takes
+   four or more options (`NetBrainUsageQuery`, `NetBrainBenchmarkResultQuery`), and hostnames first, both optional,
+   on `Devices.DeleteAsync`, so `DeleteAsync(["core1"])` reads as it does everywhere else.
 5. **Dependency injection that reads configuration.** `AddNetBrainClient` takes only a builder callback. Fix: an
    overload that binds `NetBrainClientOptions` from an `IConfiguration` section (secrets from user-secrets or a vault),
    and registrations for `INetBrainService` and each family's service interface, resolved once per client. The

@@ -30,7 +30,7 @@ the one before:
 [!code-csharp[](../../../samples/NetBrain.Samples/FirstClient.cs#family)]
 
 `GetServiceAsync<TService>()` checks the family by type: on an older server it throws
-`NetBrainVersionException` before your code calls anything that server lacks.
+`NetBrainApiException` with `Kind` `NotSupported` before your code calls anything that server lacks.
 
 ## Pin the family, sign in without a password
 

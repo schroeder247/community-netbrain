@@ -94,7 +94,7 @@ public sealed class BenchmarkTests
             PluginStages = [new("AfterRetrieve", [new("My Plugins/interface_capacity?domainId=d-1") { Input = "threshold=80" }]) { RunInParallel = true }],
         };
 
-        await Assert.ThrowsAsync<NetBrainVersionException>(async () => await (await r12.GetServiceAsync(Ct)).Benchmark.CreateAsync(task, Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, (await Assert.ThrowsAsync<NetBrainApiException>(async () => await (await r12.GetServiceAsync(Ct)).Benchmark.CreateAsync(task, Ct))).Kind);
         Assert.Empty(fake.Calls("POST", "/V1/CMDB/Benchmark/Tasks"));
         NetBrainR13Service service = await r13.GetServiceAsync<NetBrainR13Service>(Ct);
         await service.Benchmark.CreateAsync(task, Ct);

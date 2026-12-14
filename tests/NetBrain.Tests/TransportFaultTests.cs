@@ -44,7 +44,7 @@ public sealed class TransportFaultTests
         await using NetBrainClient client = fake.Builder().WithDomain("Missing").WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainService service = await client.GetServiceAsync(Ct);
 
-        await Assert.ThrowsAsync<NetBrainNotFoundException>(async () => await service.DeviceGroups.ListAsync(Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotFound, (await Assert.ThrowsAsync<NetBrainApiException>(async () => await service.DeviceGroups.ListAsync(Ct))).Kind);
 
         Assert.Equal("fake-token-1", Assert.Single(fake.Calls("DELETE", "/V1/Session")).Token);
     }

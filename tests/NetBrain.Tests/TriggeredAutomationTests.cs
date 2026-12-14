@@ -185,7 +185,7 @@ public sealed class TriggeredAutomationTests
         await using NetBrainClient v8 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.V8).Build();
         await using NetBrainClient r13 = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        await Assert.ThrowsAsync<NetBrainVersionException>(() => v8.GetServiceAsync<NetBrainR11Service>(Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, (await Assert.ThrowsAsync<NetBrainApiException>(() => v8.GetServiceAsync<NetBrainR11Service>(Ct))).Kind);
         Assert.NotNull((await r13.GetServiceAsync<NetBrainR11Service>(Ct)).TriggeredAutomation);
     }
 }

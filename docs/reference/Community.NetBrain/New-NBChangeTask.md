@@ -361,7 +361,7 @@ Represents a Change Management task just created: its runbook's id and URL.
 
 Supports -WhatIf and -Confirm.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.
 
 ## RELATED LINKS
 

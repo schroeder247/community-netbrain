@@ -141,8 +141,8 @@ public sealed class PathTests
         NetBrainPathGateway flat = await ResolveAsync(fake, await v8.GetServiceAsync(Ct), "{\"ip\":\"10.1.1.1\",\"devName\":\"R1\",\"intfName\":\"e0\"}");
         IPAddress a = IPAddress.Parse("10.0.0.1"), b = IPAddress.Parse("10.0.1.1");
 
-        await Assert.ThrowsAsync<NetBrainVersionException>(async () => await (await r13.GetServiceAsync(Ct)).Paths.StartAsync(new(a, modern, b) { PathType = NetBrainPathType.L3Active }, Ct));
-        await Assert.ThrowsAsync<NetBrainVersionException>(async () => await (await v8.GetServiceAsync(Ct)).Paths.StartAsync(new(a, flat, b) { Options = new() { L3ActivePath = true } }, Ct));
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, (await Assert.ThrowsAsync<NetBrainApiException>(async () => await (await r13.GetServiceAsync(Ct)).Paths.StartAsync(new(a, modern, b) { PathType = NetBrainPathType.L3Active }, Ct))).Kind);
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, (await Assert.ThrowsAsync<NetBrainApiException>(async () => await (await v8.GetServiceAsync(Ct)).Paths.StartAsync(new(a, flat, b) { Options = new() { L3ActivePath = true } }, Ct))).Kind);
         await Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () => await (await r13.GetServiceAsync(Ct)).Paths.StartAsync(new(a, modern, b) { DestinationPort = 70000 }, Ct));
         Assert.Empty(fake.Calls("POST", "/V1/CMDB/Path/Calculation"));
     }

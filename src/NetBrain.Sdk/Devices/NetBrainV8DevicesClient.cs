@@ -40,9 +40,9 @@ public class NetBrainV8DevicesClient : NetBrainDevicesClient
     }
 
     /// <inheritdoc/>
-    /// <exception cref="NetBrainVersionException">The query filters on the device type, which 8.x cannot filter on (<c>subTypeName</c> arrived in R10.1).</exception>
+    /// <exception cref="NetBrainApiException">Its <see cref="NetBrainApiException.Kind"/> is <see cref="NetBrainApiErrorKind.NotSupported"/>: The query filters on the device type, which 8.x cannot filter on (<c>subTypeName</c> arrived in R10.1).</exception>
     public override IAsyncEnumerable<NetBrainDevice> EnumerateAsync(NetBrainDeviceQuery? query = null, CancellationToken cancellationToken = default) =>
         query is not null && query.Attributes.ContainsKey("subTypeName")
-            ? throw new NetBrainVersionException("The 8.x family cannot filter devices by type (subTypeName arrived in R10.1): filter DeviceType from the results.")
+            ? throw new NetBrainApiException(NetBrainApiErrorKind.NotSupported, "The 8.x family cannot filter devices by type (subTypeName arrived in R10.1): filter DeviceType from the results.")
             : base.EnumerateAsync(query, cancellationToken);
 }

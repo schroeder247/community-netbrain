@@ -70,7 +70,7 @@ public sealed class ChangeManagementCommandTests
         Assert.Equal("cc87", ((NetBrainChangeTaskCreated)Assert.Single(output).BaseObject).RunbookId);
         JsonElement body = JsonElement.Parse(server.Body("POST", "/V3/CM"));
         Assert.Equal(["10", "20"], body.GetProperty("templateVars").GetProperty("singleVars")[0].GetProperty("values").EnumerateArray().Select(v => v.GetString()));
-        Assert.IsType<NetBrainVersionException>(Assert.Single(tooOld.Streams.Error).Exception);
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, Assert.IsType<NetBrainApiException>(Assert.Single(tooOld.Streams.Error).Exception).Kind);
         Assert.Single(server.Calls("POST", "/V3/CM"));
     }
 

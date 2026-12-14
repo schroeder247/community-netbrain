@@ -32,7 +32,7 @@ public sealed class TriggeredAutomationCommandTests
         NetBrainTafResult result = (NetBrainTafResult)Assert.Single(output).BaseObject;
         Assert.Equal(("t-1", NetBrainTafTaskStatus.Finished, "rebooted"), (result.TaskId, result.Status, result.IntentResults.Single().Messages.Single().Message));
         Assert.Equal("{\"specificData\":{\"hostname\":\"US-BOS-R1\"},\"option\":{\"scope\":\"Demo\",\"source\":\"https://src\"}}", server.Body("POST", "/V1/TAF/Auto"));
-        Assert.IsType<NetBrainVersionException>(Assert.Single(tooOld.Streams.Error).Exception);
+        Assert.Equal(NetBrainApiErrorKind.NotSupported, Assert.IsType<NetBrainApiException>(Assert.Single(tooOld.Streams.Error).Exception).Kind);
         Assert.Single(server.Calls("POST", "/V1/TAF/Auto"));
     }
 

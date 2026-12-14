@@ -31,7 +31,7 @@ public class NetBrainV8PathsClient : NetBrainPathsClient
     }
 
     /// <inheritdoc/>
-    /// <exception cref="NetBrainVersionException">
+    /// <exception cref="NetBrainApiException">Its <see cref="NetBrainApiException.Kind"/> is <see cref="NetBrainApiErrorKind.NotSupported"/>: 
     /// A gateway in the flat form comes with <see cref="NetBrainPathRequest.Options"/>, a routing scheme or a group, which
     /// that body does not have.
     /// </exception>
@@ -55,7 +55,7 @@ public class NetBrainV8PathsClient : NetBrainPathsClient
         CheckPort(request.DestinationPort, nameof(request.DestinationPort));
         if (request.Options is not null || request.RoutingScheme is not null || request.Group is not null)
         {
-            throw new NetBrainVersionException("The server resolved this gateway in the NetBrain 7.x and 8.x form, whose Calculate Path body has no "
+            throw new NetBrainApiException(NetBrainApiErrorKind.NotSupported, "The server resolved this gateway in the NetBrain 7.x and 8.x form, whose Calculate Path body has no "
                 + "advanced options, routing scheme or group; leave them out, or use PathType.");
         }
         if (request.PathType is NetBrainPathType.None) throw new ArgumentException("PathType None is not a path type NetBrain takes.", nameof(request));

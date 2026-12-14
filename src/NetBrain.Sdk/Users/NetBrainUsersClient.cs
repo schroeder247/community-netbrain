@@ -94,7 +94,7 @@ public class NetBrainUsersClient
     /// </param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
-    /// <exception cref="NetBrainNotFoundException">No server was named and NetBrain has no account by that name.</exception>
+    /// <exception cref="NetBrainApiException">Its <see cref="NetBrainApiException.Kind"/> is <see cref="NetBrainApiErrorKind.NotFound"/>: No server was named and NetBrain has no account by that name.</exception>
     /// <remarks>
     /// From 7.1a3 on, NetBrain's page heads the call <c>DELETE /V1/CMDB/Users/{userName}/{authenticationserver}</c> but
     /// its URL line says <c>/V1/CMDB/Users</c>; its examples name both in the path, which this follows
@@ -108,7 +108,7 @@ public class NetBrainUsersClient
         if (string.IsNullOrWhiteSpace(authenticationServer))
         {
             NetBrainUser user = await GetAsync(userName, cancellationToken: cancellationToken).ConfigureAwait(false)
-                ?? throw new NetBrainNotFoundException("NetBrain has no user named '" + userName + "'.");
+                ?? throw new NetBrainApiException(NetBrainApiErrorKind.NotFound, "NetBrain has no user named '" + userName + "'.");
             authenticationServer = user.AuthenticationType is null or NetBrainAuthenticationType.Local ? LocalServer : null;
         }
         NetBrainRequest alone = NetBrainRequest.Delete(UsersPath + "/{userName}").Route("userName", userName);

@@ -65,7 +65,7 @@ public class NetBrainApiServersClient
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         return Transport.SendAsync(NetBrainRequest.Get(Aws + "/{id}").Route("id", id), ApiServersJsonContext.Default.AwsAccountEnvelope,
-            reply => reply.Account ?? throw new NetBrainNotFoundException("NetBrain answered no AWS account '" + id + "'."), cancellationToken);
+            reply => reply.Account ?? throw new NetBrainApiException(NetBrainApiErrorKind.NotFound, "NetBrain answered no AWS account '" + id + "'."), cancellationToken);
     }
 
     /// <summary>Adds an AWS account (<c>POST /V1/CMDB/ApiServers/AWSAccounts</c>).</summary>

@@ -26,7 +26,7 @@ internal static class FirstClient
     internal static async Task FamilyAsync(NetBrainClient client)
     {
         #region family
-        // R12 and later only: the type says so, and an older server is a NetBrainVersionException here.
+        // R12 and later only: the type says so, and an older server is a NetBrainApiException (Kind NotSupported) here.
         NetBrainR12Service r12 = await client.GetServiceAsync<NetBrainR12Service>();
 
         // Or branch on what the server is.

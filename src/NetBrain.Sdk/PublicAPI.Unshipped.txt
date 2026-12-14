@@ -1871,10 +1871,6 @@ Community.NetBrain.NetBrainCredential
 Community.NetBrain.NetBrainLoginCredential
 Community.NetBrain.NetBrainLoginCredential.AuthenticationServer.get -> string?
 Community.NetBrain.NetBrainLoginCredential.UserName.get -> string!
-Community.NetBrain.NetBrainNotFoundException
-Community.NetBrain.NetBrainNotFoundException.NetBrainNotFoundException() -> void
-Community.NetBrain.NetBrainNotFoundException.NetBrainNotFoundException(string! message) -> void
-Community.NetBrain.NetBrainNotFoundException.NetBrainNotFoundException(string! message, System.Exception! innerException) -> void
 Community.NetBrain.NetBrainProductVersion
 Community.NetBrain.NetBrainProductVersion.<Clone>$() -> Community.NetBrain.NetBrainProductVersion!
 Community.NetBrain.NetBrainProductVersion.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -1897,10 +1893,6 @@ Community.NetBrain.NetBrainServiceVersion.R12 = 2 -> Community.NetBrain.NetBrain
 Community.NetBrain.NetBrainServiceVersion.R13 = 3 -> Community.NetBrain.NetBrainServiceVersion
 Community.NetBrain.NetBrainServiceVersion.V8 = 0 -> Community.NetBrain.NetBrainServiceVersion
 Community.NetBrain.NetBrainTokenUserCredential
-Community.NetBrain.NetBrainVersionException
-Community.NetBrain.NetBrainVersionException.NetBrainVersionException() -> void
-Community.NetBrain.NetBrainVersionException.NetBrainVersionException(string! message) -> void
-Community.NetBrain.NetBrainVersionException.NetBrainVersionException(string! message, System.Exception! innerException) -> void
 Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinition
 Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinition.<Clone>$() -> Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinition!
 Community.NetBrain.NetworkDefinitions.NetBrainNetworkDefinition.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -5798,3 +5790,4 @@ Community.NetBrain.Users.NetBrainUsageQuery.Until.init -> void
 virtual Community.NetBrain.Devices.NetBrainDevicesClient.DeleteAsync(System.Collections.Generic.IReadOnlyList<string!>? hostnames = null, System.Collections.Generic.IReadOnlyList<string!>? managementIps = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Topology.NetBrainTopologyClient.RunBuildAndWaitAsync(Community.NetBrain.Topology.NetBrainTopologyType topology, Community.NetBrain.NetBrainPollingOptions? polling = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
 virtual Community.NetBrain.Topology.NetBrainTopologyClient.WaitForBuildAsync(string! taskId, Community.NetBrain.NetBrainPollingOptions? polling = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+Community.NetBrain.NetBrainApiException.NetBrainApiException(Community.NetBrain.NetBrainApiErrorKind kind, string! message) -> void

@@ -51,7 +51,7 @@ public class NetBrainPathsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The calculation's task id.</returns>
     /// <exception cref="ArgumentException">The gateway lacks the fields NetBrain resolves (<c>gatewayName</c>, <c>type</c>, <c>payload</c>).</exception>
-    /// <exception cref="NetBrainVersionException">The request sets <see cref="NetBrainPathRequest.PathType"/>, which only the 7.x and 8.x body has.</exception>
+    /// <exception cref="NetBrainApiException">Its <see cref="NetBrainApiException.Kind"/> is <see cref="NetBrainApiErrorKind.NotSupported"/>: The request sets <see cref="NetBrainPathRequest.PathType"/>, which only the 7.x and 8.x body has.</exception>
     /// <remarks>
     /// NetBrain accepts an empty or hand-built gateway, answers a task id and then fails the calculation (R13's page,
     /// docs/upstream-defects.md NB-API-033), so an incomplete gateway is refused here before anything is sent; and a task
@@ -118,7 +118,7 @@ public class NetBrainPathsClient
         CheckPort(request.DestinationPort, nameof(request.DestinationPort));
         if (request.PathType is not null)
         {
-            throw new NetBrainVersionException("PathType (pathAnalysisSet) is only in the Calculate Path body of NetBrain 7.x and 8.x, which takes the "
+            throw new NetBrainApiException(NetBrainApiErrorKind.NotSupported, "PathType (pathAnalysisSet) is only in the Calculate Path body of NetBrain 7.x and 8.x, which takes the "
                 + "gateway as sourceGwIP, sourceGwDev and sourceGwIntf; the sourceGateway body has none. Set Options.L3ActivePath for the L3 active path.");
         }
         NetBrainPathGateway gateway = request.SourceGateway;

@@ -148,7 +148,7 @@ Represents a path saved in NetBrain's Path Browser (`GET /V1/CMDB/PathBrowser/Pa
 
 ## NOTES
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.
 
 ## RELATED LINKS
 

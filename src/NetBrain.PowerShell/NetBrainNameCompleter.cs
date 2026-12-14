@@ -65,8 +65,7 @@ public abstract class NetBrainNameCompleter : IArgumentCompleter
             cache[key] = (time.GetTimestamp(), names);
             return names;
         }
-        catch (Exception failure) when (failure is NetBrainApiException or NetBrainVersionException or NetBrainNotFoundException
-            or OperationCanceledException or TimeoutException or HttpRequestException)
+        catch (Exception failure) when (failure is NetBrainApiException or OperationCanceledException or TimeoutException or HttpRequestException)
         {
             // Tab completion offers nothing rather than an error in the middle of typing.
             return [];

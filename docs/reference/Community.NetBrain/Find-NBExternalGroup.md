@@ -253,7 +253,7 @@ Represents a user group an external server answered to a group search (`group.co
 
 Takes secrets only as a PSCredential or SecureString, and never writes them to output or logs.
 
-On a release older than the one its synopsis names, it stops with a NetBrainVersion error before sending anything.
+On a release older than the one its synopsis names, it stops with a NetBrainRefused.NotSupported error before sending anything.
 
 ## RELATED LINKS
 

@@ -7,9 +7,10 @@
 # - the runtime family (Microsoft.Extensions.DependencyInjection, .Http, .Logging, .Options and their abstractions):
 #   one version per framework through NetBrainRuntimeFamily, which a single bump cannot express; both lines move on
 #   .NET's servicing day;
-# - PowerShell past 7.6: the module ships on the LTS, and 7.7 needs the STS runtime;
-# - the local tools in .config/dotnet-tools.json (docfx, PowerShell), pinned with rollForward false and moved with the
-#   help and the site regenerated.
+# - PowerShell past 7.6, the package and the local tool alike: the module ships on the LTS and its help is checked
+#   with the LTS's pwsh, and 7.7 needs the STS runtime.
+# The local tools in .config/dotnet-tools.json are NuGet packages too, so they come through here: docfx's updates are
+# gated by the strict site build in docs.yml, and PowerShell's stay within 7.6.
 version: 2
 updates:
   - package-ecosystem: nuget
@@ -42,6 +43,9 @@ updates:
       - dependency-name: "Microsoft.PowerShell.SDK"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "System.Management.Automation"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # The `powershell` local tool (.config/dotnet-tools.json), which runs tools/update-help.ps1 -Check in CI.
+      - dependency-name: "powershell"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
     commit-message:
       prefix: "deps"

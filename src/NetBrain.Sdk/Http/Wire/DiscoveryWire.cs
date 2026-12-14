@@ -11,7 +11,30 @@ internal sealed class DiscoveryTasksEnvelope : NetBrainEnvelope
     public List<NetBrainDiscoveryTask>? Tasks { get; set; }
 }
 
-internal sealed record SeedsRequest(IReadOnlyList<NetBrainDiscoverySeed> Seeds);
+internal sealed record SeedsRequest(IReadOnlyList<SeedWire> Seeds);
+
+/// <summary>
+/// A seed as Add Seed IPs takes it. Up to R12.1 the front server is <c>frontServerOrGroupAlias</c>; R12.3 renamed it
+/// <c>frontServerOrGroupId</c> (docs/upstream-defects.md, NB-API-085). The R12 family spans both, so it sends both.
+/// </summary>
+internal sealed record SeedWire(
+    [property: JsonPropertyName("mgmtIP")] string ManagementIp,
+    NetBrainCliType? CliType,
+    [property: JsonPropertyName("username")] string? UserName,
+    string? Password,
+    [property: JsonPropertyName("privilegeUsername")] string? PrivilegeUserName,
+    string? PrivilegePassword,
+    bool? DesignatedCredentials,
+    [property: JsonPropertyName("snmpCommunityString")] string? SnmpCommunity,
+    [property: JsonPropertyName("frontServerOrGroupAlias")] string? FrontServerOrGroupAlias,
+    [property: JsonPropertyName("frontServerOrGroupId")] string? FrontServerOrGroupId)
+{
+    public static SeedWire From(NetBrainDiscoverySeed seed, NetBrainServiceVersion? family) => new(
+        seed.ManagementIp, seed.CliType, seed.UserName, seed.Password, seed.PrivilegeUserName, seed.PrivilegePassword,
+        seed.DesignatedCredentials, seed.SnmpCommunity,
+        family is NetBrainServiceVersion.R13 ? null : seed.FrontServerOrGroupId,
+        family is NetBrainServiceVersion.V8 or NetBrainServiceVersion.R11 ? null : seed.FrontServerOrGroupId);
+}
 
 internal sealed class SeedsEnvelope : NetBrainEnvelope
 {

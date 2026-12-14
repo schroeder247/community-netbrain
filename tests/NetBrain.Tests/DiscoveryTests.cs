@@ -67,6 +67,24 @@ public sealed class DiscoveryTests
         Assert.DoesNotContain("c0mm", seed.ToString(), StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData(NetBrainServiceVersion.V8, true, false)]
+    [InlineData(NetBrainServiceVersion.R11, true, false)]
+    [InlineData(NetBrainServiceVersion.R12, true, true)]
+    [InlineData(NetBrainServiceVersion.R13, false, true)]
+    public async Task A_seed_s_front_server_goes_by_the_name_each_family_documents(NetBrainServiceVersion family, bool alias, bool id)
+    {
+        using FakeNetBrain fake = new();
+        fake.On("POST", "/V1/CMDB/Discovery/Tasks/nightly/Seeds", _ => FakeNetBrain.Ok());
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(family).Build();
+
+        await (await client.GetServiceAsync(Ct)).Discovery.AddSeedsAsync("nightly", [new NetBrainDiscoverySeed { ManagementIp = "10.0.0.1", FrontServerOrGroupId = "fs-1" }], Ct);
+
+        string body = fake.Calls("POST", "/V1/CMDB/Discovery/Tasks/nightly/Seeds").Single().Body;
+        Assert.Equal(alias, body.Contains("\"frontServerOrGroupAlias\":\"fs-1\"", StringComparison.Ordinal));
+        Assert.Equal(id, body.Contains("\"frontServerOrGroupId\":\"fs-1\"", StringComparison.Ordinal));
+    }
+
     [Fact]
     public async Task A_task_s_dates_and_schedule_are_written_the_same_in_every_culture()
     {

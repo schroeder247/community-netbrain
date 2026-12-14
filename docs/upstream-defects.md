@@ -15,7 +15,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | Reviewed: Authentication | 2 | 11 | 18 | high 1, medium 1 |
 | Reviewed: Path spelling | 3 | 24 | 18 | high 2, low 1 |
 | Reviewed: Path | 10 | 52 | 18 | high 2, medium 8 |
-| Reviewed: Versioning | 9 | 74 | 18 | high 5, medium 3, low 1 |
+| Reviewed: Versioning | 10 | 79 | 18 | high 5, medium 4, low 1 |
 | Reviewed: Parameters | 29 | 264 | 18 | high 1, medium 25, low 3 |
 | Reviewed: Response schema | 14 | 105 | 18 | medium 11, low 3 |
 | Reviewed: Page structure | 5 | 30 | 18 | medium 1, low 4 |
@@ -41,7 +41,7 @@ What is wrong with NetBrain's REST API and its documentation, as far as the docu
 | GAPS | 14 | 16 | 6 | medium 13, low 1 |
 | PROSE-TYPO | 26 | 667 | 18 | low 26 |
 | EXAMPLE-SECRETS | 636 | 7971 | 18 | medium 23, low 613 |
-| **Total** | **2329** | **24512** | | |
+| **Total** | **2330** | **24517** | | |
 
 An occurrence is one page of one release (for reviewed findings: one piece of evidence). A defect is the same finding on the same endpoint, counted once however many releases repeat it.
 
@@ -804,6 +804,15 @@ Confirmed by reading the pages; each piece of evidence is `<release>/<page path>
 - **Impact:** A client built from the required markers sends both alternatives; one that trusts a refusal may leave a saved task behind; one that polls a mistyped execution id waits forever.
 - **SDK handling:** Take one of id or path, and of parentId or parentPath; always send a scheduled task's id (a new GUID when creating) so a refused create can be found; bound every wait on a plugin run with a timeout.
 - **Evidence:** `R13/Plugin/Get Plugin API.md:30`, `R13/Plugin/Get Plugin API.md:31`, `R13/Plugin/Add or Update Plugin API.md:34`, `R13/Plugin/Add or Update Plugin API.md:35`, `R13/Plugin/Add or Update Schedule Plugin Task API.md:6`, `R13/Plugin/Add or Update Schedule Plugin Task API.md:32`, `R13/Plugin/Add or Update Schedule Plugin Task API.md:154`, `R13/Plugin/Get Plugin Task Status API.md:9`
+
+### NB-API-085: POST /V1/CMDB/Discovery/Tasks/{task}/Seeds
+
+- **Severity:** medium. **Category:** Versioning.
+- **Releases:** R12.3–R13
+- **Summary:** Add Seed IPs renamed the seed's front server field from `frontServerOrGroupAlias` (8.x to R12.1) to `frontServerOrGroupId` in R12.3, on the same path and version, with no note; the description still says the front server is named by its alias. Get Discovery Tasks Result has answered `frontServerOrGroupId` since 8.x.
+- **Impact:** A client that sends one name to every release has its front server ignored by the others, and the seed is reached through whichever front server NetBrain picks.
+- **SDK handling:** Send frontServerOrGroupAlias to 8.x and R11, frontServerOrGroupId to R13, and both to the R12 family, which spans the rename.
+- **Evidence:** `V8.03/Discovery Task Management/Add Seed IPs to Discovery Task API.md:37`, `R12.1/Discovery Task Management/Add Seed IPs to Discovery Task API.md:38`, `R12.3/Discovery Task Management/Add Seed IPs to Discovery Task API.md:38`, `R13/Discovery Task Management/Add Seed IPs to Discovery Task API.md:38`, `V8.03/Discovery Task Management/Get Discovery Tasks Result API.md:91`
 
 ## Mechanical findings
 

@@ -2175,6 +2175,27 @@
    ],
    "impact": "A client built from the required markers sends both alternatives; one that trusts a refusal may leave a saved task behind; one that polls a mistyped execution id waits forever.",
    "sdkHandling": "Take one of id or path, and of parentId or parentPath; always send a scheduled task's id (a new GUID when creating) so a refused create can be found; bound every wait on a plugin run with a timeout."
+  },
+  {
+   "id": "NB-API-085",
+   "category": "Versioning",
+   "severity": "medium",
+   "versions": [
+    "R12.3",
+    "R12.3a",
+    "R13"
+   ],
+   "endpoint": "POST /V1/CMDB/Discovery/Tasks/{task}/Seeds",
+   "summary": "Add Seed IPs renamed the seed's front server field from `frontServerOrGroupAlias` (8.x to R12.1) to `frontServerOrGroupId` in R12.3, on the same path and version, with no note; the description still says the front server is named by its alias. Get Discovery Tasks Result has answered `frontServerOrGroupId` since 8.x.",
+   "evidence": [
+    "V8.03/Discovery Task Management/Add Seed IPs to Discovery Task API.md:37",
+    "R12.1/Discovery Task Management/Add Seed IPs to Discovery Task API.md:38",
+    "R12.3/Discovery Task Management/Add Seed IPs to Discovery Task API.md:38",
+    "R13/Discovery Task Management/Add Seed IPs to Discovery Task API.md:38",
+    "V8.03/Discovery Task Management/Get Discovery Tasks Result API.md:91"
+   ],
+   "impact": "A client that sends one name to every release has its front server ignored by the others, and the seed is reached through whichever front server NetBrain picks.",
+   "sdkHandling": "Send frontServerOrGroupAlias to 8.x and R11, frontServerOrGroupId to R13, and both to the R12 family, which spans the rename."
   }
  ]
 }

@@ -43,7 +43,11 @@ public sealed record NetBrainDiscoverySeed
     [JsonPropertyName("snmpCommunityString")]
     public string? SnmpCommunity { get; init; }
 
-    /// <summary>Gets the front server or front server group that reaches the device.</summary>
+    /// <summary>Gets the front server or front server group that reaches the device, by its alias.</summary>
+    /// <remarks>
+    /// Sent as <c>frontServerOrGroupAlias</c> to 8.x and R11, as <c>frontServerOrGroupId</c> to R13, and under both names to
+    /// R12, whose R12.3 renamed it (docs/upstream-defects.md, NB-API-085).
+    /// </remarks>
     public string? FrontServerOrGroupId { get; init; }
 
     // The compiler's ToString calls this in place of its own, which would print the secrets.

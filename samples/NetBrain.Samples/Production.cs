@@ -3,6 +3,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Community.NetBrain.Services;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
@@ -25,6 +26,24 @@ internal static class Production
         services.AddNetBrainClient("lab", netbrain => netbrain
             .WithEndpoint("nb-lab.example.com")
             .WithClientSecret(clientId, secret));
+        return services.BuildServiceProvider();
+        #endregion
+    }
+
+    internal static ServiceProvider FromConfiguration(IConfiguration configuration)
+    {
+        #region configuration
+        // appsettings.json:
+        //   "NetBrain": {
+        //     "Endpoint": "netbrain.example.com",
+        //     "TenantName": "Initial Tenant",
+        //     "DomainName": "Production",
+        //     "Credential": { "ClientId": "automation" }
+        //   }
+        // and the secret from user secrets or the environment: NetBrain__Credential__ClientSecret.
+        ServiceCollection services = new();
+        services.AddLogging();
+        services.AddNetBrainClient(configuration.GetSection("NetBrain"));
         return services.BuildServiceProvider();
         #endregion
     }

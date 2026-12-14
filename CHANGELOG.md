@@ -9,6 +9,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **A client from configuration.** `services.AddNetBrainClient(configuration.GetSection("NetBrain"))` (and its keyed
+  form) and `NetBrainClientBuilder.WithConfiguration` read the endpoint, release, tenant and domain, timeouts and one
+  credential from `appsettings.json`, user secrets or the environment, and name the key when a value does not parse.
+
 - **`Get-NBDiscoveryLiveLog`** reads the live access log of a discovery task's devices, for the addresses piped to it.
 - **Calls checked against the server's exact release**: every call, typed or not, is refused before it is sent when
   the release the server reports is older than the first that documents the endpoint, such as an ADT call on R12.0

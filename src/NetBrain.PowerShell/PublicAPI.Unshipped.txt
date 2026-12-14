@@ -1916,7 +1916,7 @@ Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Group.get -> string?
 Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Group.set -> void
 Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Name.get -> string!
 Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Name.set -> void
-Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Option.get -> System.Collections.IDictionary?
+Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Option.get -> Community.NetBrain.Aam.NetBrainAamPathOptions?
 Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Option.set -> void
 Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Protocol.get -> string?
 Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Protocol.set -> void

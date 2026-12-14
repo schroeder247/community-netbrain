@@ -1,6 +1,5 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
-using System.Collections;
 using System.Management.Automation;
 using Community.NetBrain.Aam;
 
@@ -43,8 +42,8 @@ public abstract class NetBrainAamPathCmdlet : NetBrainAamCmdlet
 
     /// <summary><para type="description">Advanced options, as a hashtable: DebugMode, ContinueWhenDeniedByAcl, ContinueWhenDeniedByPolicy, L3ActivePath, UseCommandsWithArguments, EnablePathFixup, ExpertSettings, UseSettingType.</para></summary>
     [Parameter]
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "A cmdlet parameter is set by PowerShell.")]
-    public IDictionary? Option { get; set; }
+    [NetBrainRecordTransformation(typeof(NetBrainAamPathOptions))]
+    public NetBrainAamPathOptions? Option { get; set; }
 
     /// <summary>Gets the path as the SDK takes it.</summary>
     private protected NetBrainAamPathDefinition Definition => new()
@@ -57,6 +56,6 @@ public abstract class NetBrainAamPathCmdlet : NetBrainAamCmdlet
         ProtocolKeyword = Protocol,
         RoutingScheme = Group is null ? null : NetBrainAamRoutingScheme.Multicast,
         Group = Group,
-        Options = ReadOptions(Option),
+        Options = Option,
     };
 }

@@ -29,27 +29,6 @@ public abstract class NetBrainAamCmdlet : NetBrainServerCmdlet
         var name => new() { DeviceName = Text(name) },
     };
 
-    /// <summary>Reads advanced path options from a hashtable: UseSettingType, DebugMode, ContinueWhenDeniedByAcl, ContinueWhenDeniedByPolicy, L3ActivePath, UseCommandsWithArguments, EnablePathFixup, ExpertSettings.</summary>
-    private protected static NetBrainAamPathOptions? ReadOptions(IDictionary? table)
-    {
-        if (table is null) return null;
-        string[] known = ["UseSettingType", "DebugMode", "ContinueWhenDeniedByAcl", "ContinueWhenDeniedByPolicy", "L3ActivePath", "UseCommandsWithArguments", "EnablePathFixup", "ExpertSettings"];
-        foreach (object key in table.Keys)
-            if (!known.Contains(Text(key), StringComparer.OrdinalIgnoreCase)) throw new PSArgumentException("Unknown path option '" + Text(key) + "'; known: " + string.Join(", ", known) + ".");
-        bool? Flag(string name) => Entry(table, name) is { } v ? LanguagePrimitives.IsTrue(Unwrap(v)) : null;
-        return new()
-        {
-            UseSettingType = Entry(table, "UseSettingType") is { } type ? Convert.ToInt32(Unwrap(type), CultureInfo.InvariantCulture) : null,
-            DebugMode = Flag("DebugMode"),
-            ContinueWhenDeniedByAcl = Flag("ContinueWhenDeniedByAcl"),
-            ContinueWhenDeniedByPolicy = Flag("ContinueWhenDeniedByPolicy"),
-            L3ActivePath = Flag("L3ActivePath"),
-            UseCommandsWithArguments = Flag("UseCommandsWithArguments"),
-            EnablePathFixup = Flag("EnablePathFixup"),
-            ExpertSettings = Entry(table, "ExpertSettings") is { } expert ? Text(expert) : null,
-        };
-    }
-
     private protected static object? Unwrap(object? value) => value is PSObject wrapped ? wrapped.BaseObject : value;
 
     private static object? Entry(IDictionary table, string key) =>

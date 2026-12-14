@@ -4,6 +4,10 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
 
 In this lesson you stream devices with filters NetBrain applies, read sites, and reach every attribute a device has.
 
+> [!NOTE]
+> Scripting in PowerShell instead? The same lesson for the module is [2. Find and read](../powershell/02-find-and-read.md).
+> The ideas behind this lesson: [Reading, filtering and paging](../../concepts/reading-and-paging.md).
+
 ## Filter on the server
 
 [!code-csharp[](../../../samples/NetBrain.Samples/ReadingData.cs#filter)]

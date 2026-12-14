@@ -40,6 +40,18 @@ A new area of the SDK or module needs its reference only (doc comments, and the 
 concept needs a page in the right form. Samples are compiled but not run, as no NetBrain server is available to the
 build. Pages included from samples show docfx's include syntax when read on GitHub rather than on the site.
 
+## Amendments
+
+- **2026-12-14, to decisions 2 and 3.** The site is ordered as one path from easy to advanced, and the home page shows
+  it as a table with a column per track: learn, do one task, understand, go further, look up. Explanation is split
+  into one page per concept under `docs/concepts`, each explaining the idea once and then how it looks from C# and
+  from PowerShell. A fifth area, `docs/advanced`, holds explanation in depth with worked code for readers past the
+  learning path (fluent builders and queries, LINQ translation, writing for several releases, the HTTP pipeline;
+  pipelines, errors by kind, several releases, the SDK from PowerShell). Every lesson links to the matching lesson
+  of the other track and to its concepts. The C# of the advanced pages is included from
+  `samples/NetBrain.Samples/Advanced.cs`, and the PowerShell of `docs/advanced/powershell` and `docs/concepts` is
+  checked by `HelpTests` like the rest.
+
 ## Sources
 
 Read on 2026-12-12.

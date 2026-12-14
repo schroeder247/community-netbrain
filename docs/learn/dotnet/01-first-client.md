@@ -5,6 +5,10 @@ License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-Licens
 In this lesson you build a client, get the service for your server's release, and see how the release family shows
 in the types.
 
+> [!NOTE]
+> Scripting in PowerShell instead? The same lesson for the module is [1. Connect and look around](../powershell/01-connect.md).
+> The ideas behind this lesson: [Release families](../../concepts/release-families.md), [Sessions and sign-in](../../concepts/sessions.md).
+
 ## Build a client
 
 [!code-csharp[](../../../samples/NetBrain.Samples/FirstClient.cs#connect)]

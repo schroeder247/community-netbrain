@@ -40,15 +40,46 @@ public class NetBrainExternalAuthenticationClient
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
 
+    /// <summary>Gets a handle on the configuration named <paramref name="name"/>; no call is made until one of its methods is.</summary>
+    /// <param name="name">The configuration's alias.</param>
+    /// <returns>The handle.</returns>
+    public virtual NetBrainExternalAuthenticationConfigurationClient this[string name]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(name);
+            return new NetBrainExternalAuthenticationConfigurationClient(this, name);
+        }
+    }
+
     /// <summary>Answers the configuration named <paramref name="name"/>.</summary>
     /// <param name="name">The configuration's alias.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>The configuration, or <see langword="null"/> when NetBrain sends none.</returns>
-    public virtual Task<NetBrainExternalAuthentication?> GetAsync(string name, CancellationToken cancellationToken = default)
+    /// <returns>The configuration.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain sends no configuration by that name.</exception>
+    public virtual async Task<NetBrainExternalAuthentication> GetAsync(string name, CancellationToken cancellationToken = default) =>
+        await FindAsync(name, cancellationToken).ConfigureAwait(false)
+        ?? throw new NetBrainNotFoundException("NetBrain has no external authentication named '" + name + "'.");
+
+    /// <summary>
+    /// Answers the configuration named <paramref name="name"/>, or <see langword="null"/> when NetBrain sends none or
+    /// refuses with a not-found code (its page documents none).
+    /// </summary>
+    /// <param name="name">The configuration's alias.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The configuration, or <see langword="null"/>.</returns>
+    public virtual async Task<NetBrainExternalAuthentication?> FindAsync(string name, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
-        return SendAsync(segment => NetBrainRequest.Get("/V1/CMDB/" + segment).Query("alias", name),
-            UsersJsonContext.Default.ExternalAuthenticationEnvelope, static reply => reply.ExternalAuth, cancellationToken);
+        try
+        {
+            return await SendAsync(segment => NetBrainRequest.Get("/V1/CMDB/" + segment).Query("alias", name),
+                UsersJsonContext.Default.ExternalAuthenticationEnvelope, static reply => reply.ExternalAuth, cancellationToken).ConfigureAwait(false);
+        }
+        catch (NetBrainApiException refusal) when (refusal.Kind == NetBrainApiErrorKind.NotFound && refusal.StatusCode != 0)
+        {
+            return null;
+        }
     }
 
     /// <summary>

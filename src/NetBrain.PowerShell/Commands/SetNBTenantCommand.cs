@@ -52,8 +52,9 @@ public sealed class SetNBTenantCommand : NetBrainServerCmdlet
         _ = TryRun(async ct =>
         {
             NetBrainTenant current = await NetBrainTenantLookup.FindTenantAsync(tenants, Tenant, ct).ConfigureAwait(false);
-            NetBrainTenantDefinition changed = new(NewName ?? current.Name)
+            NetBrainTenantDefinition changed = new()
             {
+                Name = NewName ?? current.Name,
                 Description = Description ?? current.Description,
                 License = NetBrainLicenseParameters.Merge(License ?? current.LicenseInfo, Module, NetworkTechnology),
                 MaximumNodes = MaximumNodes,

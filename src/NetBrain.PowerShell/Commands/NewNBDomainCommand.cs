@@ -50,7 +50,7 @@ public sealed class NewNBDomainCommand : NetBrainServerCmdlet
     {
         if (!ShouldProcess(Tenant, "Create domain " + Name)) return;
         NetBrainLicenseInfo? license = NetBrainLicenseParameters.Merge(License, Module, NetworkTechnology);
-        NetBrainDomainDefinition domain = new(Name) { Description = Description, License = license, MaximumNodes = MaximumNodes };
+        NetBrainDomainDefinition domain = new() { Name = Name, Description = Description, License = license, MaximumNodes = MaximumNodes };
         string wanted = Tenant;
         NetBrainTenantsClient tenants = Service.Tenants;
         _ = TryWrite(async ct =>

@@ -21,9 +21,9 @@ public sealed record NetBrainAwsAccount
     [JsonPropertyName("desc")]
     public string? Description { get; init; }
 
-    /// <summary>Gets how NetBrain reaches the account, as NetBrain names it (<c>KeyBased</c> or <c>RoleBased</c>).</summary>
+    /// <summary>Gets how NetBrain reaches the account; <see langword="default"/>, with empty text, when NetBrain sent none.</summary>
     [JsonPropertyName("AccessMethod")]
-    public string? AccessMethod { get; init; }
+    public NetBrainAwsAccessMethod AccessMethod { get; init; }
 
     /// <summary>Gets the access key id, for key-based access (<c>AWS_SERVER_PUBLIC_KEY</c>).</summary>
     [JsonPropertyName("AWS_SERVER_PUBLIC_KEY")]

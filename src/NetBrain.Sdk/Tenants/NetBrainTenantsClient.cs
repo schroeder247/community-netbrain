@@ -27,12 +27,47 @@ public class NetBrainTenantsClient
     private protected NetBrainTransport Transport =>
         _transport ?? throw new InvalidOperationException("This client was made for a mock; override the members the test uses.");
 
+    /// <summary>Gets a handle on the tenant whose id is <paramref name="tenantId"/>; no call is made until one of its methods is.</summary>
+    /// <param name="tenantId">The tenant's id.</param>
+    /// <returns>The handle.</returns>
+    public virtual NetBrainTenantClient this[string tenantId]
+    {
+        get
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(tenantId);
+            return new NetBrainTenantClient(this, tenantId);
+        }
+    }
+
     /// <summary>Answers the tenants the user can reach.</summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The tenants.</returns>
     public virtual Task<IReadOnlyList<NetBrainTenant>> ListAsync(CancellationToken cancellationToken = default) =>
         Transport.SendAsync(NetBrainRequest.Get(TenantsPath), NetBrainJsonContext.Default.TenantsEnvelope,
             static reply => (IReadOnlyList<NetBrainTenant>)(reply.Tenants ?? []), cancellationToken);
+
+    /// <summary>Answers the tenant whose id is <paramref name="tenantId"/>, from the tenants the user can reach (NetBrain reads no tenant by id).</summary>
+    /// <param name="tenantId">The tenant's id.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The tenant.</returns>
+    /// <exception cref="NetBrainNotFoundException">The user can reach no tenant with that id.</exception>
+    public virtual async Task<NetBrainTenant> GetAsync(string tenantId, CancellationToken cancellationToken = default) =>
+        await FindAsync(tenantId, cancellationToken).ConfigureAwait(false)
+        ?? throw new NetBrainNotFoundException("NetBrain lists no tenant with id '" + tenantId + "' that this user can reach.");
+
+    /// <summary>
+    /// Answers the tenant whose id is <paramref name="tenantId"/>, from the tenants the user can reach, or
+    /// <see langword="null"/> when there is none (NetBrain reads no tenant by id).
+    /// </summary>
+    /// <param name="tenantId">The tenant's id.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The tenant, or <see langword="null"/>.</returns>
+    public virtual async Task<NetBrainTenant?> FindAsync(string tenantId, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(tenantId);
+        IReadOnlyList<NetBrainTenant> tenants = await ListAsync(cancellationToken).ConfigureAwait(false);
+        return tenants.FirstOrDefault(t => string.Equals(t.Id, tenantId, StringComparison.OrdinalIgnoreCase));
+    }
 
     /// <summary>Answers the domains of a tenant the user can reach.</summary>
     /// <param name="tenantId">The tenant's id.</param>

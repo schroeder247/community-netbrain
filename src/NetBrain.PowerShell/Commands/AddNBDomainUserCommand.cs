@@ -34,7 +34,7 @@ public sealed class AddNBDomainUserCommand : NetBrainServerCmdlet
     {
         string names = string.Join(", ", UserName);
         if (!ShouldProcess(Domain ?? "the working domain", "Give access to " + names)) return;
-        NetBrainDomainUserAssignment[] users = [.. UserName.Select(u => new NetBrainDomainUserAssignment(u) { Roles = Role })];
+        NetBrainDomainUserAssignment[] users = [.. UserName.Select(u => new NetBrainDomainUserAssignment { UserName = u, Roles = Role })];
         string? wanted = Domain;
         string? tenant = Tenant;
         NetBrainTenantsClient tenants = Service.Tenants;

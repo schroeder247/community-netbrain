@@ -48,8 +48,7 @@ public sealed class GetNBDeviceAccessPolicyCommand : NetBrainServerCmdlet
         }
         if (Name is { } name && !WildcardPattern.ContainsWildcardCharacters(name))
         {
-            _ = TryWrite(async ct => await policies.GetAsync(name, ct).ConfigureAwait(false)
-                ?? throw new NetBrainNotFoundException("The current domain has no device access policy named '" + name + "'."), name);
+            _ = TryWrite(ct => policies.GetAsync(name, ct), name);
             return;
         }
         WildcardPattern? pattern = Name is null ? null : new WildcardPattern(Name, WildcardOptions.IgnoreCase);

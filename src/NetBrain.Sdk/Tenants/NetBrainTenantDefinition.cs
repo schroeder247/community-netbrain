@@ -8,9 +8,11 @@ namespace Community.NetBrain.Tenants;
 /// network technology, <see cref="License"/>, and optionally the tenant's own databases. NetBrain replaces what it is
 /// sent, so a change carries the tenant's name and licence whole (docs/upstream-defects.md, NB-API-014).
 /// </summary>
-/// <param name="Name">The tenant's name: 2 to 20 characters.</param>
-public sealed record NetBrainTenantDefinition(string Name)
+public sealed record NetBrainTenantDefinition
 {
+    /// <summary>Gets the tenant's name: 2 to 20 characters.</summary>
+    public required string Name { get; init; }
+
     /// <summary>Gets the description: up to 1,024 characters.</summary>
     public string? Description { get; init; }
 

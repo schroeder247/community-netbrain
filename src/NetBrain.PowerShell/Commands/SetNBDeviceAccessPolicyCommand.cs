@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Management.Automation;
+using Community.NetBrain.Sites;
 using Community.NetBrain.Users;
 
 namespace Community.NetBrain.PowerShell.Commands;
@@ -45,7 +46,7 @@ public sealed class SetNBDeviceAccessPolicyCommand : NetBrainServerCmdlet
 
     /// <summary><para type="description">The paths of the sites whose devices the policy covers from now on.</para></summary>
     [Parameter(Mandatory = true, ParameterSetName = SitePathSet)]
-    public string[] SitePath { get; set; } = [];
+    public NetBrainSitePath[] SitePath { get; set; } = [];
 
     /// <inheritdoc/>
     protected override void ProcessRecord()
@@ -54,14 +55,16 @@ public sealed class SetNBDeviceAccessPolicyCommand : NetBrainServerCmdlet
         string name = Name, set = ParameterSetName;
         string? newName = NewName, description = Description;
         NetBrainDeviceAccessPrivilege[]? privileges = Privilege;
-        string[] siteIds = SiteId, sitePaths = SitePath;
+        string[] siteIds = SiteId;
+        NetBrainSitePath[] sitePaths = SitePath;
         NetBrainDeviceAccessPoliciesClient policies = Service.DeviceAccessPolicies;
         _ = TryRun(async ct =>
         {
-            NetBrainDeviceAccessPolicy current = await policies.GetAsync(name, ct).ConfigureAwait(false)
-                ?? throw new NetBrainNotFoundException("The current domain has no device access policy named '" + name + "'.");
-            NetBrainDeviceAccessPolicyDefinition policy = new(current.Name, privileges ?? current.Privileges)
+            NetBrainDeviceAccessPolicy current = await policies.GetAsync(name, ct).ConfigureAwait(false);
+            NetBrainDeviceAccessPolicyDefinition policy = new()
             {
+                Name = current.Name,
+                Privileges = privileges ?? current.Privileges,
                 Description = description ?? current.Description,
                 SiteIds = set switch
                 {

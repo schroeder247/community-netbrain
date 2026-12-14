@@ -59,8 +59,11 @@ with the task, or follow it to the end with `-Wait`, bounded by `-Timeout` (a du
 
 ### Changes, secrets and output
 
-Every command that changes NetBrain supports `-WhatIf` and `-Confirm`. Passwords, community strings, keys and tokens
-are taken only as a `PSCredential` or `SecureString`, and never printed or logged. Each record has a default view of
+Every command that changes NetBrain supports `-WhatIf` and `-Confirm`. A parameter that takes a record, such as a
+benchmark task's `-PluginStage` or a tenant's `-License`, takes a hashtable of its properties, nested lists included:
+`-PluginStage @{ ExecutionPoint = 'AfterBenchmark'; Plugins = @(@{ Path = 'Shared/Check' }) }`. Addresses, MACs,
+site paths and times of day are typed as text (`10.0.0.1`, `My Network/HQ`, `'08:00'`). Passwords, community strings,
+keys and tokens are taken only as a `PSCredential` or `SecureString`, and never printed or logged. Each record has a default view of
 the columns an administrator scans for; `Format-List *` shows every property, ids included.
 
 ### Troubleshooting

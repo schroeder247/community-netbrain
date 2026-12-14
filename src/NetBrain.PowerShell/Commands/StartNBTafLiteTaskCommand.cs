@@ -67,7 +67,7 @@ public sealed class StartNBTafLiteTaskCommand : NetBrainTafLiteCmdlet
     protected override void ProcessRecord()
     {
         if (Lite("Start-NBTafLiteTask") is not { } lite || !ShouldProcess(Endpoint, "Run the ADT view's Network Intents")) return;
-        NetBrainTafLiteRun run = new()
+        NetBrainTafLiteRunRequest run = new()
         {
             Endpoint = Endpoint,
             PassKey = Plain(PassKey),
@@ -85,7 +85,7 @@ public sealed class StartNBTafLiteTaskCommand : NetBrainTafLiteCmdlet
         }
         else
         {
-            _ = TryWrite(ct => lite.RunAsync(run, ct), Endpoint);
+            _ = TryWrite(ct => lite.StartAsync(run, ct), Endpoint);
         }
     }
 }

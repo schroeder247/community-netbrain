@@ -84,7 +84,7 @@ internal sealed class ExecuteChangeEnvelope : NetBrainEnvelope
 
 internal sealed class ChangeStatusEnvelope : NetBrainEnvelope
 {
-    public NetBrainChangeTaskStatus? TaskStatus { get; set; }
+    public NetBrainChangeExecutionStatus? TaskStatus { get; set; }
 
     public List<NodeExecutionWire>? ExecutionStatus { get; set; }
 }

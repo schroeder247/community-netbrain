@@ -15,5 +15,5 @@ public sealed record NetBrainChangeAnalysisExportStatus
     public int FileProcessed { get; init; }
 
     /// <summary>Gets whether every file is processed, so the report can be downloaded.</summary>
-    public bool IsDone => FileProcessed >= FileTotal;
+    public bool IsCompleted => FileProcessed >= FileTotal;
 }

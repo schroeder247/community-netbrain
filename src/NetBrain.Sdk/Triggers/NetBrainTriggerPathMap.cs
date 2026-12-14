@@ -64,7 +64,7 @@ public sealed record NetBrainTriggerPathMap : NetBrainTriggerMap
     public string? PathAnalysisSetName { get; init; }
 
     /// <summary>Gets NetBrain's <c>isLiveUseBaseLineConfig</c>, which its pages describe only as choosing between live and baseline data.</summary>
-    public bool? LiveUseBaselineConfig { get; init; }
+    public bool? LiveUsesBaselineConfig { get; init; }
 
     /// <summary>Gets the routing scheme.</summary>
     public NetBrainRoutingScheme? RoutingScheme { get; init; }
@@ -101,7 +101,7 @@ public sealed record NetBrainTriggerPathMap : NetBrainTriggerMap
                 ProtocolName = ProtocolName,
                 PathAnalysisSet = PathAnalysisSet,
                 PathAnalysisSetName = PathAnalysisSetName,
-                IsLiveUseBaseLineConfig = LiveUseBaselineConfig,
+                IsLiveUseBaseLineConfig = LiveUsesBaselineConfig,
                 RoutingScheme = (int?)RoutingScheme,
                 Group = Group,
                 AdvancedOption = Options,

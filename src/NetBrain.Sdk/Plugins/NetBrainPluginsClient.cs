@@ -103,7 +103,7 @@ public class NetBrainPluginsClient
     /// <param name="executionId">An id to give the run; NetBrain makes one when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The run's id, for <see cref="GetRunStatusAsync"/> and <see cref="GetRunLogAsync"/>.</returns>
-    public virtual Task<string> RunAsync(string path, string? input = null, string? executionId = null, CancellationToken cancellationToken = default)
+    public virtual Task<string> StartAsync(string path, string? input = null, string? executionId = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         return Transport.SendAsync(NetBrainRequest.Post(Plugin + "/Run").Body(new PluginRunRequest(path, input, executionId), PluginsJsonContext.Default.PluginRunRequest),
@@ -146,7 +146,7 @@ public class NetBrainPluginsClient
         TimeSpan interval = pollInterval ?? TimeSpan.FromSeconds(3);
         TimeSpan limit = timeout ?? TimeSpan.FromMinutes(10);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
-        string executionId = await RunAsync(path, input, null, cancellationToken).ConfigureAwait(false);
+        string executionId = await StartAsync(path, input, null, cancellationToken).ConfigureAwait(false);
         TimeProvider time = Transport.Time;
         using NetBrainPoll poll = new(interval, limit, time);
         while (true)

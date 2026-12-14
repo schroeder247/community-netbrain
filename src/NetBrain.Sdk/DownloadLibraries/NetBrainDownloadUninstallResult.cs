@@ -3,7 +3,7 @@
 namespace Community.NetBrain.DownloadLibraries;
 
 /// <summary>What an uninstall started on.</summary>
-public sealed record NetBrainDownloadUninstall
+public sealed record NetBrainDownloadUninstallResult
 {
     /// <summary>Gets the tasks being uninstalled.</summary>
     public IReadOnlyList<string> TaskIds { get; init => field = value ?? []; } = [];

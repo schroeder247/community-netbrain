@@ -6,7 +6,7 @@ namespace Community.NetBrain.PowerShell;
 internal static class NetBrainFileSave
 {
     /// <summary>Writes the download to <paramref name="target"/>, a file, or an existing folder to put NetBrain's file name (or <paramref name="fallbackName"/>) in.</summary>
-    public static async Task<FileInfo> SaveAsync(string target, string fallbackName, Func<Stream, CancellationToken, Task<string?>> download, CancellationToken cancellationToken)
+    public static async Task<FileInfo> SetAsync(string target, string fallbackName, Func<Stream, CancellationToken, Task<string?>> download, CancellationToken cancellationToken)
     {
         bool folder = Directory.Exists(target);
         // Written beside the target first, so a refusal or a broken download leaves no partial file behind.

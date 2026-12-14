@@ -37,7 +37,7 @@ public sealed class AddNBTenantUserCommand : NetBrainServerCmdlet
         _ = TryRun(async ct =>
         {
             string? tenantId = wanted is null ? null : (await NetBrainTenantLookup.FindTenantAsync(tenants, wanted, ct).ConfigureAwait(false)).Id;
-            await tenants.AssignUsersAsync(tenantId, users, ct).ConfigureAwait(false);
+            await tenants.AddUsersAsync(tenantId, users, ct).ConfigureAwait(false);
         }, names);
     }
 }

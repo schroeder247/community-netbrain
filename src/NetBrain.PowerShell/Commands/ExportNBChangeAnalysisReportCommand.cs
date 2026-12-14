@@ -51,7 +51,7 @@ public sealed class ExportNBChangeAnalysisReportCommand : NetBrainServerCmdlet
         NetBrainChangeAnalysisExport report = new() { Start = Moment(Start), End = Moment(End), DataTypes = DataType, DeviceIds = DeviceId ?? [] };
         NetBrainChangeAnalysisClient analysis = Service.ChangeAnalysis;
         TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
-        _ = TryWrite(ct => NetBrainFileSave.SaveAsync(target, "ChangeAnalysisReport.zip", (stream, c) => analysis.ExportAsync(report, stream, poll, timeout, c), ct), target);
+        _ = TryWrite(ct => NetBrainFileSave.SetAsync(target, "ChangeAnalysisReport.zip", (stream, c) => analysis.ExportAsync(report, stream, poll, timeout, c), ct), target);
     }
 
     private static DateTimeOffset Moment(DateTime time) =>

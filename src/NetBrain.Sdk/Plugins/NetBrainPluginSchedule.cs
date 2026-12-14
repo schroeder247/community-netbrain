@@ -23,7 +23,8 @@ public sealed record NetBrainPluginSchedule
     public DateTimeOffset? Start { get; init; }
 
     /// <summary>Gets whether the task has an end date.</summary>
-    public bool? EnableEnd { get; init; }
+    [JsonPropertyName("enableEnd")]
+    public bool? HasEndDate { get; init; }
 
     /// <summary>Gets the local end date, sent as <c>yyyy-MM-dd</c>.</summary>
     [JsonConverter(typeof(DayConverter))]
@@ -74,7 +75,7 @@ public sealed record NetBrainPluginSchedule
             StartDate = startDate,
             TimeZone = windowsTimeZoneId,
             Start = Midnight(startDate, zone),
-            EnableEnd = endDate is not null,
+            HasEndDate = endDate is not null,
             EndDate = endDate,
             End = endDate is { } end ? Midnight(end, zone) : null,
             Frequency = frequency,

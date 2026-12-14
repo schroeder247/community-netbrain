@@ -95,7 +95,7 @@ internal sealed class BenchmarkRunWire
         StartTime = NetBrainValues.Moment(StartTime),
         EndTime = NetBrainValues.Moment(EndTime),
         Status = (NetBrainBenchmarkTaskStatus)(Status ?? -1),
-        IsFinished = IsFinished ?? false,
+        IsCompleted = IsFinished ?? false,
         IsStoppedByUser = IsStopByUser ?? false,
         Extra = Rest,
     };

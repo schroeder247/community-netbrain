@@ -52,7 +52,7 @@ public readonly struct NetBrainAssessmentTaskStatus : IEquatable<NetBrainAssessm
     public static NetBrainAssessmentTaskStatus Cancelled { get; } = new("Cancelled");
 
     /// <summary>Gets whether a task in this state has ended: any state but <see cref="NotStart"/>, <see cref="Running"/> and none.</summary>
-    public bool IsEnded => !string.IsNullOrEmpty(_value) && this != NotStart && this != Running;
+    public bool IsCompleted => !string.IsNullOrEmpty(_value) && this != NotStart && this != Running;
 
     /// <inheritdoc/>
     public bool Equals(NetBrainAssessmentTaskStatus other) => string.Equals(_value, other._value, StringComparison.OrdinalIgnoreCase);

@@ -32,7 +32,7 @@ public sealed class NewNBAdtTableCommand : NetBrainAdtCmdlet
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
-        NetBrainAdtNewTable table;
+        NetBrainAdtTableDefinition table;
         try
         {
             table = new() { Name = Name, Location = Location, Description = Description, Columns = [.. Column.Select(ReadColumn)] };

@@ -96,7 +96,7 @@ public class NetBrainExternalAuthenticationClient
     /// sent without one. The table also lists the three role flags beside the server, where the example, which this
     /// follows, puts them on each group (<see cref="NetBrainExternalGroup"/>).
     /// </remarks>
-    public virtual Task SaveAsync(NetBrainExternalAuthentication configuration, string? testUserName = null, string? testPassword = null, CancellationToken cancellationToken = default)
+    public virtual Task SetAsync(NetBrainExternalAuthentication configuration, string? testUserName = null, string? testPassword = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(configuration);
         ArgumentException.ThrowIfNullOrWhiteSpace(configuration.Alias, nameof(configuration));

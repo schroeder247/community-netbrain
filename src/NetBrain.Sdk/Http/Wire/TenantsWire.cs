@@ -31,7 +31,7 @@ internal sealed class CreatedDomainEnvelope : NetBrainEnvelope
 internal sealed record LicenseRequest(IReadOnlyList<LicenseModuleRequest> Modules, IReadOnlyList<LicenseAmountRequest>? NetworkTechs)
 {
     public static LicenseRequest? From(NetBrainLicenseInfo? license) => license is null ? null : new(
-        [.. license.AllModules.Select(static m => new LicenseModuleRequest(m.Name, m.Amount, m.Enable))],
+        [.. license.Modules.Select(static m => new LicenseModuleRequest(m.Name, m.Amount, m.Enabled))],
         license.NetworkTechs is { } techs ? [.. techs.Select(static t => new LicenseAmountRequest(t.Name, t.Amount))] : null);
 }
 

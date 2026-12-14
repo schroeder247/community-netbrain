@@ -9,7 +9,7 @@ public sealed record NetBrainChangeExecution
     public string TaskId { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets the execution's state.</summary>
-    public NetBrainChangeTaskStatus Status { get; init; }
+    public NetBrainChangeExecutionStatus Status { get; init; }
 
     /// <summary>Gets each node's state and outcome.</summary>
     public IReadOnlyList<NetBrainChangeNodeExecution> Nodes { get; init => field = value ?? []; } = [];

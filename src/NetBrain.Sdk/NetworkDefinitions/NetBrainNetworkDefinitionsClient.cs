@@ -8,7 +8,7 @@ namespace Community.NetBrain.NetworkDefinitions;
 
 /// <summary>
 /// Manages Network Definitions (R12.3 and later): the device type and driver NetBrain gives the devices in an address
-/// range. A change NetBrain answers with <c>success: false</c> is answered as <see langword="false"/>.
+/// range. A change NetBrain answers with <c>success: false</c> throws <see cref="NetBrainApiException"/>, as a refusal does.
 /// </summary>
 public class NetBrainNetworkDefinitionsClient
 {
@@ -48,16 +48,18 @@ public class NetBrainNetworkDefinitionsClient
     /// <summary>Creates a Network Definition (<c>POST /V1/network-definition</c>).</summary>
     /// <param name="definition">The device type, driver and range.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>Whether NetBrain created it.</returns>
-    public virtual Task<bool> CreateAsync(NetBrainNetworkDefinitionSpec definition, CancellationToken cancellationToken = default) =>
+    /// <returns>A task that completes once NetBrain has created it.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain refused it, or answered <c>success: false</c>.</exception>
+    public virtual Task CreateAsync(NetBrainNetworkDefinitionSpec definition, CancellationToken cancellationToken = default) =>
         SuccessAsync(NetBrainRequest.Post(Definitions).Body(Body(null, definition), NetworkDefinitionsJsonContext.Default.NetworkDefinitionRequest), cancellationToken);
 
     /// <summary>Updates a Network Definition (<c>PUT /V1/network-definition</c>).</summary>
     /// <param name="id">The definition's id.</param>
     /// <param name="definition">The device type, driver and range.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>Whether NetBrain updated it.</returns>
-    public virtual Task<bool> UpdateAsync(string id, NetBrainNetworkDefinitionSpec definition, CancellationToken cancellationToken = default)
+    /// <returns>A task that completes once NetBrain has updated it.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain refused it, or answered <c>success: false</c>.</exception>
+    public virtual Task UpdateAsync(string id, NetBrainNetworkDefinitionSpec definition, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         return SuccessAsync(NetBrainRequest.Put(Definitions).Body(Body(id, definition), NetworkDefinitionsJsonContext.Default.NetworkDefinitionRequest), cancellationToken);
@@ -82,6 +84,9 @@ public class NetBrainNetworkDefinitionsClient
         return new NetworkDefinitionRequest(id, definition.DeviceTypeName, definition.DriverName, definition.IpAddressRange, definition.IsRegex);
     }
 
-    private Task<bool> SuccessAsync(NetBrainRequest request, CancellationToken cancellationToken) =>
-        Transport.SendAsync(request, NetworkDefinitionsJsonContext.Default.SuccessEnvelope, static reply => reply.Succeeded ?? true, cancellationToken);
+    private async Task SuccessAsync(NetBrainRequest request, CancellationToken cancellationToken)
+    {
+        if (!await Transport.SendAsync(request, NetworkDefinitionsJsonContext.Default.SuccessEnvelope, static reply => reply.Succeeded ?? true, cancellationToken).ConfigureAwait(false))
+            throw NetBrainApiException.Unsuccessful(Transport.Logger, request);
+    }
 }

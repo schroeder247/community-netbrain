@@ -19,6 +19,6 @@ public sealed class NewNBNetworkSettingCommand : NetBrainNetworkSettingCmdlet
         NetBrainNetworkSettingsChange change = BuildChange();
         if (!ShouldProcess(Kind + " " + Alias, "Add network setting")) return;
         NetBrainNetworkSettingsClient settings = Service.NetworkSettings;
-        _ = TryRun(ct => settings.AddAsync(change, ct), Alias);
+        _ = TryRun(ct => settings.CreateAsync(change, ct), Alias);
     }
 }

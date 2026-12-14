@@ -47,7 +47,7 @@ public sealed class TriggerTests
             SourceGatewayInterface = "Ethernet0/3.15",
             SourcePort = 80,
             Protocol = ProtocolType.Tcp,
-            LiveUseBaselineConfig = true,
+            LiveUsesBaselineConfig = true,
             Options = new NetBrainPathOptions { ContinueWhenDeniedByAcl = false, EnablePathFixup = true },
             DataSource = NetBrainTriggerDataSource.Live(TimeSpan.FromMinutes(5)),
         };

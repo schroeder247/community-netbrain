@@ -132,7 +132,7 @@ public class NetBrainTenantsClient
     /// <c>username</c> and the administrator flag as a string (docs/upstream-defects.md, NB-API-060). The flag is sent
     /// as a JSON Boolean, as the table types it.
     /// </remarks>
-    public virtual Task AssignUsersAsync(string? tenantId, IReadOnlyList<NetBrainTenantUserAssignment> users, CancellationToken cancellationToken = default)
+    public virtual Task AddUsersAsync(string? tenantId, IReadOnlyList<NetBrainTenantUserAssignment> users, CancellationToken cancellationToken = default)
     {
         RequireUsers(users, static u => u?.UserName);
         TenantUsersRequest body = new(tenantId, [.. users.Select(static u => new TenantUserRequest(u.UserName, u.IsTenantAdmin))]);
@@ -188,7 +188,7 @@ public class NetBrainTenantsClient
     /// <param name="users">The users and their roles.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
-    public virtual Task AssignDomainUsersAsync(string? domainId, IReadOnlyList<NetBrainDomainUserAssignment> users, CancellationToken cancellationToken = default)
+    public virtual Task AddDomainUsersAsync(string? domainId, IReadOnlyList<NetBrainDomainUserAssignment> users, CancellationToken cancellationToken = default)
     {
         RequireUsers(users, static u => u?.UserName);
         DomainUsersRequest body = new(domainId, [.. users.Select(static u => new DomainUserRequest(u.UserName, u.Roles))]);

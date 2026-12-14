@@ -92,7 +92,7 @@ public sealed class ChangeManagementCommandTests
         Assert.Equal("ex-1", Assert.Single(id).BaseObject);
         Assert.Equal(30, JsonElement.Parse(server.Body("POST", "/V3/CM/Execute")).GetProperty("ttl-in-minutes").GetInt32());
         NetBrainChangeExecution state = (NetBrainChangeExecution)Assert.Single(execution).BaseObject;
-        Assert.Equal((NetBrainChangeTaskStatus.Finished, false), (state.Status, Assert.Single(state.Nodes).ChangesFailed));
+        Assert.Equal((NetBrainChangeExecutionStatus.Finished, false), (state.Status, Assert.Single(state.Nodes).ChangesFailed));
     }
 
     [Theory]

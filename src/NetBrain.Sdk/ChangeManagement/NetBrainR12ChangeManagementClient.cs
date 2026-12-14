@@ -63,7 +63,7 @@ public class NetBrainR12ChangeManagementClient : NetBrainChangeManagementClient
     /// <param name="timeToLive">How long the execution may take, in whole minutes, more than one; a day when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The execution's id.</returns>
-    public virtual Task<string> ExecuteAsync(string runbookId, TimeSpan? timeToLive = null, CancellationToken cancellationToken = default)
+    public virtual Task<string> StartAsync(string runbookId, TimeSpan? timeToLive = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(runbookId);
         int? minutes = timeToLive is { } ttl ? (int)NetBrainValues.WholeMinutes(ttl) : null;
@@ -84,7 +84,7 @@ public class NetBrainR12ChangeManagementClient : NetBrainChangeManagementClient
             reply => new NetBrainChangeExecution
             {
                 TaskId = taskId,
-                Status = reply.TaskStatus ?? NetBrainChangeTaskStatus.Waiting,
+                Status = reply.TaskStatus ?? NetBrainChangeExecutionStatus.Waiting,
                 Nodes = [.. (reply.ExecutionStatus ?? []).Select(static n => n.ToExecution())],
             }, cancellationToken);
     }
@@ -95,21 +95,21 @@ public class NetBrainR12ChangeManagementClient : NetBrainChangeManagementClient
     /// <param name="pollInterval">How often to ask for the state; 10 seconds when <see langword="null"/>.</param>
     /// <param name="timeout">How long to wait in all; 1 hour when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the wait (the execution goes on on the server).</param>
-    /// <returns>The execution's last state: <see cref="NetBrainChangeTaskStatus.Finished"/> or <see cref="NetBrainChangeTaskStatus.Stopped"/>.</returns>
+    /// <returns>The execution's last state: <see cref="NetBrainChangeExecutionStatus.Finished"/> or <see cref="NetBrainChangeExecutionStatus.Stopped"/>.</returns>
     /// <exception cref="TimeoutException">The execution had neither finished nor stopped within <paramref name="timeout"/>.</exception>
-    public virtual async Task<NetBrainChangeExecution> ExecuteAndWaitAsync(string runbookId, TimeSpan? timeToLive = null, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
+    public virtual async Task<NetBrainChangeExecution> RunAndWaitAsync(string runbookId, TimeSpan? timeToLive = null, TimeSpan? pollInterval = null, TimeSpan? timeout = null, CancellationToken cancellationToken = default)
     {
         TimeSpan interval = pollInterval ?? TimeSpan.FromSeconds(10);
         TimeSpan limit = timeout ?? TimeSpan.FromHours(1);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero, nameof(pollInterval));
         TimeProvider time = Transport.Time;
-        string taskId = await ExecuteAsync(runbookId, timeToLive, cancellationToken).ConfigureAwait(false);
+        string taskId = await StartAsync(runbookId, timeToLive, cancellationToken).ConfigureAwait(false);
         using NetBrainPoll poll = new(interval, limit, time);
         while (true)
         {
             NetBrainChangeExecution execution = await GetExecutionAsync(taskId, cancellationToken).ConfigureAwait(false);
             NetBrainLog.ChangeExecutionPolled(Transport.Logger, taskId, execution.Status.ToString());
-            if (execution.Status is NetBrainChangeTaskStatus.Finished or NetBrainChangeTaskStatus.Stopped) return execution;
+            if (execution.Status is NetBrainChangeExecutionStatus.Finished or NetBrainChangeExecutionStatus.Stopped) return execution;
             await poll.NextAsync(() => string.Create(CultureInfo.InvariantCulture, $"Change Management execution '{taskId}' was still {execution.Status} after {limit}."), cancellationToken).ConfigureAwait(false);
         }
     }

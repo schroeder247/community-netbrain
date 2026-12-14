@@ -28,6 +28,6 @@ public sealed class SaveNBFileCommand : NetBrainServerCmdlet
         string id = Id;
         if (!ShouldProcess(target, "Download " + id)) return;
         Files.NetBrainFilesClient files = Service.Files;
-        _ = TryWrite(ct => NetBrainFileSave.SaveAsync(target, NetBrainFileSave.Name(id, ".bin"), (stream, c) => files.DownloadAsync(id, stream, c), ct), target);
+        _ = TryWrite(ct => NetBrainFileSave.SetAsync(target, NetBrainFileSave.Name(id, ".bin"), (stream, c) => files.DownloadAsync(id, stream, c), ct), target);
     }
 }

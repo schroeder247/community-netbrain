@@ -102,7 +102,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### Community.NetBrain.Users.NetBrainExternalAuthentication
 
-Represents an external authentication configuration (R12.3 and later): an AD or LDAP server NetBrain signs users in against, named by its alias. Read one with GetAsync, change it with `with` and save it with SaveAsync.
+Represents an external authentication configuration (R12.3 and later): an AD or LDAP server NetBrain signs users in against, named by its alias. Read one with GetAsync, change it with `with` and save it with SetAsync.
 
 ## NOTES
 

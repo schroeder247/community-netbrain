@@ -16,7 +16,8 @@ public sealed record NetBrainDiscoveryTask
     public string Name { get; init => field = value ?? string.Empty; } = string.Empty;
 
     /// <summary>Gets whether the task is enabled.</summary>
-    public bool Enable { get; init; }
+    [JsonPropertyName("enable")]
+    public bool Enabled { get; init; }
 
     /// <summary>Gets the result of the last run, as the server words it.</summary>
     public string? LastStatus { get; init; }

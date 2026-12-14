@@ -41,7 +41,7 @@ public abstract class NetBrainAamPathCmdlet : NetBrainAamCmdlet
     [Parameter]
     public string? Group { get; set; }
 
-    /// <summary><para type="description">Advanced options, as a hashtable: DebugMode, CalcWhenDeniedByAcl, CalcWhenDeniedByPolicy, CalcL3ActivePath, UseCommandsWithArguments, EnablePathFixup, ExpertSettings, UseSettingType.</para></summary>
+    /// <summary><para type="description">Advanced options, as a hashtable: DebugMode, ContinueWhenDeniedByAcl, ContinueWhenDeniedByPolicy, CalculateL3ActivePath, UseCommandsWithArguments, EnablePathFixup, ExpertSettings, UseSettingType.</para></summary>
     [Parameter]
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "A cmdlet parameter is set by PowerShell.")]
     public IDictionary? Option { get; set; }

@@ -8,7 +8,7 @@ namespace Community.NetBrain.DataCenter;
 /// <summary>
 /// Operates a NetBrain deployment's data centers and front servers (Data Center Operation, R12 and later): a data
 /// center's state, switching it, Front Servers and Front Server Controllers (R12.3 and later), and moving tenants between
-/// controllers. A change NetBrain answers with <c>success: false</c> is answered as <see langword="false"/>.
+/// controllers. A change NetBrain answers with <c>success: false</c> throws <see cref="NetBrainApiException"/>, as a refusal does.
 /// </summary>
 public class NetBrainDataCenterClient
 {
@@ -41,20 +41,22 @@ public class NetBrainDataCenterClient
     /// <summary>Activates the data center this client's server belongs to (<c>POST /V1/data-center/opr</c>, operation 1).</summary>
     /// <param name="timeout">How long the switch may take; at least a second.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>Whether NetBrain activated it.</returns>
+    /// <returns>A task that completes once NetBrain has activated it.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain refused it, or answered <c>success: false</c>.</exception>
     /// <remarks>Deactivate the active data center through its own web API server first, then activate the backup through the backup's.</remarks>
-    public virtual Task<bool> ActivateAsync(TimeSpan timeout, CancellationToken cancellationToken = default) => SwitchAsync(1, timeout, cancellationToken);
+    public virtual Task ActivateAsync(TimeSpan timeout, CancellationToken cancellationToken = default) => SwitchAsync(1, timeout, cancellationToken);
 
     /// <summary>Deactivates the data center this client's server belongs to (<c>POST /V1/data-center/opr</c>, operation 0).</summary>
     /// <param name="timeout">How long the switch may take; at least a second.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>Whether NetBrain deactivated it.</returns>
-    public virtual Task<bool> DeactivateAsync(TimeSpan timeout, CancellationToken cancellationToken = default) => SwitchAsync(0, timeout, cancellationToken);
+    /// <returns>A task that completes once NetBrain has deactivated it.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain refused it, or answered <c>success: false</c>.</exception>
+    public virtual Task DeactivateAsync(TimeSpan timeout, CancellationToken cancellationToken = default) => SwitchAsync(0, timeout, cancellationToken);
 
-    private Task<bool> SwitchAsync(int operation, TimeSpan timeout, CancellationToken cancellationToken)
+    private Task SwitchAsync(int operation, TimeSpan timeout, CancellationToken cancellationToken)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(timeout, TimeSpan.FromSeconds(1), nameof(timeout));
-        return Success(NetBrainRequest.Post("/V1/data-center/opr").Body(new DataCenterSwitchRequest(operation, Seconds(timeout)!.Value), DataCenterJsonContext.Default.DataCenterSwitchRequest), cancellationToken);
+        return SuccessAsync(NetBrainRequest.Post("/V1/data-center/opr").Body(new DataCenterSwitchRequest(operation, Seconds(timeout)!.Value), DataCenterJsonContext.Default.DataCenterSwitchRequest), cancellationToken);
     }
 
     /// <summary>Lists the Front Servers, registered and connected or not (<c>GET /V1/CMDB/fs/list</c>, R12.3 and later); NetBrain may take a while.</summary>
@@ -76,30 +78,35 @@ public class NetBrainDataCenterClient
     /// <param name="tenantNames">The tenants' names.</param>
     /// <param name="targetController">The controller or group to move them to.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>Whether NetBrain moved them.</returns>
-    public virtual Task<bool> MigrateTenantsAsync(IEnumerable<string> tenantNames, string targetController, CancellationToken cancellationToken = default)
+    /// <returns>A task that completes once NetBrain has moved them.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain refused it, or answered <c>success: false</c>.</exception>
+    public virtual Task MigrateTenantsAsync(IEnumerable<string> tenantNames, string targetController, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(tenantNames);
         ArgumentException.ThrowIfNullOrWhiteSpace(targetController);
         List<string> names = [.. tenantNames.Distinct(StringComparer.Ordinal)];
         if (names.Count == 0) throw new ArgumentException("Name at least one tenant.", nameof(tenantNames));
-        return Success(NetBrainRequest.Post("/V1/CMDB/fsc/migrate-tenants").Body(new MigrateTenantsRequest(names, targetController), DataCenterJsonContext.Default.MigrateTenantsRequest), cancellationToken);
+        return SuccessAsync(NetBrainRequest.Post("/V1/CMDB/fsc/migrate-tenants").Body(new MigrateTenantsRequest(names, targetController), DataCenterJsonContext.Default.MigrateTenantsRequest), cancellationToken);
     }
 
     /// <summary>Moves every tenant of one Front Server Controller or group to another (<c>POST /V1/CMDB/fsc/transfer-tenants</c>).</summary>
     /// <param name="sourceController">The controller or group to move them from.</param>
     /// <param name="targetController">The controller or group to move them to.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>Whether NetBrain moved them.</returns>
-    public virtual Task<bool> TransferTenantsAsync(string sourceController, string targetController, CancellationToken cancellationToken = default)
+    /// <returns>A task that completes once NetBrain has moved them.</returns>
+    /// <exception cref="NetBrainApiException">NetBrain refused it, or answered <c>success: false</c>.</exception>
+    public virtual Task TransferTenantsAsync(string sourceController, string targetController, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sourceController);
         ArgumentException.ThrowIfNullOrWhiteSpace(targetController);
-        return Success(NetBrainRequest.Post("/V1/CMDB/fsc/transfer-tenants").Body(new TransferTenantsRequest(sourceController, targetController), DataCenterJsonContext.Default.TransferTenantsRequest), cancellationToken);
+        return SuccessAsync(NetBrainRequest.Post("/V1/CMDB/fsc/transfer-tenants").Body(new TransferTenantsRequest(sourceController, targetController), DataCenterJsonContext.Default.TransferTenantsRequest), cancellationToken);
     }
 
-    private Task<bool> Success(NetBrainRequest request, CancellationToken cancellationToken) =>
-        Transport.SendAsync(request, DataCenterJsonContext.Default.SuccessEnvelope, static reply => reply.Succeeded ?? true, cancellationToken);
+    private async Task SuccessAsync(NetBrainRequest request, CancellationToken cancellationToken)
+    {
+        if (!await Transport.SendAsync(request, DataCenterJsonContext.Default.SuccessEnvelope, static reply => reply.Succeeded ?? true, cancellationToken).ConfigureAwait(false))
+            throw NetBrainApiException.Unsuccessful(Transport.Logger, request);
+    }
 
     private static int? Seconds(TimeSpan? timeout) => timeout is { } t ? NetBrainValues.WholeSeconds(t) : null;
 }

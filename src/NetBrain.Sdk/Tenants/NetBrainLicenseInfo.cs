@@ -8,16 +8,21 @@ namespace Community.NetBrain.Tenants;
 public sealed record NetBrainLicenseInfo
 {
     /// <summary>Gets the licensed modules. NetBrain names the field <c>module</c> on some pages and <c>modules</c> on others; both are read.</summary>
-    [JsonPropertyName("module")]
-    public IReadOnlyList<NetBrainLicenseItem>? Module { get; init; }
+    public IReadOnlyList<NetBrainLicenseItem> Modules { get; init => field = value ?? []; } = [];
 
-    /// <summary>Gets the licensed modules when the server names the field <c>modules</c>.</summary>
-    public IReadOnlyList<NetBrainLicenseItem>? Modules { get; init; }
-
-    /// <summary>Gets the licensed network technologies.</summary>
+    /// <summary>Gets the licensed network technologies, or <see langword="null"/> to leave them as they are on a write.</summary>
     public IReadOnlyList<NetBrainLicenseItem>? NetworkTechs { get; init; }
 
-    /// <summary>Gets the licensed modules, whichever field name the server used.</summary>
-    [JsonIgnore]
-    public IReadOnlyList<NetBrainLicenseItem> AllModules => Modules ?? Module ?? [];
+    // The pages that name the field "module": read into Modules unless "modules" filled it.
+    [JsonInclude]
+    [JsonPropertyName("module")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    internal IReadOnlyList<NetBrainLicenseItem>? Module
+    {
+        get => null;
+        init
+        {
+            if (value is not null && Modules.Count == 0) Modules = value;
+        }
+    }
 }

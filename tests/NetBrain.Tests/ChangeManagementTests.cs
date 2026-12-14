@@ -141,14 +141,14 @@ public sealed class ChangeManagementTests
         await using NetBrainClient client = fake.Builder().UseTimeProvider(time).WithServiceVersion(NetBrainServiceVersion.R12).Build();
         NetBrainR12ChangeManagementClient cm = (await client.GetServiceAsync<NetBrainR12Service>(Ct)).ChangeManagement;
 
-        NetBrainChangeExecution execution = await cm.ExecuteAndWaitAsync("r-1", TimeSpan.FromMinutes(5), cancellationToken: Ct);
+        NetBrainChangeExecution execution = await cm.RunAndWaitAsync("r-1", TimeSpan.FromMinutes(5), cancellationToken: Ct);
 
-        Assert.Equal(("ex-1", NetBrainChangeTaskStatus.Finished), (execution.TaskId, execution.Status));
+        Assert.Equal(("ex-1", NetBrainChangeExecutionStatus.Finished), (execution.TaskId, execution.Status));
         NetBrainChangeNodeExecution node = Assert.Single(execution.Nodes);
         Assert.Equal(("Execute", NetBrainChangeNodeStatus.Executed, true, false, true), (node.NodeName, node.Status, node.Executed, node.ChangesSucceeded, node.ChangesFailed));
         Assert.Equal("{\"runbookId\":\"r-1\",\"ttl-in-minutes\":5}", fake.Calls("POST", "/V3/CM/Execute").Single().Body);
         Assert.Equal(3, fake.Calls("GET", "/V3/CM/Status/ex-1").Count);
-        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => cm.ExecuteAsync("r-1", TimeSpan.FromMinutes(1), Ct));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => cm.StartAsync("r-1", TimeSpan.FromMinutes(1), Ct));
     }
 
     [Fact]
@@ -200,7 +200,7 @@ public sealed class ChangeManagementTests
         Assert.Equal((before, "rb-1"), (fake.Requests.Count, change.ToString()));
         Assert.Throws<ArgumentException>(() => cm[""]);
         Assert.Equal("Change", (await change.GetAsync(Ct)).RunbookName);
-        Assert.Equal("ex-1", await change.ExecuteAsync(TimeSpan.FromHours(2), Ct));
+        Assert.Equal("ex-1", await change.StartAsync(TimeSpan.FromHours(2), Ct));
         Assert.Equal("st-1", await change.ScheduleAsync(at, at.AddHours(1), Ct));
         NetBrainChangeSchedule schedule = await change.GetScheduleAsync(Ct);
         await change.DeleteScheduleAsync(Ct);

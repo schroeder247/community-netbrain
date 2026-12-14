@@ -69,9 +69,9 @@ public class NetBrainDownloadLibrariesClient
     /// <param name="taskIds">The tasks; every installed task when <see langword="null"/> or empty.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The tasks being uninstalled, and those skipped as never installed.</returns>
-    public virtual Task<NetBrainDownloadUninstall> UninstallAsync(string libraryId, IEnumerable<string>? taskIds = null, CancellationToken cancellationToken = default) =>
+    public virtual Task<NetBrainDownloadUninstallResult> UninstallAsync(string libraryId, IEnumerable<string>? taskIds = null, CancellationToken cancellationToken = default) =>
         Transport.SendAsync(Library(NetBrainRequest.Post(Libraries + "/{libraryId}/Uninstall"), libraryId).Body(Tasks(taskIds), DownloadLibrariesJsonContext.Default.DownloadTasksRequest),
-            DownloadLibrariesJsonContext.Default.DownloadStartedEnvelope, static reply => new NetBrainDownloadUninstall { TaskIds = reply.TaskIds ?? [], IgnoredTaskIds = reply.IgnoredTaskIds ?? [] }, cancellationToken);
+            DownloadLibrariesJsonContext.Default.DownloadStartedEnvelope, static reply => new NetBrainDownloadUninstallResult { TaskIds = reply.TaskIds ?? [], IgnoredTaskIds = reply.IgnoredTaskIds ?? [] }, cancellationToken);
 
     /// <summary>Answers whether an install or uninstall of a library is running, however it was started (<c>GET /V1/NBDownload/Libraries/{libraryId}/Status</c>).</summary>
     /// <param name="libraryId">The library's id.</param>

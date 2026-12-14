@@ -54,11 +54,11 @@ public sealed class StartNBChangeTaskCommand : NetBrainServerCmdlet
         if (Wait)
         {
             TimeSpan poll = TimeSpan.FromSeconds(PollIntervalSec), timeout = TimeSpan.FromSeconds(TimeoutSec);
-            _ = TryWrite(ct => cm.ExecuteAndWaitAsync(runbookId, ttl, poll, timeout, ct), runbookId);
+            _ = TryWrite(ct => cm.RunAndWaitAsync(runbookId, ttl, poll, timeout, ct), runbookId);
         }
         else
         {
-            _ = TryWrite(ct => cm.ExecuteAsync(runbookId, ttl, ct), runbookId);
+            _ = TryWrite(ct => cm.StartAsync(runbookId, ttl, ct), runbookId);
         }
     }
 }

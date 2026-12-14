@@ -29,11 +29,11 @@ public abstract class NetBrainAamCmdlet : NetBrainServerCmdlet
         var name => new() { DeviceName = Text(name) },
     };
 
-    /// <summary>Reads advanced path options from a hashtable: UseSettingType, DebugMode, CalcWhenDeniedByAcl, CalcWhenDeniedByPolicy, CalcL3ActivePath, UseCommandsWithArguments, EnablePathFixup, ExpertSettings.</summary>
+    /// <summary>Reads advanced path options from a hashtable: UseSettingType, DebugMode, ContinueWhenDeniedByAcl, ContinueWhenDeniedByPolicy, CalculateL3ActivePath, UseCommandsWithArguments, EnablePathFixup, ExpertSettings.</summary>
     private protected static NetBrainAamPathOptions? ReadOptions(IDictionary? table)
     {
         if (table is null) return null;
-        string[] known = ["UseSettingType", "DebugMode", "CalcWhenDeniedByAcl", "CalcWhenDeniedByPolicy", "CalcL3ActivePath", "UseCommandsWithArguments", "EnablePathFixup", "ExpertSettings"];
+        string[] known = ["UseSettingType", "DebugMode", "ContinueWhenDeniedByAcl", "ContinueWhenDeniedByPolicy", "CalculateL3ActivePath", "UseCommandsWithArguments", "EnablePathFixup", "ExpertSettings"];
         foreach (object key in table.Keys)
             if (!known.Contains(Text(key), StringComparer.OrdinalIgnoreCase)) throw new PSArgumentException("Unknown path option '" + Text(key) + "'; known: " + string.Join(", ", known) + ".");
         bool? Flag(string name) => Entry(table, name) is { } v ? LanguagePrimitives.IsTrue(Unwrap(v)) : null;
@@ -41,9 +41,9 @@ public abstract class NetBrainAamCmdlet : NetBrainServerCmdlet
         {
             UseSettingType = Entry(table, "UseSettingType") is { } type ? Convert.ToInt32(Unwrap(type), CultureInfo.InvariantCulture) : null,
             DebugMode = Flag("DebugMode"),
-            CalcWhenDeniedByAcl = Flag("CalcWhenDeniedByAcl"),
-            CalcWhenDeniedByPolicy = Flag("CalcWhenDeniedByPolicy"),
-            CalcL3ActivePath = Flag("CalcL3ActivePath"),
+            ContinueWhenDeniedByAcl = Flag("ContinueWhenDeniedByAcl"),
+            ContinueWhenDeniedByPolicy = Flag("ContinueWhenDeniedByPolicy"),
+            CalculateL3ActivePath = Flag("CalculateL3ActivePath"),
             UseCommandsWithArguments = Flag("UseCommandsWithArguments"),
             EnablePathFixup = Flag("EnablePathFixup"),
             ExpertSettings = Entry(table, "ExpertSettings") is { } expert ? Text(expert) : null,

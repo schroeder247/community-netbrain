@@ -31,13 +31,14 @@ public sealed class NetworkDefinitionsAndDataCenterTests
 
         List<NetBrainNetworkDefinition> all = [];
         await foreach (NetBrainNetworkDefinition d in definitions.EnumerateAsync(Ct)) all.Add(d);
-        bool created = await definitions.CreateAsync(new() { DeviceTypeName = "Cisco Router", DriverName = "Cisco Router", IpAddressRange = "172.24.31.0-172.24.32.0" }, Ct);
-        bool updated = await definitions.UpdateAsync("bf94", new() { DeviceTypeName = "APC UPS", DriverName = "APC UPS", IpAddressRange = "172.24.31.0", IsRegex = false }, Ct);
+        await definitions.CreateAsync(new() { DeviceTypeName = "Cisco Router", DriverName = "Cisco Router", IpAddressRange = "172.24.31.0-172.24.32.0" }, Ct);
+        NetBrainApiException unsuccessful = await Assert.ThrowsAsync<NetBrainApiException>(() =>
+            definitions.UpdateAsync("bf94", new() { DeviceTypeName = "APC UPS", DriverName = "APC UPS", IpAddressRange = "172.24.31.0", IsRegex = false }, Ct));
         await definitions.DeleteAsync("bf94", Ct);
 
         Assert.Equal([("ae54", "2009", true), ("bf94", "2", false)], all.Select(d => (d.Id!, d.DeviceType!, d.IsRegex ?? false)));
         Assert.Equal(["1", "2"], fake.Calls("GET", Definitions).Select(c => c.QueryValues("pageIndex").Single()));
-        Assert.Equal((true, false), (created, updated));
+        Assert.Equal(("PUT", Definitions, "success: false"), (unsuccessful.Method, unsuccessful.Path, unsuccessful.StatusDescription));
         Assert.Equal("{\"devSubTypeName\":\"Cisco Router\",\"devDriverName\":\"Cisco Router\",\"ipAddrRange\":\"172.24.31.0-172.24.32.0\"}", fake.Calls("POST", Definitions).Single().Body);
         Assert.Equal("{\"ID\":\"bf94\",\"devSubTypeName\":\"APC UPS\",\"devDriverName\":\"APC UPS\",\"ipAddrRange\":\"172.24.31.0\",\"isRegx\":false}", fake.Calls("PUT", Definitions).Single().Body);
         Assert.Equal("{\"ID\":\"bf94\"}", fake.Calls("DELETE", Definitions).Single().Body);
@@ -55,11 +56,12 @@ public sealed class NetworkDefinitionsAndDataCenterTests
         NetBrainDataCenterClient center = (await R12Async(client)).DataCenter;
 
         NetBrainDataCenterStatus status = await center.GetStatusAsync(TimeSpan.FromSeconds(45), Ct);
-        bool switched = await center.DeactivateAsync(TimeSpan.FromSeconds(30), Ct);
-        bool migrated = await center.MigrateTenantsAsync(["QA Tenant", "PROD Tenant"], "FSC_East", Ct);
-        bool transferred = await center.TransferTenantsAsync("FSC_West", "FSC_East", Ct);
+        await center.DeactivateAsync(TimeSpan.FromSeconds(30), Ct);
+        await center.MigrateTenantsAsync(["QA Tenant", "PROD Tenant"], "FSC_East", Ct);
+        NetBrainApiException unsuccessful = await Assert.ThrowsAsync<NetBrainApiException>(() => center.TransferTenantsAsync("FSC_West", "FSC_East", Ct));
 
-        Assert.Equal((NetBrainDataCenterStatus.Active, true, true, false), (status, switched, migrated, transferred));
+        Assert.Equal(NetBrainDataCenterStatus.Active, status);
+        Assert.Equal("NetBrain answered POST /V1/CMDB/fsc/transfer-tenants with success: false.", unsuccessful.Message);
         Assert.Equal("45", fake.Calls("GET", "/V1/data-center/status").Single().QueryValues("timeout").Single());
         Assert.Equal("{\"operation\":0,\"timeout\":30}", fake.Calls("POST", "/V1/data-center/opr").Single().Body);
         Assert.Equal("{\"tenantNames\":[\"QA Tenant\",\"PROD Tenant\"],\"targetFSC\":\"FSC_East\"}", fake.Calls("POST", "/V1/CMDB/fsc/migrate-tenants").Single().Body);

@@ -43,7 +43,7 @@ public sealed class UninstallNBAssessmentAssetCommand : NetBrainR13Cmdlet
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
-        NetBrainAssessmentUninstall selection = new() { LocalVersions = LocalVersion ?? [], LibraryVersions = LibraryVersion ?? [], AfIds = AfId ?? [] };
+        NetBrainAssessmentUninstallRequest selection = new() { LocalVersions = LocalVersion ?? [], LibraryVersions = LibraryVersion ?? [], AfIds = AfId ?? [] };
         if ((selection.LocalVersions.Count > 0 && selection.LibraryVersions.Count > 0) || (selection.LocalVersions.Count == 0 && selection.LibraryVersions.Count == 0 && selection.AfIds.Count == 0))
         {
             WriteError(new ErrorRecord(new PSArgumentException("Give -LocalVersion or -LibraryVersion (not both), and/or -AfId."), "BadSelection", ErrorCategory.InvalidArgument, null));

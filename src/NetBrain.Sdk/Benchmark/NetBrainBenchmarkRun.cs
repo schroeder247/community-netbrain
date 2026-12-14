@@ -21,7 +21,7 @@ public sealed record NetBrainBenchmarkRun
     public NetBrainBenchmarkTaskStatus Status { get; init; } = NetBrainBenchmarkTaskStatus.Unknown;
 
     /// <summary>Gets whether it has ended.</summary>
-    public bool IsFinished { get; init; }
+    public bool IsCompleted { get; init; }
 
     /// <summary>Gets whether a user stopped it (<c>isStopByUser</c>).</summary>
     public bool IsStoppedByUser { get; init; }

@@ -69,6 +69,6 @@ public sealed class NewNBAwsAccountCommand : NetBrainServerCmdlet
             ExternalId = keys ? null : ExternalId,
             SessionName = keys ? null : SessionName,
         };
-        _ = TryWrite(ct => Service.ApiServers.AddAwsAccountAsync(account, ct), Name);
+        _ = TryWrite(ct => Service.ApiServers.CreateAwsAccountAsync(account, ct), Name);
     }
 }

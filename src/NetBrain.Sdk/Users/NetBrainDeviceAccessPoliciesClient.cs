@@ -153,7 +153,7 @@ public class NetBrainDeviceAccessPoliciesClient
     /// <param name="authenticationServer">The account's authentication server; every server when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
-    public virtual Task SetUserPoliciesAsync(string userName, IReadOnlyList<string> policies, string? authenticationServer = null, CancellationToken cancellationToken = default)
+    public virtual Task ReplaceUserPoliciesAsync(string userName, IReadOnlyList<string> policies, string? authenticationServer = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userName);
         ArgumentNullException.ThrowIfNull(policies);
@@ -168,7 +168,7 @@ public class NetBrainDeviceAccessPoliciesClient
     /// <param name="authenticationServer">The account's authentication server; every server when <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The call's completion.</returns>
-    public virtual Task AssignUserPoliciesAsync(string userName, IReadOnlyList<string> policies, string? authenticationServer = null, CancellationToken cancellationToken = default)
+    public virtual Task AddUserPoliciesAsync(string userName, IReadOnlyList<string> policies, string? authenticationServer = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userName);
         RequireSome(policies);

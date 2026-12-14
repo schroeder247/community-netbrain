@@ -41,7 +41,7 @@ public sealed class AddNBDomainUserCommand : NetBrainServerCmdlet
         _ = TryRun(async ct =>
         {
             string? domainId = wanted is null ? null : (await NetBrainTenantLookup.FindDomainAsync(tenants, tenant, wanted, ct).ConfigureAwait(false)).Id;
-            await tenants.AssignDomainUsersAsync(domainId, users, ct).ConfigureAwait(false);
+            await tenants.AddDomainUsersAsync(domainId, users, ct).ConfigureAwait(false);
         }, names);
     }
 }

@@ -93,7 +93,11 @@ documented: the empty path, and `0.0.0.0/0`.
 
 A numeric code whose values a page lists is a C# enum, and a number NetBrain adds later still reads as its value. A
 text value whose set a page lists is an extensible enum: a `readonly struct` over the text, with a static property for
-each documented value, equality by text, and any other text kept as it came. A value no page lists stays `string`.
+each documented value, equality by text ignoring case (releases differ in case), `ToString()` the text as it came, and
+any other text kept. A value no page lists stays `string`.
+
+A value type whose `default` names nothing, the empty site path or an extensible enum without text, stands for "none"
+on a reply instead of `null`: a converter on the type can't turn `""` into `null` for a nullable property.
 
 ### 4. Every public record is nominal
 
@@ -128,7 +132,9 @@ public interface INetBrainClientBuilder
 Where an area has several operations on one object, an indexer returns a handle that makes no call until asked:
 `netbrain.Devices["core1"]`, `netbrain.Sites["My Network/HQ"]`, `netbrain.Discovery["Nightly"]`,
 `netbrain.Tenants[id]`, `netbrain.Users["jdoe"]`, `netbrain.Roles["Operators"]`, and the same for benchmarks, device
-groups, ADT tables, download libraries and device access policies. A handle's methods are the area's methods for that
+groups, ADT tables, download libraries, device access policies and external authentication servers. A handle is
+named `NetBrain<Thing>Client`, with a qualifying word where the area client has that name; a key with a second part
+(a user's authentication server) takes it as an optional argument. A handle's methods are the area's methods for that
 key, so there is one implementation of each. Area methods that take a key remain, for a caller with a list of keys.
 
 ### 7. Every read by key has a `Find…` beside its `Get…`

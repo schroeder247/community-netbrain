@@ -2,7 +2,6 @@
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Text.Json;
 using Community.NetBrain.Http;
-using Community.NetBrain.Http.Wire;
 
 namespace Community.NetBrain.Events;
 
@@ -45,10 +44,21 @@ public class NetBrainTriggeredEventsClient
     /// <param name="eventId">The id <see cref="CreateAsync"/> answered.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>How NetBrain read the event and the state of the task it started.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain answered no event (no <c>task</c>).</exception>
     public virtual Task<NetBrainTriggeredEvent> GetAsync(string eventId, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(eventId);
         return Transport.SendAsync(NetBrainRequest.Get(EventsPath + "/{nbEventId}").Route("nbEventId", eventId), EventsJsonContext.Default.TriggeredEventEnvelope,
-            reply => (reply.Task ?? new TriggeredEventWire()).ToEvent(eventId), cancellationToken);
+            reply => reply.Task?.ToEvent(eventId) ?? throw new NetBrainNotFoundException("NetBrain answered no event '" + eventId + "'."), cancellationToken);
     }
+
+    /// <summary>
+    /// Answers how NetBrain handled an event, or <see langword="null"/> when NetBrain has no such event
+    /// (<c>GET /V1/CMDB/EventDriven/Events/{nbEventId}</c>).
+    /// </summary>
+    /// <param name="eventId">The id <see cref="CreateAsync"/> answered.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>How NetBrain read the event and the state of the task it started, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainTriggeredEvent?> FindAsync(string eventId, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetAsync(eventId, cancellationToken));
 }

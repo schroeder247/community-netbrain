@@ -6,11 +6,18 @@ using Community.NetBrain.Http;
 namespace Community.NetBrain.Aam;
 
 /// <summary>An application path to add or update: its name, source and destination, and how to calculate it.</summary>
-/// <param name="Name">The path's name.</param>
-/// <param name="Source">The source: a device or an address.</param>
-/// <param name="Destination">The destination: a device or an address (<c>dest</c>).</param>
-public sealed record NetBrainAamPathDefinition(string Name, string Source, [property: JsonPropertyName("dest")] string Destination)
+public sealed record NetBrainAamPathDefinition
 {
+    /// <summary>Gets the path's name.</summary>
+    public required string Name { get; init; }
+
+    /// <summary>Gets the source: a device or an address.</summary>
+    public required string Source { get; init; }
+
+    /// <summary>Gets the destination: a device or an address (<c>dest</c>).</summary>
+    [JsonPropertyName("dest")]
+    public required string Destination { get; init; }
+
     /// <summary>Gets the source port, needed for TCP and UDP.</summary>
     [JsonConverter(typeof(TextOrNumberConverter))]
     public string? SourcePort { get; init; }

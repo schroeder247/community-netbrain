@@ -5,11 +5,10 @@ using Community.NetBrain.Http.Wire;
 namespace Community.NetBrain.Triggers;
 
 /// <summary>Represents the context map of a Cisco ACI device (mode 6, <c>context_map_cisco_aci_device_para</c>).</summary>
-/// <param name="Apic">The APIC the device belongs to.</param>
-public sealed record NetBrainTriggerAciContextMap(string Apic) : NetBrainTriggerMap
+public sealed record NetBrainTriggerAciContextMap : NetBrainTriggerMap
 {
     /// <summary>Gets the APIC the device belongs to.</summary>
-    public string Apic { get; init; } = !string.IsNullOrWhiteSpace(Apic) ? Apic : throw new ArgumentException("Name the APIC.", nameof(Apic));
+    public required string Apic { get; init => field = !string.IsNullOrWhiteSpace(value) ? value : throw new ArgumentException("Name the APIC.", nameof(Apic)); }
 
     /// <inheritdoc/>
     public override NetBrainTriggerMapMode Mode => NetBrainTriggerMapMode.CiscoAciDeviceContext;
@@ -32,6 +31,6 @@ public sealed record NetBrainTriggerAciContextMap(string Apic) : NetBrainTrigger
     internal override TriggerMapWire ToWire() => new()
     {
         MapCreateMode = (int)Mode,
-        AciPara = new(Apic, Device, PodId, TenantName, VrfName, ApplicationName),
+        AciPara = new(TriggerRunRequest.Named(Apic, nameof(Apic)), Device, PodId, TenantName, VrfName, ApplicationName),
     };
 }

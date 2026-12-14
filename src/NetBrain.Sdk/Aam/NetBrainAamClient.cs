@@ -31,8 +31,17 @@ public class NetBrainAamClient
     /// <param name="id">The application's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The application.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain answered no application.</exception>
+    /// <exception cref="NetBrainApiException">NetBrain has no application with this id (791006, <see cref="NetBrainApiErrorKind.NotFound"/>), or refused.</exception>
     public virtual Task<NetBrainAamApplication> GetApplicationAsync(string id, CancellationToken cancellationToken = default) =>
-        ApplicationAsync(NetBrainRequest.Get(Application + "/{id}").Route("id", Required(id, nameof(id))), cancellationToken);
+        ApplicationAsync(NetBrainRequest.Get(Application + "/{id}").Route("id", Required(id, nameof(id))), "id '" + id + "'", cancellationToken);
+
+    /// <summary>Answers an application by its id, or <see langword="null"/> when NetBrain has none (<c>GET /V3/AAM/Application/{Id}</c>).</summary>
+    /// <param name="id">The application's id.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The application, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainAamApplication?> FindApplicationAsync(string id, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetApplicationAsync(id, cancellationToken));
 
     /// <summary>Answers an application by its name (<c>GET /V3/AAM/Application?application=</c>).</summary>
     /// <param name="name">The application's name.</param>
@@ -42,8 +51,17 @@ public class NetBrainAamClient
     /// Sent to <c>Application</c>, singular, as every release's examples send it; R12.1 to R12.3 name it <c>Applications</c>
     /// in the heading (docs/upstream-defects.md, NB-API-081).
     /// </remarks>
+    /// <exception cref="NetBrainNotFoundException">NetBrain answered no application.</exception>
+    /// <exception cref="NetBrainApiException">NetBrain has no application of this name (791006, <see cref="NetBrainApiErrorKind.NotFound"/>), or refused.</exception>
     public virtual Task<NetBrainAamApplication> GetApplicationByNameAsync(string name, CancellationToken cancellationToken = default) =>
-        ApplicationAsync(NetBrainRequest.Get(Application).Query("application", Required(name, nameof(name))), cancellationToken);
+        ApplicationAsync(NetBrainRequest.Get(Application).Query("application", Required(name, nameof(name))), "named '" + name + "'", cancellationToken);
+
+    /// <summary>Answers an application by its name, or <see langword="null"/> when NetBrain has none (<c>GET /V3/AAM/Application?application=</c>).</summary>
+    /// <param name="name">The application's name.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The application, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainAamApplication?> FindApplicationByNameAsync(string name, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetApplicationByNameAsync(name, cancellationToken));
 
     /// <summary>Creates an application (<c>POST /V3/AAM/Application</c>).</summary>
     /// <param name="application">The name, description and devices.</param>
@@ -53,7 +71,7 @@ public class NetBrainAamClient
     public virtual Task<NetBrainAamApplication> CreateApplicationAsync(NetBrainAamApplicationDefinition application, bool overwrite = false, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(application);
-        return ApplicationAsync(NetBrainRequest.Post(Application).Body(Body(null, application, overwrite), AamJsonContext.Default.AamApplicationRequest), cancellationToken);
+        return ApplicationAsync(NetBrainRequest.Post(Application).Body(Body(null, application, overwrite), AamJsonContext.Default.AamApplicationRequest), null, cancellationToken);
     }
 
     /// <summary>Updates an application (<c>PUT /V3/AAM/Application</c>); NetBrain refuses a name another application has.</summary>
@@ -64,7 +82,7 @@ public class NetBrainAamClient
     public virtual Task<NetBrainAamApplication> UpdateApplicationAsync(string id, NetBrainAamApplicationDefinition application, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(application);
-        return ApplicationAsync(NetBrainRequest.Put(Application).Body(Body(Required(id, nameof(id)), application, null), AamJsonContext.Default.AamApplicationRequest), cancellationToken);
+        return ApplicationAsync(NetBrainRequest.Put(Application).Body(Body(Required(id, nameof(id)), application, null), AamJsonContext.Default.AamApplicationRequest), null, cancellationToken);
     }
 
     /// <summary>Deletes an application (<c>DELETE /V3/AAM/Application/{id}</c>).</summary>
@@ -93,16 +111,39 @@ public class NetBrainAamClient
     /// <param name="id">The path's id.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The path.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain answered no path.</exception>
+    /// <exception cref="NetBrainApiException">NetBrain has no path with this id (791006, <see cref="NetBrainApiErrorKind.NotFound"/>), or refused.</exception>
     public virtual Task<NetBrainAamPath> GetPathAsync(string id, CancellationToken cancellationToken = default) =>
-        PathAsync(NetBrainRequest.Get(Path + "/{id}").Route("id", Required(id, nameof(id))), cancellationToken);
+        PathAsync(NetBrainRequest.Get(Path + "/{id}").Route("id", Required(id, nameof(id))), "id '" + id + "'", cancellationToken);
+
+    /// <summary>Answers an application path by its id, or <see langword="null"/> when NetBrain has none (<c>GET /V3/AAM/Application/Path/{ID}</c>).</summary>
+    /// <param name="id">The path's id.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The path, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainAamPath?> FindPathAsync(string id, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetPathAsync(id, cancellationToken));
 
     /// <summary>Answers an application path by the application's and the path's names (<c>GET /V3/AAM/Application/Path?application=&amp;path=</c>).</summary>
     /// <param name="applicationName">The application's name.</param>
     /// <param name="pathName">The path's name.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The path.</returns>
+    /// <exception cref="NetBrainNotFoundException">NetBrain answered no path.</exception>
+    /// <exception cref="NetBrainApiException">NetBrain has no such application or path (791006, <see cref="NetBrainApiErrorKind.NotFound"/>), or refused.</exception>
     public virtual Task<NetBrainAamPath> GetPathByNameAsync(string applicationName, string pathName, CancellationToken cancellationToken = default) =>
-        PathAsync(NetBrainRequest.Get(Path).Query("application", Required(applicationName, nameof(applicationName))).Query("path", Required(pathName, nameof(pathName))), cancellationToken);
+        PathAsync(NetBrainRequest.Get(Path).Query("application", Required(applicationName, nameof(applicationName))).Query("path", Required(pathName, nameof(pathName))),
+            "named '" + pathName + "' in application '" + applicationName + "'", cancellationToken);
+
+    /// <summary>
+    /// Answers an application path by the application's and the path's names, or <see langword="null"/> when NetBrain has
+    /// none (<c>GET /V3/AAM/Application/Path?application=&amp;path=</c>).
+    /// </summary>
+    /// <param name="applicationName">The application's name.</param>
+    /// <param name="pathName">The path's name.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The path, or <see langword="null"/>.</returns>
+    public virtual Task<NetBrainAamPath?> FindPathByNameAsync(string applicationName, string pathName, CancellationToken cancellationToken = default) =>
+        NetBrainFind.OrNullAsync(GetPathByNameAsync(applicationName, pathName, cancellationToken));
 
     /// <summary>Updates an application path (<c>PUT /V3/AAM/Application/Path</c>).</summary>
     /// <param name="id">The path's id.</param>
@@ -114,7 +155,7 @@ public class NetBrainAamClient
         ArgumentNullException.ThrowIfNull(path);
         AamPathUpdateRequest body = new(Required(id, nameof(id)), path.Name, path.Source, path.Destination, path.SourcePort, path.DestinationPort, path.ProtocolKeyword,
             path.RoutingScheme, path.Group, path.LiveUsesBaselineConfig, path.Options);
-        return PathAsync(NetBrainRequest.Put(Path).Body(body, AamJsonContext.Default.AamPathUpdateRequest), cancellationToken);
+        return PathAsync(NetBrainRequest.Put(Path).Body(body, AamJsonContext.Default.AamPathUpdateRequest), null, cancellationToken);
     }
 
     /// <summary>Deletes an application path (<c>DELETE /V3/AAM/Application/Path/{id}</c>).</summary>
@@ -148,7 +189,7 @@ public class NetBrainAamClient
         List<AamSelection> list = Selections(selections, nameof(selections));
         if (list.Count == 0) throw new ArgumentException("Name at least one application.", nameof(selections));
         return Transport.SendAsync(NetBrainRequest.Post("/V3/AAM/Batch/Delete").Body(list, AamJsonContext.Default.ListAamSelection), AamJsonContext.Default.AamDataEnvelopeAamSelectionWire,
-            static reply => (IReadOnlyList<NetBrainAamPathSelection>)[.. (reply.Data ?? []).Select(d => new NetBrainAamPathSelection(d.Application ?? string.Empty) { Paths = d.Paths ?? [] })], cancellationToken);
+            static reply => (IReadOnlyList<NetBrainAamPathSelection>)[.. (reply.Data ?? []).Select(d => new NetBrainAamPathSelection { Application = d.Application ?? string.Empty, Paths = d.Paths ?? [] })], cancellationToken);
     }
 
     /// <summary>Answers the AAM report: each path's last verification (<c>POST /V3/AAM/Report</c>).</summary>
@@ -172,11 +213,22 @@ public class NetBrainAamClient
         return [.. selections.Select(s => new AamSelection(Required(s.Application, parameter), s.Paths.Count == 0 ? null : s.Paths))];
     }
 
-    private Task<NetBrainAamApplication> ApplicationAsync(NetBrainRequest request, CancellationToken cancellationToken) =>
-        Transport.SendAsync(request, AamJsonContext.Default.AamApplicationEnvelope, static reply => reply.ToApplication(), cancellationToken);
+    /// <summary>
+    /// Sends a call that answers one application. A read names its <paramref name="key"/>, and a reply with neither an id
+    /// nor a name is none; a write answers what NetBrain sent.
+    /// </summary>
+    private Task<NetBrainAamApplication> ApplicationAsync(NetBrainRequest request, string? key, CancellationToken cancellationToken) =>
+        Transport.SendAsync(request, AamJsonContext.Default.AamApplicationEnvelope, reply => key is not null && reply.Id is null && reply.Name is null
+            ? throw new NetBrainNotFoundException("NetBrain answered no AAM application " + key + ".")
+            : reply.ToApplication(), cancellationToken);
 
-    private Task<NetBrainAamPath> PathAsync(NetBrainRequest request, CancellationToken cancellationToken) =>
-        Transport.SendAsync(request, AamJsonContext.Default.AamPathsEnvelope, static reply => reply.Path ?? reply.Paths?.FirstOrDefault() ?? new NetBrainAamPath(), cancellationToken);
+    /// <summary>
+    /// Sends a call that answers one path, as <c>path</c> or the first of <c>paths</c>. A read names its
+    /// <paramref name="key"/>, and a reply with neither is none; a write answers an empty path then.
+    /// </summary>
+    private Task<NetBrainAamPath> PathAsync(NetBrainRequest request, string? key, CancellationToken cancellationToken) =>
+        Transport.SendAsync(request, AamJsonContext.Default.AamPathsEnvelope, reply => reply.Path ?? reply.Paths?.FirstOrDefault()
+            ?? (key is null ? new NetBrainAamPath() : throw new NetBrainNotFoundException("NetBrain answered no AAM path " + key + ".")), cancellationToken);
 
     private static string Required(string value, string parameter)
     {

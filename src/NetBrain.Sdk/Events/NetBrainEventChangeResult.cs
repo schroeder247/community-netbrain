@@ -6,6 +6,11 @@ namespace Community.NetBrain.Events;
 /// The outcome of acknowledging, closing or deleting Event Console events: whether every event was changed, and if not,
 /// NetBrain's words for which were not (status code 790210, a partial success).
 /// </summary>
-/// <param name="Complete">Whether every event was changed.</param>
-/// <param name="Warning">NetBrain's words for what was left unchanged, when <paramref name="Complete"/> is <see langword="false"/>.</param>
-public sealed record NetBrainEventChangeResult(bool Complete, string? Warning);
+public sealed record NetBrainEventChangeResult
+{
+    /// <summary>Gets whether every event was changed.</summary>
+    public bool Complete { get; init; }
+
+    /// <summary>Gets NetBrain's words for what was left unchanged, when <see cref="Complete"/> is <see langword="false"/>.</summary>
+    public string? Warning { get; init; }
+}

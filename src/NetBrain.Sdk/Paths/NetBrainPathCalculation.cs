@@ -3,6 +3,11 @@
 namespace Community.NetBrain.Paths;
 
 /// <summary>Represents a path calculation that finished: its task and what it found.</summary>
-/// <param name="TaskId">The calculation's task id, for <see cref="NetBrainPathsClient.GetResultAsync"/> and the like.</param>
-/// <param name="Overview">What the calculation found (<c>GET /V1/CMDB/Path/Calculation/{taskID}/OverView</c>).</param>
-public sealed record NetBrainPathCalculation(string TaskId, IReadOnlyList<NetBrainPathOverview> Overview);
+public sealed record NetBrainPathCalculation
+{
+    /// <summary>Gets the calculation's task id, for <see cref="NetBrainPathsClient.GetResultAsync"/> and the like.</summary>
+    public string TaskId { get; init => field = value ?? string.Empty; } = string.Empty;
+
+    /// <summary>Gets what the calculation found (<c>GET /V1/CMDB/Path/Calculation/{taskID}/OverView</c>).</summary>
+    public IReadOnlyList<NetBrainPathOverview> Overview { get; init => field = value ?? []; } = [];
+}

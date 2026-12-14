@@ -31,7 +31,7 @@ public sealed class GetNBAamReportCommand : NetBrainAamCmdlet
         }
         if (Aam("Get-NBAamReport") is not { } aam) return;
         string[] paths = PathName ?? [];
-        List<NetBrainAamPathSelection> selections = [.. (Application ?? []).Select(a => new NetBrainAamPathSelection(a) { Paths = paths })];
+        List<NetBrainAamPathSelection> selections = [.. (Application ?? []).Select(a => new NetBrainAamPathSelection { Application = a, Paths = paths })];
         _ = TryWriteEach(ct => aam.GetReportAsync(selections, ct));
     }
 }

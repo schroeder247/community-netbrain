@@ -3,7 +3,14 @@
 namespace Community.NetBrain.TriggeredAutomation;
 
 /// <summary>The map NetBrain's AI diagnosis drew (<c>insightMap</c>).</summary>
-/// <param name="MapId">The map's id.</param>
-/// <param name="MapName">The map's name.</param>
-/// <param name="MapType">The map's type, a number NetBrain's page leaves unexplained.</param>
-public sealed record NetBrainTafInsightMap(string? MapId, string? MapName, int? MapType);
+public sealed record NetBrainTafInsightMap
+{
+    /// <summary>Gets the map's id.</summary>
+    public string? MapId { get; init; }
+
+    /// <summary>Gets the map's name.</summary>
+    public string? MapName { get; init; }
+
+    /// <summary>Gets the map's type, a number NetBrain's page leaves unexplained.</summary>
+    public int? MapType { get; init; }
+}

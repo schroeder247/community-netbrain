@@ -5,9 +5,11 @@ using Community.NetBrain.Http.Wire;
 namespace Community.NetBrain.Triggers;
 
 /// <summary>Represents the context map of a device that is not Cisco ACI (mode 5, <c>context_map_legacy_device_para</c>).</summary>
-/// <param name="Device">The device; the request's <see cref="NetBrainTriggerRequest.Device"/> when <see langword="null"/>.</param>
-public sealed record NetBrainTriggerLegacyContextMap(string? Device = null) : NetBrainTriggerMap
+public sealed record NetBrainTriggerLegacyContextMap : NetBrainTriggerMap
 {
+    /// <summary>Gets the device; the request's <see cref="NetBrainTriggerRequest.Device"/> when <see langword="null"/>.</summary>
+    public string? Device { get; init; }
+
     /// <inheritdoc/>
     public override NetBrainTriggerMapMode Mode => NetBrainTriggerMapMode.LegacyDeviceContext;
 

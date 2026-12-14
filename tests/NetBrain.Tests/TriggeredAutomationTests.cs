@@ -29,8 +29,9 @@ public sealed class TriggeredAutomationTests
         fake.On("POST", "/V1/TAF/Auto", _ => FakeNetBrain.Ok("\"incidentId\":\"100033\",\"incidentUrl\":\"i.html?id=100033\",\"incidentPortalUrl\":\"i/100033\",\"taskId\":\"5c89\",\"priority\":\"P1\""));
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        NetBrainTafIncident incident = await (await TafAsync(client)).TriggerAsync(new(Data())
+        NetBrainTafIncident incident = await (await TafAsync(client)).TriggerAsync(new()
         {
+            SpecificData = Data(),
             Domain = new() { Scope = "Demo" },
             Source = "https://notapplicable.com",
             Category = "Event",
@@ -63,11 +64,11 @@ public sealed class TriggeredAutomationTests
         Assert.Equal(["5c89"], result.CurrentTaskIds);
         NetBrainTafIntentResult intent = Assert.Single(result.IntentResults);
         Assert.Equal(("ni-1", "r-1", true, 1, NetBrainTafDiagnosisType.FollowUp), (intent.Id, intent.ResultId, intent.IsHomeIntent, intent.RunCount, intent.DiagnosisType));
-        Assert.Equal(new NetBrainTafMessage(NetBrainTafMessageType.Error, "rebooted recently"), Assert.Single(intent.Messages));
+        Assert.Equal(new NetBrainTafMessage { Type = NetBrainTafMessageType.Error, Message = "rebooted recently" }, Assert.Single(intent.Messages));
         NetBrainTafRunbook runbook = Assert.Single(Assert.Single(intent.ChangeResults).Runbooks);
         Assert.Equal(("rb-1", "https://nb.example/runbook/rb-1", true), (runbook.RunbookId, runbook.RunbookUrl?.AbsoluteUri, runbook.IsPreApproved));
         Assert.Equal(("No sustained high CPU.", 1, "http://nb.example/i.html?id=100006"), (result.Insight?.Conclusion, result.Insight?.Checkpoints.Single().Step, result.Insight?.FullDiagnosisUrl?.AbsoluteUri));
-        Assert.Equal(new NetBrainTafInsightMap("m-1", "Insight", 3), result.InsightMap);
+        Assert.Equal(new NetBrainTafInsightMap { MapId = "m-1", MapName = "Insight", MapType = 3 }, result.InsightMap);
     }
 
     [Fact]
@@ -101,7 +102,7 @@ public sealed class TriggeredAutomationTests
         fake.On("POST", "/V1/TAF/Updated", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
         NetBrainTriggeredAutomationClient taf = await TafAsync(client);
-        NetBrainTafRequest request = new(Data()) { Domain = new() { Scope = "Demo" }, Source = "https://src", Category = "Event", IncidentId = "100155", TaskId = "t-0" };
+        NetBrainTafRequest request = new() { SpecificData = Data(), Domain = new() { Scope = "Demo" }, Source = "https://src", Category = "Event", IncidentId = "100155", TaskId = "t-0" };
 
         NetBrainTafDiagnosis diagnosis = Assert.Single(await taf.GetDiagnosesAsync(NetBrainTafManualKind.Map, cancellationToken: Ct));
         await taf.TriggerManuallyAsync(request, diagnosis.Id!, new Dictionary<string, string> { ["NIDevice"] = "US-BOS-R1" }, Ct);
@@ -119,7 +120,7 @@ public sealed class TriggeredAutomationTests
             JsonElement.Parse(fake.Calls("POST", "/V1/TAF/Updated").Single().Body).GetProperty("option").GetRawText());
         await Assert.ThrowsAsync<ArgumentException>(() => taf.TriggerManuallyAsync(request with { Source = null }, "dg-1", cancellationToken: Ct));
         await Assert.ThrowsAsync<ArgumentException>(() => taf.UpdateIncidentAsync(request with { IncidentId = null, TaskId = null }, Ct));
-        await Assert.ThrowsAsync<ArgumentException>(() => taf.TriggerAsync(new(Data("[1]")), Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => taf.TriggerAsync(new() { SpecificData = Data("[1]") }, Ct));
         await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => taf.GetDiagnosesAsync(NetBrainTafManualKind.None, cancellationToken: Ct));
     }
 
@@ -168,10 +169,19 @@ public sealed class TriggeredAutomationTests
         fake.On("POST", "/V1/TAF/AutoMapping", _ => FakeNetBrain.Ok());
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
 
-        await (await TafAsync(client)).SetDataModelAsync(new("API Sample", "https://apisample.com")
+        await (await TafAsync(client)).SetDataModelAsync(new()
         {
+            Name = "API Sample",
+            Source = "https://apisample.com",
             Description = "sample",
-            Categories = [new("incident") { Fields = [new("description", "description"), new("state", "state") { Mappings = [new(0, "New")] }] }],
+            Categories =
+            [
+                new()
+                {
+                    Name = "incident",
+                    Fields = [new() { Name = "description", Label = "description" }, new() { Name = "state", Label = "state", Mappings = [new() { Value = 0, Label = "New" }] }],
+                },
+            ],
         }, Ct);
 
         Assert.Equal("{\"name\":\"API Sample\",\"source\":\"https://apisample.com\",\"description\":\"sample\",\"categories\":[{\"name\":\"incident\",\"fields\":[{\"name\":\"description\",\"label\":\"description\",\"mappings\":[]},"

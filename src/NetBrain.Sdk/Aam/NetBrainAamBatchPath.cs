@@ -22,13 +22,14 @@ public sealed record NetBrainAamBatchPath
     /// <summary>Gets the path's name.</summary>
     public string? Name { get; init; }
 
-    /// <summary>Gets the source's address.</summary>
+    /// <summary>Gets the source's address, or a device's name, as NetBrain writes it.</summary>
+    /// <remarks>Text, not an address: NetBrain answers a device's name in <c>sourceIp</c> and <c>destIp</c> too (R13/AAM (Application Assurance Module)/Add Path to Application.md:148).</remarks>
     public string? SourceIp { get; init; }
 
     /// <summary>Gets the source's name.</summary>
     public string? SourceName { get; init; }
 
-    /// <summary>Gets the destination's address (<c>destIp</c>).</summary>
+    /// <summary>Gets the destination's address, or a device's name, as NetBrain writes it (<c>destIp</c>).</summary>
     [JsonPropertyName("destIp")]
     public string? DestinationIp { get; init; }
 

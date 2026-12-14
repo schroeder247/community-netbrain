@@ -45,7 +45,7 @@ public sealed class UpdateNBIncidentCommand : NetBrainTafCmdlet
         if (Taf("Update-NBIncident") is not { } taf || !TryData(Data, out JsonElement data)) return;
         string target = IncidentId ?? TaskId!;
         if (!ShouldProcess(target, "Post a message to the incident")) return;
-        NetBrainTafRequest request = new(data) { Domain = Domain, Source = Source, Category = Category, IncidentId = IncidentId, TaskId = TaskId };
+        NetBrainTafRequest request = new() { SpecificData = data, Domain = Domain, Source = Source, Category = Category, IncidentId = IncidentId, TaskId = TaskId };
         _ = TryRun(ct => taf.UpdateIncidentAsync(request, ct), target);
     }
 }

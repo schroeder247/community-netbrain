@@ -185,7 +185,7 @@ public sealed class R13AreasTests
         JsonElement body = JsonElement.Parse(fake.Calls("POST", "/V1/CMDB/SchedulePlugin").Single().Body);
         Assert.Equal("{\"type\":4,\"byWeek\":{\"interval\":1,\"day\":[1,3,5],\"timeRange\":[{\"startTime\":28800}]}}", body.GetProperty("schedule").GetProperty("frequency").GetRawText());
         Assert.True(body.GetProperty("enabled").GetBoolean());
-        Assert.Equal(("2026-10-20", "2026-10-20T04:00:00+00:00"), (body.GetProperty("schedule").GetProperty("startDate").GetString(), body.GetProperty("schedule").GetProperty("start").GetString()));
+        Assert.Equal(("2026-10-20", "2026-10-20T04:00:00Z"), (body.GetProperty("schedule").GetProperty("startDate").GetString(), body.GetProperty("schedule").GetProperty("start").GetString()));
         Assert.False(body.GetProperty("schedule").TryGetProperty("endDate", out _) || body.GetProperty("schedule").TryGetProperty("end", out _));
         Assert.False(body.TryGetProperty("lastExecId", out _));
         Assert.Equal(("e1", NetBrainPluginFrequencyType.Weekly, TimeSpan.FromHours(8)), (read.LastExecId, read.Schedule!.Frequency!.Type, read.Schedule.Frequency.TimeRanges.Single().Start));

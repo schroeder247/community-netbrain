@@ -1960,6 +1960,10 @@ Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.Hostname.get -> string
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.Hostname.set -> void
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.ManagementIp.get -> System.Net.IPAddress?
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.ManagementIp.set -> void
+Community.NetBrain.PowerShell.NetBrainDurationRangeAttribute
+Community.NetBrain.PowerShell.NetBrainDurationRangeAttribute.MaximumSeconds.get -> double
+Community.NetBrain.PowerShell.NetBrainDurationRangeAttribute.MinimumSeconds.get -> double
+Community.NetBrain.PowerShell.NetBrainDurationRangeAttribute.NetBrainDurationRangeAttribute(double minimumSeconds, double maximumSeconds) -> void
 Community.NetBrain.PowerShell.NetBrainDurationTransformationAttribute
 Community.NetBrain.PowerShell.NetBrainDurationTransformationAttribute.NetBrainDurationTransformationAttribute() -> void
 Community.NetBrain.PowerShell.NetBrainDurationTransformationAttribute.NetBrainDurationTransformationAttribute(int secondsPerUnit) -> void

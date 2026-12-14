@@ -31,8 +31,8 @@ An endpoint counts as tested when a test's fake server answers it.
 | Typed | **136** | **173** | **228** | **245** |
 | Untyped | 0 | 0 | 0 | 0 |
 
-- **236 of 258** distinct endpoints are answered by a test. The other 22 are listed [below](#endpoints-no-test-calls).
-- **262 of 271** public area-client methods have a cmdlet that calls them. The other 9 are listed
+- **247 of 258** distinct endpoints are answered by a test. The other 11 are listed [below](#endpoints-no-test-calls).
+- **264 of 272** public area-client methods have a cmdlet that calls them. The other 8 are listed
   [below](#sdk-methods-without-a-cmdlet).
 - **No release removed an endpoint after R10.1**, so the inheritance chain in
   [ADR 0002](adr/0002-version-services.md) still holds: core → R11 → R12 → R13, with V8 branching from the core.
@@ -72,17 +72,16 @@ The field comparison is a one-off script for now. The plan below proposes making
 <a id="endpoints-no-test-calls"></a>
 ### Endpoints no test calls
 
-These 22 endpoints have typed methods, but no test's fake server answers them. They are the obvious first entries
-for a test-count floor.
+These 11 endpoints have typed methods, but no test's fake server answers them. Device groups, discovery task
+deletion and seeds, device deletion, ADT deletion by path, AAM application deletion and the live access log got
+tests with step 5 of the plan.
 
 | Area | Endpoints |
 |---|---|
-| AAM | `DELETE /V3/AAM/Application/{id}`, `GET /V3/AAM/Applications` |
-| ADT | `DELETE /V3/CMDB/ADT/Manual/Tables` (by path) |
+| AAM | `GET /V3/AAM/Applications` (the 404 fallback of Get Application, NB-API-081) |
 | Change Management | `POST` and `PUT /V1/CMDB/CM/Tasks/ScheduledTask` (the 404 fallback path) |
-| Device groups | `POST /V1/CMDB/DeviceGroups`, `DELETE …/{id}`, and `GET`, `POST`, `DELETE …/{id}/devices` |
-| Devices | `DELETE /V1/CMDB/Devices`, `PUT /V1/CMDB/Devices/Attributes`, `GET /V1/CMDB/Topology/Devices/{ip}/ConnectedSwitchPort` |
-| Discovery | `GET` and `PUT /V1/CMDB/Discovery/Tasks`, `DELETE …/{task}`, `GET …/{taskId}/Seeds`, `GET …/{task}/LiveAccessLog` |
+| Devices | `PUT /V1/CMDB/Devices/Attributes`, `GET /V1/CMDB/Topology/Devices/{ip}/ConnectedSwitchPort` |
+| Discovery | `GET` and `PUT /V1/CMDB/Discovery/Tasks` |
 | Modules | `POST /V1/CMDB/Modules/Attributes` |
 | Network settings | `PUT /V1/CMDB/NetworkSettings`, `PUT /V1/CMDB/NetworkSettings/TelnetInfo/EnableAccount` |
 | Shared device settings | `GET /V1/CMDB/SharedDeviceSettings/APIServerSetting` |
@@ -94,12 +93,12 @@ for a test-count floor.
 |---|---|
 | `NetBrainChangeAnalysisClient` | `StartExportAsync`, `GetExportStatusAsync`. The export cmdlet starts the export and waits for it in one call. |
 | `NetBrainDevicesClient`, `NetBrainV8DevicesClient` | `GetGroupDevicesAsync` (a group's devices by path). `Get-NBDeviceGroupMember` reads them by group instead. |
-| `NetBrainDiscoveryClient` | `GetLiveAccessLogAsync` |
 | `NetBrainR11NetworkSettingsClient` | `GetTelnetLoginUsageAsync`, `RefreshTelnetLoginCountsAsync` |
 | `NetBrainSitesClient` | `CreateContainerAsync`, `CreateLeafAsync`. `New-NBSite` uses the general create call instead. |
 
-The Change Analysis and site calls are steps that a cmdlet already covers. The real gaps in the module are the live
-access log, and Telnet login usage with its refresh.
+The Change Analysis and site calls are steps that a cmdlet already covers, and `Get-NBNetworkSettingDevice` reads
+the devices behind Telnet login usage. `Get-NBDiscoveryLiveLog` now reads the live access log. The gap left in the
+module is a way to have NetBrain recount Telnet login usage.
 
 ## Where multi-version support falls short
 
@@ -167,7 +166,7 @@ request. The project is alpha, so the renames are made outright, without depreca
      endpoints and unmodelled fields in the same diff as the catalog. Each one is then typed, or allow-listed with a
      reason.
 
-5. **Close the module and test gaps.**
+5. **Close the module and test gaps.** *(Mostly done: `Get-NBDiscoveryLiveLog`, and tests for 11 more endpoints.)*
    - Add `Get-NBDiscoveryLiveAccessLog`, and a cmdlet for Telnet login usage and its refresh, such as
      `Get-NBNetworkSettingUsage -Refresh`.
    - Add fake-server tests for the 22 endpoints listed above. The device-group and discovery task calls come first,

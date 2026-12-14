@@ -7,13 +7,13 @@ AAM (Application Assurance Module),Add Path to Application,POST,/V3/AAM/Applicat
 AAM (Application Assurance Module),Update Application Path,PUT,/V3/AAM/Application/Path,R12.1,,,typed,typed,yes
 AAM (Application Assurance Module),Delete Application Path,DELETE,/V3/AAM/Application/Path/{id},R12.1,,,typed,typed,yes
 AAM (Application Assurance Module),Get Path Information,GET,/V3/AAM/Application/Path/{ID},R12.1,,,typed,typed,yes
-AAM (Application Assurance Module),Delete Application,DELETE,/V3/AAM/Application/{id},R12.1,,,typed,typed,
+AAM (Application Assurance Module),Delete Application,DELETE,/V3/AAM/Application/{id},R12.1,,,typed,typed,yes
 AAM (Application Assurance Module),Get Application Information,GET,/V3/AAM/Application/{Id},R12.1,,,typed,typed,yes
 AAM (Application Assurance Module),Get Application Information,GET,/V3/AAM/Applications,R12.1,,,,,
 AAM (Application Assurance Module),Add Multiple Application Paths in Batches,POST,/V3/AAM/Batch/Add,R12.1,,,typed,typed,yes
 AAM (Application Assurance Module),Delete Batches of Application Paths,POST,/V3/AAM/Batch/Delete,R12.1,,,typed,typed,yes
 AAM (Application Assurance Module),Get AAM Report,POST,/V3/AAM/Report,R12.1,,,typed,typed,yes
-ADT (Automation Data Table),Delete ADT Table,DELETE,/V3/CMDB/ADT/Manual/Tables,R12.1,,,typed,typed,
+ADT (Automation Data Table),Delete ADT Table,DELETE,/V3/CMDB/ADT/Manual/Tables,R12.1,,,typed,typed,yes
 ADT (Automation Data Table),Get ADT Table,GET,/V3/CMDB/ADT/Manual/Tables,R12.1,,,typed,typed,yes
 ADT (Automation Data Table),Create New ADT Table,POST,/V3/CMDB/ADT/Manual/Tables,R12.1,,,typed,typed,yes
 ADT (Automation Data Table),Delete ADT Table,DELETE,/V3/CMDB/ADT/Manual/Tables/{id},R12.1,,,typed,typed,yes
@@ -79,18 +79,18 @@ Device Access Control,Set User Device Access Policy,POST,/V1/CMDB/UserDeviceAcce
 Device Access Control,Assign Device Access Policies To User,POST,/V1/CMDB/UserDeviceAccessPolicy/AssignDeviceAccessPolicies,V7.1a3,typed,typed,typed,typed,yes
 Device Access Control,Get Users of One Device Access Policy,GET,/V1/CMDB/UserDeviceAccessPolicy/UsersOfDeviceAccessPolicy,V7.1a3,typed,typed,typed,typed,yes
 Device Group Management,Get Device Group,GET,/V1/CMDB/DeviceGroups,V7.1a1,typed,typed,typed,typed,yes
-Device Group Management,Add Device Group,POST,/V1/CMDB/DeviceGroups,V8.01,typed,typed,typed,typed,
-Device Group Management,Delete Device Group,DELETE,/V1/CMDB/DeviceGroups/{deviceGroupID},V8.01,typed,typed,typed,typed,
-Device Group Management,Delete Devices from Group,DELETE,/V1/CMDB/DeviceGroups/{deviceGroupID}/devices,V8.01,typed,typed,typed,typed,
-Device Group Management,Get Devices of Group,GET,/V1/CMDB/DeviceGroups/{deviceGroupID}/devices,V8.01,typed,typed,typed,typed,
-Device Group Management,Add Devices to Group,POST,/V1/CMDB/DeviceGroups/{deviceGroupID}/devices,V8.01,typed,typed,typed,typed,
+Device Group Management,Add Device Group,POST,/V1/CMDB/DeviceGroups,V8.01,typed,typed,typed,typed,yes
+Device Group Management,Delete Device Group,DELETE,/V1/CMDB/DeviceGroups/{deviceGroupID},V8.01,typed,typed,typed,typed,yes
+Device Group Management,Delete Devices from Group,DELETE,/V1/CMDB/DeviceGroups/{deviceGroupID}/devices,V8.01,typed,typed,typed,typed,yes
+Device Group Management,Get Devices of Group,GET,/V1/CMDB/DeviceGroups/{deviceGroupID}/devices,V8.01,typed,typed,typed,typed,yes
+Device Group Management,Add Devices to Group,POST,/V1/CMDB/DeviceGroups/{deviceGroupID}/devices,V8.01,typed,typed,typed,typed,yes
 Device Interfaces Management,Get All Interfaces of A Device,GET,/V1/CMDB/Interfaces,V7.1a1,typed,typed,typed,typed,yes
 Device Interfaces Management,Delete Interface Attribute,DELETE,/V1/CMDB/Interfaces/Attributes,V7.1a1,typed,typed,typed,typed,yes
 Device Interfaces Management,Get Interface Attributes,GET,/V1/CMDB/Interfaces/Attributes,V7.1a1,typed,typed,typed,typed,yes
 Device Interfaces Management,Create Interface Attribute,POST,/V1/CMDB/Interfaces/Attributes,V7.1a1,typed,typed,typed,typed,yes
 Device Interfaces Management,Set Interface Attributes,PUT,/V1/CMDB/Interfaces/Attributes,V7.1a1,typed,typed,typed,typed,yes
 Devices Management,Get Device Configuration,GET,/V1/CMDB/DataEngine/DeviceData/Configuration,V7.1a1,typed,typed,typed,typed,yes
-Devices Management,Delete Devices,DELETE,/V1/CMDB/Devices,V7.1a1,typed,typed,typed,typed,
+Devices Management,Delete Devices,DELETE,/V1/CMDB/Devices,V7.1a1,typed,typed,typed,typed,yes
 Devices Management,Get Devices,GET,/V1/CMDB/Devices,V7.1a1,typed,typed,typed,typed,yes
 Devices Management,Get Device Attributes,GET,/V1/CMDB/Devices/Attributes,V7.1a1,typed,typed,typed,typed,yes
 Devices Management,Create Devices Attribute,POST,/V1/CMDB/Devices/Attributes,V7.1a1,typed,typed,typed,typed,yes
@@ -107,11 +107,11 @@ Discovery Task Management,Create Schedule Discovery,POST,/V1/CMDB/Discovery/Task
 Discovery Task Management,Edit Schedule Discovery,PUT,/V1/CMDB/Discovery/Tasks,V8.0,typed,typed,typed,typed,
 Discovery Task Management,Run Discovery Task Now,POST,/V1/CMDB/Discovery/Tasks/{taskId}/Run,V7.1a1,typed,typed,typed,typed,yes
 Discovery Task Management,Delete Seed IPs to Discovery Task,DELETE,/V1/CMDB/Discovery/Tasks/{taskId}/Seeds,V7.1a1,typed,typed,typed,typed,yes
-Discovery Task Management,Get All Seed IPs from Discovery Task,GET,/V1/CMDB/Discovery/Tasks/{taskId}/Seeds,V7.1a1,typed,typed,typed,typed,
+Discovery Task Management,Get All Seed IPs from Discovery Task,GET,/V1/CMDB/Discovery/Tasks/{taskId}/Seeds,V7.1a1,typed,typed,typed,typed,yes
 Discovery Task Management,Add Seed IPs to Discovery Task,POST,/V1/CMDB/Discovery/Tasks/{taskId}/Seeds,V7.1a1,typed,typed,typed,typed,yes
 Discovery Task Management,Get Discovery Tasks Status,GET,/V1/CMDB/Discovery/Tasks/{taskId}/Status,V7.1a1,typed,typed,typed,typed,yes
-Discovery Task Management,Delete Schedule Discovery,DELETE,/V1/CMDB/Discovery/Tasks/{task},V8.0,typed,typed,typed,typed,
-Discovery Task Management,Get Discovery Task Live Access Log,GET,/V1/CMDB/Discovery/Tasks/{task}/LiveAccessLog,V7.1a1,typed,typed,typed,typed,
+Discovery Task Management,Delete Schedule Discovery,DELETE,/V1/CMDB/Discovery/Tasks/{task},V8.0,typed,typed,typed,typed,yes
+Discovery Task Management,Get Discovery Task Live Access Log,GET,/V1/CMDB/Discovery/Tasks/{task}/LiveAccessLog,V7.1a1,typed,typed,typed,typed,yes
 Discovery Task Management,Get Discovery Tasks Result,GET,/V1/CMDB/Discovery/Tasks/{task}/Results,V7.1a1,typed,typed,typed,typed,yes
 Event Console Management,Delete Event Alert,DELETE,/V1/CMDB/EventConsole,V8.0,typed,typed,typed,typed,yes
 Event Console Management,Get Event console,GET,/V1/CMDB/EventConsole,V8.0,typed,typed,typed,typed,yes

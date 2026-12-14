@@ -183,7 +183,7 @@ def main():
     for f in TESTS.rglob("*.cs"):
         text = f.read_text(encoding="utf-8")
         table = consts(text)
-        for m in re.finditer(r'\bOn(?:File)?\("(GET|POST|PUT|DELETE|PATCH)",\s*', text):
+        for m in re.finditer(r'\b(?:On|OnFile|Answer|Reply)\("(GET|POST|PUT|DELETE|PATCH)",\s*', text):
             path = norm(evaluate(first_arg(text, m.end()), table))
             if path != "*":
                 tested.add((m.group(1), path))

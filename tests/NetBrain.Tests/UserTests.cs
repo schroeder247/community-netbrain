@@ -188,7 +188,7 @@ public sealed class UserTests
         NetBrainUsersClient users = (await client.GetServiceAsync(Ct)).Users;
         DateTimeOffset since = new(2026, 12, 1, 9, 30, 0, TimeSpan.FromHours(2));
 
-        NetBrainUserUsage usage = Assert.Single(await users.GetUsageReportAsync(tenantId: "t1", since: since, cancellationToken: Ct));
+        NetBrainUserUsage usage = Assert.Single(await users.GetUsageReportAsync(new() { TenantId = "t1", Since = since }, Ct));
         NetBrainUserSession session = Assert.Single(await users.GetUsageDetailsAsync("jdoe", "NetBrain", cancellationToken: Ct));
 
         Assert.Equal((51L, 2L, "99h 57m 37s"), (usage.Logins, usage.SeatLicenseFailures, usage.TotalOnlineTime));

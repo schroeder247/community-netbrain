@@ -210,7 +210,7 @@ public sealed class BenchmarkTests
         await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
         NetBrainR11Service service = await client.GetServiceAsync<NetBrainR11Service>(Ct);
 
-        IReadOnlyList<string> devices = await service.Benchmark.GetResultDevicesAsync("Basic System Benchmark", "run-7", NetBrainBenchmarkResultFilter.RetrievalFailed, excludeDeviceGroup: "Public/Lab", cancellationToken: Ct);
+        IReadOnlyList<string> devices = await service.Benchmark.ListResultDevicesAsync("Basic System Benchmark", new() { RunId = "run-7", Filter = NetBrainBenchmarkResultFilter.RetrievalFailed, ExcludeDeviceGroup = "Public/Lab" }, Ct);
         IReadOnlyList<NetBrainBenchmarkDeviceResult> details = await service.Benchmark.GetResultDetailsAsync("Basic System Benchmark", devices, cancellationToken: Ct);
 
         Assert.Equal("{\"task\":\"Basic System Benchmark\",\"runId\":\"run-7\",\"filterBy\":1,\"excludeDeviceGroup\":\"Public/Lab\"}", fake.Calls("POST", "/V1/CMDB/Benchmark/Result/DeviceList").Single().Body);

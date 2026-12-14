@@ -180,6 +180,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Request records instead of long optional lists.** `Users.GetUsageReportAsync` and `GetUsageDetailsAsync` take a
+  `NetBrainUsageQuery` (tenant, domain, period); `R11Benchmark.GetResultDevicesAsync` is `ListResultDevicesAsync`
+  with a `NetBrainBenchmarkResultQuery`; `Devices.DeleteAsync` takes hostnames first, both lists optional.
+
 - **One naming rule for collections** (ADR 0004): members that answer a collection's members are `List…Async`, and
   the area's name is no longer repeated. Renamed: `ApiServers.GetApiServersAsync` to `ListAsync`,
   `GetAwsAccountsAsync` and `GetAzureAccountsAsync` to `List…`; `AssessmentLibrary.GetAssetsAsync`,

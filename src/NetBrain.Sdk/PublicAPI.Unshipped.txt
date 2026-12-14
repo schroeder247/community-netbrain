@@ -5451,7 +5451,6 @@ virtual Community.NetBrain.Benchmark.NetBrainBenchmarkClient.GetStatusAsync(stri
 virtual Community.NetBrain.Benchmark.NetBrainBenchmarkClient.StartAsync(string! task, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Benchmark.NetBrainBenchmarkClient.UpdateAsync(Community.NetBrain.Benchmark.NetBrainBenchmarkTaskDefinition! task, string? newName = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Benchmark.NetBrainR11BenchmarkClient.GetResultDetailsAsync(string! task, System.Collections.Generic.IReadOnlyList<string!>! devices, string? runId = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Benchmark.NetBrainBenchmarkDeviceResult!>!>!
-virtual Community.NetBrain.Benchmark.NetBrainR11BenchmarkClient.GetResultDevicesAsync(string! task, string? runId = null, Community.NetBrain.Benchmark.NetBrainBenchmarkResultFilter filter = Community.NetBrain.Benchmark.NetBrainBenchmarkResultFilter.AllDevices, string? includeDeviceGroup = null, string? excludeDeviceGroup = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<string!>!>!
 virtual Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisClient.DownloadAsync(string! taskId, System.IO.Stream! destination, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string?>!
 virtual Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisClient.GetExportStatusAsync(string! taskId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisExportStatus!>!
 virtual Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisClient.StartExportAsync(Community.NetBrain.ChangeAnalysis.NetBrainChangeAnalysisExport! report, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
@@ -5479,7 +5478,6 @@ virtual Community.NetBrain.DeviceGroups.NetBrainDeviceGroupsClient.ListMembersAs
 virtual Community.NetBrain.DeviceGroups.NetBrainDeviceGroupsClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.DeviceGroups.NetBrainDeviceGroup!>!>!
 virtual Community.NetBrain.DeviceGroups.NetBrainDeviceGroupsClient.RemoveMembersAsync(string! groupId, System.Collections.Generic.IReadOnlyList<string!>! hostnames, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Devices.NetBrainDevicesClient.CreateAttributeAsync(Community.NetBrain.Devices.NetBrainAttributeDefinition! attribute, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
-virtual Community.NetBrain.Devices.NetBrainDevicesClient.DeleteAsync(System.Collections.Generic.IReadOnlyList<string!>? managementIps, System.Collections.Generic.IReadOnlyList<string!>? hostnames, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Devices.NetBrainDevicesClient.DeleteAttributeAsync(string! attributeName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Devices.NetBrainDevicesClient.EnumerateAsync(Community.NetBrain.Devices.NetBrainDeviceQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.Devices.NetBrainDevice!>!
 virtual Community.NetBrain.Devices.NetBrainDevicesClient.EnumerateAsync(System.Linq.Expressions.Expression<System.Func<Community.NetBrain.Devices.NetBrainDevice!, bool>!>! predicate, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Community.NetBrain.Devices.NetBrainDevice!>!
@@ -5699,8 +5697,6 @@ virtual Community.NetBrain.Users.NetBrainRolesClient.UpdateAsync(string! roleNam
 virtual Community.NetBrain.Users.NetBrainUsersClient.CreateAsync(Community.NetBrain.Users.NetBrainUserDefinition! user, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Users.NetBrainUsersClient.DeleteAsync(string! userName, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 virtual Community.NetBrain.Users.NetBrainUsersClient.GetAsync(string! userName, string? authenticationServer = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Users.NetBrainUser?>!
-virtual Community.NetBrain.Users.NetBrainUsersClient.GetUsageDetailsAsync(string! userName, string? authenticationServer = null, string? tenantId = null, string? domainId = null, System.DateTimeOffset? since = null, System.DateTimeOffset? until = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserSession!>!>!
-virtual Community.NetBrain.Users.NetBrainUsersClient.GetUsageReportAsync(string? tenantId = null, string? domainId = null, System.DateTimeOffset? since = null, System.DateTimeOffset? until = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserUsage!>!>!
 virtual Community.NetBrain.Users.NetBrainUsersClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUser!>!>!
 virtual Community.NetBrain.Users.NetBrainUsersClient.UpdateAsync(Community.NetBrain.Users.NetBrainUserDefinition! user, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Community.NetBrain.NetBrainPollingOptions
@@ -5746,3 +5742,41 @@ virtual Community.NetBrain.ChangeManagement.NetBrainR12ChangeManagementClient.Wa
 virtual Community.NetBrain.AssessmentLibrary.NetBrainAssessmentLibraryClient.WaitAsync(string! taskId, Community.NetBrain.NetBrainPollingOptions? polling = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.AssessmentLibrary.NetBrainAssessmentTask!>!
 virtual Community.NetBrain.Discovery.NetBrainDiscoveryClient.RunAndWaitAsync(string! task, Community.NetBrain.NetBrainPollingOptions? polling = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Discovery.NetBrainDiscoveryResult!>!>!
 virtual Community.NetBrain.Benchmark.NetBrainBenchmarkClient.RunAndWaitAsync(string! task, Community.NetBrain.NetBrainPollingOptions? polling = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Community.NetBrain.Benchmark.NetBrainBenchmarkRun!>!
+Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery
+override Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.ToString() -> string!
+static Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.operator !=(Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery? left, Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery? right) -> bool
+static Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.operator ==(Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery? left, Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery? right) -> bool
+override Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.GetHashCode() -> int
+override Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.Equals(object? obj) -> bool
+Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.Equals(Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery? other) -> bool
+Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.<Clone>$() -> Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery!
+Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.NetBrainBenchmarkResultQuery() -> void
+Community.NetBrain.Users.NetBrainUsageQuery
+override Community.NetBrain.Users.NetBrainUsageQuery.ToString() -> string!
+static Community.NetBrain.Users.NetBrainUsageQuery.operator !=(Community.NetBrain.Users.NetBrainUsageQuery? left, Community.NetBrain.Users.NetBrainUsageQuery? right) -> bool
+static Community.NetBrain.Users.NetBrainUsageQuery.operator ==(Community.NetBrain.Users.NetBrainUsageQuery? left, Community.NetBrain.Users.NetBrainUsageQuery? right) -> bool
+override Community.NetBrain.Users.NetBrainUsageQuery.GetHashCode() -> int
+override Community.NetBrain.Users.NetBrainUsageQuery.Equals(object? obj) -> bool
+Community.NetBrain.Users.NetBrainUsageQuery.Equals(Community.NetBrain.Users.NetBrainUsageQuery? other) -> bool
+Community.NetBrain.Users.NetBrainUsageQuery.<Clone>$() -> Community.NetBrain.Users.NetBrainUsageQuery!
+Community.NetBrain.Users.NetBrainUsageQuery.NetBrainUsageQuery() -> void
+Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.RunId.get -> string?
+Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.RunId.init -> void
+Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.Filter.get -> Community.NetBrain.Benchmark.NetBrainBenchmarkResultFilter
+Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.Filter.init -> void
+Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.IncludeDeviceGroup.get -> string?
+Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.IncludeDeviceGroup.init -> void
+Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.ExcludeDeviceGroup.get -> string?
+Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery.ExcludeDeviceGroup.init -> void
+virtual Community.NetBrain.Benchmark.NetBrainR11BenchmarkClient.ListResultDevicesAsync(string! task, Community.NetBrain.Benchmark.NetBrainBenchmarkResultQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<string!>!>!
+virtual Community.NetBrain.Users.NetBrainUsersClient.GetUsageReportAsync(Community.NetBrain.Users.NetBrainUsageQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserUsage!>!>!
+virtual Community.NetBrain.Users.NetBrainUsersClient.GetUsageDetailsAsync(string! userName, string? authenticationServer = null, Community.NetBrain.Users.NetBrainUsageQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Community.NetBrain.Users.NetBrainUserSession!>!>!
+Community.NetBrain.Users.NetBrainUsageQuery.TenantId.get -> string?
+Community.NetBrain.Users.NetBrainUsageQuery.TenantId.init -> void
+Community.NetBrain.Users.NetBrainUsageQuery.DomainId.get -> string?
+Community.NetBrain.Users.NetBrainUsageQuery.DomainId.init -> void
+Community.NetBrain.Users.NetBrainUsageQuery.Since.get -> System.DateTimeOffset?
+Community.NetBrain.Users.NetBrainUsageQuery.Since.init -> void
+Community.NetBrain.Users.NetBrainUsageQuery.Until.get -> System.DateTimeOffset?
+Community.NetBrain.Users.NetBrainUsageQuery.Until.init -> void
+virtual Community.NetBrain.Devices.NetBrainDevicesClient.DeleteAsync(System.Collections.Generic.IReadOnlyList<string!>? hostnames = null, System.Collections.Generic.IReadOnlyList<string!>? managementIps = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!

@@ -64,7 +64,7 @@ public class NetBrainR11NetworkSettingsClient : NetBrainNetworkSettingsClient
                     : device.ValueKind == JsonValueKind.Object && device.TryGetProperty("hostname", out JsonElement h) ? h.GetString() : null;
                 if (!string.IsNullOrEmpty(hostname)) yield return hostname;
             }
-            if (devices.Count < Page || reply.Index is not { } last || last + 1 <= (index ?? 0)) yield break;
+            if (devices.Count != Page || reply.Index is not { } last || last + 1 <= (index ?? 0)) yield break;
             index = last + 1;
         }
     }
@@ -90,7 +90,7 @@ public class NetBrainR11NetworkSettingsClient : NetBrainNetworkSettingsClient
             List<NetBrainNetworkSettingDevice> page = reply.Devices ?? [];
             devices.AddRange(page);
             // This page's index is the last record scanned, sent back as it is (the Devices call takes it plus one).
-            if (page.Count < Page || reply.Index is not { } last || (index is { } previous && last <= previous)) break;
+            if (page.Count != Page || reply.Index is not { } last || (index is { } previous && last <= previous)) break;
             index = last;
         }
         return new NetBrainTelnetLoginUsage { Alias = aliasName, DeviceCount = count, Devices = devices };

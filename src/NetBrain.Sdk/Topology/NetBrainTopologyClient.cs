@@ -236,7 +236,8 @@ public class NetBrainTopologyClient
             else
             {
                 // R10.1 to R12.0 have no cursor and answer no paging block: a full page means more, from the next index.
-                if (entries.Count < query.PageSize) yield break;
+                // A short page is the last; so is a long one, from a server that ignores count and answers everything.
+                if (entries.Count != query.PageSize) yield break;
                 begin = (begin ?? 0) + entries.Count;
             }
         }

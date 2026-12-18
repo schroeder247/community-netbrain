@@ -46,7 +46,8 @@ public class NetBrainAuditLogsClient
                 .Query("skip", skip).Query("limit", Page);
             List<AuditLogWire> page = await Transport.SendAsync(request, AuditLogsJsonContext.Default.AuditLogsEnvelope, static reply => reply.AuditLogs ?? [], cancellationToken).ConfigureAwait(false);
             foreach (AuditLogWire entry in page) yield return entry.ToLog();
-            if (page.Count < Page) yield break;
+            // A short page is the last; so is a long one, from a server that ignores limit and answers everything at once.
+            if (page.Count != Page) yield break;
         }
     }
 

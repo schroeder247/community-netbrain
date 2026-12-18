@@ -269,6 +269,22 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **LINQ conditions joined by `&&` on one field narrow, as `&&` does.** `core.Contains(d.Hostname) && east.Contains(d.Hostname)`
+  asked NetBrain for either list; `d.Vendor == "Cisco" && d.Vendor == "Juniper"` asked for Juniper alone. The lists are
+  now intersected, and a condition that contradicts itself matches no device without asking NetBrain.
+- **Paging that a server's quirk could make endless.** Audit logs, a tune task's results, the One-IP table on R10.1 to
+  R12.0 and a Telnet/SSH login's devices read one long page as the last when the server ignores the page size, and a
+  tune task's results stop when a server that ignores `begin` answers the first page again.
+- **`NetBrainClientBuilder.Configure`** set the options past the `With` methods' checks: a zero timeout, more than 10
+  retries, a relative endpoint or an undefined family now fail `Build` with the reason.
+- **`SendAsync` and `Invoke-NBApi` take a path copied from NetBrain's pages** with `/ServicesAPI/API` in front, rather
+  than calling `/ServicesAPI/API/ServicesAPI/API/...`.
+- **`Invoke-NBApi -Query`** sends Booleans as `true`/`false` (not .NET's `True`), dates in ISO 8601, and leaves out a
+  `$null` value; a `-Body` that is not JSON is an error record (`NetBrainArgument`) rather than a crash.
+- **`Connect-NBServer`**: `-Scheme` no longer keeps the other scheme's default port (`https://host -Scheme Http` was
+  `http://host:443`), `-Port` takes 1 to 65535, and an address that does not parse or a login that would travel over
+  http without `-AllowUnencryptedCredential` is a terminating error record rather than an unhandled exception.
+- **`Get-NBNeighbor`** takes hostnames piped as text, as the other device commands do.
 - **Commands stop their work when a later command ends the pipeline.** `Get-NBDevice | Select-Object -First 3` went
   on reading pages in the background, and with `-SessionPerCommand` signed in again after signing out; the work is now
   cancelled and awaited however the pipeline ends.

@@ -160,4 +160,18 @@ public sealed class TopologyTests
         Assert.Equal(12, rows.Count);
         Assert.Equal("g1", rows[^1].VlanGroup);
     }
+
+    [Fact]
+    public async Task On_R11_a_One_IP_server_that_ignores_count_is_read_once_not_forever()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Topology/OneIPTable", _ =>
+            FakeNetBrain.Ok("\"OneIPList\":[" + string.Join(",", Enumerable.Range(0, 25).Select(i => "{\"ip\":\"10.0.0." + i + "\"}")) + "]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
+
+        List<NetBrainOneIpEntry> rows = await (await client.GetServiceAsync(Ct)).Topology.EnumerateOneIpTableAsync(new NetBrainOneIpQuery { PageSize = 10 }, Ct).Take(100).ToListAsync(Ct);
+
+        Assert.Equal(25, rows.Count);
+        Assert.Single(fake.Calls("GET", "/V1/CMDB/Topology/OneIPTable"));
+    }
 }

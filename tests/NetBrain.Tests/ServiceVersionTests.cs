@@ -232,4 +232,16 @@ public sealed class ServiceVersionTests
         Assert.Equal(NetBrainApiErrorKind.NotFound, refusal.Kind);
         Assert.Single(fake.Calls("GET", "/V3/CMDB/ADT/Manual/Tables/t-1"));
     }
+
+    [Fact]
+    public async Task A_raw_call_takes_a_path_copied_with_ServicesAPI_API_in_front()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/DeviceGroups", _ => FakeNetBrain.Ok("\"deviceGroups\":[]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        await (await client.GetServiceAsync(Ct)).SendAsync(HttpMethod.Get, "/ServicesAPI/API/V1/CMDB/DeviceGroups", cancellationToken: Ct);
+
+        Assert.Single(fake.Calls("GET", "/V1/CMDB/DeviceGroups"));
+    }
 }

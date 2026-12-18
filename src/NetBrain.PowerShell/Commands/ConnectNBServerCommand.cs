@@ -61,6 +61,7 @@ public sealed class ConnectNBServerCommand : NetBrainCmdlet
 
     /// <summary><para type="description">The port, when not in -Server.</para></summary>
     [Parameter]
+    [ValidateRange(1, 65535)]
     public int Port { get; set; }
 
     /// <summary><para type="description">The scheme, when not in -Server.</para></summary>
@@ -95,7 +96,16 @@ public sealed class ConnectNBServerCommand : NetBrainCmdlet
     /// <inheritdoc/>
     protected override void ProcessRecord()
     {
-        Uri endpoint = Endpoint();
+        Uri endpoint;
+        try
+        {
+            endpoint = Endpoint(Server, Scheme, Port);
+        }
+        catch (UriFormatException e)
+        {
+            ThrowTerminatingError(new ErrorRecord(new PSArgumentException("'" + Server + "' is not a server address: " + e.Message, e), "ServerNotAnAddress", ErrorCategory.InvalidArgument, Server));
+            return;
+        }
         NetBrainClientBuilder builder = NetBrainClient.CreateBuilder()
             .WithEndpoint(endpoint)
             .UseLogging(s_logging)
@@ -124,7 +134,17 @@ public sealed class ConnectNBServerCommand : NetBrainCmdlet
         if (ServiceVersion is { } version) builder.WithServiceVersion(version);
         if (SkipCertificateCheck || !CertValidation) builder.SkipCertificateCheck();
         if (AllowUnencryptedCredential) builder.AllowUnencryptedCredentials();
-        NetBrainClient client = builder.Build();
+        NetBrainClient client;
+        try
+        {
+            client = builder.Build();
+        }
+        catch (InvalidOperationException e)
+        {
+            // Such as a credential that would travel over http without -AllowUnencryptedCredential.
+            ThrowTerminatingError(new ErrorRecord(e, "ConnectionRefused", ErrorCategory.InvalidOperation, endpoint));
+            return;
+        }
         NetBrainService? service = null;
         bool connected = TryRun(async ct =>
         {
@@ -143,13 +163,19 @@ public sealed class ConnectNBServerCommand : NetBrainCmdlet
         WriteObject(connection);
     }
 
-    private Uri Endpoint()
+    /// <summary>The server's address from -Server, -Scheme and -Port.</summary>
+    internal static Uri Endpoint(string address, string? scheme, int port)
     {
-        Uri server = new(Server.Contains("://", StringComparison.Ordinal) ? Server : (string.Equals(Scheme, "Http", StringComparison.OrdinalIgnoreCase) ? "http://" : "https://") + Server);
-        if (Port <= 0 && Scheme is null) return server;
+        Uri server = new(address.Contains("://", StringComparison.Ordinal) ? address : (string.Equals(scheme, "Http", StringComparison.OrdinalIgnoreCase) ? "http://" : "https://") + address);
+        if (port <= 0 && scheme is null) return server;
         UriBuilder builder = new(server);
-        if (Port > 0) builder.Port = Port;
-        if (Scheme is not null) builder.Scheme = string.Equals(Scheme, "Http", StringComparison.OrdinalIgnoreCase) ? Uri.UriSchemeHttp : Uri.UriSchemeHttps;
+        if (scheme is not null)
+        {
+            builder.Scheme = string.Equals(scheme, "Http", StringComparison.OrdinalIgnoreCase) ? Uri.UriSchemeHttp : Uri.UriSchemeHttps;
+            // The old scheme's default port is not the new one's: https://host -Scheme Http is http://host, not http://host:443.
+            if (server.IsDefaultPort) builder.Port = -1;
+        }
+        if (port > 0) builder.Port = port;
         return builder.Uri;
     }
 }

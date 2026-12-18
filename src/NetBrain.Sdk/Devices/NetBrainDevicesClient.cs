@@ -216,6 +216,9 @@ public class NetBrainDevicesClient
 
     private async IAsyncEnumerable<NetBrainDevice> PagesAsync(NetBrainDeviceQuery query, [EnumeratorCancellation] CancellationToken cancellationToken)
     {
+        // A condition that contradicts itself (d.Vendor == "Cisco" && d.Vendor == "Juniper") matches nothing: asking
+        // NetBrain with either value alone would answer devices the caller ruled out.
+        if (query.MatchesNothing) yield break;
         string? filter = query.Attributes.Count == 0
             ? null
             : JsonSerializer.Serialize(new Dictionary<string, string>(query.Attributes), NetBrainJsonContext.Default.DictionaryStringString);

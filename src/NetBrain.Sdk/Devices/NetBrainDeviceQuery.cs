@@ -75,6 +75,33 @@ public sealed record NetBrainDeviceQuery
         return NetBrainDeviceFilter.Apply(this, predicate);
     }
 
+    /// <summary>
+    /// Gets whether a condition given to <see cref="Where"/> contradicts itself or the query (two different values for one
+    /// field, joined by <c>&amp;&amp;</c>), so that no device can match and NetBrain is not asked.
+    /// </summary>
+    internal bool MatchesNothing { get; private init; }
+
+    /// <summary>Narrows the hostnames to <paramref name="hostnames"/>: a <c>&amp;&amp;</c> with what the query already names.</summary>
+    internal NetBrainDeviceQuery AlsoHostname(IReadOnlyList<string> hostnames) =>
+        Hostnames.Count == 0 ? this with { Hostnames = [.. hostnames] } : Narrowed(Hostnames, hostnames, IgnoreCase ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal, (q, kept) => q with { Hostnames = kept });
+
+    /// <summary>Narrows the management addresses to <paramref name="addresses"/>: a <c>&amp;&amp;</c> with what the query already names.</summary>
+    internal NetBrainDeviceQuery AlsoManagementIp(IReadOnlyList<string> addresses) =>
+        ManagementIps.Count == 0 ? this with { ManagementIps = [.. addresses] } : Narrowed(ManagementIps, addresses, StringComparer.OrdinalIgnoreCase, (q, kept) => q with { ManagementIps = kept });
+
+    /// <summary>Adds an attribute condition joined by <c>&amp;&amp;</c>: a different value for an attribute already named matches nothing.</summary>
+    internal NetBrainDeviceQuery AlsoAttribute(string name, string value) =>
+        Attributes.TryGetValue(name, out string? held) && !string.Equals(held, value, StringComparison.Ordinal)
+            ? this with { MatchesNothing = true }
+            : WithAttribute(name, value);
+
+    private NetBrainDeviceQuery Narrowed(IReadOnlyList<string> held, IReadOnlyList<string> also, StringComparer comparer, Func<NetBrainDeviceQuery, IReadOnlyList<string>, NetBrainDeviceQuery> with)
+    {
+        HashSet<string> wanted = new(also, comparer);
+        string[] kept = [.. held.Where(wanted.Contains).Distinct(comparer)];
+        return kept.Length == 0 ? this with { MatchesNothing = true } : with(this, kept);
+    }
+
     /// <summary>Answers this query, matching hostnames without regard to case.</summary>
     /// <returns>The new query.</returns>
     public NetBrainDeviceQuery IgnoringCase() => this with { IgnoreCase = true };

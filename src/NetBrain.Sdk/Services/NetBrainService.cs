@@ -244,7 +244,7 @@ public class NetBrainService
         // NetBrain's pages write each URL from /ServicesAPI/API: sent as it is, that would be asked for twice over.
         const string ApiRoot = "/ServicesAPI/API/";
         path = path.TrimStart();
-        if (!path.StartsWith('/')) path = "/" + path;
+        if (path[0] != '/') path = "/" + path;
         if (path.StartsWith(ApiRoot, StringComparison.OrdinalIgnoreCase)) path = path[(ApiRoot.Length - 1)..];
         NetBrainEndpoint? endpoint = NetBrainEndpointCatalog.Default.Find(method, path);
         if (endpoint is null) NetBrainLog.Uncatalogued(Transport.Logger, method.Method, path);

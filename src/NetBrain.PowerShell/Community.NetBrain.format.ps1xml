@@ -1068,6 +1068,22 @@ docs/adr/0006-powershell-views.md). Ids, secrets and raw payloads stay on the ob
       </TableControl>
     </View>
     <View>
+      <Name>NetBrainTelnetLoginUsage</Name>
+      <ViewSelectedBy><TypeName>Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Alias</Label></TableColumnHeader>
+          <TableColumnHeader><Label>DeviceCount</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Devices</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><PropertyName>Alias</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>DeviceCount</PropertyName></TableColumnItem>
+          <TableColumnItem><ScriptBlock>@($_.Devices | ForEach-Object { $_.Hostname }) -join ', '</ScriptBlock></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
       <Name>NetBrainEvent</Name>
       <ViewSelectedBy><TypeName>Community.NetBrain.Events.NetBrainEvent</TypeName></ViewSelectedBy>
       <TableControl>

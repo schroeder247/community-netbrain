@@ -11989,6 +11989,135 @@ Get-NBNetworkSetting TelnetLogin | Get-NBNetworkSettingDevice
   </command:command>
   <command:command>
     <command:details>
+      <command:name>Get-NBNetworkSettingUsage</command:name>
+      <maml:description>
+        <maml:para>Gets how many devices use a Telnet/SSH login, and which (R11.1a and later).</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>NBNetworkSettingUsage</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Names the login by alias, or takes logins from Get-NBNetworkSetting through the pipeline. -Refresh has NetBrain recount every login's devices first, since the count is kept, not computed on each call.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-NBNetworkSettingUsage</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="Name">
+          <maml:name>Alias</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Refresh</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
+          <maml:name>Connection</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">NetBrainConnection</command:parameterValue>
+          <dev:type>
+            <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="Name">
+        <maml:name>Alias</maml:name>
+        <maml:description>
+          <maml:para>The Telnet/SSH login's alias.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="Session">
+        <maml:name>Connection</maml:name>
+        <maml:description>
+          <maml:para>The connection to use: an object from Connect-NBServer, or its name. The current connection when left out.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">Community.NetBrain.PowerShell.NetBrainConnection</command:parameterValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>Refresh</maml:name>
+        <maml:description>
+          <maml:para>Has NetBrain recount the devices of every login first, once for the whole pipeline.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-Alias takes it from the pipeline by property name (Alias, Name).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Represents how many devices use a Telnet/SSH login, and which.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- Example 1: Recount, then see which devices use a login ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-NBNetworkSettingUsage ops-ssh -Refresh | Select-Object -ExpandProperty Devices
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- Example 2: Find Telnet/SSH logins no device uses ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-NBNetworkSetting -Kind TelnetLogin | Get-NBNetworkSettingUsage -Refresh | Where-Object DeviceCount -eq 0
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://github.com/schroeder247/community-netbrain/blob/main/docs/reference/Community.NetBrain/Get-NBNetworkSettingUsage.md</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>about_Community.NetBrain</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
       <command:name>Get-NBOneIpEntry</command:name>
       <maml:description>
         <maml:para>Gets One-IP table rows: where addresses live and how they connect.</maml:para>

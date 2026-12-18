@@ -157,6 +157,8 @@
   href: Get-NBNetworkSetting.md
 - name: Get-NBNetworkSettingDevice
   href: Get-NBNetworkSettingDevice.md
+- name: Get-NBNetworkSettingUsage
+  href: Get-NBNetworkSettingUsage.md
 - name: Get-NBOneIpEntry
   href: Get-NBOneIpEntry.md
 - name: Get-NBPathCalculation

@@ -40,7 +40,7 @@ public class NetBrainPathsClient
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(ipOrHost);
         return Transport.SendAsync(NetBrainRequest.Get("/V1/CMDB/Path/Gateways").Query("ipOrHost", ipOrHost), PathsJsonContext.Default.GatewaysEnvelope,
-            static reply => (IReadOnlyList<NetBrainPathGateway>)(reply.GatewayList ?? []), cancellationToken);
+            static reply => (IReadOnlyList<NetBrainPathGateway>)[.. (reply.GatewayList ?? []).Select(g => reply.TransIp is null ? g : g with { ResolvedFor = reply.TransIp })], cancellationToken);
     }
 
     /// <summary>

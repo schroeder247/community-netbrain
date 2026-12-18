@@ -39,6 +39,12 @@ public sealed record NetBrainDiscoverySeed([property: JsonPropertyName("mgmtIP")
     /// <summary>Gets the front server or front server group that reaches the device.</summary>
     public string? FrontServerOrGroupId { get; init; }
 
+    /// <summary>
+    /// Gets the front server or front server group that reaches the device, by its alias (<c>frontServerOrGroupAlias</c>);
+    /// NetBrain documents it on 8.x only, where it can stand in for <see cref="FrontServerOrGroupId"/>.
+    /// </summary>
+    public string? FrontServerOrGroupAlias { get; init; }
+
     // The compiler's ToString calls this in place of its own, which would print the secrets.
     [System.Diagnostics.CodeAnalysis.SuppressMessage("CodeQuality", "IDE0051:Remove unused private members", Justification = "The record's generated ToString calls it.")]
     private bool PrintMembers(StringBuilder builder)
@@ -47,6 +53,7 @@ public sealed record NetBrainDiscoverySeed([property: JsonPropertyName("mgmtIP")
         if (CliType is { } cli) builder.Append(", CliType = ").Append(cli);
         if (UserName is not null) builder.Append(", UserName = ").Append(UserName);
         if (FrontServerOrGroupId is not null) builder.Append(", FrontServerOrGroupId = ").Append(FrontServerOrGroupId);
+        if (FrontServerOrGroupAlias is not null) builder.Append(", FrontServerOrGroupAlias = ").Append(FrontServerOrGroupAlias);
         return true;
     }
 }

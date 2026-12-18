@@ -154,4 +154,22 @@ public sealed class NetworkSettingCommandTests
 
         Assert.Equal(["US-BOS-R1", "US-BOS-R2"], output.Select(o => (string)o.BaseObject));
     }
+
+    [Fact]
+    public async Task Get_NBNetworkSettingUsage_recounts_once_for_the_whole_pipeline_and_writes_each_login_s_devices()
+    {
+        using ModuleServer server = new();
+        server.Answer("GET", "/V1/CMDB/NetworkSettings/TelnetInfo/CheckDeviceCount", "\"deviceCount\":1,\"devices\":[{\"hostname\":\"core1\"}]");
+        await using NetBrainClient client = Client(server, NetBrainServiceVersion.R12);
+        NetBrainConnection connection = await ConnectAsync(client);
+        using SmaPowerShell usage = Command("Get-NBNetworkSettingUsage", connection);
+        usage.AddParameter("Refresh");
+
+        PSObject[] logins = await InvokeAsync(usage, new PSObject(new { Alias = "ops" }), new PSObject(new { Alias = "lab" }));
+
+        Assert.Equal(["ops", "lab"], logins.Select(l => ((NetBrainTelnetLoginUsage)l.BaseObject).Alias));
+        Assert.Equal("core1", Assert.Single(((NetBrainTelnetLoginUsage)logins[0].BaseObject).Devices).Hostname);
+        Assert.Single(server.Calls("GET", "/V1/CMDB/NetworkSettings/TelnetInfo/RefreshDeviceCount"));
+        Assert.Equal(2, server.Calls("GET", "/V1/CMDB/NetworkSettings/TelnetInfo/CheckDeviceCount").Count);
+    }
 }

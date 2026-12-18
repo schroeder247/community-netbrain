@@ -73,6 +73,12 @@ public sealed record NetBrainOneIpEntry
     /// <summary>Gets the VLAN group of the devices assigned to the same LAN (R12.1 and later).</summary>
     public string? VlanGroupId { get; init; }
 
+    /// <summary>
+    /// Gets the entry's external switch ports (<c>extSwitchPorts</c>, R12.1 and later), as NetBrain sent them: its pages
+    /// show only empty lists, and list the field beside the rows while the examples put it in each row.
+    /// </summary>
+    public IReadOnlyList<JsonElement> ExtSwitchPorts { get; init => field = value ?? []; } = [];
+
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]
     public IReadOnlyDictionary<string, JsonElement> AdditionalProperties =>

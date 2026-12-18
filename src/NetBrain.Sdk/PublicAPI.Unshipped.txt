@@ -35,6 +35,16 @@ Community.NetBrain.Aam.NetBrainAamApplicationPaths.Equals(Community.NetBrain.Aam
 Community.NetBrain.Aam.NetBrainAamApplicationPaths.NetBrainAamApplicationPaths(string! ApplicationName) -> void
 Community.NetBrain.Aam.NetBrainAamApplicationPaths.Paths.get -> System.Collections.Generic.IReadOnlyList<Community.NetBrain.Aam.NetBrainAamPathDefinition!>!
 Community.NetBrain.Aam.NetBrainAamApplicationPaths.Paths.init -> void
+Community.NetBrain.Aam.NetBrainAamAutoSetGolden
+Community.NetBrain.Aam.NetBrainAamAutoSetGolden.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamAutoSetGolden!
+Community.NetBrain.Aam.NetBrainAamAutoSetGolden.CalculationCount.get -> int?
+Community.NetBrain.Aam.NetBrainAamAutoSetGolden.CalculationCount.init -> void
+Community.NetBrain.Aam.NetBrainAamAutoSetGolden.Equals(Community.NetBrain.Aam.NetBrainAamAutoSetGolden? other) -> bool
+Community.NetBrain.Aam.NetBrainAamAutoSetGolden.Finished.get -> bool?
+Community.NetBrain.Aam.NetBrainAamAutoSetGolden.Finished.init -> void
+Community.NetBrain.Aam.NetBrainAamAutoSetGolden.NetBrainAamAutoSetGolden() -> void
+Community.NetBrain.Aam.NetBrainAamAutoSetGolden.NotChangedCount.get -> int?
+Community.NetBrain.Aam.NetBrainAamAutoSetGolden.NotChangedCount.init -> void
 Community.NetBrain.Aam.NetBrainAamBatchPath
 Community.NetBrain.Aam.NetBrainAamBatchPath.<Clone>$() -> Community.NetBrain.Aam.NetBrainAamBatchPath!
 Community.NetBrain.Aam.NetBrainAamBatchPath.AdditionalProperties.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
@@ -42,18 +52,28 @@ Community.NetBrain.Aam.NetBrainAamBatchPath.ApplicationId.get -> string?
 Community.NetBrain.Aam.NetBrainAamBatchPath.ApplicationId.init -> void
 Community.NetBrain.Aam.NetBrainAamBatchPath.ApplicationName.get -> string?
 Community.NetBrain.Aam.NetBrainAamBatchPath.ApplicationName.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.AutoSetGolden.get -> Community.NetBrain.Aam.NetBrainAamAutoSetGolden?
+Community.NetBrain.Aam.NetBrainAamBatchPath.AutoSetGolden.init -> void
 Community.NetBrain.Aam.NetBrainAamBatchPath.DestinationIp.get -> string?
 Community.NetBrain.Aam.NetBrainAamBatchPath.DestinationIp.init -> void
 Community.NetBrain.Aam.NetBrainAamBatchPath.DestinationName.get -> string?
 Community.NetBrain.Aam.NetBrainAamBatchPath.DestinationName.init -> void
 Community.NetBrain.Aam.NetBrainAamBatchPath.Equals(Community.NetBrain.Aam.NetBrainAamBatchPath? other) -> bool
+Community.NetBrain.Aam.NetBrainAamBatchPath.GoldenPathType.get -> int?
+Community.NetBrain.Aam.NetBrainAamBatchPath.GoldenPathType.init -> void
 Community.NetBrain.Aam.NetBrainAamBatchPath.Group.get -> string?
 Community.NetBrain.Aam.NetBrainAamBatchPath.Group.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.HistoryApplicationCount.get -> int?
+Community.NetBrain.Aam.NetBrainAamBatchPath.HistoryApplicationCount.init -> void
 Community.NetBrain.Aam.NetBrainAamBatchPath.Id.get -> string?
 Community.NetBrain.Aam.NetBrainAamBatchPath.Id.init -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.LatestPathApplication.get -> System.Text.Json.JsonElement?
+Community.NetBrain.Aam.NetBrainAamBatchPath.LatestPathApplication.init -> void
 Community.NetBrain.Aam.NetBrainAamBatchPath.Name.get -> string?
 Community.NetBrain.Aam.NetBrainAamBatchPath.Name.init -> void
 Community.NetBrain.Aam.NetBrainAamBatchPath.NetBrainAamBatchPath() -> void
+Community.NetBrain.Aam.NetBrainAamBatchPath.Options.get -> Community.NetBrain.Aam.NetBrainAamPathOptions?
+Community.NetBrain.Aam.NetBrainAamBatchPath.Options.init -> void
 Community.NetBrain.Aam.NetBrainAamBatchPath.ProtocolKeyword.get -> string?
 Community.NetBrain.Aam.NetBrainAamBatchPath.ProtocolKeyword.init -> void
 Community.NetBrain.Aam.NetBrainAamBatchPath.RoutingScheme.get -> Community.NetBrain.Aam.NetBrainAamRoutingScheme?
@@ -1529,6 +1549,8 @@ Community.NetBrain.Discovery.NetBrainDiscoverySeed.Deconstruct(out string! Manag
 Community.NetBrain.Discovery.NetBrainDiscoverySeed.DesignatedCredentials.get -> bool?
 Community.NetBrain.Discovery.NetBrainDiscoverySeed.DesignatedCredentials.init -> void
 Community.NetBrain.Discovery.NetBrainDiscoverySeed.Equals(Community.NetBrain.Discovery.NetBrainDiscoverySeed? other) -> bool
+Community.NetBrain.Discovery.NetBrainDiscoverySeed.FrontServerOrGroupAlias.get -> string?
+Community.NetBrain.Discovery.NetBrainDiscoverySeed.FrontServerOrGroupAlias.init -> void
 Community.NetBrain.Discovery.NetBrainDiscoverySeed.FrontServerOrGroupId.get -> string?
 Community.NetBrain.Discovery.NetBrainDiscoverySeed.FrontServerOrGroupId.init -> void
 Community.NetBrain.Discovery.NetBrainDiscoverySeed.ManagementIp.get -> string!
@@ -2279,6 +2301,8 @@ Community.NetBrain.Paths.NetBrainPathGateway.NatInfo.init -> void
 Community.NetBrain.Paths.NetBrainPathGateway.NetBrainPathGateway() -> void
 Community.NetBrain.Paths.NetBrainPathGateway.Payload.get -> System.Text.Json.JsonElement?
 Community.NetBrain.Paths.NetBrainPathGateway.Payload.init -> void
+Community.NetBrain.Paths.NetBrainPathGateway.ResolvedFor.get -> string?
+Community.NetBrain.Paths.NetBrainPathGateway.ResolvedFor.init -> void
 Community.NetBrain.Paths.NetBrainPathGateway.Type.get -> string?
 Community.NetBrain.Paths.NetBrainPathGateway.Type.init -> void
 Community.NetBrain.Paths.NetBrainPathHop
@@ -3273,6 +3297,8 @@ Community.NetBrain.Topology.NetBrainOneIpEntry.DeviceName.init -> void
 Community.NetBrain.Topology.NetBrainOneIpEntry.Dns.get -> string?
 Community.NetBrain.Topology.NetBrainOneIpEntry.Dns.init -> void
 Community.NetBrain.Topology.NetBrainOneIpEntry.Equals(Community.NetBrain.Topology.NetBrainOneIpEntry? other) -> bool
+Community.NetBrain.Topology.NetBrainOneIpEntry.ExtSwitchPorts.get -> System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>!
+Community.NetBrain.Topology.NetBrainOneIpEntry.ExtSwitchPorts.init -> void
 Community.NetBrain.Topology.NetBrainOneIpEntry.Gateway.get -> string?
 Community.NetBrain.Topology.NetBrainOneIpEntry.Gateway.init -> void
 Community.NetBrain.Topology.NetBrainOneIpEntry.InterfaceName.get -> string?
@@ -4310,6 +4336,9 @@ override Community.NetBrain.Aam.NetBrainAamApplicationDefinition.ToString() -> s
 override Community.NetBrain.Aam.NetBrainAamApplicationPaths.Equals(object? obj) -> bool
 override Community.NetBrain.Aam.NetBrainAamApplicationPaths.GetHashCode() -> int
 override Community.NetBrain.Aam.NetBrainAamApplicationPaths.ToString() -> string!
+override Community.NetBrain.Aam.NetBrainAamAutoSetGolden.Equals(object? obj) -> bool
+override Community.NetBrain.Aam.NetBrainAamAutoSetGolden.GetHashCode() -> int
+override Community.NetBrain.Aam.NetBrainAamAutoSetGolden.ToString() -> string!
 override Community.NetBrain.Aam.NetBrainAamBatchPath.Equals(object? obj) -> bool
 override Community.NetBrain.Aam.NetBrainAamBatchPath.GetHashCode() -> int
 override Community.NetBrain.Aam.NetBrainAamBatchPath.ToString() -> string!
@@ -5076,6 +5105,8 @@ static Community.NetBrain.Aam.NetBrainAamApplicationDefinition.operator !=(Commu
 static Community.NetBrain.Aam.NetBrainAamApplicationDefinition.operator ==(Community.NetBrain.Aam.NetBrainAamApplicationDefinition? left, Community.NetBrain.Aam.NetBrainAamApplicationDefinition? right) -> bool
 static Community.NetBrain.Aam.NetBrainAamApplicationPaths.operator !=(Community.NetBrain.Aam.NetBrainAamApplicationPaths? left, Community.NetBrain.Aam.NetBrainAamApplicationPaths? right) -> bool
 static Community.NetBrain.Aam.NetBrainAamApplicationPaths.operator ==(Community.NetBrain.Aam.NetBrainAamApplicationPaths? left, Community.NetBrain.Aam.NetBrainAamApplicationPaths? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamAutoSetGolden.operator !=(Community.NetBrain.Aam.NetBrainAamAutoSetGolden? left, Community.NetBrain.Aam.NetBrainAamAutoSetGolden? right) -> bool
+static Community.NetBrain.Aam.NetBrainAamAutoSetGolden.operator ==(Community.NetBrain.Aam.NetBrainAamAutoSetGolden? left, Community.NetBrain.Aam.NetBrainAamAutoSetGolden? right) -> bool
 static Community.NetBrain.Aam.NetBrainAamBatchPath.operator !=(Community.NetBrain.Aam.NetBrainAamBatchPath? left, Community.NetBrain.Aam.NetBrainAamBatchPath? right) -> bool
 static Community.NetBrain.Aam.NetBrainAamBatchPath.operator ==(Community.NetBrain.Aam.NetBrainAamBatchPath? left, Community.NetBrain.Aam.NetBrainAamBatchPath? right) -> bool
 static Community.NetBrain.Aam.NetBrainAamDevice.operator !=(Community.NetBrain.Aam.NetBrainAamDevice? left, Community.NetBrain.Aam.NetBrainAamDevice? right) -> bool

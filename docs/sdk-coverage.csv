@@ -56,8 +56,8 @@ Change Management,CM Approval Process - Binding Runbook,POST,/V1/CM/Binding,V7.1
 Change Management,Get Change Management Scheduled Task,GET,/V1/CM/Tasks/ScheduledTask,R11.1b,,typed,,,yes
 Change Management,Delete Change Management Scheduled Task,DELETE,/V1/CM/Tasks/ScheduleTask,V8.02,typed,typed,typed,typed,yes
 Change Management,Get Change Management Scheduled Task,GET,/V1/CMDB/CM/Tasks/ScheduledTask,V8.02,typed,,typed,typed,yes
-Change Management,Create Change Management Scheduled Task,POST,/V1/CMDB/CM/Tasks/ScheduledTask,V8.02,typed,typed,typed,typed,
-Change Management,Update Change Management Scheduled Task,PUT,/V1/CMDB/CM/Tasks/ScheduledTask/\<runbook_id/ticket_id\>,V8.02,typed,typed,typed,typed,
+Change Management,Create Change Management Scheduled Task,POST,/V1/CMDB/CM/Tasks/ScheduledTask,V8.02,typed,typed,typed,typed,yes
+Change Management,Update Change Management Scheduled Task,PUT,/V1/CMDB/CM/Tasks/ScheduledTask/\<runbook_id/ticket_id\>,V8.02,typed,typed,typed,typed,yes
 Change Management,Create Change Management Task,POST,/V3/CM,R12.3,,,typed,typed,yes
 Change Management,Execute Change Management Task,POST,/V3/CM/Execute,R12.3,,,typed,typed,yes
 Change Management,Get Change Management Task Execution Status,GET,/V3/CM/Status/{taskId},R12.3,,,typed,typed,yes
@@ -101,10 +101,10 @@ Devices Management,Get Device Data,GET,/V1/CMDB/Devices/DeviceRawData,V8.0,typed
 Devices Management,Get Device's Current Baseline Data Table,GET,/V1/CMDB/Devices/DeviceTableData,R12.1,,,typed,typed,yes
 Devices Management,Get Group Devices,GET,/V1/CMDB/Devices/GroupDevices,R10.1,,typed,typed,typed,yes
 Devices Management,Get Group Devices,GET,/V1/CMDB/Devices/GroupDevices/{groupName},V7.1a1,typed,,,,yes
-Devices Management,Get Connected Switch Ports of an End System,GET,/V1/CMDB/Topology/Devices/{ip}/ConnectedSwitchPort,V7.1a1,typed,typed,typed,typed,
-Discovery Task Management,Get All Discovery Tasks,GET,/V1/CMDB/Discovery/Tasks,V7.1a1,typed,typed,typed,typed,
+Devices Management,Get Connected Switch Ports of an End System,GET,/V1/CMDB/Topology/Devices/{ip}/ConnectedSwitchPort,V7.1a1,typed,typed,typed,typed,yes
+Discovery Task Management,Get All Discovery Tasks,GET,/V1/CMDB/Discovery/Tasks,V7.1a1,typed,typed,typed,typed,yes
 Discovery Task Management,Create Schedule Discovery,POST,/V1/CMDB/Discovery/Tasks,V8.0,typed,typed,typed,typed,yes
-Discovery Task Management,Edit Schedule Discovery,PUT,/V1/CMDB/Discovery/Tasks,V8.0,typed,typed,typed,typed,
+Discovery Task Management,Edit Schedule Discovery,PUT,/V1/CMDB/Discovery/Tasks,V8.0,typed,typed,typed,typed,yes
 Discovery Task Management,Run Discovery Task Now,POST,/V1/CMDB/Discovery/Tasks/{taskId}/Run,V7.1a1,typed,typed,typed,typed,yes
 Discovery Task Management,Delete Seed IPs to Discovery Task,DELETE,/V1/CMDB/Discovery/Tasks/{taskId}/Seeds,V7.1a1,typed,typed,typed,typed,yes
 Discovery Task Management,Get All Seed IPs from Discovery Task,GET,/V1/CMDB/Discovery/Tasks/{taskId}/Seeds,V7.1a1,typed,typed,typed,typed,yes
@@ -137,7 +137,7 @@ Map Management,Export Map,GET,/V1/CMDB/Maps,V7.1a1,typed,typed,typed,typed,yes
 Module Management,Get All Modules of A Device,GET,/V1/CMDB/Modules,V7.1a1,typed,typed,typed,typed,yes
 Module Management,Delete Module Attribute,DELETE,/V1/CMDB/Modules/Attributes,V7.1a1,typed,typed,typed,typed,yes
 Module Management,Get Module Attributes,GET,/V1/CMDB/Modules/Attributes,V7.1a1,typed,typed,typed,typed,yes
-Module Management,Create Module Attribute,POST,/V1/CMDB/Modules/Attributes,V7.1a1,typed,typed,typed,typed,
+Module Management,Create Module Attribute,POST,/V1/CMDB/Modules/Attributes,V7.1a1,typed,typed,typed,typed,yes
 Module Management,Set Module Attributes,PUT,/V1/CMDB/Modules/Attributes,V7.1a1,typed,typed,typed,typed,yes
 NetBrain Download,List NetBrain Download Libraries,GET,/V1/NBDownload/Libraries,R13,,,,typed,yes
 NetBrain Download,Install NetBrain Download Library,POST,/V1/NBDownload/Libraries/{libraryId}/Install,R13,,,,typed,yes
@@ -150,7 +150,7 @@ Network Definition,Create Network Definition,POST,/V1/network-definition,R12.3,,
 Network Definition,Update Network Definition,PUT,/V1/network-definition,R12.3,,,typed,typed,yes
 Network Setting,Delete Network Settings,DELETE,/V1/CMDB/NetworkSettings,V7.1a1,typed,typed,typed,typed,yes
 Network Setting,Add Network Settings,POST,/V1/CMDB/NetworkSettings,V7.1a1,typed,typed,typed,typed,yes
-Network Setting,Update Network Settings,PUT,/V1/CMDB/NetworkSettings,V7.1a1,typed,typed,typed,typed,
+Network Setting,Update Network Settings,PUT,/V1/CMDB/NetworkSettings,V7.1a1,typed,typed,typed,typed,yes
 Network Setting,Get All Network Settings,GET,/V1/CMDB/NetworkSettings/All,R12.3,,,typed,typed,yes
 Network Setting,Get Devices of a Network Setting,GET,/V1/CMDB/NetworkSettings/Devices,R11.1,,typed,typed,typed,yes
 Network Setting,Get Check Device Count in Network Setting,GET,/V1/CMDB/NetworkSettings/TelnetInfo/CheckDeviceCount,R11.1a,,typed,typed,typed,yes
@@ -174,7 +174,7 @@ Plugin,Get Schedule Plugin Task,GET,/V1/CMDB/SchedulePlugin,R13,,,,typed,yes
 Plugin,Add or Update Schedule Plugin Task,POST,/V1/CMDB/SchedulePlugin,R13,,,,typed,yes
 Search Management,Get Search Results,GET,/V3/CMDB/Search,R12,,,typed,typed,yes
 Shared Device Setting Management,Get shared device settings,GET,/V1/CMDB/SharedDeviceSettings,V8.03,typed,typed,typed,typed,yes
-Shared Device Setting Management,Get device API server settings,GET,/V1/CMDB/SharedDeviceSettings/APIServerSetting,V8.03,typed,typed,typed,typed,
+Shared Device Setting Management,Get device API server settings,GET,/V1/CMDB/SharedDeviceSettings/APIServerSetting,V8.03,typed,typed,typed,typed,yes
 Shared Device Setting Management,Update device API server settings,PUT,/V1/CMDB/SharedDeviceSettings/APIServerSetting,V8.03,typed,typed,typed,typed,yes
 Shared Device Setting Management,Update device basic settings,PUT,/V1/CMDB/SharedDeviceSettings/BasicSetting,V8.03,typed,typed,typed,typed,yes
 Shared Device Setting Management,Get Device CLI Server Settings,GET,/V1/CMDB/SharedDeviceSettings/CLISetting,V8.03,typed,typed,typed,typed,yes

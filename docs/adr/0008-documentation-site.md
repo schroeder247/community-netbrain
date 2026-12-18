@@ -51,6 +51,15 @@ build. Pages included from samples show docfx's include syntax when read on GitH
   of the other track and to its concepts. The C# of the advanced pages is included from
   `samples/NetBrain.Samples/Advanced.cs`, and the PowerShell of `docs/advanced/powershell` and `docs/concepts` is
   checked by `HelpTests` like the rest.
+- **2026-12-18, the front door.** A step before learning, `docs/start`: Install (from source until the packages are
+  published), a five-minute quickstart per track and Troubleshooting. Its PowerShell is checked by `HelpTests` and its
+  C# is included from `samples/NetBrain.Samples/Quickstart.cs`. The home page opens with a landing hero, and a small
+  template (`templates/community-netbrain`) gives the site its logo, colours and type on top of docfx's modern
+  template. The README is the project's landing page: what it is, a quickstart per track, the documentation path and
+  what it covers, all linking to the site. The wiki holds no documentation of its own: `tools/build-wiki.py` writes
+  its home page and sidebar from `toc.yml` and copies the Get started pages with their samples inline, and
+  `.github/workflows/wiki.yml` publishes them on every push to main, so the wiki cannot drift from the site. The site
+  is published to GitHub Pages by `docs.yml` once Pages is set up (CONTRIBUTING.md).
 
 ## Sources
 

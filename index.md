@@ -1,15 +1,56 @@
+---
+_layout: landing
+---
 <!-- This Source Code Form is subject to the terms of the Mozilla Public
 License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0 -->
+<div class="cnb-hero">
+
 # Community NetBrain
 
-An unofficial .NET SDK and PowerShell module for the NetBrain REST API, from NetBrain 7.1 to R13. One client works
-with every release: it asks the server which release it runs and uses that release's form of each call.
+<p class="cnb-lead">A .NET SDK and a PowerShell module for the NetBrain REST API, from NetBrain 7.1 to R13. One client
+works with every release: it asks the server which release it runs and uses that release's form of each call.</p>
+
+<div class="cnb-actions">
+<a class="cnb-primary" href="docs/start/quickstart-powershell.md">PowerShell quickstart</a>
+<a class="cnb-primary" href="docs/start/quickstart-dotnet.md">.NET quickstart</a>
+<a href="docs/start/install.md">Install</a>
+<a href="https://github.com/schroeder247/community-netbrain">Source on GitHub</a>
+</div>
+
+</div>
+
+<div class="cnb-cards">
+<div class="cnb-card">
+
+### Typed for every release
+
+A service per NetBrain release family, each derived from the one before, so the type you hold says what your server
+can do. Calls your release lacks are refused before they are sent.
+
+</div>
+<div class="cnb-card">
+
+### Filtered by NetBrain
+
+LINQ and `-Filter` become NetBrain's own filters, and results stream a page at a time: nothing is fetched to be thrown
+away.
+
+</div>
+<div class="cnb-card">
+
+### Safe by default
+
+One sign-in per client, signed out on dispose; `-WhatIf` on every change; secrets only as `SecureString` or
+`PSCredential`, never logged.
+
+</div>
+</div>
 
 ## Pick your track
 
 | You are | You use | Start here |
 |---|---|---|
-| A NetBrain administrator who scripts in PowerShell | The `Community.NetBrain` module: 208 commands, help with examples for each | [Learn PowerShell with NetBrain](docs/learn/powershell/index.md) |
+| A NetBrain administrator who scripts in PowerShell | The `Community.NetBrain` module: more than 200 commands, help with examples for each | [Learn PowerShell with NetBrain](docs/learn/powershell/index.md) |
 | A developer who writes C# against NetBrain | The `Community.NetBrain.Sdk` library for .NET 10 and .NET 11 | [Learn the .NET SDK](docs/learn/dotnet/index.md) |
 
 The two tracks run side by side: each lesson, guide and advanced page links to its counterpart in the other, and the
@@ -19,6 +60,7 @@ concepts are shared. The module is built on the SDK, so what you learn in one ca
 
 | Step | For | PowerShell | .NET |
 |---|---|---|---|
+| 0. Start | five minutes from install to live data | [Quickstart](docs/start/quickstart-powershell.md) | [Quickstart](docs/start/quickstart-dotnet.md) |
 | 1. Learn | your first hours: five lessons, from a first connection to unattended work, each with exercises | [Learning path](docs/learn/powershell/index.md) | [Learning path](docs/learn/dotnet/index.md) |
 | 2. Do one task | a job to get done today, start to finish | [How-to guides](docs/guides/powershell/index.md) | [How-to guides](docs/guides/dotnet/index.md) |
 | 3. Understand | why it works the way it does: release families, sessions, paging, refusals | [How it works](docs/concepts/index.md) | [How it works](docs/concepts/index.md) |

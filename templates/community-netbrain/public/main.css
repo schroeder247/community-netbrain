@@ -1,0 +1,197 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+   License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0 */
+
+/* The site's look, on top of docfx's modern template: one brand colour, quiet surfaces, readable measure. */
+:root,
+[data-bs-theme="light"] {
+  --cnb-brand: #0b3d5c;
+  --cnb-accent: #0e7c9a;
+  --cnb-surface: #f5f8fa;
+  --cnb-border: #dde5eb;
+  --bs-link-color: #0e7c9a;
+  --bs-link-color-rgb: 14, 124, 154;
+  --bs-link-hover-color: #0b3d5c;
+  --bs-link-hover-color-rgb: 11, 61, 92;
+  --bs-primary: #0e7c9a;
+  --bs-primary-rgb: 14, 124, 154;
+}
+
+[data-bs-theme="dark"] {
+  --cnb-brand: #7fd3e6;
+  --cnb-accent: #7fd3e6;
+  --cnb-surface: #161b22;
+  --cnb-border: #30363d;
+  --bs-link-color: #7fd3e6;
+  --bs-link-color-rgb: 127, 211, 230;
+  --bs-link-hover-color: #b5e8f2;
+  --bs-link-hover-color-rgb: 181, 232, 242;
+  --bs-primary: #7fd3e6;
+  --bs-primary-rgb: 127, 211, 230;
+}
+
+body {
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header: a thin brand rule under the navigation bar. */
+header .navbar {
+  border-bottom: 3px solid var(--cnb-accent);
+}
+
+.navbar-brand img#logo {
+  width: 32px;
+  height: 32px;
+  margin-right: 0.5rem;
+}
+
+.navbar-brand #brand {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Article text: a comfortable line length and clear heading rhythm. */
+article {
+  line-height: 1.65;
+}
+
+article h1 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+}
+
+article h2 {
+  font-weight: 600;
+  margin-top: 2.25rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--cnb-border);
+}
+
+article h3 {
+  font-weight: 600;
+  margin-top: 1.75rem;
+}
+
+/* Tables: light header, hairline rows. */
+article table {
+  border: 1px solid var(--cnb-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+article table thead th {
+  background: var(--cnb-surface);
+  font-weight: 600;
+}
+
+/* Code: rounded blocks that sit on the page's surface colour. */
+article pre {
+  border: 1px solid var(--cnb-border);
+  border-radius: 6px;
+}
+
+/* Alerts: a coloured edge instead of a filled box. */
+.alert {
+  border-width: 0 0 0 4px;
+  border-radius: 4px;
+}
+
+/* "Check yourself" answers in the lessons. */
+article details {
+  border: 1px solid var(--cnb-border);
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.6rem;
+  background: var(--cnb-surface);
+}
+
+article details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* The home page's hero and track cards. */
+.cnb-hero {
+  padding: 2.5rem 0 1.5rem;
+}
+
+.cnb-hero h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  border: 0;
+}
+
+.cnb-hero .cnb-lead {
+  font-size: 1.2rem;
+  max-width: 46rem;
+  color: var(--bs-secondary-color);
+}
+
+.cnb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.cnb-actions a {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--cnb-accent);
+}
+
+.cnb-actions a.cnb-primary {
+  background: var(--cnb-accent);
+  color: #ffffff;
+}
+
+[data-bs-theme="dark"] .cnb-actions a.cnb-primary {
+  color: #0d1117;
+}
+
+.cnb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.cnb-card {
+  border: 1px solid var(--cnb-border);
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+  background: var(--cnb-surface);
+}
+
+.cnb-card h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.cnb-card p {
+  margin-bottom: 0.6rem;
+}
+
+.cnb-card ul {
+  margin-bottom: 0;
+  padding-left: 1.1rem;
+}
+
+/* Inline code in the brand's ink rather than the default pink. */
+:root,
+[data-bs-theme="light"] {
+  --bs-code-color: #0b5a73;
+}
+
+[data-bs-theme="dark"] {
+  --bs-code-color: #9fdfee;
+}
+
+.cnb-card code,
+article table code {
+  white-space: nowrap;
+}

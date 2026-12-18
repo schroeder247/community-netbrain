@@ -15,8 +15,8 @@ and questions to check yourself. Every code sample on these pages is compiled wi
 | [5. In an application](05-in-an-application.md) | register clients with dependency injection, log, test, and call any endpoint |
 
 **Before you start** you need the .NET 10 or .NET 11 SDK and a NetBrain account on a lab server. The SDK is not on
-NuGet yet: reference `src/NetBrain.Sdk/NetBrain.Sdk.csproj` from your project, or `dotnet pack` it into a local
-feed and add `Community.NetBrain.Sdk` from there.
+NuGet yet: [Install](../../start/install.md) shows how to pack it into a local package source, and the
+[quickstart](../../start/quickstart-dotnet.md) is a five-minute tour.
 
 When you finish, the [how-to guides](../../guides/dotnet/index.md) cover single tasks,
 [How it works](../../concepts/index.md) explains the design, [Advanced .NET](../../advanced/dotnet/index.md) goes

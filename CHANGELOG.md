@@ -9,6 +9,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **Documentation front door.** Install, a five-minute quickstart for PowerShell and one for .NET, and Troubleshooting
+  under Get started; a landing page and a professional theme for the documentation site; a README rewritten as the
+  project's landing page; and a wiki generated from the site's sources on every push to main.
 - **Ready for the public.** A Code of Conduct, issue and pull request templates, private vulnerability reporting in
   SECURITY.md, and the full licence, trademark and warranty disclaimer in docs/LEGAL.md and the README.
 

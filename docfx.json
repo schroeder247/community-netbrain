@@ -43,6 +43,8 @@
       {
         "files": [
           "LICENSE",
+          "assets/logo.svg",
+          "assets/favicon.svg",
           "docs/api-versions.csv",
           "docs/sdk-coverage.csv",
           "docs/upstream-defects.csv"
@@ -55,12 +57,19 @@
     ],
     "template": [
       "default",
-      "modern"
+      "modern",
+      "templates/community-netbrain"
     ],
+    "sitemap": {
+      "baseUrl": "https://schroeder247.github.io/community-netbrain/",
+      "changefreq": "weekly"
+    },
     "globalMetadata": {
       "_appName": "Community NetBrain",
       "_appTitle": "Community NetBrain",
       "_appFooter": "Community NetBrain: an unofficial .NET SDK and PowerShell module for the NetBrain REST API. Provided \"as is\", without warranty of any kind: use at your own risk. This project is not affiliated with, endorsed by or sponsored by NetBrain Technologies, Inc. NetBrain is a trademark of NetBrain Technologies, Inc.",
+      "_appLogoPath": "assets/logo.svg",
+      "_appFaviconPath": "assets/favicon.svg",
       "_enableSearch": true,
       "pdf": false
     }

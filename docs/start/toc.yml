@@ -1,0 +1,10 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+- name: Install
+  href: install.md
+- name: "Quickstart: PowerShell"
+  href: quickstart-powershell.md
+- name: "Quickstart: .NET"
+  href: quickstart-dotnet.md
+- name: Troubleshooting
+  href: troubleshooting.md

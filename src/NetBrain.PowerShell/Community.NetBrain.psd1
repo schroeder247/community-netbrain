@@ -87,6 +87,7 @@
         'Get-NBNetworkDefinition',
         'Get-NBNetworkSetting',
         'Get-NBNetworkSettingDevice',
+        'Get-NBNetworkSettingUsage',
         'Get-NBOneIpEntry',
         'Get-NBPathCalculation',
         'Get-NBPlugin',

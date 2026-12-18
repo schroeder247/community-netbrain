@@ -46,6 +46,25 @@ public sealed record NetBrainAamBatchPath
     /// <summary>Gets the multicast group, if any.</summary>
     public string? Group { get; init; }
 
+    /// <summary>Gets the path's advanced calculation options (<c>advancedOption</c>), R12.1 and later.</summary>
+    [JsonPropertyName("advancedOption")]
+    public NetBrainAamPathOptions? Options { get; init; }
+
+    /// <summary>Gets how many times the path has been applied before (<c>historyApplicationCount</c>), R12.1 and later.</summary>
+    public int? HistoryApplicationCount { get; init; }
+
+    /// <summary>Gets NetBrain's golden path type code (<c>goldenPathType</c>; 0 in the examples, which NetBrain leaves unexplained), R12.1 and later.</summary>
+    public int? GoldenPathType { get; init; }
+
+    /// <summary>Gets the progress of setting the golden path automatically (<c>autoSetGolden</c>), R12.1 and later.</summary>
+    public NetBrainAamAutoSetGolden? AutoSetGolden { get; init; }
+
+    /// <summary>
+    /// Gets the path's latest application: its verification and its comparison with the golden and previous paths
+    /// (<c>latestPathApplication</c>), as NetBrain sent it; R12.1 and later.
+    /// </summary>
+    public JsonElement? LatestPathApplication { get; init; }
+
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]
     public IReadOnlyDictionary<string, JsonElement> AdditionalProperties =>

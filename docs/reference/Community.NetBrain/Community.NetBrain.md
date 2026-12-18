@@ -321,6 +321,10 @@ Gets network settings, with how many devices use each (R11.1 and later).
 
 Gets the devices that use a Telnet/SSH login, by hostname (R11.1 and later).
 
+### [Get-NBNetworkSettingUsage](Get-NBNetworkSettingUsage.md)
+
+Gets how many devices use a Telnet/SSH login, and which (R11.1a and later).
+
 ### [Get-NBOneIpEntry](Get-NBOneIpEntry.md)
 
 Gets One-IP table rows: where addresses live and how they connect.

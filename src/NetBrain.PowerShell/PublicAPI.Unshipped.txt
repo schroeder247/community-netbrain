@@ -561,6 +561,12 @@ Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingDeviceCommand
 Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingDeviceCommand.Alias.get -> string!
 Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingDeviceCommand.Alias.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingDeviceCommand.GetNBNetworkSettingDeviceCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingUsageCommand
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingUsageCommand.Alias.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingUsageCommand.Alias.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingUsageCommand.GetNBNetworkSettingUsageCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingUsageCommand.Refresh.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingUsageCommand.Refresh.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand
 Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand.Dns.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand.Dns.set -> void

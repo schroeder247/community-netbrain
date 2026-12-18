@@ -262,9 +262,14 @@ public sealed class WatchTests
         Assert.Null(new NetBrainApiException("x").RunningTaskId);
     }
 
-    /// <summary>Collects one of the SDK's instruments for a test; other tests running at the same time can add to it, so tests compare their own tags.</summary>
+    /// <summary>
+    /// Collects one of the SDK's instruments for a test. The SDK's meter is process-wide and test classes run in parallel (the
+    /// telemetry service tests report Event Console events too), so only measurements recorded on the collecting test's own
+    /// async flow count: the constructor marks that flow, and the mark follows the test's awaits into the SDK.
+    /// </summary>
     private sealed class MetricCollector : IDisposable
     {
+        private static readonly AsyncLocal<MetricCollector?> s_owner = new();
         private readonly MeterListener _listener = new();
         private readonly List<(long Value, KeyValuePair<string, object?>[] Tags)> _measurements = [];
 
@@ -276,6 +281,7 @@ public sealed class WatchTests
             };
             _listener.SetMeasurementEventCallback<long>((_, value, tags, _) => Add(value, tags));
             _listener.SetMeasurementEventCallback<double>((_, value, tags, _) => Add((long)value, tags));
+            s_owner.Value = this;
             _listener.Start();
         }
 
@@ -290,6 +296,7 @@ public sealed class WatchTests
 
         private void Add(long value, ReadOnlySpan<KeyValuePair<string, object?>> tags)
         {
+            if (!ReferenceEquals(s_owner.Value, this)) return;
             lock (_measurements) _measurements.Add((value, tags.ToArray()));
         }
     }

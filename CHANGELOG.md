@@ -24,9 +24,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `ResolvedFor` (`transIp`), the AAM batch import's summary and options, the One-IP table's `ExtSwitchPorts`, the 8.x
   seed's `FrontServerOrGroupAlias`, and `NetBrainEvent.Level`.
 
-- **Documentation front door.** Install, a five-minute quickstart for PowerShell and one for .NET, and Troubleshooting
-  under Get started; a landing page and a professional theme for the documentation site; a README rewritten as the
-  project's landing page; and a wiki generated from the site's sources on every push to main.
+- **Documentation front door.** Install and a five-minute quickstart for PowerShell and one for .NET under Get started,
+  and a landing page and a professional theme for the documentation site. The README, the wiki and the site each have
+  one job: the README is what, install and a one-minute start; the wiki has learning paths, two tutorials, recipes for
+  PowerShell and .NET, an FAQ and troubleshooting, written in `wiki/` and published on every push to main; the site is
+  the complete guide and reference.
 - **Ready for the public.** A Code of Conduct, issue and pull request templates, private vulnerability reporting in
   SECURITY.md, and the full licence, trademark and warranty disclaimer in docs/LEGAL.md and the README.
 

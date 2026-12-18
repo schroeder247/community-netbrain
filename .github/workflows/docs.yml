@@ -18,6 +18,8 @@ on:
       - 'docfx.json'
       - 'toc.yml'
       - 'templates/**'
+      - 'wiki/**'
+      - 'tools/build-wiki.py'
       - 'assets/**'
       - 'Directory.Build.*'
       - 'Directory.Packages.props'
@@ -35,6 +37,8 @@ on:
       - 'docfx.json'
       - 'toc.yml'
       - 'templates/**'
+      - 'wiki/**'
+      - 'tools/build-wiki.py'
       - 'assets/**'
       - 'Directory.Build.*'
       - 'Directory.Packages.props'
@@ -63,6 +67,9 @@ jobs:
       # docfx at the version .config/dotnet-tools.json pins; its metadata step reads the SDK project, which needs a restore.
       - run: dotnet tool restore
       - run: dotnet restore src/NetBrain.Sdk/NetBrain.Sdk.csproj
+      # The wiki's pages: every include and link must resolve (tools/build-wiki.py).
+      - name: Check the wiki
+        run: python3 -I tools/build-wiki.py "$RUNNER_TEMP/wiki"
       - name: Build the site (strict)
         run: dotnet docfx docfx.json --warningsAsErrors
       - if: github.event_name != 'pull_request' && vars.DEPLOY_PAGES == 'true'

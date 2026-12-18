@@ -354,6 +354,14 @@ public sealed class NetBrainClientBuilder
         Uri endpoint = _options.Endpoint ?? throw new InvalidOperationException("Name the NetBrain server with WithEndpoint.");
         NetBrainCredential credential = _options.Credential
             ?? throw new InvalidOperationException("Say how to sign in with WithLogin, WithTokenUser or WithClientSecret.");
+        // Configure sets the options directly, past the With methods' checks: check them again here.
+        if (!endpoint.IsAbsoluteUri) throw new InvalidOperationException("The server's address must be absolute, such as https://netbrain.example.com.");
+        if (_options.ServiceVersion is { } family && !Enum.IsDefined(family))
+            throw new InvalidOperationException("ServiceVersion " + family + " is not a NetBrain release family.");
+        if (_options.Timeout <= TimeSpan.Zero)
+            throw new InvalidOperationException("Timeout must be positive; it is " + _options.Timeout + ".");
+        if (_options.MaxRetries is < 0 or > 10)
+            throw new InvalidOperationException("MaxRetries must be from 0 to 10; it is " + _options.MaxRetries.ToString(CultureInfo.InvariantCulture) + ".");
         if (endpoint.Scheme != Uri.UriSchemeHttps && !endpoint.IsLoopback && !_options.AllowUnencryptedCredentials)
             throw new InvalidOperationException("The credential would travel unencrypted to " + endpoint.Host
                 + "; use https, or call AllowUnencryptedCredentials to accept that.");

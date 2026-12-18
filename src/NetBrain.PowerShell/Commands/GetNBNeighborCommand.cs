@@ -17,7 +17,7 @@ public sealed class GetNBNeighborCommand : NetBrainServerCmdlet
     private readonly List<string> _hostnames = [];
 
     /// <summary><para type="description">The devices.</para></summary>
-    [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
+    [Parameter(Mandatory = true, Position = 0, ValueFromPipeline = true, ValueFromPipelineByPropertyName = true)]
     public string[] Hostname { get; set; } = [];
 
     /// <summary><para type="description">The topologies.</para></summary>

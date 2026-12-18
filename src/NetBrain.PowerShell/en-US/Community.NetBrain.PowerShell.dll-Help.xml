@@ -11551,7 +11551,7 @@ Get-NBTenant 'Initial Tenant' | Get-NBLicenseTemplate
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none">
         <maml:name>Hostname</maml:name>
         <maml:description>
           <maml:para>The devices.</maml:para>
@@ -11578,7 +11578,7 @@ Get-NBTenant 'Initial Tenant' | Get-NBLicenseTemplate
           <maml:name>System.String[]</maml:name>
         </dev:type>
         <maml:description>
-          <maml:para>-Hostname takes it from the pipeline by property name (Hostname).</maml:para>
+          <maml:para>-Hostname takes it from the pipeline by value or by property name (Hostname).</maml:para>
         </maml:description>
       </command:inputType>
     </command:inputTypes>

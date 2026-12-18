@@ -144,4 +144,37 @@ public sealed class DeviceTests
 
         Assert.Empty(fake.Calls("GET", "/V1/CMDB/Devices"));
     }
+
+    [Fact]
+    public async Task Two_LINQ_conditions_on_one_field_joined_by_and_narrow_rather_than_widen()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Devices", _ => FakeNetBrain.Ok(Devices(1, 1)));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainService service = await client.GetServiceAsync(Ct);
+        string[] core = ["core1", "core2", "core3"];
+        string[] east = ["core2", "core3", "edge1"];
+
+        await service.Devices.EnumerateAsync(d => core.Contains(d.Hostname) && east.Contains(d.Hostname), Ct).ToListAsync(Ct);
+
+        Assert.Equal(["core2", "core3"], fake.Calls("GET", "/V1/CMDB/Devices").Single().QueryValues("hostname"));
+    }
+
+    [Fact]
+    public async Task A_LINQ_condition_that_contradicts_itself_matches_no_device_and_asks_NetBrain_nothing()
+    {
+        using FakeNetBrain fake = new();
+        fake.On("GET", "/V1/CMDB/Devices", _ => FakeNetBrain.Ok(Devices(1, 3)));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+        NetBrainService service = await client.GetServiceAsync(Ct);
+
+        List<NetBrainDevice> vendors = await service.Devices.EnumerateAsync(d => d.Vendor == "Cisco" && d.Vendor == "Juniper", Ct).ToListAsync(Ct);
+        List<NetBrainDevice> hosts = await service.Devices.EnumerateAsync(d => d.Hostname == "core1" && d.Hostname == "core2", Ct).ToListAsync(Ct);
+        List<NetBrainDevice> same = await service.Devices.EnumerateAsync(d => d.Vendor == "Cisco" && d.Vendor == "Cisco", Ct).ToListAsync(Ct);
+
+        Assert.Empty(vendors);
+        Assert.Empty(hosts);
+        Assert.Equal(3, same.Count);
+        Assert.Equal("{\"vendor\":\"Cisco\"}", fake.Calls("GET", "/V1/CMDB/Devices").Single().QueryValues("filter").Single());
+    }
 }

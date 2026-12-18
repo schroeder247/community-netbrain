@@ -3,6 +3,7 @@
 using System.Collections;
 using System.Globalization;
 using System.Management.Automation;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 namespace Community.NetBrain.PowerShell.Commands;
@@ -43,15 +44,40 @@ public sealed class InvokeNBApiCommand : NetBrainServerCmdlet
             string name = Convert.ToString(entry.Key, CultureInfo.InvariantCulture)!;
             object? value = entry.Value is PSObject wrapped ? wrapped.BaseObject : entry.Value;
             IEnumerable values = value is IEnumerable many and not string ? many : new[] { value };
-            foreach (object? item in values) query.Add(new(name, Convert.ToString(item is PSObject p ? p.BaseObject : item, CultureInfo.InvariantCulture) ?? string.Empty));
+            foreach (object? item in values)
+            {
+                if (QueryText(item is PSObject p ? p.BaseObject : item) is { } text) query.Add(new(name, text));
+            }
         }
-        JsonNode? body = Body switch
+        JsonNode? body;
+        try
         {
-            null => null,
-            string text => JsonNode.Parse(text),
-            PSObject { BaseObject: string text } => JsonNode.Parse(text),
-            var value => JsonNode.Parse(NetBrainPowerShellJson.ToJson(value)),
-        };
+            body = Body switch
+            {
+                null => null,
+                string text => JsonNode.Parse(text),
+                PSObject { BaseObject: string text } => JsonNode.Parse(text),
+                var value => JsonNode.Parse(NetBrainPowerShellJson.ToJson(value)),
+            };
+        }
+        catch (JsonException e)
+        {
+            WriteError(NetBrainErrors.Record(new PSArgumentException("-Body is not JSON: " + e.Message, e), Body));
+            return;
+        }
         _ = TryWrite(async ct => NetBrainPowerShellJson.ToPowerShell(await Service.SendAsync(new HttpMethod(method), Path, query, body, ct).ConfigureAwait(false)), Path);
     }
+
+    /// <summary>
+    /// A query value as NetBrain reads it: Booleans as <c>true</c>/<c>false</c> (not .NET's <c>True</c>), dates in ISO 8601,
+    /// and nothing for <see langword="null"/>, as the typed commands send them.
+    /// </summary>
+    internal static string? QueryText(object? value) => value switch
+    {
+        null => null,
+        bool flag => flag ? "true" : "false",
+        DateTime moment => moment.ToString("O", CultureInfo.InvariantCulture),
+        DateTimeOffset moment => moment.ToString("O", CultureInfo.InvariantCulture),
+        _ => Convert.ToString(value, CultureInfo.InvariantCulture),
+    };
 }

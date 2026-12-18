@@ -225,7 +225,10 @@ public class NetBrainService
     /// first that documents it.
     /// </summary>
     /// <param name="method">The HTTP method.</param>
-    /// <param name="path">The path under <c>/ServicesAPI/API</c>, with its values, such as <c>/V1/CMDB/Sites/Devices</c>.</param>
+    /// <param name="path">
+    /// The path under <c>/ServicesAPI/API</c>, with its values, such as <c>/V1/CMDB/Sites/Devices</c>. A path copied from
+    /// NetBrain's documentation with <c>/ServicesAPI/API</c> in front is read the same.
+    /// </param>
     /// <param name="query">Query parameters; a name may repeat.</param>
     /// <param name="body">The JSON body, or <see langword="null"/>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -238,6 +241,11 @@ public class NetBrainService
     {
         ArgumentNullException.ThrowIfNull(method);
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        // NetBrain's pages write each URL from /ServicesAPI/API: sent as it is, that would be asked for twice over.
+        const string ApiRoot = "/ServicesAPI/API/";
+        path = path.TrimStart();
+        if (path[0] != '/') path = "/" + path;
+        if (path.StartsWith(ApiRoot, StringComparison.OrdinalIgnoreCase)) path = path[(ApiRoot.Length - 1)..];
         NetBrainEndpoint? endpoint = NetBrainEndpointCatalog.Default.Find(method, path);
         if (endpoint is null) NetBrainLog.Uncatalogued(Transport.Logger, method.Method, path);
         else if (!endpoint.IsAvailableIn(Version))

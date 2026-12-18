@@ -92,4 +92,29 @@ public sealed class ModuleShapeTests
     {
         public SecureString Value { get; } = new System.Net.NetworkCredential(string.Empty, text).SecurePassword;
     }
+
+    [Theory]
+    [InlineData("netbrain.test", null, 0, "https://netbrain.test/")]
+    [InlineData("netbrain.test", "Http", 0, "http://netbrain.test/")]
+    [InlineData("https://netbrain.test", "Http", 0, "http://netbrain.test/")]
+    [InlineData("http://netbrain.test", "Https", 0, "https://netbrain.test/")]
+    [InlineData("https://netbrain.test:8443", "Http", 0, "http://netbrain.test:8443/")]
+    [InlineData("netbrain.test", "Http", 8080, "http://netbrain.test:8080/")]
+    public void A_scheme_given_apart_from_the_address_takes_its_own_default_port(string server, string? scheme, int port, string expected) =>
+        Assert.Equal(expected, Commands.ConnectNBServerCommand.Endpoint(server, scheme, port).ToString());
+
+    [Fact]
+    public void A_login_that_would_travel_unencrypted_is_one_terminating_error_not_a_crash()
+    {
+        using SmaPowerShell shell = ModuleHarness.Shell();
+        PSCredential credential = new("demo", new NetworkCredentialSecret("x").Value);
+        shell.AddCommand("Import-Module").AddParameter("Name", Path.Combine(s_folder, "Community.NetBrain.psd1")).AddStatement()
+            .AddCommand("Connect-NBServer").AddParameter("Server", "http://netbrain.test").AddParameter("Credential", credential);
+
+        shell.Invoke();
+
+        ErrorRecord refused = Assert.Single(shell.Streams.Error);
+        Assert.Equal("ConnectionRefused", refused.FullyQualifiedErrorId.Split(',')[0]);
+        Assert.Contains("unencrypted", refused.Exception.Message, StringComparison.Ordinal);
+    }
 }

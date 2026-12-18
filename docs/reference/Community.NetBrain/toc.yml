@@ -157,6 +157,8 @@
   href: Get-NBNetworkSetting.md
 - name: Get-NBNetworkSettingDevice
   href: Get-NBNetworkSettingDevice.md
+- name: Get-NBNetworkSettingUsage
+  href: Get-NBNetworkSettingUsage.md
 - name: Get-NBOneIpEntry
   href: Get-NBOneIpEntry.md
 - name: Get-NBPathCalculation
@@ -423,3 +425,13 @@
   href: Unlock-NBAdtTable.md
 - name: Update-NBIncident
   href: Update-NBIncident.md
+- name: Watch-NBAuditLog
+  href: Watch-NBAuditLog.md
+- name: Watch-NBBenchmark
+  href: Watch-NBBenchmark.md
+- name: Watch-NBDiscovery
+  href: Watch-NBDiscovery.md
+- name: Watch-NBEvent
+  href: Watch-NBEvent.md
+- name: Watch-NBPluginLog
+  href: Watch-NBPluginLog.md

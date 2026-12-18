@@ -109,3 +109,4 @@ On a release older than the one its synopsis names, it stops with a NetBrainRefu
 ## RELATED LINKS
 
 - [about_Community.NetBrain](../about_Community.NetBrain.md)
+- [Watch-NBPluginLog](Watch-NBPluginLog.md)

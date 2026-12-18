@@ -1050,10 +1050,45 @@ docs/adr/0006-powershell-views.md). Ids, secrets and raw payloads stay on the ob
       </TableControl>
     </View>
     <View>
+      <Name>NetBrainDiscoveryUpdate</Name>
+      <ViewSelectedBy><TypeName>Community.NetBrain.Discovery.NetBrainDiscoveryUpdate</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Time</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Task</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Device</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Update</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><ScriptBlock>$_.Time.ToLocalTime().ToString('T')</ScriptBlock></TableColumnItem>
+          <TableColumnItem><PropertyName>Task</PropertyName></TableColumnItem>
+          <TableColumnItem><ScriptBlock>if ($_.ManagementIp) { $_.ManagementIp } elseif ($_.Result) { $_.Result.ManagementIp }</ScriptBlock></TableColumnItem>
+          <TableColumnItem><ScriptBlock>if ($null -ne $_.Text) { $_.Text } elseif ($_.Result) { if ([int]$_.Result.Failures) { 'Failed: ' + $_.Result.Failures } else { 'Discovered ' + $_.Result.Hostname } } else { 'Task is ' + $_.Status }</ScriptBlock></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>NetBrainTelnetLoginUsage</Name>
+      <ViewSelectedBy><TypeName>Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Alias</Label></TableColumnHeader>
+          <TableColumnHeader><Label>DeviceCount</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Devices</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><PropertyName>Alias</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>DeviceCount</PropertyName></TableColumnItem>
+          <TableColumnItem><ScriptBlock>@($_.Devices | ForEach-Object { $_.Hostname }) -join ', '</ScriptBlock></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
       <Name>NetBrainEvent</Name>
       <ViewSelectedBy><TypeName>Community.NetBrain.Events.NetBrainEvent</TypeName></ViewSelectedBy>
       <TableControl>
         <TableHeaders>
+          <TableColumnHeader><Label>Level</Label></TableColumnHeader>
           <TableColumnHeader><Label>Device</Label></TableColumnHeader>
           <TableColumnHeader><Label>Description</Label></TableColumnHeader>
           <TableColumnHeader><Label>Count</Label></TableColumnHeader>
@@ -1063,6 +1098,7 @@ docs/adr/0006-powershell-views.md). Ids, secrets and raw payloads stay on the ob
           <TableColumnHeader><Label>Open</Label></TableColumnHeader>
         </TableHeaders>
         <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><PropertyName>Level</PropertyName></TableColumnItem>
           <TableColumnItem><PropertyName>Device</PropertyName></TableColumnItem>
           <TableColumnItem><PropertyName>Description</PropertyName></TableColumnItem>
           <TableColumnItem><PropertyName>Count</PropertyName></TableColumnItem>

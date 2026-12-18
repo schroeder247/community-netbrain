@@ -5482,6 +5482,10 @@ Get-NBAuditLog -Start (Get-Date).AddDays(-7) -End (Get-Date) -Tenant 'Initial Te
         <maml:linkText>about_Community.NetBrain</maml:linkText>
         <maml:uri />
       </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Watch-NBAuditLog</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
     </command:relatedLinks>
   </command:command>
   <command:command>
@@ -10185,6 +10189,10 @@ Get-NBEvent -Scope Mine, Shared -Level Warning
         <maml:linkText>about_Community.NetBrain</maml:linkText>
         <maml:uri />
       </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Watch-NBEvent</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
     </command:relatedLinks>
   </command:command>
   <command:command>
@@ -11981,6 +11989,135 @@ Get-NBNetworkSetting TelnetLogin | Get-NBNetworkSettingDevice
   </command:command>
   <command:command>
     <command:details>
+      <command:name>Get-NBNetworkSettingUsage</command:name>
+      <maml:description>
+        <maml:para>Gets how many devices use a Telnet/SSH login, and which (R11.1a and later).</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>NBNetworkSettingUsage</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Names the login by alias, or takes logins from Get-NBNetworkSetting through the pipeline. -Refresh has NetBrain recount every login's devices first, since the count is kept, not computed on each call.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-NBNetworkSettingUsage</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="Name">
+          <maml:name>Alias</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Refresh</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
+          <maml:name>Connection</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">NetBrainConnection</command:parameterValue>
+          <dev:type>
+            <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="Name">
+        <maml:name>Alias</maml:name>
+        <maml:description>
+          <maml:para>The Telnet/SSH login's alias.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="Session">
+        <maml:name>Connection</maml:name>
+        <maml:description>
+          <maml:para>The connection to use: an object from Connect-NBServer, or its name. The current connection when left out.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">Community.NetBrain.PowerShell.NetBrainConnection</command:parameterValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>Refresh</maml:name>
+        <maml:description>
+          <maml:para>Has NetBrain recount the devices of every login first, once for the whole pipeline.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-Alias takes it from the pipeline by property name (Alias, Name).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.NetworkSettings.NetBrainTelnetLoginUsage</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Represents how many devices use a Telnet/SSH login, and which.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- Example 1: Recount, then see which devices use a login ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-NBNetworkSettingUsage ops-ssh -Refresh | Select-Object -ExpandProperty Devices
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- Example 2: Find Telnet/SSH logins no device uses ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-NBNetworkSetting -Kind TelnetLogin | Get-NBNetworkSettingUsage -Refresh | Where-Object DeviceCount -eq 0
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://github.com/schroeder247/community-netbrain/blob/main/docs/reference/Community.NetBrain/Get-NBNetworkSettingUsage.md</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>about_Community.NetBrain</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
       <command:name>Get-NBOneIpEntry</command:name>
       <maml:description>
         <maml:para>Gets One-IP table rows: where addresses live and how they connect.</maml:para>
@@ -12666,6 +12803,10 @@ Start-NBPlugin 'Shared/Plugins/Collect inventory' -Wait | Get-NBPluginLog
       </maml:navigationLink>
       <maml:navigationLink>
         <maml:linkText>about_Community.NetBrain</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Watch-NBPluginLog</maml:linkText>
         <maml:uri />
       </maml:navigationLink>
     </command:relatedLinks>
@@ -25116,6 +25257,10 @@ Get-NBEvent | Where-Object { -not $_.Open } | Remove-NBEvent
         <maml:linkText>about_Community.NetBrain</maml:linkText>
         <maml:uri />
       </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Watch-NBEvent</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
     </command:relatedLinks>
   </command:command>
   <command:command>
@@ -32610,6 +32755,10 @@ Set-NBEvent 496b2f1c, 51aa07d3 -Acknowledge -Close
       </maml:navigationLink>
       <maml:navigationLink>
         <maml:linkText>about_Community.NetBrain</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Watch-NBEvent</maml:linkText>
         <maml:uri />
       </maml:navigationLink>
     </command:relatedLinks>
@@ -41080,6 +41229,869 @@ $incident | Update-NBIncident @{ message = 'BGP restored' } -Source https://exam
       <maml:navigationLink>
         <maml:linkText>Online Version</maml:linkText>
         <maml:uri>https://github.com/schroeder247/community-netbrain/blob/main/docs/reference/Community.NetBrain/Update-NBIncident.md</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>about_Community.NetBrain</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Watch-NBAuditLog</command:name>
+      <maml:description>
+        <maml:para>Follows NetBrain's audit log live: writes each entry as it is written, once (8.03 and later).</maml:para>
+      </maml:description>
+      <command:verb>Watch</command:verb>
+      <command:noun>NBAuditLog</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Runs until Ctrl+C, or until a command downstream such as Select-Object -First has enough. Only entries written after it starts are written, unless -Since asks for earlier ones first. -Tenant, -Domain and -Module narrow them. It polls every 30 seconds by default, reading back ten minutes each time so late entries are not missed.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Watch-NBAuditLog</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Tenant</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Domain</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Module</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Since</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Nullable`1[System.DateTime]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>PollIntervalSec</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
+          <maml:name>Connection</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">NetBrainConnection</command:parameterValue>
+          <dev:type>
+            <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="Session">
+        <maml:name>Connection</maml:name>
+        <maml:description>
+          <maml:para>The connection to use: an object from Connect-NBServer, or its name. The current connection when left out.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">Community.NetBrain.PowerShell.NetBrainConnection</command:parameterValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>Domain</maml:name>
+        <maml:description>
+          <maml:para>The domain, by id or name.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>Module</maml:name>
+        <maml:description>
+          <maml:para>The modules, such as Login or Device Management.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>PollIntervalSec</maml:name>
+        <maml:description>
+          <maml:para>Seconds between polls.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>Since</maml:name>
+        <maml:description>
+          <maml:para>Writes the entries since this time first. Times without a zone are local.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.DateTime]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Nullable`1[System.DateTime]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>Tenant</maml:name>
+        <maml:description>
+          <maml:para>The tenant, by id or name.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.AuditLogs.NetBrainAuditLog</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Represents an audit log entry: who did what, from where, in which module.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- Example 1: Follow sign-ins ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Watch-NBAuditLog -Module Login | Format-Table Time, UserName, IpAddress, Message
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- Example 2: Replay today's entries, then keep following ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Watch-NBAuditLog -Since (Get-Date).Date
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://github.com/schroeder247/community-netbrain/blob/main/docs/reference/Community.NetBrain/Watch-NBAuditLog.md</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Get-NBAuditLog</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>about_Community.NetBrain</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Watch-NBBenchmark</command:name>
+      <maml:description>
+        <maml:para>Follows a benchmark task's runs live: writes each run when it starts and again when its state changes, scheduled runs included.</maml:para>
+      </maml:description>
+      <command:verb>Watch</command:verb>
+      <command:noun>NBBenchmark</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Runs until Ctrl+C. Only runs that start or change after it starts are written, unless -Since asks for the runs started since then first. Pipe a finished run to Get-NBBenchmarkResult. It polls every 30 seconds by default.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Watch-NBBenchmark</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="Task, TaskName">
+          <maml:name>Name</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Since</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Nullable`1[System.DateTime]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>PollIntervalSec</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
+          <maml:name>Connection</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">NetBrainConnection</command:parameterValue>
+          <dev:type>
+            <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="Session">
+        <maml:name>Connection</maml:name>
+        <maml:description>
+          <maml:para>The connection to use: an object from Connect-NBServer, or its name. The current connection when left out.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">Community.NetBrain.PowerShell.NetBrainConnection</command:parameterValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="Task, TaskName">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>The task name.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>PollIntervalSec</maml:name>
+        <maml:description>
+          <maml:para>Seconds between polls.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>Since</maml:name>
+        <maml:description>
+          <maml:para>Writes the runs started since this time first. Times without a zone are local.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.DateTime]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Nullable`1[System.DateTime]</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-Name takes it from the pipeline by property name (Name, Task, TaskName).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.Benchmark.NetBrainBenchmarkRun</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Represents one run of a benchmark task (`GET /V1/CMDB/Benchmark/Tasks/{taskname}/Runs`).</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- Example 1: Follow a scheduled benchmark's runs ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Watch-NBBenchmark Daily | Format-Table RunId, Status, StartTime, EndTime
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- Example 2: List the devices each run failed to reach, as soon as it ends ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Watch-NBBenchmark Daily | Where-Object IsFinished | Get-NBBenchmarkResult -Task Daily -Filter RetrievalFailed
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://github.com/schroeder247/community-netbrain/blob/main/docs/reference/Community.NetBrain/Watch-NBBenchmark.md</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>about_Community.NetBrain</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Watch-NBDiscovery</command:name>
+      <maml:description>
+        <maml:para>Follows a discovery task live: its state, each device's access log line by line, and what each run found, failures flagged.</maml:para>
+      </maml:description>
+      <command:verb>Watch</command:verb>
+      <command:noun>NBDiscovery</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Writes NetBrainDiscoveryStatusChange, NetBrainDiscoveryLogLine and NetBrainDiscoveryDeviceOutcome objects; filter them by type, or use -Failures for the devices a run could not reach. Without -Start it follows the task's runs until Ctrl+C. With -Start it runs the task now and ends when that run ends.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Watch-NBDiscovery</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="Name, Id">
+          <maml:name>Task</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Start</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Failures</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>PollIntervalSec</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
+          <maml:name>Connection</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">NetBrainConnection</command:parameterValue>
+          <dev:type>
+            <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="cf">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Asks for confirmation before each change.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="Session">
+        <maml:name>Connection</maml:name>
+        <maml:description>
+          <maml:para>The connection to use: an object from Connect-NBServer, or its name. The current connection when left out.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">Community.NetBrain.PowerShell.NetBrainConnection</command:parameterValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>Failures</maml:name>
+        <maml:description>
+          <maml:para>Writes only the devices whose ping, configuration or Telnet/SSH check failed.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>PollIntervalSec</maml:name>
+        <maml:description>
+          <maml:para>Seconds between polls.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>Start</maml:name>
+        <maml:description>
+          <maml:para>Runs the task now, and ends when that run ends.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="0" aliases="Name, Id">
+        <maml:name>Task</maml:name>
+        <maml:description>
+          <maml:para>The task, by name or id.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Shows what the command would change, without changing it.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-Task takes it from the pipeline by property name (Task, Name, Id).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.Discovery.NetBrainDiscoveryStatusChange</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>The discovery task's state changed; the first poll always reports the state it finds.</maml:para>
+        </maml:description>
+      </command:returnValue>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.Discovery.NetBrainDiscoveryLogLine</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>A device's live access log gained a line while the run went on.</maml:para>
+        </maml:description>
+      </command:returnValue>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.Discovery.NetBrainDiscoveryDeviceOutcome</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>A run ended, and this is what it found at one address; Failures names any check that failed.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- Example 1: Run a discovery task and follow it to the end ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Watch-NBDiscovery 'Nightly core' -Start
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Writes the task's state, each device's access log line by line, and one outcome per device once the run ends.</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- Example 2: List only the devices the run could not reach ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Watch-NBDiscovery 'Nightly core' -Start -Failures | ForEach-Object Result |
+    Format-Table ManagementIp, Hostname, Failures, Ping, Config, TelnetSsh
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- Example 3: Follow scheduled runs and write failures to a log file ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Watch-NBDiscovery 'Nightly core' -Failures |
+    ForEach-Object { '{0:u} {1} {2}' -f $_.Time, $_.Result.ManagementIp, $_.Result.Failures } |
+    Add-Content discovery-failures.log
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://github.com/schroeder247/community-netbrain/blob/main/docs/reference/Community.NetBrain/Watch-NBDiscovery.md</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>about_Community.NetBrain</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Watch-NBEvent</command:name>
+      <maml:description>
+        <maml:para>Follows Event Console live: writes each event as it appears, and again when its count, acknowledgement or state changes (8.0 and later).</maml:para>
+      </maml:description>
+      <command:verb>Watch</command:verb>
+      <command:noun>NBEvent</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Runs until Ctrl+C, or until a command downstream such as Select-Object -First has enough. Only what happens after it starts is written, unless -Since asks for what is already there first. Each event carries its Level. NetBrain has no push channel, so this polls, every 30 seconds by default.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Watch-NBEvent</maml:name>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Scope</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">NetBrainEventScope[]</command:parameterValue>
+          <dev:type>
+            <maml:name>Community.NetBrain.Events.NetBrainEventScope[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Level</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">NetBrainEventLevel[]</command:parameterValue>
+          <dev:type>
+            <maml:name>Community.NetBrain.Events.NetBrainEventLevel[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Since</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Nullable`1[System.DateTime]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>PollIntervalSec</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
+          <maml:name>Connection</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">NetBrainConnection</command:parameterValue>
+          <dev:type>
+            <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="Session">
+        <maml:name>Connection</maml:name>
+        <maml:description>
+          <maml:para>The connection to use: an object from Connect-NBServer, or its name. The current connection when left out.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">Community.NetBrain.PowerShell.NetBrainConnection</command:parameterValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>Level</maml:name>
+        <maml:description>
+          <maml:para>Which levels: Information, Warning, Error; all three when left out.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">Community.NetBrain.Events.NetBrainEventLevel[]</command:parameterValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.Events.NetBrainEventLevel[]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>PollIntervalSec</maml:name>
+        <maml:description>
+          <maml:para>Seconds between polls.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>Scope</maml:name>
+        <maml:description>
+          <maml:para>Whose events: Mine, Shared, Global; all three when left out.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">Community.NetBrain.Events.NetBrainEventScope[]</command:parameterValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.Events.NetBrainEventScope[]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>Since</maml:name>
+        <maml:description>
+          <maml:para>Writes the events since this time first. Times without a zone are local.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Nullable`1[System.DateTime]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Nullable`1[System.DateTime]</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.Events.NetBrainEvent</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Represents an Event Console event.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- Example 1: Follow errors and warnings as they happen ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Watch-NBEvent -Level Error, Warning | Format-Table LastTime, Level, Device, Description
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Writes each new or changed event until Ctrl+C.</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- Example 2: Start with the last hour, then keep following ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Watch-NBEvent -Since (Get-Date).AddHours(-1) -PollIntervalSec 15
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- Example 3: Stop after the first error ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+$first = Watch-NBEvent -Level Error | Select-Object -First 1
+Set-NBEvent $first.EventId -Acknowledge
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://github.com/schroeder247/community-netbrain/blob/main/docs/reference/Community.NetBrain/Watch-NBEvent.md</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Get-NBEvent</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Remove-NBEvent</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Set-NBEvent</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>about_Community.NetBrain</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Watch-NBPluginLog</command:name>
+      <maml:description>
+        <maml:para>Follows a plugin run's log live: writes each entry as the run writes it, and ends when the run ends (R13).</maml:para>
+      </maml:description>
+      <command:verb>Watch</command:verb>
+      <command:noun>NBPluginLog</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Takes a run from Start-NBPlugin through the pipeline (its ExecutionId). It polls every 3 seconds by default.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Watch-NBPluginLog</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
+          <maml:name>ExecutionId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>PollIntervalSec</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Session">
+          <maml:name>Connection</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">NetBrainConnection</command:parameterValue>
+          <dev:type>
+            <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="Session">
+        <maml:name>Connection</maml:name>
+        <maml:description>
+          <maml:para>The connection to use: an object from Connect-NBServer, or its name. The current connection when left out.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">Community.NetBrain.PowerShell.NetBrainConnection</command:parameterValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.PowerShell.NetBrainConnection</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none">
+        <maml:name>ExecutionId</maml:name>
+        <maml:description>
+          <maml:para>The run's id.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <maml:name>PollIntervalSec</maml:name>
+        <maml:description>
+          <maml:para>Seconds between polls.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-ExecutionId takes it from the pipeline by value or by property name (ExecutionId).</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>Community.NetBrain.Plugins.NetBrainPluginLogEntry</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>A plugin run's log entry.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- Example 1: Start a plugin and follow its log as it runs ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Start-NBPlugin 'Shared/Plugins/Collect inventory' | Watch-NBPluginLog
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://github.com/schroeder247/community-netbrain/blob/main/docs/reference/Community.NetBrain/Watch-NBPluginLog.md</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Get-NBPluginLog</maml:linkText>
+        <maml:uri />
       </maml:navigationLink>
       <maml:navigationLink>
         <maml:linkText>about_Community.NetBrain</maml:linkText>

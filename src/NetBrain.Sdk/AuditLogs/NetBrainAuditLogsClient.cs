@@ -51,5 +51,52 @@ public class NetBrainAuditLogsClient
         }
     }
 
+    /// <summary>
+    /// Follows the audit log: reports each entry written after the watch starts (or since
+    /// <see cref="NetBrainWatchOptions.Since"/>), once, as long as the enumeration runs.
+    /// </summary>
+    /// <param name="filter">A tenant, a domain and modules to narrow the entries; all of them when <see langword="null"/>.</param>
+    /// <param name="options">How often to poll (every 30 seconds by default) and from when to report.</param>
+    /// <param name="cancellationToken">Ends the watch.</param>
+    /// <returns>The entries, oldest first within each poll.</returns>
+    /// <remarks>
+    /// <para>
+    /// Each poll reads from 10 minutes before the previous poll to now, so an entry NetBrain writes late is still seen;
+    /// entries already reported are skipped by their time, user, address, module and message. Two identical entries in
+    /// the same millisecond are reported once.
+    /// </para>
+    /// <para>Each reported entry adds one to the <c>netbrain.audit_log.entries</c> counter, tagged with its module.</para>
+    /// </remarks>
+    public virtual async IAsyncEnumerable<NetBrainAuditLog> WatchAsync(NetBrainAuditLogFilter? filter = null, NetBrainWatchOptions? options = null,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        filter ??= new NetBrainAuditLogFilter();
+        TimeProvider time = Transport.Time;
+        TimeSpan overlap = TimeSpan.FromMinutes(10);
+        Dictionary<(DateTimeOffset?, string?, string?, string?, string?), DateTimeOffset> seen = [];
+        bool baseline = options?.Since is null;
+        DateTimeOffset from = options?.Since ?? time.GetUtcNow() - overlap;
+        await foreach (int _ in NetBrainWatcher.TicksAsync(time, options?.Interval ?? TimeSpan.FromSeconds(30), cancellationToken).ConfigureAwait(false))
+        {
+            DateTimeOffset now = time.GetUtcNow();
+            if (from > now) from = now;
+            NetBrainAuditLogQuery query = new(from, now) { Tenant = filter.Tenant, Domain = filter.Domain, Modules = filter.Modules };
+            List<NetBrainAuditLog> report = [];
+            await foreach (NetBrainAuditLog entry in GetAuditLogsAsync(query, cancellationToken).ConfigureAwait(false))
+            {
+                if (!seen.TryAdd((entry.Time, entry.UserName, entry.IpAddress, entry.Module, entry.Message), now)) continue;
+                if (!baseline) report.Add(entry);
+            }
+            baseline = false;
+            from = now - overlap;
+            foreach (var old in seen.Where(s => s.Value < from - overlap).Select(s => s.Key).ToList()) seen.Remove(old);
+            foreach (NetBrainAuditLog entry in report.OrderBy(static e => e.Time))
+            {
+                NetBrainTelemetry.AuditLogEntries.Add(1, new KeyValuePair<string, object?>("netbrain.audit_log.module", entry.Module));
+                yield return entry;
+            }
+        }
+    }
+
     private static string Utc(DateTimeOffset time) => time.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
 }

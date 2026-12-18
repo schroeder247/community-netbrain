@@ -50,6 +50,18 @@ public sealed record NetBrainDiscoveryResult
     [JsonPropertyName("telnetSSH")]
     public string? TelnetSsh { get; init; }
 
+    /// <summary>
+    /// Gets the checks that failed: <see cref="Ping"/>, <see cref="Config"/> or <see cref="TelnetSsh"/> answered as
+    /// <c>Failed</c> (any text starting with "fail", in any case). <see cref="NetBrainDiscoveryChecks.None"/> when none did.
+    /// </summary>
+    [JsonIgnore]
+    public NetBrainDiscoveryChecks Failures =>
+        (IsFailure(Ping) ? NetBrainDiscoveryChecks.Ping : 0)
+        | (IsFailure(Config) ? NetBrainDiscoveryChecks.Configuration : 0)
+        | (IsFailure(TelnetSsh) ? NetBrainDiscoveryChecks.CliAccess : 0);
+
+    private static bool IsFailure(string? outcome) => outcome is not null && outcome.TrimStart().StartsWith("fail", StringComparison.OrdinalIgnoreCase);
+
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]
     public IReadOnlyDictionary<string, JsonElement> AdditionalProperties =>

@@ -1,6 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using System.Globalization;
+using System.Text.Json;
 
 namespace Community.NetBrain;
 
@@ -77,6 +78,18 @@ public sealed class NetBrainApiException : Exception
 
     private readonly NetBrainApiErrorKind? _kind;
 
+    private IReadOnlyDictionary<string, JsonElement>? _rest;
+
+    /// <summary>Gets the refusal's other fields, beside <c>statusCode</c> and <c>statusDescription</c>, as NetBrain sent them.</summary>
+    public IReadOnlyDictionary<string, JsonElement> AdditionalProperties => _rest ?? System.Collections.ObjectModel.ReadOnlyDictionary<string, JsonElement>.Empty;
+
+    /// <summary>
+    /// Gets the id of the task that is already running, when a <see cref="NetBrainApiErrorKind.Busy"/> refusal (794001) names
+    /// it (<c>runningTaskId</c>, R13), so the caller can wait on that task instead of failing.
+    /// </summary>
+    public string? RunningTaskId =>
+        AdditionalProperties.TryGetValue("runningTaskId", out JsonElement id) && id.ValueKind == JsonValueKind.String && id.GetString() is { Length: > 0 } text ? text : null;
+
     /// <summary>Gets the refusal's class.</summary>
     public NetBrainApiErrorKind Kind => _kind ?? Classify(StatusCode, HttpStatus);
 
@@ -88,12 +101,25 @@ public sealed class NetBrainApiException : Exception
         new(message, NetBrainApiErrorKind.NotSupported, method, path);
 
     /// <summary>Creates the exception for a refusal.</summary>
-    internal static NetBrainApiException Refused(int statusCode, string? statusDescription, int httpStatus, string method, string path)
+    internal static NetBrainApiException Refused(int statusCode, string? statusDescription, int httpStatus, string method, string path, IReadOnlyDictionary<string, JsonElement>? rest = null)
     {
         string what = statusCode != 0
             ? string.Create(CultureInfo.InvariantCulture, $"NetBrain refused {method} {path}: {statusCode} {statusDescription}")
             : string.Create(CultureInfo.InvariantCulture, $"NetBrain answered {method} {path} with HTTP {httpStatus}.");
-        return new NetBrainApiException(what.TrimEnd(), statusCode, statusDescription, httpStatus, method, path);
+        return new NetBrainApiException(what.TrimEnd(), statusCode, statusDescription, httpStatus, method, path) { _rest = rest is { Count: > 0 } ? rest : null };
+    }
+
+    /// <summary>The fields of a reply beside its status, for <see cref="AdditionalProperties"/>.</summary>
+    internal static IReadOnlyDictionary<string, JsonElement>? RestOf(JsonElement reply)
+    {
+        if (reply.ValueKind != JsonValueKind.Object) return null;
+        Dictionary<string, JsonElement>? rest = null;
+        foreach (JsonProperty field in reply.EnumerateObject())
+        {
+            if (field.NameEquals("statusCode") || field.NameEquals("statusDescription")) continue;
+            (rest ??= new(StringComparer.Ordinal))[field.Name] = field.Value.Clone();
+        }
+        return rest;
     }
 
     internal static NetBrainApiErrorKind Classify(int statusCode, int httpStatus) => statusCode switch

@@ -154,3 +154,4 @@ Asks for confirmation before it changes anything, and supports -WhatIf; -Confirm
 - [Get-NBEvent](Get-NBEvent.md)
 - [Set-NBEvent](Set-NBEvent.md)
 - [about_Community.NetBrain](../about_Community.NetBrain.md)
+- [Watch-NBEvent](Watch-NBEvent.md)

@@ -561,6 +561,12 @@ Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingDeviceCommand
 Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingDeviceCommand.Alias.get -> string!
 Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingDeviceCommand.Alias.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingDeviceCommand.GetNBNetworkSettingDeviceCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingUsageCommand
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingUsageCommand.Alias.get -> string!
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingUsageCommand.Alias.set -> void
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingUsageCommand.GetNBNetworkSettingUsageCommand() -> void
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingUsageCommand.Refresh.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.GetNBNetworkSettingUsageCommand.Refresh.set -> void
 Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand
 Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand.Dns.get -> string?
 Community.NetBrain.PowerShell.Commands.GetNBOneIpEntryCommand.Dns.set -> void
@@ -1910,6 +1916,52 @@ Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.Source.set -> voi
 Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.TaskId.get -> string?
 Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.TaskId.set -> void
 Community.NetBrain.PowerShell.Commands.UpdateNBIncidentCommand.UpdateNBIncidentCommand() -> void
+Community.NetBrain.PowerShell.Commands.WatchNBAuditLogCommand
+Community.NetBrain.PowerShell.Commands.WatchNBAuditLogCommand.Domain.get -> string?
+Community.NetBrain.PowerShell.Commands.WatchNBAuditLogCommand.Domain.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBAuditLogCommand.Module.get -> string![]?
+Community.NetBrain.PowerShell.Commands.WatchNBAuditLogCommand.Module.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBAuditLogCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.WatchNBAuditLogCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBAuditLogCommand.Since.get -> System.DateTime?
+Community.NetBrain.PowerShell.Commands.WatchNBAuditLogCommand.Since.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBAuditLogCommand.Tenant.get -> string?
+Community.NetBrain.PowerShell.Commands.WatchNBAuditLogCommand.Tenant.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBAuditLogCommand.WatchNBAuditLogCommand() -> void
+Community.NetBrain.PowerShell.Commands.WatchNBBenchmarkCommand
+Community.NetBrain.PowerShell.Commands.WatchNBBenchmarkCommand.Name.get -> string!
+Community.NetBrain.PowerShell.Commands.WatchNBBenchmarkCommand.Name.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBBenchmarkCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.WatchNBBenchmarkCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBBenchmarkCommand.Since.get -> System.DateTime?
+Community.NetBrain.PowerShell.Commands.WatchNBBenchmarkCommand.Since.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBBenchmarkCommand.WatchNBBenchmarkCommand() -> void
+Community.NetBrain.PowerShell.Commands.WatchNBDiscoveryCommand
+Community.NetBrain.PowerShell.Commands.WatchNBDiscoveryCommand.Failures.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.WatchNBDiscoveryCommand.Failures.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBDiscoveryCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.WatchNBDiscoveryCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBDiscoveryCommand.Start.get -> System.Management.Automation.SwitchParameter
+Community.NetBrain.PowerShell.Commands.WatchNBDiscoveryCommand.Start.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBDiscoveryCommand.Task.get -> string!
+Community.NetBrain.PowerShell.Commands.WatchNBDiscoveryCommand.Task.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBDiscoveryCommand.WatchNBDiscoveryCommand() -> void
+Community.NetBrain.PowerShell.Commands.WatchNBEventCommand
+Community.NetBrain.PowerShell.Commands.WatchNBEventCommand.Level.get -> Community.NetBrain.Events.NetBrainEventLevel[]?
+Community.NetBrain.PowerShell.Commands.WatchNBEventCommand.Level.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBEventCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.WatchNBEventCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBEventCommand.Scope.get -> Community.NetBrain.Events.NetBrainEventScope[]?
+Community.NetBrain.PowerShell.Commands.WatchNBEventCommand.Scope.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBEventCommand.Since.get -> System.DateTime?
+Community.NetBrain.PowerShell.Commands.WatchNBEventCommand.Since.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBEventCommand.WatchNBEventCommand() -> void
+Community.NetBrain.PowerShell.Commands.WatchNBPluginLogCommand
+Community.NetBrain.PowerShell.Commands.WatchNBPluginLogCommand.ExecutionId.get -> string!
+Community.NetBrain.PowerShell.Commands.WatchNBPluginLogCommand.ExecutionId.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBPluginLogCommand.PollIntervalSec.get -> int
+Community.NetBrain.PowerShell.Commands.WatchNBPluginLogCommand.PollIntervalSec.set -> void
+Community.NetBrain.PowerShell.Commands.WatchNBPluginLogCommand.WatchNBPluginLogCommand() -> void
 Community.NetBrain.PowerShell.NetBrainAamCmdlet
 Community.NetBrain.PowerShell.NetBrainAamPathCmdlet
 Community.NetBrain.PowerShell.NetBrainAamPathCmdlet.Destination.get -> string!
@@ -1959,15 +2011,23 @@ Community.NetBrain.PowerShell.NetBrainConnectionCompleter.CompleteArgument(strin
 Community.NetBrain.PowerShell.NetBrainConnectionCompleter.NetBrainConnectionCompleter() -> void
 Community.NetBrain.PowerShell.NetBrainConnectionTransformationAttribute
 Community.NetBrain.PowerShell.NetBrainConnectionTransformationAttribute.NetBrainConnectionTransformationAttribute() -> void
+Community.NetBrain.PowerShell.NetBrainDeviceGroupCompleter
+Community.NetBrain.PowerShell.NetBrainDeviceGroupCompleter.NetBrainDeviceGroupCompleter() -> void
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.Hostname.get -> string?
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.Hostname.set -> void
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.ManagementIp.get -> string?
 Community.NetBrain.PowerShell.NetBrainDeviceSettingCmdlet.ManagementIp.set -> void
+Community.NetBrain.PowerShell.NetBrainDiscoveryTaskCompleter
+Community.NetBrain.PowerShell.NetBrainDiscoveryTaskCompleter.NetBrainDiscoveryTaskCompleter() -> void
+Community.NetBrain.PowerShell.NetBrainDomainCompleter
+Community.NetBrain.PowerShell.NetBrainDomainCompleter.NetBrainDomainCompleter() -> void
 Community.NetBrain.PowerShell.NetBrainModule
 Community.NetBrain.PowerShell.NetBrainModule.NetBrainModule() -> void
 Community.NetBrain.PowerShell.NetBrainModule.OnImport() -> void
 Community.NetBrain.PowerShell.NetBrainModule.OnRemove(System.Management.Automation.PSModuleInfo! psModuleInfo) -> void
+Community.NetBrain.PowerShell.NetBrainNameCompleter
+Community.NetBrain.PowerShell.NetBrainNameCompleter.CompleteArgument(string! commandName, string! parameterName, string! wordToComplete, System.Management.Automation.Language.CommandAst! commandAst, System.Collections.IDictionary! fakeBoundParameters) -> System.Collections.Generic.IEnumerable<System.Management.Automation.CompletionResult!>!
 Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet
 Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.AccessMode.get -> Community.NetBrain.DeviceSettings.NetBrainCliAccessMode?
 Community.NetBrain.PowerShell.NetBrainNetworkSettingCmdlet.AccessMode.set -> void
@@ -2024,6 +2084,8 @@ Community.NetBrain.PowerShell.NetBrainR13Cmdlet
 Community.NetBrain.PowerShell.NetBrainRecordTransformationAttribute
 Community.NetBrain.PowerShell.NetBrainRecordTransformationAttribute.NetBrainRecordTransformationAttribute(System.Type! recordType) -> void
 Community.NetBrain.PowerShell.NetBrainRecordTransformationAttribute.RecordType.get -> System.Type!
+Community.NetBrain.PowerShell.NetBrainRoleCompleter
+Community.NetBrain.PowerShell.NetBrainRoleCompleter.NetBrainRoleCompleter() -> void
 Community.NetBrain.PowerShell.NetBrainServerCmdlet
 Community.NetBrain.PowerShell.NetBrainServerCmdlet.Connection.get -> Community.NetBrain.PowerShell.NetBrainConnection?
 Community.NetBrain.PowerShell.NetBrainServerCmdlet.Connection.set -> void
@@ -2039,18 +2101,8 @@ Community.NetBrain.PowerShell.NetBrainTafCmdlet.Scope.set -> void
 Community.NetBrain.PowerShell.NetBrainTafCmdlet.TenantId.get -> string?
 Community.NetBrain.PowerShell.NetBrainTafCmdlet.TenantId.set -> void
 Community.NetBrain.PowerShell.NetBrainTafLiteCmdlet
+Community.NetBrain.PowerShell.NetBrainTenantCompleter
+Community.NetBrain.PowerShell.NetBrainTenantCompleter.NetBrainTenantCompleter() -> void
 override Community.NetBrain.PowerShell.NetBrainConnection.ToString() -> string!
 override Community.NetBrain.PowerShell.NetBrainConnectionTransformationAttribute.Transform(System.Management.Automation.EngineIntrinsics! engineIntrinsics, object? inputData) -> object?
 override Community.NetBrain.PowerShell.NetBrainRecordTransformationAttribute.Transform(System.Management.Automation.EngineIntrinsics! engineIntrinsics, object? inputData) -> object?
-Community.NetBrain.PowerShell.NetBrainTenantCompleter
-Community.NetBrain.PowerShell.NetBrainTenantCompleter.NetBrainTenantCompleter() -> void
-Community.NetBrain.PowerShell.NetBrainDomainCompleter
-Community.NetBrain.PowerShell.NetBrainDomainCompleter.NetBrainDomainCompleter() -> void
-Community.NetBrain.PowerShell.NetBrainNameCompleter
-Community.NetBrain.PowerShell.NetBrainDeviceGroupCompleter
-Community.NetBrain.PowerShell.NetBrainDeviceGroupCompleter.NetBrainDeviceGroupCompleter() -> void
-Community.NetBrain.PowerShell.NetBrainDiscoveryTaskCompleter
-Community.NetBrain.PowerShell.NetBrainDiscoveryTaskCompleter.NetBrainDiscoveryTaskCompleter() -> void
-Community.NetBrain.PowerShell.NetBrainRoleCompleter
-Community.NetBrain.PowerShell.NetBrainRoleCompleter.NetBrainRoleCompleter() -> void
-Community.NetBrain.PowerShell.NetBrainNameCompleter.CompleteArgument(string! commandName, string! parameterName, string! wordToComplete, System.Management.Automation.Language.CommandAst! commandAst, System.Collections.IDictionary! fakeBoundParameters) -> System.Collections.Generic.IEnumerable<System.Management.Automation.CompletionResult!>!

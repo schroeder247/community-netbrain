@@ -321,6 +321,10 @@ Gets network settings, with how many devices use each (R11.1 and later).
 
 Gets the devices that use a Telnet/SSH login, by hostname (R11.1 and later).
 
+### [Get-NBNetworkSettingUsage](Get-NBNetworkSettingUsage.md)
+
+Gets how many devices use a Telnet/SSH login, and which (R11.1a and later).
+
 ### [Get-NBOneIpEntry](Get-NBOneIpEntry.md)
 
 Gets One-IP table rows: where addresses live and how they connect.
@@ -852,4 +856,24 @@ Unlocks a manual ADT (R12.1 and later).
 ### [Update-NBIncident](Update-NBIncident.md)
 
 Posts a third-party event's message to an existing NetBrain incident (TAF, R10.1 and later).
+
+### [Watch-NBAuditLog](Watch-NBAuditLog.md)
+
+Follows NetBrain's audit log live: writes each entry as it is written, once (8.03 and later).
+
+### [Watch-NBBenchmark](Watch-NBBenchmark.md)
+
+Follows a benchmark task's runs live: writes each run when it starts and again when its state changes, scheduled runs included.
+
+### [Watch-NBDiscovery](Watch-NBDiscovery.md)
+
+Follows a discovery task live: its state, each device's access log line by line, and what each run found, failures flagged.
+
+### [Watch-NBEvent](Watch-NBEvent.md)
+
+Follows Event Console live: writes each event as it appears, and again when its count, acknowledgement or state changes (8.0 and later).
+
+### [Watch-NBPluginLog](Watch-NBPluginLog.md)
+
+Follows a plugin run's log live: writes each entry as the run writes it, and ends when the run ends (R13).
 

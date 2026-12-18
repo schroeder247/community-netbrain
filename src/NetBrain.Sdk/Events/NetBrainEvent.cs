@@ -41,6 +41,13 @@ public sealed record NetBrainEvent
     /// <summary>Gets the kind of task it came from.</summary>
     public NetBrainEventTaskType? TaskType { get; init; }
 
+    /// <summary>
+    /// Gets the event's level, when it is known: NetBrain's reply does not carry it, so it is set when the call asked for a
+    /// single level, as <see cref="NetBrainEventConsoleClient.WatchAsync"/> always does.
+    /// </summary>
+    [JsonIgnore]
+    public NetBrainEventLevel? Level { get; init; }
+
     /// <summary>Gets the fields the server sent that this type does not name, as it sent them.</summary>
     [JsonIgnore]
     public IReadOnlyDictionary<string, JsonElement> AdditionalProperties =>

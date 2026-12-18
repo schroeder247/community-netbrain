@@ -50,11 +50,11 @@ internal static class NetBrainDeviceFilter
         string text = Text(Evaluate(value)) ?? throw new NotSupportedException("'" + equal + "' compares with null. " + Supported);
         return Strip(field) switch
         {
-            MemberExpression { Member.Name: nameof(NetBrainDevice.Hostname) } m when m.Expression == device => query.WithHostname(text),
-            MemberExpression { Member.Name: nameof(NetBrainDevice.ManagementIp) } m when m.Expression == device => query.WithManagementIp(text),
-            MemberExpression m when m.Expression == device && s_attributes.TryGetValue(m.Member.Name, out string? attribute) => query.WithAttribute(attribute, text),
+            MemberExpression { Member.Name: nameof(NetBrainDevice.Hostname) } m when m.Expression == device => query.AlsoHostname([text]),
+            MemberExpression { Member.Name: nameof(NetBrainDevice.ManagementIp) } m when m.Expression == device => query.AlsoManagementIp([text]),
+            MemberExpression m when m.Expression == device && s_attributes.TryGetValue(m.Member.Name, out string? attribute) => query.AlsoAttribute(attribute, text),
             MethodCallExpression { Method.Name: nameof(NetBrainDevice.GetAttribute) } call when call.Object == device =>
-                query.WithAttribute(Text(Evaluate(call.Arguments[0])) ?? throw new NotSupportedException("An attribute name cannot be null."), text),
+                query.AlsoAttribute(Text(Evaluate(call.Arguments[0])) ?? throw new NotSupportedException("An attribute name cannot be null."), text),
             _ => throw new NotSupportedException("'" + equal + "' cannot be sent to NetBrain. " + Supported),
         };
     }
@@ -68,8 +68,8 @@ internal static class NetBrainDeviceFilter
         string[] texts = [.. values.Cast<object?>().Select(Text).OfType<string>()];
         return Strip(item) switch
         {
-            MemberExpression { Member.Name: nameof(NetBrainDevice.Hostname) } m when m.Expression == device => query.WithHostname(texts),
-            MemberExpression { Member.Name: nameof(NetBrainDevice.ManagementIp) } m when m.Expression == device => query.WithManagementIp(texts),
+            MemberExpression { Member.Name: nameof(NetBrainDevice.Hostname) } m when m.Expression == device => query.AlsoHostname(texts),
+            MemberExpression { Member.Name: nameof(NetBrainDevice.ManagementIp) } m when m.Expression == device => query.AlsoManagementIp(texts),
             _ => throw new NotSupportedException("'" + call + "' cannot be sent to NetBrain. " + Supported),
         };
     }

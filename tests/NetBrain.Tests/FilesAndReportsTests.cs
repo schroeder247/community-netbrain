@@ -107,4 +107,19 @@ public sealed class FilesAndReportsTests
         Assert.Equal(("bj", "10", "0"), (call.QueryValues("keyword").Single(), call.QueryValues("limit").Single(), call.QueryValues("index").Single()));
         await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => r12.Search.SearchDevicesAsync("bj", 5, cancellationToken: Ct));
     }
+
+    [Fact]
+    public async Task Audit_logs_from_a_server_that_ignores_limit_are_read_once_not_forever()
+    {
+        using FakeNetBrain fake = new();
+        string Entry(int i) => "{\"time\":\"2025-08-28T14:19:57.476Z\",\"userName\":\"user" + i + "\",\"module\":\"Login\"}";
+        fake.On("GET", "/V1/CMDB/AuditLogs", _ => FakeNetBrain.Ok("\"auditLogs\":[" + string.Join(",", Enumerable.Range(0, 250).Select(Entry)) + "]"));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R11).Build();
+        NetBrainAuditLogQuery query = new(DateTimeOffset.UnixEpoch, DateTimeOffset.UnixEpoch.AddDays(1));
+
+        List<NetBrainAuditLog> logs = await (await client.GetServiceAsync(Ct)).AuditLogs.GetAuditLogsAsync(query, Ct).Take(1000).ToListAsync(Ct);
+
+        Assert.Equal(250, logs.Count);
+        Assert.Single(fake.Calls("GET", "/V1/CMDB/AuditLogs"));
+    }
 }

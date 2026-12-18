@@ -49,4 +49,20 @@ public sealed class DiscoveryAndTopologyCommandTests
         Assert.StartsWith("NetBrainRefused.NotSupported", Assert.Single(excluding.Streams.Error).FullyQualifiedErrorId, StringComparison.Ordinal);
         Assert.Single(server.Calls("GET", "/V1/CMDB/Topology/Devices/Neighbors"));
     }
+
+    [Fact]
+    public async Task Hostnames_piped_as_text_are_asked_for_their_neighbors_in_one_call()
+    {
+        using ModuleServer server = new();
+        server.Answer("GET", "/V1/CMDB/Topology/Devices/Neighbors", "\"topology\":[]");
+        await using NetBrainClient client = Client(server, NetBrainServiceVersion.R13);
+        using SmaPowerShell shell = Command("Get-NBNeighbor", await ConnectAsync(client));
+
+        await InvokeAsync(shell, "core1", "core2");
+
+        Assert.False(shell.HadErrors, string.Join("; ", shell.Streams.Error));
+        string query = Assert.Single(server.Calls("GET", "/V1/CMDB/Topology/Devices/Neighbors")).Query;
+        Assert.Contains("core1", query, StringComparison.Ordinal);
+        Assert.Contains("core2", query, StringComparison.Ordinal);
+    }
 }

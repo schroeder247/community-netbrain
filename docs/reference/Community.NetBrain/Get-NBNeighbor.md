@@ -111,7 +111,7 @@ ParameterSets:
 - Name: (All)
   Position: 0
   IsRequired: true
-  ValueFromPipeline: false
+  ValueFromPipeline: true
   ValueFromPipelineByPropertyName: true
   ValueFromRemainingArguments: false
 DontShow: false
@@ -151,7 +151,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### System.String[]
 
--Hostname takes it from the pipeline by property name (Hostname).
+-Hostname takes it from the pipeline by value or by property name (Hostname).
 
 ## OUTPUTS
 

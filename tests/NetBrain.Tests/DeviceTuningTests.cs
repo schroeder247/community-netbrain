@@ -105,4 +105,18 @@ public sealed class DeviceTuningTests
 
         Assert.Contains("t-9", refusal.Message, StringComparison.Ordinal);
     }
+
+    [Fact]
+    public async Task Results_from_a_server_that_ignores_begin_are_read_once_not_forever()
+    {
+        using FakeNetBrain fake = new();
+        string[] all = [.. Enumerable.Range(1, 100).Select(i => "sw" + i)];
+        fake.On("GET", Tune, _ => Result(3, all));
+        await using NetBrainClient client = fake.Builder().WithServiceVersion(NetBrainServiceVersion.R13).Build();
+
+        NetBrainTuneResult result = await (await client.GetServiceAsync(Ct)).DeviceTuning.GetResultAsync("t-1", cancellationToken: Ct);
+
+        Assert.Equal(100, result.Devices.Count);
+        Assert.Equal(2, fake.Calls("GET", Tune).Count);
+    }
 }

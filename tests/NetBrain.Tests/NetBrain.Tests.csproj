@@ -8,9 +8,9 @@
     <!-- The cases this suite executes on each system, exactly, skipped ones not counted, on each target framework. A run
          that executes fewer fails (tests/Directory.Build.props): a deleted or silently undiscovered test is a deliberate
          edit of this number, never a quiet shrink. Raise it when tests are added. -->
-    <NetBrainTestFloor Condition="$([MSBuild]::IsOSPlatform('Linux'))">303</NetBrainTestFloor>
-    <NetBrainTestFloor Condition="$([MSBuild]::IsOSPlatform('Windows'))">303</NetBrainTestFloor>
-    <NetBrainTestFloor Condition="$([MSBuild]::IsOSPlatform('OSX'))">303</NetBrainTestFloor>
+    <NetBrainTestFloor Condition="$([MSBuild]::IsOSPlatform('Linux'))">313</NetBrainTestFloor>
+    <NetBrainTestFloor Condition="$([MSBuild]::IsOSPlatform('Windows'))">313</NetBrainTestFloor>
+    <NetBrainTestFloor Condition="$([MSBuild]::IsOSPlatform('OSX'))">313</NetBrainTestFloor>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/NetBrain.Sdk/NetBrain.Sdk.csproj" />

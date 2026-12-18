@@ -61,13 +61,18 @@ public class NetBrainDeviceTuningClient
         }
         List<TuneDeviceWire> devices = [];
         TuneResultEnvelope reply;
+        string? previousFirst = null;
         for (int begin = 0; ; begin += Page)
         {
             reply = await Transport.SendAsync(NetBrainRequest.Get(TunePath).Query("taskId", taskId).Query("begin", begin).Query("count", Page),
                 DeviceTuningJsonContext.Default.TuneResultEnvelope, static r => r, cancellationToken).ConfigureAwait(false);
             List<TuneDeviceWire> page = reply.Devices ?? [];
+            // A server that ignores begin answers the first page again: it is not read twice, nor forever.
+            if (begin > 0 && page.Count > 0 && string.Equals(page[0].DeviceName, previousFirst, StringComparison.Ordinal)) break;
+            previousFirst = page.Count > 0 ? page[0].DeviceName : null;
             devices.AddRange(page);
-            if (page.Count < Page) break;
+            // A short page is the last; so is a long one, from a server that ignores count and answers everything at once.
+            if (page.Count != Page) break;
         }
         return reply.ToResult(taskId, devices);
     }

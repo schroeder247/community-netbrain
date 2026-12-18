@@ -75,4 +75,34 @@ public sealed class ConfigurationTests
         Assert.Contains(says, failure.Message, StringComparison.Ordinal);
         Assert.StartsWith("NetBrain", failure.Message, StringComparison.Ordinal);
     }
+
+    [Theory]
+    [InlineData("timeout")]
+    [InlineData("retries")]
+    [InlineData("relative")]
+    [InlineData("family")]
+    public void Options_set_through_Configure_are_checked_as_the_With_methods_check_them(string wrong)
+    {
+        NetBrainClientBuilder builder = NetBrainClient.CreateBuilder().WithEndpoint("https://netbrain.test").WithLogin("automation", "s3cret-pass")
+            .Configure(options =>
+            {
+                switch (wrong)
+                {
+                    case "timeout":
+                        options.Timeout = TimeSpan.Zero;
+                        break;
+                    case "retries":
+                        options.MaxRetries = 50;
+                        break;
+                    case "relative":
+                        options.Endpoint = new Uri("netbrain", UriKind.Relative);
+                        break;
+                    default:
+                        options.ServiceVersion = (NetBrainServiceVersion)99;
+                        break;
+                }
+            });
+
+        Assert.Throws<InvalidOperationException>(builder.Build);
+    }
 }

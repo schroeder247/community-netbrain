@@ -202,3 +202,4 @@ Supports -WhatIf and -Confirm.
 - [Get-NBEvent](Get-NBEvent.md)
 - [Remove-NBEvent](Remove-NBEvent.md)
 - [about_Community.NetBrain](../about_Community.NetBrain.md)
+- [Watch-NBEvent](Watch-NBEvent.md)

@@ -219,7 +219,12 @@
         'Uninstall-NBAssessmentAsset',
         'Uninstall-NBDownloadLibrary',
         'Unlock-NBAdtTable',
-        'Update-NBIncident'
+        'Update-NBIncident',
+        'Watch-NBAuditLog',
+        'Watch-NBBenchmark',
+        'Watch-NBDiscovery',
+        'Watch-NBEvent',
+        'Watch-NBPluginLog'
     )
     AliasesToExport      = @(
         'Get-NBConnectedSwitchPort',

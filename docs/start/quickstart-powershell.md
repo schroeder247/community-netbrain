@@ -75,4 +75,4 @@ The module also signs out when you remove it or close PowerShell, so no NetBrain
 - [Learn PowerShell with NetBrain](../learn/powershell/index.md): five lessons, from a first connection to scheduled scripts.
 - [How-to guides](../guides/powershell/index.md): one task, start to finish.
 - [Cmdlet reference](../reference/Community.NetBrain/Community.NetBrain.md): every command, with examples.
-- [Troubleshooting](troubleshooting.md), if something does not work.
+- The [wiki](https://github.com/schroeder247/community-netbrain/wiki): learning paths, tutorials, recipes, the FAQ and [troubleshooting](https://github.com/schroeder247/community-netbrain/wiki/Troubleshooting).

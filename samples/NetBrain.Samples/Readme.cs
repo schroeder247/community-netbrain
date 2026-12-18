@@ -1,38 +1,28 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
 using Community.NetBrain.Devices;
-using Community.NetBrain.Discovery;
 using Community.NetBrain.Services;
-using Microsoft.Extensions.Logging;
 
 namespace Community.NetBrain.Samples;
 
 /// <summary>The README's example, compiled; a test checks that the README shows this region as it is.</summary>
 internal static class Readme
 {
-    internal static async Task OverviewAsync(string userName, string password, ILoggerFactory loggerFactory)
+    internal static async Task OverviewAsync(string userName, string password)
     {
         #region readme
         await using NetBrainClient client = NetBrainClient.CreateBuilder()
             .WithEndpoint("netbrain.example.com")
             .WithLogin(userName, password)
             .WithDomain("Initial Tenant", "Production")
-            .UseLogging(loggerFactory)
             .Build();
 
+        // Asks the server which release it runs and answers that release's service.
         NetBrainService netbrain = await client.GetServiceAsync();
 
-        // NetBrain filters; nothing is fetched to be thrown away. Paging stops when you stop reading.
-        await foreach (NetBrainDevice device in netbrain.Devices.EnumerateAsync(d => d.Vendor == "Cisco" && d.Site == "My Network/HQ"))
+        // NetBrain filters; pages are fetched only as the loop reads them.
+        await foreach (NetBrainDevice device in netbrain.Devices.EnumerateAsync(d => d.Vendor == "Cisco"))
             Console.WriteLine($"{device.Hostname} {device.ManagementIp}");
-
-        // Wait for the run you started.
-        IReadOnlyList<NetBrainDiscoveryResult> found = await netbrain.Discovery.RunAndWaitAsync("Nightly core");
-
-        // R12 and later only, checked by type.
-        NetBrainR12Service r12 = await client.GetServiceAsync<NetBrainR12Service>();
-        var neighbors = await r12.Topology.GetNeighborsAsync(["core1"]);
         #endregion
-        _ = (found, neighbors);
     }
 }

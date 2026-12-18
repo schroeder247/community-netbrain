@@ -175,3 +175,4 @@ Represents an Event Console event.
 - [Remove-NBEvent](Remove-NBEvent.md)
 - [Set-NBEvent](Set-NBEvent.md)
 - [about_Community.NetBrain](../about_Community.NetBrain.md)
+- [Watch-NBEvent](Watch-NBEvent.md)

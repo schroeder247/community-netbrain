@@ -36,10 +36,13 @@ test is a deliberate edit of that number. Raise the floor in the change that add
 skips it for a filtered local run. `docs.yml` builds the site strictly when what it reads changes. No job talks to a
 NetBrain server.
 Two repository variables turn on what needs a setting first: `DEPLOY_PAGES` set to `true` publishes the site from main
-to GitHub Pages (Settings > Pages > Source: GitHub Actions), and `CODE_SCANNING` set to `true` runs CodeQL on the C#
+to GitHub Pages (Settings > Pages > Source: GitHub Actions), at https://schroeder247.github.io/community-netbrain/, and `CODE_SCANNING` set to `true` runs CodeQL on the C#
 and the workflows (a private repository needs GitHub Advanced Security). Dependabot proposes NuGet and action updates
 weekly; the runtime family, PowerShell past 7.6 and the local tools move by hand (`.github/dependabot.yml` says why).
 Actions are pinned by commit, with the tag in a comment.
+`wiki.yml` rewrites the wiki from `toc.yml` and `docs/start` (`tools/build-wiki.py`) on every push to main; it needs
+the wiki's first page to exist, so save any page under the Wiki tab once, then run the workflow. Edit pages under
+`docs/`, never in the wiki.
 
 ## Documentation
 

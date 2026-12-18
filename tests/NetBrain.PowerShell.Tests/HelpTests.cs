@@ -125,6 +125,7 @@ public sealed partial class HelpTests
         string root = Path.GetFullPath(Path.Combine(Pages, "..", "..", ".."));
         string[] pages =
         [
+            .. Directory.GetFiles(Path.Combine(root, "docs", "start"), "*.md"),
             .. Directory.GetFiles(Path.Combine(root, "docs", "learn", "powershell"), "*.md"),
             .. Directory.GetFiles(Path.Combine(root, "docs", "guides", "powershell"), "*.md"),
             .. Directory.GetFiles(Path.Combine(root, "docs", "advanced", "powershell"), "*.md"),

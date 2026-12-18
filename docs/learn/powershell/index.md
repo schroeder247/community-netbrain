@@ -14,8 +14,9 @@ try on a lab server and questions to check yourself.
 | [4. Long-running work](04-long-running-work.md) | run discovery, benchmarks and path calculations, and wait for them |
 | [5. Automate](05-automate.md) | write a scheduled script that signs in without a person, logs and stops on errors |
 
-**Before you start** you need PowerShell 7.6 or later, the module (see the [overview](../../../README.md)), and a
-NetBrain account on a lab server, or on a production server you are careful with. Lessons 3 and 4 change things: use
+**Before you start** you need PowerShell 7.6 or later, the module (see [Install](../../start/install.md); the
+[quickstart](../../start/quickstart-powershell.md) is a five-minute tour), and a NetBrain account on a lab server, or
+on a production server you are careful with. Lessons 3 and 4 change things: use
 a lab domain for their exercises.
 
 When you finish, the [how-to guides](../../guides/powershell/index.md) cover single tasks,

@@ -10,3 +10,5 @@
   href: testing.md
 - name: Log and diagnose
   href: logging.md
+- name: Send NetBrain's events to OpenTelemetry
+  href: telemetry.md

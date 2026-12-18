@@ -9,6 +9,21 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **Live events and telemetry.** NetBrain has no push API, so the SDK polls and yields only what is new or changed:
+  `Events.WatchAsync` (Event Console), `AuditLogs.WatchAsync`, `Discovery.WatchAsync` and `RunAndWatchAsync` (status,
+  live log lines and per-device outcomes with failed checks), `Benchmark.WatchAsync` and `Plugins.WatchRunLogAsync`,
+  each taking `NetBrainWatchOptions` (interval, `Since`). `services.AddNetBrainTelemetry(...)` runs chosen watches as a
+  hosted service that writes each item as a structured log (events 2100 to 2110) and counts them on the
+  `Community.NetBrain` meter (`netbrain.events`, `netbrain.audit_log.entries`, `netbrain.discovery.devices`,
+  `netbrain.benchmark.runs`, `netbrain.plugin.log_entries`) beside a `netbrain.client.request.duration` histogram, ready
+  for OpenTelemetry. New dependency: Microsoft.Extensions.Hosting.Abstractions.
+- **`Watch-NBEvent`, `Watch-NBAuditLog`, `Watch-NBDiscovery` (`-Start`, `-Failures`), `Watch-NBBenchmark` and
+  `Watch-NBPluginLog`** stream the same updates to the pipeline until Ctrl+C.
+- **`Get-NBNetworkSettingUsage`** reads Telnet login usage, and `-Refresh` has NetBrain recount it first.
+- **The last unmodelled fields**: `NetBrainApiException.RunningTaskId` and `AdditionalProperties`, the gateway's
+  `ResolvedFor` (`transIp`), the AAM batch import's summary and options, the One-IP table's `ExtSwitchPorts`, the 8.x
+  seed's `FrontServerOrGroupAlias`, and `NetBrainEvent.Level`.
+
 - **Documentation front door.** Install, a five-minute quickstart for PowerShell and one for .NET, and Troubleshooting
   under Get started; a landing page and a professional theme for the documentation site; a README rewritten as the
   project's landing page; and a wiki generated from the site's sources on every push to main.

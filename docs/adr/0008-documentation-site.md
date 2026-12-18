@@ -52,14 +52,18 @@ build. Pages included from samples show docfx's include syntax when read on GitH
   `samples/NetBrain.Samples/Advanced.cs`, and the PowerShell of `docs/advanced/powershell` and `docs/concepts` is
   checked by `HelpTests` like the rest.
 - **2026-12-18, the front door.** A step before learning, `docs/start`: Install (from source until the packages are
-  published), a five-minute quickstart per track and Troubleshooting. Its PowerShell is checked by `HelpTests` and its
+  published) and a five-minute quickstart per track. Its PowerShell is checked by `HelpTests` and its
   C# is included from `samples/NetBrain.Samples/Quickstart.cs`. The home page opens with a landing hero, and a small
   template (`templates/community-netbrain`) gives the site its logo, colours and type on top of docfx's modern
-  template. The README is the project's landing page: what it is, a quickstart per track, the documentation path and
-  what it covers, all linking to the site. The wiki holds no documentation of its own: `tools/build-wiki.py` writes
-  its home page and sidebar from `toc.yml` and copies the Get started pages with their samples inline, and
-  `.github/workflows/wiki.yml` publishes them on every push to main, so the wiki cannot drift from the site. The site
-  is published to GitHub Pages by `docs.yml` once Pages is set up (CONTRIBUTING.md).
+  template. The site is published to GitHub Pages by `docs.yml`.
+- **2026-12-18, one job per place.** The README, the wiki and the site each have their own job and link to each other
+  rather than repeat each other. The README says what the project is, how to install it and how to start in one
+  minute. The wiki holds learning paths (what to read, in which order, on the site), worked tutorials, recipes, the FAQ
+  and troubleshooting. The site is the complete guide and reference: quickstarts, lessons, how-to guides, concepts,
+  advanced pages and the references. The wiki's pages are written in `wiki/` and reviewed like the rest: its C# is
+  included from `samples/NetBrain.Samples` (Recipes.cs, InventoryReport.cs), its PowerShell is checked by `HelpTests`,
+  `tools/build-wiki.py` fails on an include or link that does not resolve (run by `docs.yml` on every pull request),
+  and `.github/workflows/wiki.yml` publishes it on every push to main. Troubleshooting moved from the site to the wiki.
 
 ## Sources
 

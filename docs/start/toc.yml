@@ -6,5 +6,7 @@
   href: quickstart-powershell.md
 - name: "Quickstart: .NET"
   href: quickstart-dotnet.md
-- name: Troubleshooting
-  href: troubleshooting.md
+- name: Learning paths, recipes and FAQ (wiki)
+  href: https://github.com/schroeder247/community-netbrain/wiki
+- name: Troubleshooting (wiki)
+  href: https://github.com/schroeder247/community-netbrain/wiki/Troubleshooting

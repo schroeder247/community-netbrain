@@ -10,7 +10,7 @@ In C#, the events go to the `ILoggerFactory` given to `UseLogging` (or the conta
 under the category `Community.NetBrain`. In PowerShell, Information events are written to the verbose stream
 (`-Verbose`), Debug events to the debug stream (`-Debug`), and Warning events and above as warnings.
 
-41 events.
+52 events.
 
 | Id | Level | PowerShell stream | Message |
 |---|---|---|---|
@@ -55,3 +55,14 @@ under the category `Community.NetBrain`. In PowerShell, Information events are w
 | 2001 | Debug | Debug | NetBrain Download library {Library} is {Activity} |
 | 2002 | Debug | Debug | Assessment Library task {Task} is {Status} |
 | 2003 | Debug | Debug | Plugin run {Execution} is {Status} |
+| 2100 | Error | Warning | NetBrain event on {Device}: {Description} (event {EventId}, from {FromTask}, seen {Count} times) |
+| 2101 | Warning | Warning | NetBrain event on {Device}: {Description} (event {EventId}, from {FromTask}, seen {Count} times) |
+| 2102 | Information | Verbose | NetBrain event on {Device}: {Description} (event {EventId}, from {FromTask}, seen {Count} times) |
+| 2103 | Information | Verbose | NetBrain audit: {UserName} {AuditMessage} in {Module} from {IpAddress} at {AuditTime} |
+| 2104 | Information | Verbose | Discovery task {Task} is {Status} |
+| 2105 | Warning | Warning | Discovery task {Task} failed at {ManagementIp} ({Hostname}): {FailedChecks} |
+| 2106 | Debug | Debug | Discovery task {Task} discovered {ManagementIp} ({Hostname}) |
+| 2107 | Trace | Debug | Discovery task {Task}, {ManagementIp}: {Line} |
+| 2108 | Information | Verbose | Benchmark task {Task} run {RunId} is {Status} |
+| 2109 | Warning | Warning | Benchmark task {Task} run {RunId} ended {Status} |
+| 2110 | Warning | Warning | Watching {Source} failed; starting again in {Retry}: {Reason} |

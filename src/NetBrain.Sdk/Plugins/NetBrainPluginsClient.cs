@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. Copyright (c) 2026 Community NetBrain contributors. SPDX-License-Identifier: MPL-2.0
+using System.Runtime.CompilerServices;
 using Community.NetBrain.Http;
 using Community.NetBrain.Http.Wire;
 
@@ -100,6 +101,35 @@ public class NetBrainPluginsClient
         ArgumentException.ThrowIfNullOrWhiteSpace(executionId);
         return Transport.SendAsync(NetBrainRequest.Get(Plugin + "/Log/{executionId}").Route("executionId", executionId), PluginsJsonContext.Default.PluginLogEnvelope,
             static reply => (IReadOnlyList<NetBrainPluginLogEntry>)(reply.Logs ?? []), cancellationToken);
+    }
+
+    /// <summary>
+    /// Follows a plugin run's log: reports each entry as NetBrain writes it, oldest first, and ends once the run has
+    /// finished and its last entries are reported.
+    /// </summary>
+    /// <param name="executionId">The run's execution id, as <see cref="RunAsync"/> answered it.</param>
+    /// <param name="options">How often to poll; every 3 seconds when unset. <see cref="NetBrainWatchOptions.Since"/> does not apply: the whole log is reported.</param>
+    /// <param name="cancellationToken">Ends the watch (the run goes on on the server).</param>
+    /// <returns>The log entries.</returns>
+    /// <remarks>Each entry adds one to the <c>netbrain.plugin.log_entries</c> counter, tagged with its level.</remarks>
+    public virtual async IAsyncEnumerable<NetBrainPluginLogEntry> WatchRunLogAsync(string executionId, NetBrainWatchOptions? options = null,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(executionId);
+        int reported = 0;
+        await foreach (int _ in NetBrainWatcher.TicksAsync(Transport.Time, options?.Interval ?? TimeSpan.FromSeconds(3), cancellationToken).ConfigureAwait(false))
+        {
+            // The state is read before the log, so a run seen finished has written everything the log read after it holds.
+            NetBrainPluginRunStatus status = await GetRunStatusAsync(executionId, cancellationToken).ConfigureAwait(false);
+            NetBrainLog.PluginRunPolled(Transport.Logger, executionId, status.ToString());
+            IReadOnlyList<NetBrainPluginLogEntry> log = await GetRunLogAsync(executionId, cancellationToken).ConfigureAwait(false);
+            for (; reported < log.Count; reported++)
+            {
+                NetBrainTelemetry.PluginLogEntries.Add(1, new KeyValuePair<string, object?>("netbrain.plugin.log_level", log[reported].Level?.ToString()));
+                yield return log[reported];
+            }
+            if (status >= NetBrainPluginRunStatus.CompletedNormally) yield break;
+        }
     }
 
     /// <summary>Runs a plugin once and waits for the run to finish.</summary>

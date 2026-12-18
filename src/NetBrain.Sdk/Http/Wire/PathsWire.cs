@@ -8,6 +8,9 @@ namespace Community.NetBrain.Http.Wire;
 internal sealed class GatewaysEnvelope : NetBrainEnvelope
 {
     public List<NetBrainPathGateway>? GatewayList { get; set; }
+
+    [JsonPropertyName("transip")]
+    public string? TransIp { get; set; }
 }
 
 internal sealed class PathTaskEnvelope : NetBrainEnvelope

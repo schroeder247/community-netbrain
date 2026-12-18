@@ -87,6 +87,7 @@
         'Get-NBNetworkDefinition',
         'Get-NBNetworkSetting',
         'Get-NBNetworkSettingDevice',
+        'Get-NBNetworkSettingUsage',
         'Get-NBOneIpEntry',
         'Get-NBPathCalculation',
         'Get-NBPlugin',
@@ -219,7 +220,12 @@
         'Uninstall-NBAssessmentAsset',
         'Uninstall-NBDownloadLibrary',
         'Unlock-NBAdtTable',
-        'Update-NBIncident'
+        'Update-NBIncident',
+        'Watch-NBAuditLog',
+        'Watch-NBBenchmark',
+        'Watch-NBDiscovery',
+        'Watch-NBEvent',
+        'Watch-NBPluginLog'
     )
     AliasesToExport      = @(
         'Get-NBConnectedSwitchPort',

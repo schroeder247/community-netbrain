@@ -98,10 +98,12 @@ public sealed class ViewTests
     {
         using SmaPowerShell shell = ModuleHarness.Shell();
         shell.AddCommand("Import-Module").AddParameter("Name", Path.Combine(s_folder, "Community.NetBrain.psd1")).Invoke();
-        foreach (string type in Columns().Select(c => c.Type).Distinct())
+        // A view of an abstract type (the discovery watch's updates) formats each concrete type that derives from it.
+        foreach (Type type in Columns().Select(c => Resolve(c.Type)).Distinct()
+            .SelectMany(t => t.IsAbstract ? t.Assembly.GetTypes().Where(d => !d.IsAbstract && t.IsAssignableFrom(d)) : [t]))
         {
             // An object no constructor ran on: every list null, the hardest case for the script blocks.
-            object record = RuntimeHelpers.GetUninitializedObject(Resolve(type));
+            object record = RuntimeHelpers.GetUninitializedObject(type);
             shell.Commands.Clear();
             shell.AddCommand("Format-Table").AddParameter("InputObject", record).AddParameter("DisplayError").AddCommand("Out-String");
             string table = string.Concat(shell.Invoke().Select(o => o.ToString()));
@@ -109,7 +111,7 @@ public sealed class ViewTests
             shell.AddCommand("Format-List").AddParameter("InputObject", record).AddParameter("DisplayError").AddCommand("Out-String");
             string list = string.Concat(shell.Invoke().Select(o => o.ToString()));
 
-            Assert.False(shell.HadErrors, type + ": " + string.Join("; ", shell.Streams.Error));
+            Assert.False(shell.HadErrors, type.FullName + ": " + string.Join("; ", shell.Streams.Error));
             Assert.DoesNotContain("#ERR", table + list, StringComparison.Ordinal);
         }
     }

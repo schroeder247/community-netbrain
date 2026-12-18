@@ -124,4 +124,38 @@ public sealed class SampleTests
         Assert.Single(fake.Calls("PUT", "/V1/CMDB/Devices/Attributes"));
         Assert.True(counted);
     }
+
+    [Fact]
+    public async Task The_telemetry_page_watches_events_follows_a_discovery_run_and_registers_the_telemetry_service()
+    {
+        FakeTimeProvider time = new();
+        using FakeNetBrain fake = new();
+        Queue<int> states = new([2, 10]);
+        fake.On("POST", "/V1/CMDB/Discovery/Tasks/Nightly core/Run", _ => FakeNetBrain.Ok());
+        fake.On("GET", "/V1/CMDB/Discovery/Tasks/Nightly core/Status", _ =>
+        {
+            time.Advance(TimeSpan.FromSeconds(10));
+            return FakeNetBrain.Ok("\"taskStatus\":" + states.Dequeue());
+        });
+        fake.On("GET", "/V1/CMDB/Discovery/Tasks/Nightly core/LiveAccessLog", _ => FakeNetBrain.Ok("\"liveLogs\":[]"));
+        fake.On("GET", "/V1/CMDB/Discovery/Tasks/Nightly core/Results", _ => FakeNetBrain.Ok("\"devices\":[{\"mgmtIP\":\"10.0.0.1\",\"ping\":\"Failed\"}]"));
+        NetBrainR13Service netbrain = await R13Async(fake, time);
+        using CancellationTokenSource stop = CancellationTokenSource.CreateLinkedTokenSource(Ct);
+
+        // The first poll reports the error; the fake cancels the watch from its second poll.
+        fake.On("GET", "/V1/CMDB/EventConsole", call =>
+        {
+            if (fake.Calls("GET", "/V1/CMDB/EventConsole").Count > 3) stop.Cancel();
+            return FakeNetBrain.Ok(call.QueryValues("eventLevel").Single() == "2" ? "\"content\":[{\"eventId\":\"e-1\",\"count\":1}]" : "\"content\":[]");
+        });
+        Task watching = Watching.EventsAsync(netbrain, stop.Token);
+        time.Advance(TimeSpan.FromSeconds(15));
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => watching);
+        await Watching.DiscoveryAsync(netbrain, Ct);
+        await using Microsoft.Extensions.DependencyInjection.ServiceProvider provider = Watching.Telemetry("id", "secret");
+
+        Assert.Single(fake.Calls("POST", "/V1/CMDB/Discovery/Tasks/Nightly core/Run"));
+        Assert.Single(fake.Calls("GET", "/V1/CMDB/Discovery/Tasks/Nightly core/Results"));
+        Assert.NotNull(provider.GetService(typeof(Microsoft.Extensions.Hosting.IHostedService)));
+    }
 }

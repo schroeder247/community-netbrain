@@ -14,6 +14,8 @@
   href: endpoint-catalog.md
 - name: Secrets and logs
   href: secrets-and-logs.md
+- name: Live events and telemetry
+  href: live-events-and-telemetry.md
 - name: Output and help
   href: output-and-help.md
 - name: NetBrain's own documentation

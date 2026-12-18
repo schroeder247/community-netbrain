@@ -36,6 +36,13 @@ public sealed record NetBrainPathGateway
     [JsonPropertyName("isCutomized")]
     public bool? IsCustomized { get; init; }
 
+    /// <summary>
+    /// Gets the address NetBrain resolved the gateways for (the reply's <c>transip</c>): the asked address, or the address
+    /// a hostname resolved to. Set on each gateway <see cref="NetBrainPathsClient.ResolveGatewaysAsync"/> answers; not sent back.
+    /// </summary>
+    [JsonIgnore]
+    public string? ResolvedFor { get; init; }
+
     /// <summary>Gets the gateway interface's IP address, in the 7.x and 8.x shape.</summary>
     public string? Ip { get; init; }
 

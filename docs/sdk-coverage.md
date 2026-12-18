@@ -9,7 +9,7 @@ This page answers how much of each release's REST API you can call with a typed 
 The endpoint-by-endpoint table is [sdk-coverage.csv](sdk-coverage.csv), with one row per documented endpoint and one
 column per service family. Each cell is `typed`, `untyped` or empty when the family does not document the endpoint.
 `tools/sdk-coverage.py` writes it from the catalog (`schema/netbrain-api.json`) and the SDK's source. The figures
-below are from 2026-12-14. Every pin in `tools/netbrain-sources.lock` was still the head of its NetBrain repository
+below are from 2026-12-18. Every pin in `tools/netbrain-sources.lock` was still the head of its NetBrain repository
 that day, and `tools/regenerate-catalog.sh --check` passed.
 
 ```bash
@@ -31,8 +31,8 @@ An endpoint counts as tested when a test's fake server answers it.
 | Typed | **136** | **173** | **228** | **245** |
 | Untyped | 0 | 0 | 0 | 0 |
 
-- **247 of 258** distinct endpoints are answered by a test. The other 11 are listed [below](#endpoints-no-test-calls).
-- **264 of 272** public area-client methods have a cmdlet that calls them. The other 8 are listed
+- **256 of 258** distinct endpoints are answered by a test. The other 2 are listed [below](#endpoints-no-test-calls).
+- **266 of 272** public area-client methods have a cmdlet that calls them. The other 6 are listed
   [below](#sdk-methods-without-a-cmdlet).
 - **No release removed an endpoint after R10.1**, so the inheritance chain in
   [ADR 0002](adr/0002-version-services.md) still holds: core → R11 → R12 → R13, with V8 branching from the core.
@@ -50,41 +50,28 @@ that its own examples don't call. The SDK calls `/V1/CM/Tasks/ScheduleTask`, as 
 
 ### Fields the SDK does not model
 
-Typed endpoints can still miss fields: some that NetBrain documents have no property. A one-off
-comparison checked every request and reply field on the pinned pages (V8.03, R11.1b, R12.3a, R13) with the SDK's source.
-Placeholders (`column1`, `customAttribute1`), names the SDK passes through (interface attribute names, the extra
-sections of Trigger Run) and spellings already handled in [upstream-defects.md](upstream-defects.md) are left out.
-This is what remains. Reply fields stay reachable through each record's `AdditionalProperties`, so nothing is lost,
-but none of them has a typed property yet.
-
-| Endpoint | Field | Since | What it would give |
-|---|---|---|---|
-| `GET /V1/CMDB/Topology/OneIPTable` | reply `extSwitchPorts` | R12.1 | External switch ports, a list beside the rows. |
-| `POST /V1/GES/Assessment-Library/{Generate,Analyze,Uninstall}` | refusal `runningTaskId` | R13 | On 794001 (a task is already running), the id of the running task, which a caller could wait on instead of failing. |
-| `GET /V1/CMDB/Path/Gateways`, `…/Calculation/{id}/OverView` | reply `transIp` | all | A gateway's translated IP. |
-| `POST /V3/AAM/Application/Path`, `PUT …`, `POST /V3/AAM/Batch/Add` | request `advancedOption.useCommandWithArguments` | R12.1 | A path option. |
-| `POST /V3/AAM/Batch/Add` | reply `aaName`, `autoSetGolden`, `goldenPathType`, `historyApplicationCount`, `latestPathApplication` | R12.1 | The batch import's summary. |
-| `POST /V3/CM` | request `defineChangeNodesConfigletTemplate` | R12.3 | A change task's configlet template; the table spells it two ways (NB-API-073). |
-| `POST /V1/CMDB/Discovery/Tasks/{id}/Seeds` | request `seeds.frontServerOrGroupAlias` | V8 only | The 8.x seed's front server by alias. |
+None remain. A one-off comparison checked every request and reply field on the pinned pages (V8.03, R11.1b,
+R12.3a, R13) with the SDK's source. Placeholders (`column1`, `customAttribute1`), names the SDK passes through
+(interface attribute names, the extra sections of Trigger Run) and spellings already handled in
+[upstream-defects.md](upstream-defects.md) are left out. The last fields closed on 2026-12-18: the One-IP table's
+`extSwitchPorts`, the GES refusal's `runningTaskId` (`NetBrainApiException.RunningTaskId`), the gateways' `transIp`
+(`NetBrainPathGateway.ResolvedFor`), the AAM batch import's summary and `advancedOption`, and the 8.x seed's
+`frontServerOrGroupAlias`. `useCommandWithArguments` and `defineChangeNodesConfigletTemplate` were already handled
+(NB-API-081, NB-API-073). Any reply field NetBrain adds later stays reachable through each record's
+`AdditionalProperties`, and a refusal's through `NetBrainApiException.AdditionalProperties`.
 
 The field comparison is a one-off script for now. The plan below proposes making it part of `tools/sdk-coverage.py`.
 
 <a id="endpoints-no-test-calls"></a>
 ### Endpoints no test calls
 
-These 11 endpoints have typed methods, but no test's fake server answers them. Device groups, discovery task
-deletion and seeds, device deletion, ADT deletion by path, AAM application deletion and the live access log got
-tests with step 5 of the plan.
+These 2 endpoints have typed methods, but no test's fake server answers them, and neither can be reached the way a
+test would call it.
 
 | Area | Endpoints |
 |---|---|
-| AAM | `GET /V3/AAM/Applications` (the 404 fallback of Get Application, NB-API-081) |
-| Change Management | `POST` and `PUT /V1/CMDB/CM/Tasks/ScheduledTask` (the 404 fallback path) |
-| Devices | `PUT /V1/CMDB/Devices/Attributes`, `GET /V1/CMDB/Topology/Devices/{ip}/ConnectedSwitchPort` |
-| Discovery | `GET` and `PUT /V1/CMDB/Discovery/Tasks` |
-| Modules | `POST /V1/CMDB/Modules/Attributes` |
-| Network settings | `PUT /V1/CMDB/NetworkSettings`, `PUT /V1/CMDB/NetworkSettings/TelnetInfo/EnableAccount` |
-| Shared device settings | `GET /V1/CMDB/SharedDeviceSettings/APIServerSetting` |
+| AAM | `GET /V3/AAM/Applications` (the 404 fallback of Get Application, NB-API-081: no family documents a path that fails) |
+| Network settings | `PUT /V1/CMDB/NetworkSettings/TelnetInfo/EnableAccount` (R11.1a only; the method is checked against that release) |
 
 <a id="sdk-methods-without-a-cmdlet"></a>
 ### SDK methods without a cmdlet
@@ -93,12 +80,11 @@ tests with step 5 of the plan.
 |---|---|
 | `NetBrainChangeAnalysisClient` | `StartExportAsync`, `GetExportStatusAsync`. The export cmdlet starts the export and waits for it in one call. |
 | `NetBrainDevicesClient`, `NetBrainV8DevicesClient` | `ListGroupDevicesAsync` (a group's devices by path). `Get-NBDeviceGroupMember` reads them by group instead. |
-| `NetBrainR11NetworkSettingsClient` | `GetTelnetLoginUsageAsync`, `RefreshTelnetLoginCountsAsync` |
 | `NetBrainSitesClient` | `CreateContainerAsync`, `CreateLeafAsync`. `New-NBSite` uses the general create call instead. |
 
 The Change Analysis and site calls are steps that a cmdlet already covers, and `Get-NBNetworkSettingDevice` reads
-the devices behind Telnet login usage. `Get-NBDiscoveryLiveLog` now reads the live access log. The gap left in the
-module is a way to have NetBrain recount Telnet login usage.
+the devices behind Telnet login usage. `Get-NBDiscoveryLiveLog` reads the live access log, and
+`Get-NBNetworkSettingUsage -Refresh` reads and recounts Telnet login usage. No gap is left in the module.
 
 ## Where multi-version support falls short
 
@@ -126,8 +112,7 @@ request. The project is alpha, so the renames are made outright, without depreca
 1. **Put shared endpoints at their lowest common family.** *(Done.)* Move `GetNeighborsAsync` and the One-IP table to
    `NetBrainTopologyClient` in the `version=1` form NetBrain documents from 8.01. `NetBrainR12TopologyClient` keeps only
    what R12 added: `filterBus` (`excludeSharedLinks`). The One-IP entry gained `UserFlag`, `ServerType`, `SwitchType`,
-   `VlanGroup` and `VlanGroupId`. Still open from the field table: `runningTaskId` on the GES refusal, which waits on
-   the API design thread's change to `NetBrainApiException`. The rule for the future: an endpoint goes on the client of the oldest family whose documentation
+   `VlanGroup` and `VlanGroupId`. `runningTaskId` on the GES refusal is now `NetBrainApiException.RunningTaskId`. The rule for the future: an endpoint goes on the client of the oldest family whose documentation
    has it in the same shape.
 
 2. **Check each call against the server's release, not just its family.** *(Done, except the field-level and
@@ -166,7 +151,7 @@ request. The project is alpha, so the renames are made outright, without depreca
      endpoints and unmodelled fields in the same diff as the catalog. Each one is then typed, or allow-listed with a
      reason.
 
-5. **Close the module and test gaps.** *(Mostly done: `Get-NBDiscoveryLiveLog`, and tests for 11 more endpoints.)*
+5. **Close the module and test gaps.** *(Done: `Get-NBDiscoveryLiveLog`, `Get-NBNetworkSettingUsage`, and tests for every endpoint a test can reach.)*
    - Add `Get-NBDiscoveryLiveAccessLog`, and a cmdlet for Telnet login usage and its refresh, such as
      `Get-NBNetworkSettingUsage -Refresh`.
    - Add fake-server tests for the 22 endpoints listed above. The device-group and discovery task calls come first,

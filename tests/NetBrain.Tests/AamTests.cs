@@ -90,7 +90,7 @@ public sealed class AamTests
         await aam.GetReportAsync([new("testApp2") { Paths = ["testPath1"] }], Ct);
 
         Assert.Equal("{\"applicationPaths\":[{\"name\":\"testApp1\",\"paths\":[{\"name\":\"testPath1\",\"source\":\"10.10.0.17\",\"dest\":\"10.10.19.11\"}]}],\"overwrite\":false}", fake.Calls("POST", "/V3/AAM/Batch/Add").Single().Body);
-        Assert.Equal(("testApp1", "35c0", "10.10.19.11", 0), (added.ApplicationName, added.ApplicationId, added.DestinationName, added.AdditionalProperties["goldenPathType"].GetInt32()));
+        Assert.Equal(("testApp1", "35c0", "10.10.19.11", 0), (added.ApplicationName, added.ApplicationId, added.DestinationName, added.GoldenPathType));
         Assert.Equal("[{\"application\":\"testApp1\"},{\"application\":\"testApp2\",\"paths\":[\"testPath1\"]}]", fake.Calls("POST", "/V3/AAM/Batch/Delete").Single().Body);
         Assert.Equal([("testApp1", 0), ("testApp2", 1)], deleted.Select(d => (d.Application, d.Paths.Count)));
         Assert.Equal(("testPath1", "80", null, "IPv4", true), (row.PathName, row.SourcePort, row.DestinationPort, row.Protocol, row.PreviousCompareResult!.Value));

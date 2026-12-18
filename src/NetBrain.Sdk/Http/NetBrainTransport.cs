@@ -390,11 +390,11 @@ internal sealed class NetBrainTransport
         long started = _time.GetTimestamp();
         NetBrainLog.Sending(_logger, request.Method.Method, request.Template);
         using HttpResponseMessage response = await SendHttpAsync(message, HttpCompletionOption.ResponseContentRead, cancellationToken).ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, activity, cancellationToken).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, started, activity, cancellationToken).ConfigureAwait(false);
         TEnvelope? reply = await response.Content.ReadFromJsonAsync(envelope, cancellationToken).ConfigureAwait(false)
             ?? throw new InvalidDataException("NetBrain answered " + request.Method.Method + " " + request.Template + " with an empty body.");
         Answered(request, (int)response.StatusCode, reply.StatusCode, started, activity);
-        if (reply.StatusCode != NetBrainEnvelope.Success) throw Refused(request, reply.StatusCode, reply.StatusDescription, (int)response.StatusCode, activity);
+        if (reply.StatusCode != NetBrainEnvelope.Success) throw Refused(request, reply.StatusCode, reply.StatusDescription, (int)response.StatusCode, activity, reply.Rest);
         return reply;
     }
 
@@ -405,12 +405,12 @@ internal sealed class NetBrainTransport
         long started = _time.GetTimestamp();
         NetBrainLog.Sending(_logger, request.Method.Method, request.Template);
         using HttpResponseMessage response = await SendHttpAsync(message, HttpCompletionOption.ResponseContentRead, cancellationToken).ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, activity, cancellationToken).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, started, activity, cancellationToken).ConfigureAwait(false);
         JsonElement reply = await response.Content.ReadFromJsonAsync(NetBrainJsonContext.Default.JsonElement, cancellationToken).ConfigureAwait(false);
         int status = StatusOf(reply, out string? description);
         Answered(request, (int)response.StatusCode, status, started, activity);
         // A reply without a status code (a file, a bare list) is taken as it is.
-        if (status != 0 && status != NetBrainEnvelope.Success && !accepted.Contains(status)) throw Refused(request, status, description, (int)response.StatusCode, activity);
+        if (status != 0 && status != NetBrainEnvelope.Success && !accepted.Contains(status)) throw Refused(request, status, description, (int)response.StatusCode, activity, NetBrainApiException.RestOf(reply));
         return reply;
     }
 
@@ -423,7 +423,7 @@ internal sealed class NetBrainTransport
         long started = _time.GetTimestamp();
         NetBrainLog.Sending(_logger, request.Method.Method, request.Template);
         using HttpResponseMessage response = await SendHttpAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, activity, cancellationToken).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) throw await RefusalAsync(request, response, started, activity, cancellationToken).ConfigureAwait(false);
         if (response.Content.Headers.ContentType?.MediaType is { } type && type.EndsWith("json", StringComparison.OrdinalIgnoreCase))
         {
             // A JSON reply is NetBrain's envelope (a refusal, or an expired ticket) more often than the file itself.
@@ -497,32 +497,51 @@ internal sealed class NetBrainTransport
         NetBrainLog.Answered(_logger, request.Method.Method, request.Template, httpStatus, statusCode, (long)_time.GetElapsedTime(started).TotalMilliseconds);
         activity?.SetTag("http.response.status_code", httpStatus);
         activity?.SetTag("netbrain.status_code", statusCode);
+        Measure(request, httpStatus, statusCode, started, null);
     }
 
-    private NetBrainApiException Refused(NetBrainRequest request, int statusCode, string? description, int httpStatus, Activity? activity)
+    /// <summary>Records a call's duration, tagged as OpenTelemetry's HTTP client conventions tag it, plus NetBrain's status code.</summary>
+    private void Measure(NetBrainRequest request, int httpStatus, int statusCode, long started, string? errorType)
     {
-        NetBrainApiException refusal = NetBrainApiException.Refused(statusCode, description, httpStatus, request.Method.Method, request.Template);
+        if (!NetBrainTelemetry.RequestDuration.Enabled) return;
+        TagList tags = new()
+        {
+            { "http.request.method", request.Method.Method },
+            { "url.template", request.Template },
+            { "http.response.status_code", httpStatus },
+        };
+        if (statusCode != 0) tags.Add("netbrain.status_code", statusCode);
+        if (errorType is not null) tags.Add("error.type", errorType);
+        NetBrainTelemetry.RequestDuration.Record(_time.GetElapsedTime(started).TotalSeconds, tags);
+    }
+
+    private NetBrainApiException Refused(NetBrainRequest request, int statusCode, string? description, int httpStatus, Activity? activity, IReadOnlyDictionary<string, JsonElement>? rest = null)
+    {
+        NetBrainApiException refusal = NetBrainApiException.Refused(statusCode, description, httpStatus, request.Method.Method, request.Template, rest);
         NetBrainLog.Refused(_logger, request.Method.Method, request.Template, statusCode, description, refusal.Kind);
         activity?.SetStatus(ActivityStatusCode.Error, string.Create(CultureInfo.InvariantCulture, $"{statusCode}"));
         return refusal;
     }
 
-    private async Task<NetBrainApiException> RefusalAsync(NetBrainRequest request, HttpResponseMessage response, Activity? activity, CancellationToken cancellationToken)
+    private async Task<NetBrainApiException> RefusalAsync(NetBrainRequest request, HttpResponseMessage response, long started, Activity? activity, CancellationToken cancellationToken)
     {
         // An HTTP error may still carry NetBrain's envelope; read it when it does, so the refusal names NetBrain's code.
         int status = 0;
         string? description = response.ReasonPhrase;
+        IReadOnlyDictionary<string, JsonElement>? rest = null;
         try
         {
             JsonElement body = await response.Content.ReadFromJsonAsync(NetBrainJsonContext.Default.JsonElement, cancellationToken).ConfigureAwait(false);
             status = StatusOf(body, out string? text);
             description = text ?? description;
+            rest = NetBrainApiException.RestOf(body);
         }
         catch (JsonException)
         {
             // Not JSON (an HTML error page from a proxy): the HTTP status is all there is.
         }
-        return Refused(request, status, description, (int)response.StatusCode, activity);
+        Measure(request, (int)response.StatusCode, status, started, ((int)response.StatusCode).ToString(CultureInfo.InvariantCulture));
+        return Refused(request, status, description, (int)response.StatusCode, activity, rest);
     }
 
     private static int StatusOf(JsonElement reply, out string? description)

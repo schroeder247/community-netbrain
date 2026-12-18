@@ -62,4 +62,4 @@ used. Its `Kind` says why:
 - [Learn the .NET SDK](../learn/dotnet/index.md): five lessons, from a first client to a hosted application.
 - [How-to guides](../guides/dotnet/index.md): logging, several releases, site transactions, testing.
 - [API reference](../../api/index.md): every type and member.
-- [Troubleshooting](troubleshooting.md), if something does not work.
+- The [wiki](https://github.com/schroeder247/community-netbrain/wiki): learning paths, tutorials, recipes, the FAQ and [troubleshooting](https://github.com/schroeder247/community-netbrain/wiki/Troubleshooting).

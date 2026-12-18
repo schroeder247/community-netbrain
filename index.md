@@ -71,6 +71,12 @@ The advanced pages cover, for PowerShell, pipelines, error handling by kind, scr
 underneath the module; for .NET, fluent builders and immutable queries, LINQ translated to NetBrain's own filters,
 writing for several releases through the type hierarchy, and the HTTP pipeline, concurrency and tracing.
 
+## Help and practice
+
+The [wiki](https://github.com/schroeder247/community-netbrain/wiki) has what this site does not: [learning paths](https://github.com/schroeder247/community-netbrain/wiki/Learning-Paths) that say what to read in which
+order, worked tutorials, copy-and-adapt recipes for [PowerShell](https://github.com/schroeder247/community-netbrain/wiki/Recipes-PowerShell) and [.NET](https://github.com/schroeder247/community-netbrain/wiki/Recipes-dotnet),
+the [FAQ](https://github.com/schroeder247/community-netbrain/wiki/FAQ) and [troubleshooting](https://github.com/schroeder247/community-netbrain/wiki/Troubleshooting).
+
 ## Reports
 
 - [Endpoints by release](docs/api-versions.md): every endpoint NetBrain documents, and the releases that document it.

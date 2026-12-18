@@ -13,8 +13,8 @@ In PowerShell, `-Verbose` shows each sign-in and `-Debug` shows every call by en
 Get-NBDevice core1 -Debug
 ```
 
-In .NET, pass a logger factory to the builder with `UseLogging`; [Logging](../guides/dotnet/logging.md) shows how. Tokens,
-passwords and request bodies are never logged. [Log events](../reference/log-events.md) lists every event by id.
+In .NET, pass a logger factory to the builder with `UseLogging`; [Logging](../docs/guides/dotnet/logging.md) shows how. Tokens,
+passwords and request bodies are never logged. [Log events](../docs/reference/log-events.md) lists every event by id.
 
 ## Common problems
 
@@ -27,17 +27,17 @@ passwords and request bodies are never logged. [Log events](../reference/log-eve
 | `Permission` | The account's role does not allow the call | Ask a NetBrain administrator for the privilege, or use another account |
 | `NotFound` | The name or id matches nothing in the working domain | Check the tenant and domain: `Get-NBConnection -Current` shows them |
 | `Busy` | NetBrain is running work that blocks this call, such as discovery | Wait and try again |
-| A command works on one server and not another | The servers run different release families | See [Release families](../concepts/release-families.md) and [Several releases](../guides/dotnet/several-releases.md) |
-| An endpoint has no command or method | Not every endpoint is typed yet | Call it with `Invoke-NBApi` or `SendAsync`; see [The endpoint catalog](../concepts/endpoint-catalog.md) |
+| A command works on one server and not another | The servers run different release families | See [Release families](../docs/concepts/release-families.md) and [Several releases](../docs/guides/dotnet/several-releases.md) |
+| An endpoint has no command or method | Not every endpoint is typed yet | Call it with `Invoke-NBApi` or `SendAsync`; see [The endpoint catalog](../docs/concepts/endpoint-catalog.md) |
 
 ## When NetBrain's documentation is wrong
 
 NetBrain's published API documentation has defects: wrong paths, missing fields, shapes that differ from what servers
-send. [Defects in NetBrain's documentation](../upstream-defects.md) lists each one and how this project works around it.
+send. [Defects in NetBrain's documentation](../docs/upstream-defects.md) lists each one and how this project works around it.
 
 ## Still stuck
 
-- Read [Refusals and errors](../concepts/refusals.md) for how each kind is reported.
+- Read [Refusals and errors](../docs/concepts/refusals.md) for how each kind is reported.
 - Search the [issues](https://github.com/schroeder247/community-netbrain/issues), or open one with the command or code,
   the NetBrain release (`Get-NBProductVersion`) and the full error. Remove host names, addresses and accounts first.
-- Report security problems privately, as the [security policy](../../SECURITY.md) describes.
+- Report security problems privately, as the [security policy](../SECURITY.md) describes.

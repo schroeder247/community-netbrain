@@ -40,9 +40,10 @@ to GitHub Pages (Settings > Pages > Source: GitHub Actions), at https://schroede
 and the workflows (a private repository needs GitHub Advanced Security). Dependabot proposes NuGet and action updates
 weekly; the runtime family, PowerShell past 7.6 and the local tools move by hand (`.github/dependabot.yml` says why).
 Actions are pinned by commit, with the tag in a comment.
-`wiki.yml` rewrites the wiki from `toc.yml` and `docs/start` (`tools/build-wiki.py`) on every push to main; it needs
-the wiki's first page to exist, so save any page under the Wiki tab once, then run the workflow. Edit pages under
-`docs/`, never in the wiki.
+Each place has one job: the README (what, install, a one-minute start), the wiki (learning paths, tutorials, recipes,
+FAQ, troubleshooting) and the site (the complete guide and reference). Edit wiki pages under `wiki/`, never in the
+wiki itself: `wiki.yml` publishes them on every push to main with `tools/build-wiki.py`, which writes compiled sample
+regions inline and points `../docs/...` links at the site.
 
 ## Documentation
 

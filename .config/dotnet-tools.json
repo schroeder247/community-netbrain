@@ -4,12 +4,16 @@
   "tools": {
     "docfx": {
       "version": "2.82.0",
-      "commands": [ "docfx" ],
+      "commands": [
+        "docfx"
+      ],
       "rollForward": false
     },
     "powershell": {
-      "version": "7.6.11",
-      "commands": [ "pwsh" ],
+      "version": "7.7.1",
+      "commands": [
+        "pwsh"
+      ],
       "rollForward": false
     }
   }

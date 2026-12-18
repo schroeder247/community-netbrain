@@ -15,6 +15,7 @@ Read these after the first two lessons of either learning path, when the command
 | [Reading, filtering and paging](reading-and-paging.md) | which filters NetBrain applies, and why stopping early saves calls |
 | [Refusals and errors](refusals.md) | how a NetBrain refusal becomes an exception or an error record you can act on |
 | [The endpoint catalog](endpoint-catalog.md) | how the project knows which release documents which call, and how to call one with no method or command |
+| [Live events and telemetry](live-events-and-telemetry.md) | how to follow Event Console, the audit log, discovery and benchmarks live, and send them to logs and metrics |
 | [Secrets and logs](secrets-and-logs.md) | where a password may travel, and what the logs will and will not hold |
 | [Output and help](output-and-help.md) | why PowerShell shows the columns it does, and why every example in help works |
 | [NetBrain's own documentation](upstream-documentation.md) | why the SDK sometimes tries a second path or reads two spellings of a field |
